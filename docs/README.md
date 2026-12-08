@@ -11,6 +11,7 @@ These docs give context to the team of expert agents we build next. Each file st
 | 3 | [03-architecture.md](03-architecture.md) | Static Netlify site + Netlify Functions: folder layout, endpoints, limits, environment variables |
 | 4 | [04-agent-console-and-security.md](04-agent-console-and-security.md) | Agent Console design: listing agents, chatting through a Function, propose → Approve → commit → redeploy, and the security model |
 | 5 | [05-testing-and-accessibility.md](05-testing-and-accessibility.md) | Unit, end-to-end, install, security and accessibility tests (WCAG 2.2 AA) |
+| — | [expert-roster.md](expert-roster.md) | The 13 expert agents that design, build, test, deploy and run the app, and the skills they share |
 
 ## Decisions the owner needs to make
 
