@@ -1,0 +1,135 @@
+// Customer menu: browse, item sheet, search, language, offline, update prompt, accessibility.
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+import { readFileSync, writeFileSync } from "node:fs";
+
+const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
+const axe = (page) => new AxeBuilder({ page }).withTags(AXE_TAGS);
+
+test.beforeEach(async ({ page }) => {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => { if (m.type() === "error") errors.push(m.text()); });
+  test.info().errors_ = errors;
+});
+test.afterEach(async () => {
+  expect(test.info().errors_ ?? [], "no console errors").toEqual([]);
+});
+
+test("browse the menu: prices, calories, allergens", async ({ page }) => {
+  await page.goto("/");
+  const card = page.locator("article.card", { has: page.getByRole("heading", { name: "Cortadito" }) });
+  await expect(card).toContainText("$3.75");
+  await expect(card).toContainText("Cal");
+  await expect(card).toContainText("Contains: milk.");
+  await expect(page.locator("#view-menu .tax-line")).toHaveText("Prices don't include sales tax (7% in Miami-Dade).");
+  await expect(page.getByRole("heading", { name: "Oat milk lavender latte" })).toBeVisible();
+  await expect(page.locator("article.card", { has: page.getByRole("heading", { name: "Cuban cold brew" }) })).toContainText("60-120 Cal (est.)");
+});
+
+test("item sheet: oat milk changes price, calories and allergens", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Options & details: Café con leche" }).click();
+  const sheet = page.locator("dialog#item-sheet");
+  await expect(sheet).toBeVisible();
+  await expect(sheet).not.toContainText("null");
+  await sheet.getByText("16 oz · $5.50").click();
+  await expect(sheet.locator(".build-summary")).toHaveText("Your build: $5.50 · ≈ 270 Cal · 192 mg caffeine");
+  await expect(sheet.locator(".nutrition summary")).toContainText("16 oz");
+  await sheet.getByText(/^Oat milk/).click();
+  await expect(sheet.locator(".build-summary")).toHaveText("Your build: $6.25 · ≈ 285 Cal · 192 mg caffeine");
+  await expect(sheet).toContainText("No major allergens in the recipe.");
+  await sheet.getByText(/^Almond milk/).click();
+  await expect(sheet).toContainText("Contains: tree nuts.");
+  await page.keyboard.press("Escape");
+  await expect(sheet).toBeHidden();
+});
+
+test("search: plain language in English and Spanish", async ({ page }) => {
+  await page.goto("/#search");
+  await page.fill("#q", "dairy-free drinks under 200 calories");
+  await expect(page.locator("#result-count")).toHaveText("2 items");
+  await expect(page.locator("#results")).toContainText("Cafecito");
+  await expect(page.locator("#results")).toContainText("Cuban cold brew");
+  await page.fill("#q", "bebidas sin lácteos menos de 200 calorías");
+  await expect(page.locator("#result-count")).toHaveText("2 items");
+});
+
+test("filters: chips narrow results and the summary counts them", async ({ page }) => {
+  await page.goto("/#search");
+  await page.locator("#filters-summary").click();
+  await page.getByRole("button", { name: /^Vegan$/ }).click();
+  await expect(page.locator("#filters-summary")).toContainText("1");
+  await expect(page.locator("#results article").first()).toBeVisible();
+  expect(await page.locator("#results article h3").allTextContents()).toEqual(["Cafecito", "Oat milk lavender latte", "Cuban cold brew"]);
+});
+
+test("Spanish: one tap switches text and <html lang>, and it is remembered", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Ver en español" }).click();
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+  await expect(page.locator("#view-menu .tax-line").filter({ hasText: "Los precios no incluyen el impuesto de ventas" })).toBeVisible();
+  await page.reload();
+  await expect(page.locator("html")).toHaveAttribute("lang", "es");
+});
+
+test("offline: the saved menu loads with offline and availability notices", async ({ page, context }) => {
+  await page.goto("/");
+  await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+  await page.reload(); // now controlled by the service worker
+  await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+  await expect(page.locator("article.card").first()).toBeVisible();
+  await context.setOffline(true);
+  await page.reload();
+  await expect(page.locator("article.card", { has: page.getByRole("heading", { name: "Cortadito" }) })).toBeVisible();
+  await expect(page.locator("#banners")).toContainText("You're offline");
+  await expect(page.locator("#banners")).toContainText("Availability may be out of date.");
+  await context.setOffline(false);
+  test.info().errors_.length = 0; // failed network requests while offline are expected
+});
+
+test("update: a new version shows the refresh prompt", async ({ page }, info) => {
+  test.skip(info.project.name !== "iphone", "one project is enough; it edits the served sw.js");
+  const path = new URL("../../public/sw.js", import.meta.url);
+  const original = readFileSync(path, "utf8");
+  try {
+    await page.goto("/");
+    await page.evaluate(async () => { await navigator.serviceWorker.ready; });
+    await page.reload();
+    await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
+    writeFileSync(path, original.replace(/const CACHE = "([^"]+)"/, 'const CACHE = "$1-next"'));
+    await page.evaluate(async () => { const r = await navigator.serviceWorker.getRegistration(); await r.update(); });
+    const prompt = page.getByRole("button", { name: "Menu updated — tap to refresh" });
+    await expect(prompt).toBeVisible();
+    await Promise.all([page.waitForEvent("load"), prompt.click()]);
+    await expect(prompt).toBeHidden();
+  } finally {
+    writeFileSync(path, original);
+  }
+});
+
+for (const view of ["menu", "search", "info"]) {
+  test(`accessibility: ${view} has no WCAG A/AA violations`, async ({ page }) => {
+    await page.goto(`/#${view}`);
+    await expect(page.locator(`#view-${view}`)).toBeVisible();
+    if (view === "menu") await expect(page.locator("article.card").first()).toBeVisible();
+    const { violations } = await axe(page).analyze();
+    expect(violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.target).join(" ")}`)).toEqual([]);
+  });
+}
+
+test("accessibility: the item sheet and Spanish view pass too", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("button", { name: "Options & details: Cortadito" }).click();
+  expect((await axe(page).analyze()).violations.map((v) => v.id)).toEqual([]);
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Ver en español" }).click();
+  expect((await axe(page).analyze()).violations.map((v) => v.id)).toEqual([]);
+});
+
+test("accessibility check really runs (an injected violation is caught)", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => { const b = document.createElement("button"); document.querySelector("main").append(b); });
+  const { violations } = await axe(page).analyze();
+  expect(violations.map((v) => v.id)).toContain("button-name");
+});

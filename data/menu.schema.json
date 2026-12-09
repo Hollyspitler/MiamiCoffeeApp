@@ -1,0 +1,758 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Hollyspitler/MiamiCoffeeApp/data/menu.schema.json",
+  "title": "Miami Coffee Co. menu",
+  "description": "Single source of truth for the digital menu (data/menu.json). Prices in USD before sales tax. Nutrition is per serving for each size.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "menuVersion",
+    "updated",
+    "currency",
+    "pricesIncludeTax",
+    "locales",
+    "categories",
+    "modifierGroups",
+    "items"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "schemaVersion": {
+      "const": "1.0.0"
+    },
+    "menuVersion": {
+      "type": "string",
+      "pattern": "^\\d{4}-\\d{2}-\\d{2}\\.\\d+$",
+      "description": "Date plus counter, e.g. 2026-12-09.1. Bump on every change; the service worker cache keys off it."
+    },
+    "updated": {
+      "type": "string",
+      "format": "date"
+    },
+    "currency": {
+      "const": "USD"
+    },
+    "pricesIncludeTax": {
+      "const": false,
+      "description": "Menu shows pre-tax prices; tax is added and stated at checkout (Fla. Stat. 212.07(2))."
+    },
+    "locales": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "en",
+          "es"
+        ]
+      },
+      "minItems": 2,
+      "uniqueItems": true
+    },
+    "categories": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/category"
+      }
+    },
+    "modifierGroups": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/modifierGroup"
+      }
+    },
+    "items": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    }
+  },
+  "$defs": {
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "maxLength": 60
+    },
+    "text": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "en",
+        "es"
+      ],
+      "properties": {
+        "en": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        },
+        "es": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200
+        }
+      }
+    },
+    "money": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 100,
+      "multipleOf": 0.01
+    },
+    "allergen": {
+      "description": "The nine major food allergens (FDA; sesame added by the FASTER Act, effective 2023-01-01).",
+      "enum": [
+        "milk",
+        "eggs",
+        "fish",
+        "crustacean-shellfish",
+        "tree-nuts",
+        "peanuts",
+        "wheat",
+        "soybeans",
+        "sesame"
+      ]
+    },
+    "dietary": {
+      "enum": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ]
+    },
+    "nutritionSource": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "method"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "estimated",
+            "confirmed"
+          ]
+        },
+        "method": {
+          "enum": [
+            "usda-fdc",
+            "supplier-spec",
+            "lab-analysis",
+            "recipe-calculation"
+          ]
+        },
+        "fdcIds": {
+          "type": "array",
+          "items": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "uniqueItems": true
+        },
+        "estimatedAt": {
+          "type": "string",
+          "format": "date"
+        },
+        "confirmedBy": {
+          "type": "string",
+          "minLength": 1
+        },
+        "confirmedAt": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "status": {
+                "const": "confirmed",
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "confirmedBy",
+              "confirmedAt"
+            ]
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "method": {
+                "const": "usda-fdc",
+                "type": "string"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "fdcIds"
+            ],
+            "properties": {
+              "fdcIds": {
+                "minItems": 1,
+                "type": "array"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "photo": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "src",
+        "alt",
+        "width",
+        "height"
+      ],
+      "properties": {
+        "src": {
+          "type": "string",
+          "pattern": "^/images/menu/[a-z0-9-]+\\.(jpg|jpeg|png|webp|avif)$"
+        },
+        "alt": {
+          "$ref": "#/$defs/text",
+          "description": "Short description of what the photo shows (W3C informative image)."
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "size": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "price",
+        "calories"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "label": {
+          "$ref": "#/$defs/text"
+        },
+        "volumeFlOz": {
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "maximum": 64
+        },
+        "price": {
+          "$ref": "#/$defs/money"
+        },
+        "calories": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 3000
+        },
+        "caffeineMg": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1000
+        },
+        "sugarG": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 500
+        },
+        "nutrition": {
+          "type": "object",
+          "additionalProperties": false,
+          "description": "Written nutrition info (the FDA 'available upon request' set).",
+          "properties": {
+            "totalFatG": {
+              "type": "number",
+              "minimum": 0
+            },
+            "saturatedFatG": {
+              "type": "number",
+              "minimum": 0
+            },
+            "transFatG": {
+              "type": "number",
+              "minimum": 0
+            },
+            "cholesterolMg": {
+              "type": "number",
+              "minimum": 0
+            },
+            "sodiumMg": {
+              "type": "number",
+              "minimum": 0
+            },
+            "totalCarbohydrateG": {
+              "type": "number",
+              "minimum": 0
+            },
+            "fiberG": {
+              "type": "number",
+              "minimum": 0
+            },
+            "proteinG": {
+              "type": "number",
+              "minimum": 0
+            }
+          }
+        }
+      }
+    },
+    "category": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "order"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "order": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    },
+    "modifierOption": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "priceDelta",
+        "calorieDelta"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "priceDelta": {
+          "$ref": "#/$defs/money"
+        },
+        "calorieDelta": {
+          "description": "Calories added (negative = removed). 'default' applies to sizes not listed.",
+          "type": "object",
+          "required": [
+            "default"
+          ],
+          "additionalProperties": {
+            "type": "integer",
+            "minimum": -1000,
+            "maximum": 1000
+          },
+          "properties": {
+            "default": {
+              "type": "integer",
+              "minimum": -1000,
+              "maximum": 1000
+            }
+          }
+        },
+        "caffeineMgDelta": {
+          "type": "integer",
+          "minimum": -500,
+          "maximum": 500
+        },
+        "allergens": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/allergen"
+          },
+          "uniqueItems": true
+        },
+        "removesAllergens": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/allergen"
+          },
+          "uniqueItems": true,
+          "description": "e.g. oat milk removes milk when it replaces dairy"
+        },
+        "available": {
+          "type": "boolean",
+          "default": true
+        },
+        "nutritionSource": {
+          "$ref": "#/$defs/nutritionSource"
+        }
+      }
+    },
+    "modifierGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name",
+        "selection",
+        "min",
+        "max",
+        "options"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "selection": {
+          "enum": [
+            "single",
+            "multiple"
+          ]
+        },
+        "min": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "defaultOptionId": {
+          "$ref": "#/$defs/id"
+        },
+        "options": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "$ref": "#/$defs/modifierOption"
+          }
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "categoryId",
+        "name",
+        "description",
+        "sizes",
+        "allergens",
+        "dietary",
+        "availability",
+        "nutritionSource"
+      ],
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "categoryId": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "description": {
+          "$ref": "#/$defs/text"
+        },
+        "photo": {
+          "$ref": "#/$defs/photo"
+        },
+        "temperature": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "hot",
+              "iced",
+              "frozen"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "sizes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "$ref": "#/$defs/size"
+          }
+        },
+        "allergens": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/allergen"
+          },
+          "uniqueItems": true
+        },
+        "mayContain": {
+          "description": "Shared-equipment cross-contact risk shown as a separate 'may contain' line. Voluntary; must be truthful.",
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/allergen"
+          },
+          "uniqueItems": true
+        },
+        "dietary": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/dietary"
+          },
+          "uniqueItems": true
+        },
+        "modifierGroupIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "featured",
+              "new",
+              "seasonal",
+              "staff-pick"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "availability": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "status"
+          ],
+          "properties": {
+            "status": {
+              "enum": [
+                "available",
+                "sold-out",
+                "hidden"
+              ],
+              "description": "Build-time default. The live 'sold out today' flag lives in Netlify Blobs and overrides this."
+            },
+            "seasonal": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "start",
+                "end"
+              ],
+              "properties": {
+                "start": {
+                  "type": "string",
+                  "format": "date"
+                },
+                "end": {
+                  "type": "string",
+                  "format": "date"
+                }
+              }
+            },
+            "daysOfWeek": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "mon",
+                  "tue",
+                  "wed",
+                  "thu",
+                  "fri",
+                  "sat",
+                  "sun"
+                ]
+              },
+              "uniqueItems": true,
+              "minItems": 1
+            }
+          }
+        },
+        "nutritionSource": {
+          "$ref": "#/$defs/nutritionSource"
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "dietary": {
+                "contains": {
+                  "const": "vegan"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "dietary"
+            ]
+          },
+          "then": {
+            "properties": {
+              "allergens": {
+                "not": {
+                  "contains": {
+                    "enum": [
+                      "milk",
+                      "eggs",
+                      "fish",
+                      "crustacean-shellfish"
+                    ]
+                  }
+                },
+                "type": "array"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "dietary": {
+                "contains": {
+                  "const": "vegetarian"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "dietary"
+            ]
+          },
+          "then": {
+            "properties": {
+              "allergens": {
+                "not": {
+                  "contains": {
+                    "enum": [
+                      "fish",
+                      "crustacean-shellfish"
+                    ]
+                  }
+                },
+                "type": "array"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "dietary": {
+                "contains": {
+                  "const": "dairy-free"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "dietary"
+            ]
+          },
+          "then": {
+            "properties": {
+              "allergens": {
+                "not": {
+                  "contains": {
+                    "const": "milk"
+                  }
+                },
+                "type": "array"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "dietary": {
+                "contains": {
+                  "const": "gluten-free"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "dietary"
+            ]
+          },
+          "then": {
+            "properties": {
+              "allergens": {
+                "not": {
+                  "contains": {
+                    "const": "wheat"
+                  }
+                },
+                "type": "array"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "dietary": {
+                "contains": {
+                  "const": "nut-free"
+                },
+                "type": "array"
+              }
+            },
+            "required": [
+              "dietary"
+            ]
+          },
+          "then": {
+            "properties": {
+              "allergens": {
+                "not": {
+                  "contains": {
+                    "enum": [
+                      "tree-nuts",
+                      "peanuts"
+                    ]
+                  }
+                },
+                "type": "array"
+              },
+              "mayContain": {
+                "not": {
+                  "contains": {
+                    "enum": [
+                      "tree-nuts",
+                      "peanuts"
+                    ]
+                  }
+                },
+                "type": "array"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

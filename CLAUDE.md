@@ -14,6 +14,10 @@ This repo builds **Miami Coffee Shop Menu**, the installable digital menu (PWA) 
 | `knowledge/<agent-id>/` | Each agent's own reference notes (`docs/`, with source links) and worked examples (`examples/`). Agents read their whole folder before answering |
 | `knowledge/README.md` | Index of the knowledge folders. `cd knowledge && npm install && npm run examples` runs every worked example (32/32 passed on 2026-12-09, including the Playwright suite) |
 | `scripts/validate_team.py` | Checks that roster, agents, skills, personalities and knowledge folders agree. Run it after any team change |
+| `README.md` | The app's code layout and commands: `npm run build`, `npm run serve` (local server with fake GitHub, Claude and USDA; local-only staff password `local-staff-password`, owner passphrase `local owner passphrase`), `npm test`, `npm run test:e2e` |
+| `docs/setup.md` | Owner's go-live steps: Netlify env vars, hashes, token scope, spend limit, rollback |
+
+**Code:** `data/menu.json` + schema, `public/` (customer app and `public/console/`), `src/sw.js`, `netlify/functions/` (+ `_lib/`), `scripts/`, `tests/unit/` and `tests/e2e/`. After any code change run `npm test` and `npm run test:e2e`. The starter menu's items, prices and nutrition are placeholders the owner must confirm.
 
 **Owner decisions:** **D1** Approve commits straight to `main` (which redeploys production). **D2** Netlify Free plan. **D3** fine-grained GitHub personal access token (this repo only, Contents read/write). **D4** menu app only. **D5** the console edits content only (`data/menu.json` through validated operations, `public/images/menu/`). **D6** staff chat with a shared password, and only the owner approves (owner passphrase). **D7** every agent has a name and personality. Don't reopen them without a decision memo.
 

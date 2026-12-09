@@ -1,0 +1,29 @@
+{
+  "name": "miamicoffeeapp",
+  "private": true,
+  "description": "Miami Coffee Co. digital menu (installable PWA) and the staff Agent Console, on Netlify.",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "node scripts/validate-menu.mjs",
+    "hash": "node scripts/hash-secret.mjs",
+    "icons": "node scripts/make-icons.mjs",
+    "serve": "node scripts/serve.mjs",
+    "test": "node scripts/build.mjs && node --test \"tests/unit/*.test.mjs\"",
+    "test:e2e": "node scripts/build.mjs && playwright test --trace off",
+    "check": "npm test && npm run test:e2e && python3 scripts/validate_team.py"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.19.0",
+    "@netlify/blobs": "^11.1.12",
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2"
+  }
+}

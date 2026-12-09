@@ -13,6 +13,7 @@ These docs are context for the expert agents. Each file stands on its own and en
 | 3 | [03-architecture.md](03-architecture.md) | Static site + Netlify Functions, menu change → build → redeploy, image optimization, "sold out today" with Netlify Blobs, limits, env vars |
 | 4 | [04-agent-console-and-security.md](04-agent-console-and-security.md) | Agent list with personalities, chat, schema-checked proposals and diff, owner Approve → commit → redeploy, long jobs, staff password, token, allowlist, rate limits |
 | 5 | [05-testing-and-accessibility.md](05-testing-and-accessibility.md) | Schema, display, search/filter, offline and console tests, and WCAG 2.2 AA for item cards, allergens, photos, contrast, text size and `lang` |
+| – | [setup.md](setup.md) | Owner's go-live steps: Netlify environment variables, password hashes, GitHub token scope, spend limit, checks and rollback |
 | — | [samples/](samples/) | `menu.schema.json`, a valid `menu.sample.json`, the validator, 19 passing tests, the USDA estimate demo |
 | — | [expert-roster.md](expert-roster.md) | The agent team: 14 agents with names and personalities, 37 skills, who uses which, who does what |
 

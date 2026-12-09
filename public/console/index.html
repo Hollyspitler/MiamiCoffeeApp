@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Agent Console · Miami Coffee Co.</title>
+  <meta name="theme-color" content="#3B2416">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/console/console.css">
+  <script type="module" src="/console/console.js"></script>
+</head>
+<body class="console">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="topbar glass">
+    <h1 class="brand">Agent Console</h1>
+    <div class="who">
+      <span id="who"></span>
+      <button type="button" id="signout" class="pill" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <section id="signin" class="panel" aria-labelledby="signin-h" hidden>
+      <h2 id="signin-h">Staff sign-in</h2>
+      <form id="signin-form" class="stack">
+        <label for="si-name">Your name</label>
+        <input id="si-name" name="name" autocomplete="name" required maxlength="40">
+        <label for="si-pass">Staff password or owner passphrase</label>
+        <input id="si-pass" name="password" type="password" autocomplete="current-password" required>
+        <button type="submit" class="btn-primary">Sign in</button>
+        <p id="signin-msg" class="msg" role="alert"></p>
+      </form>
+      <p class="fine">Staff can chat with the agents and propose menu changes. Only the owner can approve a change, and approving publishes it to the live menu.</p>
+      <p><a href="/">Back to the menu</a></p>
+    </section>
+
+    <div id="app" hidden>
+      <nav class="console-tabs" aria-label="Console sections">
+        <button type="button" class="pill" data-panel="chat" aria-current="page">Chat</button>
+        <button type="button" class="pill" data-panel="proposals">Proposals <span id="pending-count" class="count"></span></button>
+        <button type="button" class="pill" data-panel="today">Today</button>
+        <button type="button" class="pill" data-panel="nutrition">Nutrition</button>
+        <button type="button" class="pill" data-panel="jobs">Jobs</button>
+        <button type="button" class="pill" data-panel="agents">Agents</button>
+      </nav>
+
+      <section id="panel-chat" class="panel" aria-labelledby="chat-h">
+        <h2 id="chat-h">Chat with an agent</h2>
+        <label for="agent-select">Agent</label>
+        <select id="agent-select"></select>
+        <p id="agent-blurb" class="fine"></p>
+        <div id="chat-log" class="chat-log" role="log" aria-live="polite" aria-label="Conversation"></div>
+        <form id="chat-form" class="stack">
+          <label for="chat-input">Message</label>
+          <textarea id="chat-input" rows="3" maxlength="8000" placeholder="e.g. Add an oat milk lavender latte at $5.75, 210 calories"></textarea>
+          <div class="row">
+            <label class="file-btn pill" for="photo-input">Attach photo</label>
+            <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp,image/avif" class="visually-hidden">
+            <span id="photo-status" class="fine"></span>
+            <button type="submit" id="send-btn" class="btn-primary">Send</button>
+          </div>
+          <p id="chat-status" class="msg" role="status"></p>
+        </form>
+      </section>
+
+      <section id="panel-proposals" class="panel" aria-labelledby="proposals-h" hidden>
+        <h2 id="proposals-h">Proposals</h2>
+        <p class="fine" id="approve-note"></p>
+        <button type="button" id="refresh-proposals" class="btn-secondary">Refresh</button>
+        <div id="proposal-list" class="stack"></div>
+      </section>
+
+      <section id="panel-today" class="panel" aria-labelledby="today-h" hidden>
+        <h2 id="today-h">Sold out today</h2>
+        <p class="fine">Flags reset at midnight (Miami time). Customers see "Sold out today" within about a minute.</p>
+        <div id="today-list" class="stack"></div>
+        <p id="today-msg" class="msg" role="status"></p>
+      </section>
+
+      <section id="panel-nutrition" class="panel" aria-labelledby="nutrition-h" hidden>
+        <h2 id="nutrition-h">Estimate nutrition (USDA FoodData Central)</h2>
+        <p class="fine">Enter the recipe for each size: FoodData Central ids and grams. The result is a proposal marked "estimated"; the owner approves it like any other change. Caffeine for espresso should come from the roaster, so it is left out unless you tick the box.</p>
+        <form id="nutrition-form" class="stack">
+          <label for="n-item">Item</label>
+          <select id="n-item"></select>
+          <div id="n-sizes" class="stack"></div>
+          <label class="check"><input type="checkbox" id="n-caffeine"> Also estimate caffeine from FoodData Central</label>
+          <button type="submit" class="btn-primary">Estimate</button>
+          <p id="n-msg" class="msg" role="status"></p>
+        </form>
+        <div id="n-result"></div>
+      </section>
+
+      <section id="panel-jobs" class="panel" aria-labelledby="jobs-h" hidden>
+        <h2 id="jobs-h">Long jobs</h2>
+        <p class="fine">For tasks longer than a minute, like reviewing every Spanish description or every allergen. Jobs run in the background for up to 15 minutes.</p>
+        <form id="job-form" class="stack">
+          <label for="job-agent">Agent</label>
+          <select id="job-agent"></select>
+          <label for="job-task">Task</label>
+          <textarea id="job-task" rows="3" maxlength="8000" placeholder="e.g. Check every Spanish item description and propose fixes"></textarea>
+          <button type="submit" class="btn-primary">Start job</button>
+        </form>
+        <div id="job-list" class="stack" aria-live="polite"></div>
+      </section>
+
+      <section id="panel-agents" class="panel" aria-labelledby="agents-h" hidden>
+        <h2 id="agents-h">The team</h2>
+        <div id="agent-list" class="agent-grid"></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

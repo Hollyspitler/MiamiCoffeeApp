@@ -1,0 +1,63 @@
+// One validator for the build, proposals and Approve: JSON Schema 2020-12 (Ajv) plus the rules a
+// schema can't express (unique ids, references, FDA rounding, labelling warnings).
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+import schema from "../../../data/menu.schema.json" with { type: "json" };
+
+const ajv = new Ajv2020({ allErrors: true, strict: true, strictRequired: false }); // required inside if/then is valid 2020-12
+addFormats(ajv);
+const validateSchema = ajv.compile(schema);
+
+export function semanticCheck(m) {
+  const errors = [], warnings = [];
+  const dup = (arr, what) => {
+    const seen = new Set();
+    for (const x of arr ?? []) { if (seen.has(x.id)) errors.push(`duplicate ${what} id "${x.id}"`); seen.add(x.id); }
+  };
+  dup(m.categories, "category"); dup(m.items, "item"); dup(m.modifierGroups, "modifier group");
+  const cats = new Set(m.categories.map((c) => c.id)), groups = new Map(m.modifierGroups.map((g) => [g.id, g]));
+  for (const g of m.modifierGroups) {
+    dup(g.options, `option in ${g.id}`);
+    if (g.min > g.max) errors.push(`${g.id}: min is greater than max`);
+    if (g.defaultOptionId && !g.options.some((o) => o.id === g.defaultOptionId)) errors.push(`${g.id}: defaultOptionId is not one of its options`);
+  }
+  const fdaRounded = (c) => (c <= 50 ? c % 5 === 0 : c % 10 === 0);
+  for (const it of m.items) {
+    if (!cats.has(it.categoryId)) errors.push(`${it.id}: unknown category "${it.categoryId}"`);
+    for (const gid of it.modifierGroupIds ?? []) if (!groups.has(gid)) errors.push(`${it.id}: unknown modifier group "${gid}"`);
+    dup(it.sizes, `size in ${it.id}`);
+    for (const s of it.sizes) if (!fdaRounded(s.calories)) warnings.push(`${it.id}/${s.id}: ${s.calories} Cal isn't FDA-rounded (nearest 5 up to 50, nearest 10 above)`);
+    if (it.availability?.seasonal && it.availability.seasonal.start > it.availability.seasonal.end) errors.push(`${it.id}: seasonal start is after its end`);
+    for (const gid of it.modifierGroupIds ?? []) for (const o of groups.get(gid)?.options ?? []) {
+      if ((o.allergens ?? []).some((a) => a === "tree-nuts" || a === "peanuts") && it.dietary.includes("nut-free")) warnings.push(`${it.id}: "nut-free" but option ${o.id} adds nuts (shown on the option)`);
+      if ((o.allergens ?? []).includes("milk") && (it.dietary.includes("vegan") || it.dietary.includes("dairy-free"))) warnings.push(`${it.id}: ${it.dietary.includes("vegan") ? "vegan" : "dairy-free"} item offers ${o.id} (milk; shown on the option)`);
+    }
+    if (it.nutritionSource?.status === "estimated") warnings.push(`${it.id}: nutrition is estimated (labelled "est." until confirmed)`);
+  }
+  return { errors, warnings };
+}
+
+// The schema rejects these too (if/then), but its messages are cryptic; say it plainly first.
+const CONFLICTS = [
+  ["vegan", ["milk", "eggs", "fish", "crustacean-shellfish"]], ["dairy-free", ["milk"]], ["gluten-free", ["wheat"]],
+  ["nut-free", ["tree-nuts", "peanuts"]],
+];
+export function contradictions(m) {
+  const out = [];
+  for (const [i, it] of (Array.isArray(m?.items) ? m.items : []).entries()) {
+    for (const [diet, bad] of CONFLICTS) {
+      if (!it?.dietary?.includes(diet)) continue;
+      const hit = bad.filter((a) => it.allergens?.includes(a) || (diet === "nut-free" && it.mayContain?.includes(a)));
+      if (hit.length) out.push(`/items/${i} (${it.id}) is marked ${diet} but contains ${hit.join(", ")}`);
+    }
+  }
+  return out;
+}
+
+export function validateMenu(m) {
+  const ok = validateSchema(m);
+  const schemaErrors = ok ? [] : [...contradictions(m), ...validateSchema.errors.map((e) => `${e.instancePath || "/"} ${e.message}${e.params?.allowedValues ? ` (${e.params.allowedValues.join(", ")})` : ""}`)];
+  if (!ok) return { valid: false, errors: schemaErrors, warnings: [] };
+  const { errors, warnings } = semanticCheck(m);
+  return { valid: errors.length === 0, errors, warnings };
+}
