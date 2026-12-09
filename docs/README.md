@@ -13,12 +13,20 @@ These docs give context to the team of expert agents we build next. Each file st
 | 5 | [05-testing-and-accessibility.md](05-testing-and-accessibility.md) | Unit, end-to-end, install, security and accessibility tests (WCAG 2.2 AA) |
 | — | [expert-roster.md](expert-roster.md) | The 13 expert agents that design, build, test, deploy and run the app, and the skills they share |
 
-## Decisions the owner needs to make
+## Owner decisions (recorded 2026-12-09)
+
+| # | Decision | What it means | Where it's applied |
+|---|---|---|---|
+| D1 | **Approve commits straight to `main`.** No pull request and no proposal branch | One click on Approve makes one commit on `main`, and Netlify redeploys production from it. The safety net is the server-side allowlist, the signed proposal, the `baseSha` check, the owner's passphrase on Approve, and `git revert` / Netlify rollback to undo | Doc 4, section 4.3 |
+| D2 | **Stay on the Netlify Free plan for now** | Environment-variable **scopes** can't be restricted on Free, so every variable reaches builds as well as Functions. Per-deploy-context values are still used, so `GITHUB_TOKEN` is set for **Production only** | Doc 3, environment variables |
+| D3 | **Use a fine-grained personal access token** for GitHub | One repo only (`MiamiCoffeeApp`), **Contents: read and write**, no Workflows permission, 90-day expiry, rotated on a calendar reminder | Doc 4, GitHub token |
+
+### Still open
 
 1. **Open-Meteo licence.** The free tier is for non-commercial use only. A business's customer app probably counts as commercial use, so plan on a paid Open-Meteo API key (it goes in an environment variable). See doc 1.
 2. **The repo is public.** Anything in it, agent prompts included, can be read by anyone. Never commit secrets. Consider making the repo private before agents can write to it. See doc 4.
-3. **Netlify plan.** Limiting an environment variable to the Functions scope needs a Pro or Enterprise plan. On the free plan, variables apply to every scope. That's still workable because the static site never reads them. See doc 3.
-4. **Claude model and spend.** Pick a default model for agent chat (Haiku 5.5 is cheapest, Sonnet 5.5 is the middle option) and set a monthly spend limit in the Claude Console. See doc 4.
+3. **Claude model and spend.** Pick a default model for agent chat (Haiku 5.5 is cheapest, Sonnet 5.5 is the middle option) and set a monthly spend limit in the Claude Console. See doc 4.
+4. **Shop name.** "Miami Coffee Co." is a working title. In Experts21 the name was still open. See the expert roster.
 
 ## Key facts at a glance
 

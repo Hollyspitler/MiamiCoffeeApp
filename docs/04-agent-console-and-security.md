@@ -58,7 +58,7 @@ Function steps:
 
 ## 4.3 Propose → Approve → commit → redeploy
 
-The owner wants *nothing* committed before Approve. The design is **stateless and tamper-proof**: no database, nothing written to GitHub until Approve.
+The owner wants *nothing* committed before Approve. **Decision D1 (2026-12-09): Approve commits straight to `main`**, with no pull request and no proposal branch. The design is **stateless and tamper-proof**: no database, nothing written to GitHub until Approve.
 
 ```
 Agent calls propose_change
@@ -144,12 +144,12 @@ Also reject absolute paths, `..`, backslashes, NUL bytes, non-UTF-8 content, mor
 
 **Why no JavaScript:** any script served from our domain runs with the owner's cookie when the owner visits. Agent-written JS could therefore drive the console itself. HTML is allowed because the CSP (`default-src 'self'`, no `'unsafe-inline'`) blocks inline scripts, and agents can't add `.js` files.
 
-### GitHub token (fine-grained PAT)
+### GitHub token (fine-grained PAT, decision D3, 2026-12-09)
 
 - **Resource owner:** you. **Repository access:** *Only select repositories* → `MiamiCoffeeApp`.
 - **Permissions:** **Contents: Read and write** (needed for the contents and git-trees endpoints). Metadata: read (added automatically). **Do not** grant *Workflows*. GitHub requires it for changes under `.github/workflows`, so leaving it off blocks that path at GitHub's end too.
 - **Expiration:** 90 days, with a calendar reminder to rotate. GitHub also deletes tokens unused for a year.
-- Store as `GITHUB_TOKEN` in Netlify, **Production context only**, marked secret. GitHub's own advice is that PATs are like passwords.
+- Store as `GITHUB_TOKEN` in Netlify, **Production context only**, marked secret if the plan offers it. On the Free plan (decision D2) it also reaches the build scope, so the build script must never print environment variables. GitHub's own advice is that PATs are like passwords.
 - Consider making the repo **private** before turning on agent commits. Netlify can deploy private repos, and a private repo hides the agent prompts and the commit history from competitors.
 
 ### Claude API key

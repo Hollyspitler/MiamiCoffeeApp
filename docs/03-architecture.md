@@ -82,6 +82,8 @@ Netlify recommends keeping the functions directory **outside** the publish direc
 
 `connect-src 'self'` works because the browser never calls Open-Meteo, Anthropic or GitHub directly. Functions do that.
 
+**Important (Netlify docs, checked 2026-12-09):** custom headers in `netlify.toml` or `_headers` apply **only to static files Netlify serves**, not to Function responses. Every Function must set its own `Cache-Control` and `X-Content-Type-Options`, plus a CSP if it ever returns HTML. Netlify may also override a `Set-Cookie` set via headers config, so cookies are set from Functions.
+
 ## Functions
 
 Use the modern syntax (default export taking a `Request`, returning a `Response`) and give each Function a clean path with `config.path`:
@@ -152,9 +154,14 @@ Details of the agent endpoints are in doc 4.
 
 From Netlify's docs:
 
-- Scopes are Builds, Functions, Runtime, Post processing. **Choosing scopes needs a Pro or Enterprise plan.** Otherwise a variable applies to all scopes. Where possible, limit secrets to **Functions**.
-- Mark secrets **Contains secret values** (Secrets Controller).
-- Deploy contexts: Production, Deploy Previews, Branch deploys, Preview server, Local development. **Don't give `GITHUB_TOKEN` to Deploy Previews or Branch deploys.** Only production should be able to commit.
+- Scopes are Builds, Functions, Runtime, Post processing. **Choosing scopes needs a Pro or Enterprise plan.**
+- **Decision D2 (2026-12-09): we stay on the Free plan.** So every variable applies to all scopes, including the build. That's acceptable because:
+  - the build runs only `scripts/build-agents.mjs`, our own code, which agents can't edit (doc 4 allowlist),
+  - the static files never contain env values, because nothing injects them,
+  - the build script must never print `process.env`.
+  - Revisit if the build gains third-party plugins or the site moves to Pro, then limit secrets to **Functions**.
+- Set different values per deploy context (the env-variable page doesn't tie this to a plan). **`GITHUB_TOKEN` is set for Production only, never for Deploy Previews or Branch deploys**, so only production can commit.
+- If the plan offers it, mark secrets **Contains secret values** (Secrets Controller). Netlify's pages don't say which plans include it. Secret values must be set for explicit deploy contexts and scopes, and can't use the Post processing scope. If it isn't available on Free, the values stay as normal variables, so limit who has access to the Netlify team.
 - Values set in `netlify.toml` override the UI, so **never put secrets in `netlify.toml`** (it's committed, and the repo is public).
 - Keys up to 255 characters, values up to 5,000. Values used by Functions must also fit AWS Lambda's environment limits.
 - Functions read them with `process.env.NAME` (as in Netlify's own examples).
