@@ -1,6 +1,6 @@
 # Knowledge: Agent Console engineer (`agent-console-engineer`)
 
-`agent-console-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D3 in `docs/README.md`), the decision wins and the note gets fixed.
+`agent-console-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D7 in `docs/README.md`), the decision wins and the note gets fixed.
 
 Notes were written on 2026-12-09 from the official sources listed in each file. Recheck a source before relying on a number that may have changed.
 
@@ -23,8 +23,8 @@ Notes were written on 2026-12-09 from the official sources listed in each file. 
 ## Worked examples (`examples/`)
 
 - [01-sse-parser.mjs](examples/01-sse-parser.mjs): parse Claude's server-sent events, collecting text and a streamed tool call. Run from the repo root: `node knowledge/agent-console-engineer/examples/01-sse-parser.mjs`. **Ran and passed 2026-12-09**
-- [02-approve-commit.mjs](examples/02-approve-commit.mjs): the Approve step: one atomic commit on main via git refs/commits/trees,. Run from the repo root: `node knowledge/agent-console-engineer/examples/02-approve-commit.mjs`. **Ran and passed 2026-12-09**
-- [03-propose-and-sign.mjs](examples/03-propose-and-sign.mjs): validate a propose_change tool call against the allowlist, sign it with HMAC,. Run from the repo root: `node knowledge/agent-console-engineer/examples/03-propose-and-sign.mjs`. **Ran and passed 2026-12-09**
+- [02-approve-commit.mjs](examples/02-approve-commit.mjs): the Approve step: one atomic commit on main via git refs/commits/trees, with a 409 and zero writes if main moved. Run from the repo root: `node knowledge/agent-console-engineer/examples/02-approve-commit.mjs`. **Ran and passed 2026-12-09**
+- [03-propose-and-sign.mjs](examples/03-propose-and-sign.mjs): apply a `propose_menu_change` call to `data/menu.json`, validate it with Ajv, enforce the D5 allowlist, sign it with HMAC and verify on Approve. Run from the repo root: `node knowledge/agent-console-engineer/examples/03-propose-and-sign.mjs`. **Ran and passed 2026-12-09**
 
 ## Adding to this folder
 

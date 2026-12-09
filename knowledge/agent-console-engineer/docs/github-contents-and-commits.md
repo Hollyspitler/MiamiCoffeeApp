@@ -45,7 +45,8 @@ Supported versions: `2026-03-10` (latest) and `2022-11-28` (supported until 2028
 3. **Create tree:** `POST /repos/{o}/{r}/git/trees`
    ```json
    { "base_tree": "<tree.sha>",
-     "tree": [ { "path": "public/menu.json", "mode": "100644", "type": "blob", "content": "...utf-8 text..." } ] }
+     "tree": [ { "path": "data/menu.json", "mode": "100644", "type": "blob", "content": "...utf-8 text..." },
+               { "path": "public/images/menu/lavender-latte.jpg", "mode": "100644", "type": "blob", "sha": "<blob sha from POST /git/blobs, base64>" } ] }
    ```
    - Entries overwrite the base tree's entries with the same path. **Without `base_tree`, every other file would be deleted.**
    - Use `content` **or** `sha`, never both. `"sha": null` deletes a file.

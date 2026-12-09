@@ -20,14 +20,15 @@ https://developer.apple.com/design/human-interface-guidelines/tab-bars
 
 | Tab | Label (EN / ES) | Content |
 |---|---|---|
-| 1 | **Today / Hoy** | Drink pick, open-now badge, quick links |
-| 2 | **Menu / Menú** | Sections, items, prices, tags |
-| 3 | **Visit / Visítanos** | Hours, map, call, parking |
+| 1 | **Menu / Menú** | Categories, item cards (photo, sizes, prices, Cal, allergens, sold out); tap opens the item sheet |
+| 2 | **Search / Buscar** | Search field, filter chips (category, diet, allergen-free, under N Cal, caffeine), results with a live count |
+| 3 | **Info / Info** | Allergen and cross-contact notice, the 2,000-calorie statement, the tax line, language, install hint, USDA credit, staff link |
 
 - Three tabs, one word each, never hidden, never disabled. If the menu fails to load, the Menu tab still opens and explains ("Menu couldn't load — showing the last saved menu").
 - The tab bar is `<nav aria-label="Main">` with links. The current tab gets `aria-current="page"`. Icons are decorative (`aria-hidden="true"`), so the label text is the accessible name.
 - Tab bar on glass (Sable's `.glass`), fixed to the bottom with `padding-bottom: env(safe-area-inset-bottom)`.
-- The **owner's Console is not a tab**: a discreet "Staff" link in the Visit footer, so customers aren't confused. It's still reachable by keyboard and screen reader.
-- Actions ("Get directions", "Call us", "Install app") are buttons inside the page, never tabs.
+- **Item detail is a sheet**, not a tab: it slides up over the Menu or Search tab, keeps the tab bar's place, and closes with a 44 pt Close button or a swipe.
+- The **staff Console is not a tab**: a discreet "Staff" link at the end of Info, so customers aren't confused. It's still reachable by keyboard and screen reader.
+- Actions ("Install app", "Clear filters") are buttons inside the page, never tabs.
 
 See `examples/03-tab-bar.html` and `examples/03-check-tab-bar.mjs`.

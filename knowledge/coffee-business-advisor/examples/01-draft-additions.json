@@ -1,0 +1,34 @@
+{
+  "summary": "menu: add café con leche, guava cold foam cold brew and ham croqueta (draft prices; owner to confirm)",
+  "operations": [
+    { "op": "add_item", "item": {
+      "id": "cafe-con-leche", "categoryId": "espresso",
+      "name": { "en": "Café con leche", "es": "Café con leche" },
+      "description": { "en": "Cuban espresso with plenty of steamed whole milk", "es": "Espresso cubano con abundante leche entera vaporizada" },
+      "temperature": ["hot"],
+      "sizes": [{ "id": "12oz", "label": { "en": "12 oz", "es": "12 oz" }, "volumeFlOz": 12, "price": 4.75, "calories": 190, "caffeineMg": 128, "sugarG": 24 }],
+      "allergens": ["milk"], "dietary": ["vegetarian", "gluten-free", "nut-free"],
+      "modifierGroupIds": ["milk", "extras"], "tags": [],
+      "availability": { "status": "available" },
+      "nutritionSource": { "status": "estimated", "method": "usda-fdc", "fdcIds": [171890, 171265, 169655], "estimatedAt": "2026-12-09" } } },
+    { "op": "add_item", "item": {
+      "id": "guava-foam-cold-brew", "categoryId": "cold",
+      "name": { "en": "Guava cold foam cold brew", "es": "Cold brew con espuma fría de guayaba" },
+      "description": { "en": "Our Cuban cold brew topped with guava cold foam", "es": "Nuestro cold brew cubano con espuma fría de guayaba" },
+      "temperature": ["iced"],
+      "sizes": [{ "id": "16oz", "label": { "en": "16 oz", "es": "16 oz" }, "volumeFlOz": 16, "price": 7.25, "calories": 150, "caffeineMg": 205, "sugarG": 26 }],
+      "allergens": ["milk"], "dietary": ["vegetarian", "gluten-free", "nut-free"],
+      "modifierGroupIds": ["extras"], "tags": ["new", "featured"],
+      "availability": { "status": "available" },
+      "nutritionSource": { "status": "estimated", "method": "recipe-calculation", "estimatedAt": "2026-12-09" } } },
+    { "op": "add_item", "item": {
+      "id": "ham-croqueta", "categoryId": "food",
+      "name": { "en": "Ham croqueta", "es": "Croqueta de jamón" },
+      "description": { "en": "Crispy, creamy ham croqueta from our local bakery", "es": "Croqueta de jamón crujiente y cremosa de nuestra panadería local" },
+      "sizes": [{ "id": "each", "label": { "en": "Each", "es": "Unidad" }, "price": 1.75, "calories": 120, "sugarG": 1 }],
+      "allergens": ["wheat", "milk", "eggs"], "mayContain": ["soybeans"], "dietary": [],
+      "tags": [],
+      "availability": { "status": "available" },
+      "nutritionSource": { "status": "estimated", "method": "supplier-spec", "estimatedAt": "2026-12-09" } } }
+  ]
+}

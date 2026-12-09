@@ -1,5 +1,6 @@
 // Example 2: lint agent and skill frontmatter for the mistakes Claude Code ignores silently:
-// misspelled/unknown fields, wrong case, bad model values, ":" in names, skills that can't be preloaded.
+// misspelled/unknown fields, wrong case, bad model values, ":" in names, skills that can't be preloaded,
+// and a "## Your personality" section that the build (and the Agent Console) can't parse (D7).
 // Run from the repo root: node knowledge/agent-builder/examples/02-lint-frontmatter.mjs
 import assert from "node:assert/strict";
 import { readFileSync, readdirSync, statSync, existsSync } from "node:fs";
@@ -33,6 +34,14 @@ export function lintAgent(text, skillsOnDisk) {
     if (!skillsOnDisk.has(s)) p.push(`skill "${s}" not found`);
     else if (skillsOnDisk.get(s).noPreload) p.push(`skill "${s}" has disable-model-invocation: true, can't preload`);
   }
+  const body = text.slice(text.indexOf("\n---", 4) + 4);
+  const sec = body.split(/^## Your personality\s*$/m)[1];
+  if (!sec) p.push('missing "## Your personality" (D7)');
+  else {
+    const lines = sec.split(/^#{2,3} /m)[0].split("\n").filter((l) => l.startsWith("- **"));
+    const labels = lines.map((l) => l.match(/^- \*\*([^*]+):\*\*/)?.[1]);
+    if (labels.join("|") !== "Name|Voice|Working style") p.push(`personality needs exactly Name, Voice, Working style (got ${labels.join(", ") || "none"})`);
+  }
   return p;
 }
 
@@ -65,8 +74,8 @@ if (existsSync(join(root, ".claude/agents"))) {
 }
 
 // 2) Show what it catches on a broken file
-const broken = `---\nname: menu:helper\ndescription: helps\ndisallowed-tools: Agent\nModel: sonnet\nmodel: gpt-5\nskills:\n  - project-docs\n  - not-a-skill\n---\nbody`;
+const broken = `---\nname: menu:helper\ndescription: helps\ndisallowed-tools: Agent\nModel: sonnet\nmodel: gpt-5\nskills:\n  - project-docs\n  - not-a-skill\n---\n## Your personality\n- **Name:** Pat\n- **Voice:** Chill\n`;
 const found = lintAgent(broken, new Map([["project-docs", { noPreload: false }]]));
 console.log(found.map((x) => " - " + x).join("\n"));
-assert.equal(found.length, 5);
-console.log("OK: real team is clean; typos like disallowed-tools/Model, bad model, ':' in name and missing skills are caught");
+assert.equal(found.length, 6);
+console.log("OK: real team is clean; typos like disallowed-tools/Model, bad model, ':' in name, missing skills and an incomplete personality are caught");

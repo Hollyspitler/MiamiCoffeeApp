@@ -1,6 +1,6 @@
 ---
 name: usage-and-cost-control
-description: "Keep Claude API spend, Open-Meteo calls and Netlify Free-plan usage inside limits with caps, caching and alerts. Use when adding a feature that calls an API, choosing a model, setting max_tokens, or when the owner asks what the app costs to run."
+description: "Keep Claude API spend, USDA FoodData Central calls and Netlify Free-plan usage (build minutes, function calls, Blobs, Image CDN) inside limits with caps, caching and alerts. Use when adding a feature that calls an API, choosing a model, setting max_tokens, planning a bulk job, or when the owner asks what the app costs to run."
 ---
 
 # Usage and cost control
@@ -11,18 +11,18 @@ The owner is cost-conscious and avoids debt. Every recurring cost must be visibl
 
 | Cost | Control |
 |---|---|
-| Claude API | Spend limit in the Claude Console. Dedicated key. Default model per agent (`haiku`/`sonnet` before `opus`). `max_tokens` ≈ 1,500. History capped at ~20 turns. Owner-only access |
-| Open-Meteo | One cached `/api/weather` response for everyone (`max-age=900`), so ~100 calls a day at most. Commercial plan only if the owner chooses it (still open) |
-| Netlify Free | Static files are cheap. Count function calls (weather is cached at the CDN). Avoid scheduled functions unless needed. Watch build minutes, since every Approve is a build |
+| Claude API | Monthly spend limit in the Claude Console. Dedicated key. Default model per agent (`haiku`/`sonnet` before `opus`). `max_tokens` ≈ 1,500. History ≈ 20 turns. Staff-only access. Rate limit on `/api/agents/chat` |
+| USDA FDC | Free, 1,000 requests/hour/IP. Cache each `fdcId` in Blobs `fdc`. Bulk re-estimates as one background job, not 40 chats |
+| Netlify Free | Every Approve is a build, so batch menu edits into one proposal. Sold-out toggles use Blobs, not redeploys. Watch function calls and bandwidth. Image CDN caches each transformation |
 | GitHub | Free |
 
 ## Steps
 
 1. Estimate calls per day and cost per call for the change. Show the monthly figure.
 2. Add the cap or cache that keeps it bounded.
-3. Write the numbers into the handoff and, if they're new, into `docs/03-architecture.md`.
+3. Put the numbers in the Handoff and, if new, in `docs/03-architecture.md`.
 
 ## Rules
 
-- Check prices on the official pages (see `official-docs-check`). Never quote from memory.
+- Check prices and plan limits on the official pages (`official-docs-check`). Never quote from memory.
 - Any new paid service needs a `decision-memo` for the owner.

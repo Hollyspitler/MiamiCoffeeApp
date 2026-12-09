@@ -10,7 +10,7 @@ catch { console.error("Install the parser first: npm i -D smol-toml"); process.e
 export function lintNetlifyToml(text) {
   const t = parse(text), problems = [];
   if (t.build?.publish !== "public") problems.push("build.publish should be 'public'");
-  if (!t.build?.command) problems.push("build.command missing (agent list + cache version are generated at build)");
+  if (!t.build?.command) problems.push("build.command missing (menu validation, agent list and cache version run at build)");
   if (t.functions?.directory && t.functions.directory !== "netlify/functions") problems.push("functions.directory should be netlify/functions");
   const headers = t.headers ?? [];
   const all = headers.find((h) => h.for === "/*")?.values ?? {};
@@ -19,14 +19,14 @@ export function lintNetlifyToml(text) {
   if (/unsafe-inline/.test(all["Content-Security-Policy"] ?? "")) problems.push("CSP must not allow 'unsafe-inline'");
   const sw = headers.find((h) => h.for === "/sw.js")?.values ?? {};
   if (!/no-cache/.test(sw["Cache-Control"] ?? "")) problems.push("/sw.js needs Cache-Control: no-cache");
-  if (/(sk-ant-|github_pat_|ghp_|ANTHROPIC_API_KEY\s*=|GITHUB_TOKEN\s*=|SESSION_SECRET\s*=)/.test(text))
+  if (/(sk-ant-|github_pat_|ghp_|ANTHROPIC_API_KEY\s*=|GITHUB_TOKEN\s*=|SESSION_SECRET\s*=|USDA_FDC_API_KEY\s*=)/.test(text))
     problems.push("SECRET IN netlify.toml: remove it and rotate the key now");
   return problems;
 }
 
 const good = `
 [build]
-  command = "node scripts/build-agents.mjs"
+  command = "node scripts/build.mjs"
   publish = "public"
 [functions]
   directory = "netlify/functions"

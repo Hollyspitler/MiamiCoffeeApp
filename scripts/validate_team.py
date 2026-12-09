@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Check that docs/expert-roster.md, .claude/agents, .claude/skills and knowledge/ agree.
+"""Check that docs/expert-roster.md, .claude/agents, .claude/skills and knowledge/ agree, that every
+agent has a valid personality (D7), and that no weather feature is left anywhere (D4).
 
 Run from the repo root:  python3 scripts/validate_team.py
 Exits 1 and lists every problem if anything is out of sync.
@@ -60,6 +61,7 @@ if set(skills) != roster_skills:
 
 # Agents on disk
 agents = {}
+persona_names = {}
 for f in sorted((ROOT / ".claude/agents").rglob("*.md")):
     fm, body = frontmatter(f)
     aid = fm.get("name")
@@ -90,10 +92,49 @@ for f in sorted((ROOT / ".claude/agents").rglob("*.md")):
             errors.append(f"{f}: missing a Handoff section")
     if "## Before you answer" not in body:
         errors.append(f"{f}: missing the 'Before you answer' section")
+    elif "read **every** file" not in body or "prefer" not in body.split("## Before you answer")[1][:900]:
+        errors.append(f"{f}: 'Before you answer' must say to read the whole knowledge folder first and prefer it over memory")
+    if "D1–D7" not in body:
+        errors.append(f"{f}: should point to the owner decisions D1–D7")
+    # D7: exactly three personality lines, in this order, parsed by scripts/build.mjs for the console.
+    m = re.search(r"^## Your personality\s*\n(.*?)(?=^#{1,3} |\Z)", body, re.M | re.S)
+    if not m:
+        errors.append(f"{f}: missing '## Your personality' (D7)")
+    else:
+        lines = [l for l in m.group(1).splitlines() if l.startswith("- ")]
+        labels = [re.match(r"- \*\*([^*]+):\*\*\s*(.+)$", l) for l in lines]
+        if len(lines) != 3 or not all(labels) or [x.group(1) for x in labels] != ["Name", "Voice", "Working style"]:
+            errors.append(f"{f}: personality must be exactly three lines: Name, Voice, Working style")
+        else:
+            pname = labels[0].group(2).strip()
+            if pname in persona_names:
+                errors.append(f"{f}: name '{pname}' already used by {persona_names[pname]}")
+            persona_names[pname] = aid
     kdir = ROOT / "knowledge" / aid
     for sub in ("docs", "examples"):
         if not any((kdir / sub).glob("*")):
             errors.append(f"knowledge/{aid}/{sub}/ is missing or empty")
+
+for aid, pname in (("ui-designer-apple-liquid-glass", "Sable"), ("ux-designer-apple-hig", "Wren")):
+    if persona_names.get(pname) != aid:
+        errors.append(f"{aid} must keep the name {pname}")
+roster_names = dict(re.findall(r"^\|\s*\d+\s*\|\s*`([a-z0-9-]+)`\s*\|\s*\*\*([^*]+)\*\*", roster, re.M))
+for pname, aid in persona_names.items():
+    if roster_names.get(aid) != pname:
+        errors.append(f"{aid}: name '{pname}' differs from the roster ('{roster_names.get(aid)}')")
+orch = agents.get("orchestrator", {}).get("tools", "")
+listed = set(re.findall(r"[a-z0-9-]+", (re.search(r"Agent\(([^)]*)\)", orch) or [None, ""])[1]))
+if listed != set(want) - {"orchestrator"}:
+    errors.append(f"orchestrator Agent(...) list differs from the roster: {sorted(listed ^ (set(want) - {'orchestrator'}))}")
+
+# D4: the weather "drink pick" is gone for good. No trace in the team, knowledge, docs or CLAUDE.md.
+WEATHER = re.compile(r"weather|meteo|drink[ -]?pick|pickDrink", re.I)
+scan = [ROOT / "CLAUDE.md"] + [p for d in (".claude", "knowledge", "docs") for p in (ROOT / d).rglob("*")
+        if p.is_file() and "node_modules" not in p.parts and p.suffix in {".md", ".mjs", ".js", ".json", ".html", ".css", ".toml"}]
+for p in scan:
+    for n, line in enumerate(p.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
+        if WEATHER.search(line):
+            errors.append(f"{p.relative_to(ROOT)}:{n}: weather mention (removed in D4): {line.strip()[:80]}")
 
 if set(agents) != set(want):
     errors.append(f"agents on disk vs roster differ: {sorted(set(agents) ^ set(want))}")
@@ -106,4 +147,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"OK: {len(agents)} agents, {len(skills)} skills, roster and knowledge folders in sync")
+print(f"OK: {len(agents)} agents ({len(persona_names)} named), {len(skills)} skills, roster, personalities and knowledge folders in sync, no weather")

@@ -1,6 +1,6 @@
 # Knowledge: Coffee-shop business advisor (carried over from Experts21) (`coffee-business-advisor`)
 
-`coffee-business-advisor` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D3 in `docs/README.md`), the decision wins and the note gets fixed.
+`coffee-business-advisor` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D7 in `docs/README.md`), the decision wins and the note gets fixed.
 
 Notes were written on 2026-12-09 from the official sources listed in each file. Recheck a source before relying on a number that may have changed.
 
@@ -19,9 +19,9 @@ Notes were written on 2026-12-09 from the official sources listed in each file. 
 
 ## Worked examples (`examples/`)
 
-- [01-draft-menu.json](examples/01-draft-menu.json): 01-draft-menu.json
-- [02-price-check.mjs](examples/02-price-check.mjs): sense-check a draft menu against the Experts21 price ranges and the $8.50 ticket goal. Run from the repo root: `node knowledge/coffee-business-advisor/examples/02-price-check.mjs`. **Ran and passed 2026-12-09**
-- [03-copy-review.md](examples/03-copy-review.md): Example 3: reviewing drink-pick copy for brand, truth and Spanish
+- [01-draft-additions.json](examples/01-draft-additions.json): a `propose_menu_change` payload adding three draft items (café con leche, guava cold foam cold brew, ham croqueta), schema-valid when applied to the sample menu
+- [02-price-check.mjs](examples/02-price-check.mjs): apply the draft additions to the sample menu, validate it, and check every size's price against the Experts21 ranges and the $8.50 ticket goal. Run from the repo root: `node knowledge/coffee-business-advisor/examples/02-price-check.mjs`. **Ran and passed 2026-12-09**
+- [03-description-review.md](examples/03-description-review.md): Example 3: reviewing item names and descriptions for brand, truth and Spanish
 
 ## Adding to this folder
 

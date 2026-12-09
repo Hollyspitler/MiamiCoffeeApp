@@ -1,6 +1,6 @@
 # Knowledge: QA and test engineer (`qa-engineer`)
 
-`qa-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D3 in `docs/README.md`), the decision wins and the note gets fixed.
+`qa-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D7 in `docs/README.md`), the decision wins and the note gets fixed.
 
 Notes were written on 2026-12-09 from the official sources listed in each file. Recheck a source before relying on a number that may have changed.
 
@@ -16,8 +16,8 @@ Notes were written on 2026-12-09 from the official sources listed in each file. 
 
 ## Worked examples (`examples/`)
 
-- [02-menu-json.test.mjs](examples/02-menu-json.test.mjs): unit tests for menu content with Node's built-in test runner (no dependencies). Run from the repo root: `node --test knowledge/qa-engineer/examples/02-menu-json.test.mjs`. **Ran and passed 2026-12-09**
-- [e2e/](examples/e2e/): Playwright end-to-end suite (fixture site, config, spec). Run: `cd knowledge && npm run examples:e2e`. Result 2026-12-09: 10/10 passed on iPhone 13 and Pixel 7 viewports
+- [01-menu-schema.test.mjs](examples/01-menu-schema.test.mjs): schema tests with Node's test runner and Ajv: the sample is valid, and 8 negative cases (3-decimal price, string price, unknown allergen, missing Spanish, typo'd field, tax-included prices, fractional calories, vegan + milk) are rejected. Run from the repo root: `node --test knowledge/qa-engineer/examples/01-menu-schema.test.mjs`. **Ran and passed 2026-12-09 (10/10)**
+- [e2e/](examples/e2e/): Playwright end-to-end suite on a fixture menu page that serves `docs/samples/menu.sample.json`: prices and FDA calorie formats, allergens in words, sold out via mocked `/api/availability` and its failure fallback, the "dairy-free under 200 Cal" filter, the Spanish switch and `lang`, axe in EN and ES, and an axe guard. Run: `cd knowledge && npm run examples:e2e`. Result 2026-12-09: **14/14 passed** on iPhone 13 and Pixel 7 viewports (installed Google Chrome)
 
 ## Adding to this folder
 

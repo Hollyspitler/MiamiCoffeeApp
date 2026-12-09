@@ -11,7 +11,7 @@ Sources (checked 2026-12-09):
 - For plain text, MDN says to use **`Node.textContent`**, so the string is never parsed as HTML.
 - If HTML is truly needed, MDN points to Trusted Types (`require-trusted-types-for` CSP directive) and a sanitizing transform.
 
-**Our rule:** menu names, prices, hours, weather reasons and agent replies are text, so they're set with `textContent` or created with `document.createElement`. `innerHTML` is never used with data.
+**Our rule:** menu names, descriptions, prices, allergens, alt text and agent replies are text, so they're set with `textContent` or created with `document.createElement`. `innerHTML` is never used with data.
 
 ## CSP (MDN)
 
@@ -29,6 +29,6 @@ Sources (checked 2026-12-09):
 default-src 'self'; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'
 ```
 
-So: no inline `<script>` blocks, no `on*=` attributes, no third-party scripts, no direct calls from the browser to Open-Meteo, Anthropic or GitHub. Netlify's `[[headers]]` cover static files only. If a Function ever returns HTML, it must send its own CSP header.
+So: no inline `<script>` blocks, no `on*=` attributes, no third-party scripts, no direct calls from the browser to Anthropic, GitHub or USDA FoodData Central. Netlify's `[[headers]]` cover static files only. If a Function ever returns HTML, it must send its own CSP header.
 
 See `examples/02-render-safely.mjs`.

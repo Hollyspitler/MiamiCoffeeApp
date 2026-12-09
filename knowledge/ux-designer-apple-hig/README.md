@@ -1,6 +1,6 @@
 # Knowledge: Wren, UX designer (Apple HIG) (`ux-designer-apple-hig`)
 
-`ux-designer-apple-hig` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D3 in `docs/README.md`), the decision wins and the note gets fixed.
+`ux-designer-apple-hig` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D7 in `docs/README.md`), the decision wins and the note gets fixed.
 
 Notes were written on 2026-12-09 from the official sources listed in each file. Recheck a source before relying on a number that may have changed.
 
@@ -16,7 +16,7 @@ Notes were written on 2026-12-09 from the official sources listed in each file. 
 ## Worked examples (`examples/`)
 
 - [01-target-size-audit.mjs](examples/01-target-size-audit.mjs): audit planned controls against HIG (44×44 default, 28×28 minimum, 12/24 pt spacing). Run from the repo root: `node knowledge/ux-designer-apple-hig/examples/01-target-size-audit.mjs`. **Ran and passed 2026-12-09**
-- [02-today-flow.md](examples/02-today-flow.md): Example 2: the "Today" flow, worked through with HIG rules
+- [02-allergy-filter-flow.md](examples/02-allergy-filter-flow.md): Example 2: "dairy-free under 200 calories", search, filters, item sheet, allergens, sold out, offline and Spanish, worked through with HIG and WCAG rules, with an EN/ES copy table
 - [03-check-tab-bar.mjs](examples/03-check-tab-bar.mjs): check: parse the tab bar markup and verify the HIG + accessibility rules from docs/tab-bars-and-navigation.md. Run from the repo root: `node knowledge/ux-designer-apple-hig/examples/03-check-tab-bar.mjs`. **Ran and passed 2026-12-09**
 - [03-tab-bar.html](examples/03-tab-bar.html): HIG-style bottom tab bar as accessible web markup (checked by 03-check-tab-bar.mjs).
 

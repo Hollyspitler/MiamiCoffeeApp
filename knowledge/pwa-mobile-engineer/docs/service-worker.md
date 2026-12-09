@@ -30,11 +30,11 @@ Sources (checked 2026-12-09):
 | Strategy | Behaviour | Best for |
 |---|---|---|
 | Cache first | Cache, then network if missing | Speed over freshness: app shell, icons |
-| Network first | Network, then cache if it fails | Freshness over speed: `/api/weather` |
-| Stale while revalidate | Serve cache, refresh in the background. New version shows on the next request | `menu.json`, `hours.json` |
-| Network only | Network or error | Online-only APIs: `/api/auth*`, `/api/agents*` |
+| Network first | Network, then cache if it fails | Freshness over speed: `/api/availability` (sold out today) |
+| Stale while revalidate | Serve cache, refresh in the background. New version shows on the next request | `/data/menu.json` |
+| Network only | Network or error | Staff traffic: `/api/staff/*`, `/api/agents/*`, `/api/nutrition/*`, `/console/*` |
 | Cache only | Cache or error. Must be pre-cached in `install` | Fully pre-cached assets |
 
-web.dev notes that pre-cached assets update only when the worker changes and a new `install` runs, which is why our cache name includes the commit SHA.
+web.dev notes that pre-cached assets update only when the worker changes and a new `install` runs, which is why our cache name includes the `menuVersion` and the commit SHA (`menu-2026-12-09.1-abc123`). Menu photos use cache first with a cap of about 80 entries.
 
 See `examples/02-sw-routing.mjs` for our route table as a tested function.

@@ -36,26 +36,33 @@ Define a client tool with `name`, `description` and `input_schema` (JSON Schema)
 
 ```json
 {
-  "name": "propose_change",
-  "description": "Propose edits to allowlisted files in the Miami Coffee Co. app. Nothing is committed until the owner approves. Use only when the owner asks for a change.",
+  "name": "propose_menu_change",
+  "description": "Propose a change to the Miami Coffee Shop Menu (data/menu.json and menu photos only). Nothing is committed until the owner approves. Use only when staff ask for a menu change. Code changes are not possible here.",
   "input_schema": {
     "type": "object",
     "properties": {
-      "summary": { "type": "string", "description": "One-line commit summary, e.g. 'menu: add guava pastelito'" },
-      "files": { "type": "array", "maxItems": 10, "items": {
+      "summary": { "type": "string", "description": "One-line commit summary, e.g. 'menu: add oat milk lavender latte'" },
+      "operations": { "type": "array", "minItems": 1, "maxItems": 20, "items": {
         "type": "object",
-        "properties": { "path": { "type": "string", "description": "Repo path, e.g. public/menu.json" },
-                        "content": { "type": "string", "description": "Full new file content (UTF-8)" } },
-        "required": ["path", "content"] } }
+        "properties": {
+          "op": { "enum": ["add_item", "update_item", "remove_item", "set_price", "set_nutrition", "add_modifier_option", "add_image"] },
+          "itemId": { "type": "string" }, "sizeId": { "type": "string" },
+          "item": { "type": "object", "description": "Full item for add_item, matching menu.schema.json" },
+          "changes": { "type": "object" }, "price": { "type": "number" },
+          "values": { "type": "object" }, "nutritionSource": { "type": "object" },
+          "groupId": { "type": "string" }, "option": { "type": "object" },
+          "path": { "type": "string", "description": "public/images/menu/<name>.jpg|png|webp (add_image only)" }
+        },
+        "required": ["op"] } }
     },
-    "required": ["summary", "files"]
+    "required": ["summary", "operations"]
   }
 }
 ```
 
-- Claude responds with `stop_reason: "tool_use"` and a block `{"type":"tool_use","id":"toolu_…","name":"propose_change","input":{…}}`.
-- The normal loop sends back a `tool_result` (`tool_use_id`, `content`, optional `is_error: true`) in the next user message. **We end the turn at the proposal instead.** If the owner keeps chatting, send a `tool_result` saying "Proposal shown to owner; not committed" (or the validation error with `is_error: true`) so the conversation stays valid.
+- Claude responds with `stop_reason: "tool_use"` and a block `{"type":"tool_use","id":"toolu_…","name":"propose_menu_change","input":{…}}`.
+- The normal loop sends back a `tool_result` (`tool_use_id`, `content`, optional `is_error: true`) in the next user message. **We end the turn at the proposal instead.** If staff keep chatting, send a `tool_result` saying "Proposal shown; waiting for owner approval; not committed" (or the validation error with `is_error: true`) so the conversation stays valid.
 - Claude picks a tool from the request plus the tool's description, so write the description precisely. Add `"strict": true` to make calls always match the schema. Even so, validate every field server-side: the docs warn required parameters may be missing for ambiguous prompts.
-- Never trust `input.path`. Check it against the allowlist (doc 04) before reading or signing anything.
+- Never trust the input. The server applies the operations to `data/menu.json` at `baseSha`, validates the result against the menu JSON Schema, and checks every path against the D5 allowlist before signing anything (`examples/03-propose-and-sign.mjs`). Validation errors go back as a `tool_result` with `is_error: true` so the agent can fix them.
 
 See `examples/01-sse-parser.mjs` and `examples/03-propose-and-sign.mjs`.

@@ -19,7 +19,7 @@ export default defineConfig({
 
 - A device descriptor sets user agent, viewport/screen, `isMobile` (respects the meta viewport tag, enables touch events) and `hasTouch`. Override any property **after** spreading the descriptor.
 - Emulation options (global `use`, per-file `test.use`, or `browser.newContext`): `locale`, `timezoneId`, `colorScheme` (`light`/`dark`/`no-preference`), `reducedMotion` (`reduce`/`no-preference`), `offline`.
-- **Set `timezoneId: "America/New_York"`** so hours and the "open now" badge are tested in shop time. Timezone and locale affect the browser only. Set `TZ` for the test runner process if unit code depends on it.
+- **Set `timezoneId: "America/New_York"`** so the shop-day key for "sold out today" is tested in shop time. Timezone and locale affect the browser only. Set `TZ` for the test runner process if unit code depends on it.
 - `offline: true` covers navigations, `fetch()`, XHR and WebSockets.
 
 ## Local server (`webServer`)

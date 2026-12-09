@@ -7,9 +7,9 @@ Sources (checked 2026-12-09):
 
 ## Layout (HIG)
 
-- **Order content by importance.** People read top to bottom, leading to trailing, so the most important items go near the top. For us that's the drink pick and open-now badge on Today.
+- **Order content by importance.** People read top to bottom, leading to trailing, so the most important items go near the top. For us that's the item name, price and calories on each card, then allergens, then the description.
 - **Align** to make scanning easy, **indent** for hierarchy, **group** related items (space, containers, separators).
-- **Progressive disclosure:** show less up front and reveal more on demand (menu item details expand).
+- **Progressive disclosure:** show less up front and reveal more on demand (the card shows name, price, Cal and allergens; the item sheet adds options, caffeine, sugar and the full description).
 - **Differentiate controls from content** with Liquid Glass for controls and a scroll-edge effect instead of solid bars. Full-screen background content extends under the bars.
 - **Respect safe areas** so the Dynamic Island, status bar and home indicator don't cover content or controls. On the web: `viewport-fit=cover` + `env(safe-area-inset-*)`.
 - **Be ready for text-size changes:** let side-by-side items stack and rows grow instead of clipping.
@@ -42,4 +42,4 @@ Sources (checked 2026-12-09):
 - Convey information with more than colour: add shapes, icons or text. Iced/hot shows a word, and allergens are words.
 - Describe the interface for VoiceOver: icon-only buttons need labels.
 
-See `examples/01-target-size-audit.mjs` and `examples/02-today-flow.md`.
+See `examples/01-target-size-audit.mjs` and `examples/02-allergy-filter-flow.md`.

@@ -28,7 +28,7 @@ export async function commitProposal({ fetchImpl, token, owner, repo, proposal }
     tree: proposal.files.map((f) => ({ path: f.path, mode: "100644", type: "blob", content: f.content })),
   });
   const commit = await gh("POST", "/git/commits", {
-    message: `${proposal.summary}\n\nProposed-by-agent: ${proposal.agent}\nApproved-by: owner via Agent Console\nProposal-id: ${proposal.id}`,
+    message: `${proposal.summary}\n\nProposed-by-agent: ${proposal.agent}\nRequested-by: ${proposal.requestedBy}\nApproved-by: owner via Agent Console\nProposal-id: ${proposal.id}`,
     tree: tree.json.sha, parents: [proposal.baseSha],
   });
   const upd = await gh("PATCH", "/git/refs/heads/main", { sha: commit.json.sha, force: false });
@@ -59,8 +59,8 @@ function fakeGitHub() {
 }
 
 const gh = fakeGitHub();
-const proposal = { id: "p1", agent: "coffee-business-advisor", summary: "menu: add guava pastelito",
-  baseSha: gh.state.main, files: [{ path: "public/menu.json", content: '{"updated":"2026-12-09"}\n' }] };
+const proposal = { id: "p1", agent: "menu-data-nutrition", requestedBy: "Ana (staff)", summary: "menu: add oat milk lavender latte",
+  baseSha: gh.state.main, files: [{ path: "data/menu.json", content: '{"menuVersion":"2026-12-09.2"}\n' }] };
 
 const r1 = await commitProposal({ fetchImpl: gh.fetchImpl, token: "test", owner: "o", repo: "r", proposal });
 assert.equal(r1.status, 200);

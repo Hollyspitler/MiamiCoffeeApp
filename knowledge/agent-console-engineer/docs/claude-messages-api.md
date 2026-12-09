@@ -29,7 +29,7 @@ Body fields we use:
 | `system` | Agent prompt body + shared shop/decision/allowlist block |
 | `messages` | Alternating `user` / `assistant` turns, last ~20 |
 | `stream` | `true` |
-| `tools` | `[propose_change]` (see claude-streaming-and-tools.md) |
+| `tools` | `[propose_menu_change]` (see claude-streaming-and-tools.md) |
 | `tool_choice` | `{"type":"auto"}`. Options: `auto`, `any`, `{"type":"tool","name":...}`, `none`, each with optional `disable_parallel_tool_use` |
 | `metadata.user_id` | Optional opaque id (≤ 512 chars, **no names, emails or phone numbers**) |
 
@@ -44,7 +44,7 @@ How the console reacts:
 | stop_reason | Console behaviour |
 |---|---|
 | `end_turn` | Done |
-| `tool_use` | A `propose_change` call: validate, sign, show proposal |
+| `tool_use` | A `propose_menu_change` call: apply operations, validate against the schema, sign, show the diff |
 | `max_tokens` | Show "Reply was cut short — ask for less or continue" |
 | `refusal` | Show the text, no proposal |
 | others | Show a neutral "Couldn't finish — try again" |

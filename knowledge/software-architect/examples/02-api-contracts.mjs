@@ -24,11 +24,17 @@ export function check(value, schema, path = "$") {
 }
 
 export const CONTRACTS = {
-  "GET /api/weather 200": {
-    headers: { "cache-control": /^public, max-age=(900|60)$/ },
-    body: { weather: "object|null", pick: { style: "string", drink: "string", "alt?": "string", reason: "string" } },
+  "GET /api/availability 200": {
+    headers: { "cache-control": /^public, max-age=30$/ },
+    body: { date: "string", items: "object" },
   },
-  "GET /api/agents 200": { headers: { "cache-control": /no-store/ }, body: [{ name: "string", description: "string", model: "string" }] },
+  "POST /api/nutrition/estimate 200": {   // returns a proposal, never writes menu.json
+    headers: { "cache-control": /no-store/ },
+    body: { summary: "string", operations: [{ op: "string", itemId: "string", sizeId: "string", values: { calories: "number" },
+            nutritionSource: { status: "string", method: "string", fdcIds: ["number"] } }] },
+  },
+  "GET /api/agents 200": { headers: { "cache-control": /no-store/ },
+    body: [{ name: "string", displayName: "string", role: "string", model: "string", personality: { voice: "string", workingStyle: "string" } }] },
   "POST /api/agents/approve 200": { headers: { "cache-control": /no-store/ }, body: { sha: "string", url: "string" } },
   "POST /api/agents/approve 409": { headers: {}, body: { error: "string" } },
 };
@@ -36,22 +42,30 @@ export const CONTRACTS = {
 export function checkResponse(name, { headers, body }) {
   const c = CONTRACTS[name]; const errs = check(body, c.body);
   for (const [h, re] of Object.entries(c.headers)) if (!re.test(headers[h] ?? "")) errs.push(`header ${h}: "${headers[h]}" !~ ${re}`);
-  if (body?.pick?.style && !["iced", "hot"].includes(body.pick.style)) errs.push("$.pick.style: must be iced|hot");
+  if (typeof body?.date === "string" && !/^\d{4}-\d{2}-\d{2}$/.test(body.date)) errs.push("$.date: must be YYYY-MM-DD (shop date)");
+  for (const op of body?.operations ?? []) if (op.nutritionSource?.status !== "estimated") errs.push("$.operations: USDA estimates must be status \"estimated\"");
   return errs;
 }
 
-assert.deepEqual(checkResponse("GET /api/weather 200", {
-  headers: { "cache-control": "public, max-age=900" },
-  body: { weather: { apparent_temperature: 91 }, pick: { style: "iced", drink: "Cold brew", alt: "Cortadito", reason: "It feels like 91°" } },
+assert.deepEqual(checkResponse("GET /api/availability 200", {
+  headers: { "cache-control": "public, max-age=30" },
+  body: { date: "2026-12-09", items: { "guava-pastelito": { soldOut: true, by: "Ana", at: "2026-12-09T14:50:00Z" } } },
 }), []);
-assert.deepEqual(checkResponse("GET /api/weather 200", {
-  headers: { "cache-control": "public, max-age=60" }, body: { weather: null, pick: { style: "iced", drink: "Iced latte", reason: "Today's pick" } },
+assert.deepEqual(checkResponse("POST /api/nutrition/estimate 200", {
+  headers: { "cache-control": "no-store" },
+  body: { summary: "Estimate cortadito", operations: [{ op: "set_nutrition", itemId: "cortadito", sizeId: "4oz", values: { calories: 70 },
+          nutritionSource: { status: "estimated", method: "usda-fdc", fdcIds: [171890, 171265] } }] },
 }), []);
-const drift = checkResponse("GET /api/weather 200", {
-  headers: { "cache-control": "no-cache" }, body: { pick: { style: "cold", drink: "Cold brew" } },
+const drift = checkResponse("GET /api/availability 200", {
+  headers: { "cache-control": "no-cache" }, body: { date: "12/09/2026", soldOut: ["guava-pastelito"] },
 });
 console.log(drift.join("\n"));
-assert.equal(drift.length, 4);
+assert.equal(drift.length, 3); // items missing, bad date, wrong cache header
+const confirmed = checkResponse("POST /api/nutrition/estimate 200", { headers: { "cache-control": "no-store" },
+  body: { summary: "x", operations: [{ op: "set_nutrition", itemId: "cortadito", sizeId: "4oz", values: { calories: 70 },
+          nutritionSource: { status: "confirmed", method: "usda-fdc", fdcIds: [171890] } }] } });
+assert.equal(confirmed.length, 1, "an estimate can't claim to be confirmed");
 assert.deepEqual(checkResponse("GET /api/agents 200", { headers: { "cache-control": "no-store" },
-  body: [{ name: "qa-engineer", description: "QA and test engineer…", model: "sonnet" }] }), []);
-console.log("OK: valid responses pass; a drifted weather response is caught (missing fields, bad style, wrong cache)");
+  body: [{ name: "menu-data-nutrition", displayName: "Rafa", role: "Menu Data and Nutrition Expert", model: "sonnet",
+           personality: { voice: "Precise and friendly", workingStyle: "Shows the recipe math" } }] }), []);
+console.log("OK: valid responses pass; a drifted availability response and a 'confirmed' estimate are caught");

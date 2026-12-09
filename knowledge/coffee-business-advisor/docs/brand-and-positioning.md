@@ -16,9 +16,9 @@ Experts21 is the owner's earlier business expert team. Its research is dated Dec
 | Pillar | Proof points | How it shows in the app |
 |---|---|---|
 | **Quality** | Named farms and roasters, careful espresso, staff who know coffee | Roaster/origin line on featured drinks |
-| **Speed** | Mobile ordering, a fast window or express line in the morning | Today tab answers "open? what to get?" in one screen |
-| **Miami identity** | Specialty cortadito/colada, Latin flavours in cold drinks (guava, coconut, passion fruit, dulce de leche), bilingual everything | Drink-pick lines, EN/ES toggle, local words kept as-is |
-| **A place to be** | Air conditioning, good light, music, a reason to stay | Visit tab: seating, Wi-Fi, photos |
+| **Speed** | Mobile ordering, a fast window or express line in the morning | Menu tab answers "what's good, what does it cost, is it safe for me?" on one card; Search filters in one tap |
+| **Miami identity** | Specialty cortadito/colada, Latin flavours in cold drinks (guava, coconut, passion fruit, dulce de leche), bilingual everything | Item names and descriptions, seasonal specials, EN/ES toggle, local words kept as-is |
+| **A place to be** | Air conditioning, good light, music, a reason to stay | Item photos and descriptions that show the space and the drinks; Info tab tells the brand story briefly |
 
 ## Competitive gaps the brand leans on (Experts21 doc 03)
 

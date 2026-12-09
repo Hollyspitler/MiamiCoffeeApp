@@ -21,7 +21,7 @@ Sources (checked 2026-12-09):
 
 | Option | Use |
 |---|---|
-| `path` (string or array, starts with `/`) | Custom route, e.g. `/api/weather` |
+| `path` (string or array, starts with `/`) | Custom route, e.g. `/api/availability` |
 | `method` | Restrict to `GET`, `POST`, etc. |
 | `excludedPath` | Paths to skip even if `path` matches |
 | `preferStatic` | Run only when no static file matches |

@@ -9,29 +9,30 @@ Each agent in `.claude/agents/` has a folder here. Agents read **every file in t
 
 ```bash
 cd knowledge
-npm install          # dev-only: jsdom, smol-toml, Playwright, axe (not part of the deployed app)
+npm install          # dev-only: Ajv, jsdom, smol-toml, Playwright, axe (not part of the deployed app)
 npm run examples     # all Node examples
 npm run examples:e2e # plus the Playwright phone-viewport suite (needs a browser: `npx playwright install`, or Chrome)
 ```
 
-Last run 2026-12-09: **30/30 passed** (29 Node examples + the Playwright suite of 10 tests on iPhone 13 and Pixel 7 viewports).
+Last run 2026-12-09: **32/32 passed** (31 Node examples + the Playwright suite of 14 tests on iPhone 13 and Pixel 7 viewports).
 
-Network note: this session couldn't reach api.open-meteo.com or Playwright's browser CDN, so weather examples use responses in Open-Meteo's documented shape, and the Playwright suite ran on the installed Google Chrome (`channel: "chrome"`) rather than WebKit.
+Network note: this session couldn't reach Playwright's browser CDN, so the Playwright suite runs on the installed Google Chrome (`channel: "chrome"`) with iPhone 13 and Pixel 7 viewports rather than WebKit. USDA FoodData Central examples use responses in FDC's documented shape (no key, no network).
 
 ## Folders
 
-| Agent | Reference notes | Worked examples |
-|---|---|---|
-| [`orchestrator`](orchestrator/) | 2 | 3 |
-| [`agent-builder`](agent-builder/) | 2 | 2 |
-| [`software-architect`](software-architect/) | 2 | 2 |
-| [`netlify-engineer`](netlify-engineer/) | 2 | 3 |
-| [`security-engineer`](security-engineer/) | 3 | 3 |
-| [`frontend-engineer`](frontend-engineer/) | 2 | 3 |
-| [`pwa-mobile-engineer`](pwa-mobile-engineer/) | 3 | 3 |
-| [`open-meteo-integration`](open-meteo-integration/) | 3 | 3 |
-| [`agent-console-engineer`](agent-console-engineer/) | 3 | 3 |
-| [`ui-designer-apple-liquid-glass`](ui-designer-apple-liquid-glass/) | 2 | 3 |
-| [`ux-designer-apple-hig`](ux-designer-apple-hig/) | 2 | 4 |
-| [`qa-engineer`](qa-engineer/) | 2 | 2 |
-| [`coffee-business-advisor`](coffee-business-advisor/) | 3 | 3 |
+| Agent | Name | Reference notes | Worked examples |
+|---|---|---|---|
+| [`orchestrator`](orchestrator/) | Marisol | 2 | 3 |
+| [`agent-builder`](agent-builder/) | Theo | 2 | 2 |
+| [`software-architect`](software-architect/) | Inés | 2 | 2 |
+| [`netlify-engineer`](netlify-engineer/) | Dario | 2 | 3 |
+| [`security-engineer`](security-engineer/) | Vera | 3 | 3 |
+| [`frontend-engineer`](frontend-engineer/) | Leo | 2 | 3 |
+| [`pwa-mobile-engineer`](pwa-mobile-engineer/) | Kai | 3 | 3 |
+| [`agent-console-engineer`](agent-console-engineer/) | Nadia | 3 | 3 |
+| [`menu-data-nutrition`](menu-data-nutrition/) | Rafa | 3 | 3 |
+| [`food-labeling-compliance`](food-labeling-compliance/) | Celeste | 3 | 3 |
+| [`ui-designer-apple-liquid-glass`](ui-designer-apple-liquid-glass/) | Sable | 2 | 3 |
+| [`ux-designer-apple-hig`](ux-designer-apple-hig/) | Wren | 2 | 4 |
+| [`qa-engineer`](qa-engineer/) | Omar | 2 | 2 |
+| [`coffee-business-advisor`](coffee-business-advisor/) | Lucía | 3 | 3 |

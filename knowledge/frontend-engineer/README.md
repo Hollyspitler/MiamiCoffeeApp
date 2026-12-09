@@ -1,12 +1,12 @@
 # Knowledge: Front-end engineer (`frontend-engineer`)
 
-`frontend-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D3 in `docs/README.md`), the decision wins and the note gets fixed.
+`frontend-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D7 in `docs/README.md`), the decision wins and the note gets fixed.
 
 Notes were written on 2026-12-09 from the official sources listed in each file. Recheck a source before relying on a number that may have changed.
 
 ## Reference notes (`docs/`)
 
-- [dates-numbers-and-language.md](docs/dates-numbers-and-language.md): Hours, prices and language with `Intl`
+- [dates-numbers-and-language.md](docs/dates-numbers-and-language.md): Shop date, prices and language with `Intl`
   - Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat/DateTimeFormat
   - Source: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/NumberFormat
   - Source: https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang
@@ -16,7 +16,7 @@ Notes were written on 2026-12-09 from the official sources listed in each file. 
 
 ## Worked examples (`examples/`)
 
-- [01-open-now.mjs](examples/01-open-now.mjs): "Open now · closes 6 PM" computed in shop time (America/New_York), whatever the phone's zone. Run from the repo root: `node knowledge/frontend-engineer/examples/01-open-now.mjs`. **Ran and passed 2026-12-09**
+- [01-sold-out-today.mjs](examples/01-sold-out-today.mjs): the shop-day key in Miami time (whatever the phone's zone) and merging `/api/availability` over `menu.json`, with stale-day and offline fallbacks. Run from the repo root: `node knowledge/frontend-engineer/examples/01-sold-out-today.mjs`. **Ran and passed 2026-12-09**
 - [02-render-safely.mjs](examples/02-render-safely.mjs): why menu/agent text goes in with textContent, not innerHTML (MDN's img-onerror case). Run from the repo root: `node knowledge/frontend-engineer/examples/02-render-safely.mjs`. **Ran and passed 2026-12-09**
 - [03-prices-and-lang.mjs](examples/03-prices-and-lang.mjs): bilingual menu row data → prices in USD for both languages, and the right lang attribute. Run from the repo root: `node knowledge/frontend-engineer/examples/03-prices-and-lang.mjs`. **Ran and passed 2026-12-09**
 

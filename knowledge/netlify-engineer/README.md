@@ -1,6 +1,6 @@
 # Knowledge: Netlify platform engineer (`netlify-engineer`)
 
-`netlify-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D3 in `docs/README.md`), the decision wins and the note gets fixed.
+`netlify-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D7 in `docs/README.md`), the decision wins and the note gets fixed.
 
 Notes were written on 2026-12-09 from the official sources listed in each file. Recheck a source before relying on a number that may have changed.
 
@@ -17,8 +17,8 @@ Notes were written on 2026-12-09 from the official sources listed in each file. 
 
 ## Worked examples (`examples/`)
 
-- [01-function-handler.mjs](examples/01-function-handler.mjs): a modern Netlify Function (default export + config) that sets its OWN headers,. Run from the repo root: `node knowledge/netlify-engineer/examples/01-function-handler.mjs`. **Ran and passed 2026-12-09**
-- [02-check-netlify-toml.mjs](examples/02-check-netlify-toml.mjs): lint our netlify.toml: build/publish/functions set, security headers present,. Run from the repo root: `node knowledge/netlify-engineer/examples/02-check-netlify-toml.mjs`. **Ran and passed 2026-12-09**
+- [01-function-handler.mjs](examples/01-function-handler.mjs): a modern Netlify Function (default export + config) that sets its OWN headers and answers 405 for wrong methods. Run from the repo root: `node knowledge/netlify-engineer/examples/01-function-handler.mjs`. **Ran and passed 2026-12-09**
+- [02-check-netlify-toml.mjs](examples/02-check-netlify-toml.mjs): lint our netlify.toml: build/publish/functions set, security headers present, sw.js not cached, no secrets. Run from the repo root: `node knowledge/netlify-engineer/examples/02-check-netlify-toml.mjs`. **Ran and passed 2026-12-09**
 - [03-streaming-function.mjs](examples/03-streaming-function.mjs): a streaming Function (ReadableStream body) that stops itself before Netlify's. Run from the repo root: `node knowledge/netlify-engineer/examples/03-streaming-function.mjs`. **Ran and passed 2026-12-09**
 
 ## Adding to this folder

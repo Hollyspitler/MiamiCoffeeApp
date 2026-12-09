@@ -14,7 +14,7 @@ These docs are context for the expert agents. Each file stands on its own and en
 | 4 | [04-agent-console-and-security.md](04-agent-console-and-security.md) | Agent list with personalities, chat, schema-checked proposals and diff, owner Approve → commit → redeploy, long jobs, staff password, token, allowlist, rate limits |
 | 5 | [05-testing-and-accessibility.md](05-testing-and-accessibility.md) | Schema, display, search/filter, offline and console tests, and WCAG 2.2 AA for item cards, allergens, photos, contrast, text size and `lang` |
 | — | [samples/](samples/) | `menu.schema.json`, a valid `menu.sample.json`, the validator, 19 passing tests, the USDA estimate demo |
-| — | [expert-roster.md](expert-roster.md) | The agent team. **Being updated for the menu scope (see "Next")** |
+| — | [expert-roster.md](expert-roster.md) | The agent team: 14 agents with names and personalities, 37 skills, who uses which, who does what |
 
 ## Owner decisions
 
@@ -23,7 +23,7 @@ These docs are context for the expert agents. Each file stands on its own and en
 | D1 | **Approve commits straight to `main`.** One click = one commit = a production deploy | 2026-12-09 |
 | D2 | **Netlify Free plan** for now. No env-var scopes. 2 code-based rate-limit rules | 2026-12-09 |
 | D3 | **Fine-grained personal access token**: this repo only, Contents read/write, no Workflows, 90-day expiry | 2026-12-09 |
-| D4 | **Scope is the digital menu app only.** The earlier weather "drink pick" is dropped | 2026-12-09 |
+| D4 | **Scope is the digital menu app only** | 2026-12-09 |
 | D5 | **The console edits content only:** `data/menu.json` (via validated operations) and `public/images/menu/`. Code changes go through Claude Code with review | 2026-12-09 |
 | D6 | **Staff chat with a shared staff password. Only the owner approves** (owner passphrase at Approve) | 2026-12-09 |
 | D7 | **Every agent has a name and personality**, shown in the console | 2026-12-09 |
@@ -37,9 +37,9 @@ These docs are context for the expert agents. Each file stands on its own and en
 5. **The repo is public:** agent prompts and the menu are readable by anyone. Consider making it private before agent commits go live.
 6. **Claude model defaults and a monthly spend limit** in the Claude Console.
 
-## Next
+## The team
 
-The agent team (`docs/expert-roster.md`, `.claude/agents`, `.claude/skills`, `knowledge/`) was built for the earlier weather-pick scope. To match D4–D7 it needs: the `open-meteo-integration` agent replaced by a **menu-data and nutrition** expert (USDA, schema, FDA formats), a **food-labelling and allergen compliance** role, menu-focused skills and knowledge, and a **name and personality for every agent**. The old weather knowledge should then be retired.
+`docs/expert-roster.md` is the source of truth: an orchestrator (Marisol), a meta agent (Theo) and 12 experts, including **Rafa** (`menu-data-nutrition`: `menu.json`, JSON Schema, USDA FoodData Central, FDA calorie formats) and **Celeste** (`food-labeling-compliance`: nine allergens, cross-contact wording, FDA menu labeling for a single shop, the Miami-Dade tax line). Each agent has a knowledge folder in `knowledge/<agent-id>/`. `python3 scripts/validate_team.py` checks that everything agrees.
 
 ## Key facts
 

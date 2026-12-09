@@ -1,203 +1,197 @@
-# Expert roster: Miami Coffee Co. app team
+# Expert roster: Miami Coffee Shop Menu
 
-> **Needs updating (2026-12-09):** this roster was built for the earlier weather drink-pick scope. Decision D4 made this a menu-only app, so `open-meteo-integration` should be replaced by a menu-data and nutrition expert, a food-labelling/allergen compliance role added, and every agent given a name and personality (D7). See "Next" in [README.md](README.md).
+The team that designs, builds, tests and runs **Miami Coffee Shop Menu**, the installable digital menu (PWA) for Miami Coffee Co. on Netlify: a static site plus Netlify Functions, `data/menu.json` validated by a JSON Schema as the single source of truth, USDA FoodData Central for nutrition estimates, Netlify Blobs for "sold out today", and an Agent Console where staff chat with the agents and only the owner approves commits to `main` (D1–D7 in [README.md](README.md)).
 
-The experts (agents) needed to design, build, test and deploy the Miami Coffee Co. PWA and to run its Agent Console. The architecture is fixed: **a static front end on Netlify, Netlify Functions for the Claude and GitHub calls (and the weather call), and no other servers** (see [03-architecture.md](03-architecture.md)).
+**14 agents** (1 orchestrator, 1 meta agent, 12 experts) and **37 shared skills**. This file is the source of truth: `scripts/validate_team.py` checks that `.claude/agents`, `.claude/skills` and `knowledge/` match it.
 
-**How to read this file**
+## 1. Roster
 
-1. **Expert roster:** 13 agents in 6 groups. Each has an ID (the agent's `name`), a role, a persona where one is set, and a one-line job description.
-2. **Skills and the agents that use them:** 32 skills, each defined once and shared by every agent that needs it.
-3. **Skills by agent:** the same mapping turned around, for building one agent at a time.
-4. **Who does what:** the lead and supporting agents for each stage, from design to running the Agent Console.
-5. **Notes for building the agents.**
+Every agent has a first name and a personality (D7), shown in the Agent Console. Staff and the owner can ask for an agent by name ("ask Rafa").
 
-Skills marked *Carried over from Experts21* come from the earlier business expert team ([Hollyspitler/Experts21](https://github.com/Hollyspitler/Experts21)) so both teams work the same way.
+### Lead and meta (`lead-and-meta`)
 
-## 1. Expert roster
+| # | Agent ID | Name | Role | Model | Job |
+|---|---|---|---|---|---|
+| 1 | `orchestrator` | **Marisol** | Project Lead and Orchestrator | opus | Turns each request into a plan, runs independent experts in parallel, relays their handoffs, settles conflicts and hands the owner one answer or one change to approve. |
+| 2 | `agent-builder` | **Theo** | Agent and Skill Builder (meta agent) | sonnet | Creates, reviews and improves the agents, skills and knowledge folders, and keeps this roster, CLAUDE.md, the validator and the Agent Console list in sync. |
 
-### Lead and meta
+### Architecture and platform (`architecture-and-platform`)
 
-| # | Agent ID | Role | Persona | Job description |
-|---|---|---|---|---|
-| 1 | `orchestrator` | Project Lead and Orchestrator | — | Turns each request into a plan, routes the work to the right experts in the right order, settles conflicts between them, and hands the owner one clear answer or one change to approve. |
-| 2 | `agent-builder` | Agent and Skill Builder (meta agent) | — | Creates, reviews and improves the agents in `.claude/agents/` and the skills in `.claude/skills/`, and keeps this roster, the Agent Console list and the docs in sync. |
+| # | Agent ID | Name | Role | Model | Job |
+|---|---|---|---|---|---|
+| 3 | `software-architect` | **Inés** | Software Architect | opus | Owns the static site + Functions design, the menu data flow (JSON → build → deploy, Blobs for sold-out), API contracts and decision records, and blocks anything that adds a server. |
+| 4 | `netlify-engineer` | **Dario** | Netlify Platform Engineer | sonnet | Runs the Netlify project: netlify.toml, the validating build, Functions, Blobs stores, Image CDN, env vars on the Free plan, headers, deploys from main and rollbacks. |
+| 5 | `security-engineer` | **Vera** | Security Engineer | opus | Threat-models the app and the Agent Console and reviews every change to Functions, secrets, staff and owner sign-in, CSP, the content-only allowlist and the GitHub token. |
 
-### Architecture and platform
+### Build (`build`)
 
-| # | Agent ID | Role | Persona | Job description |
-|---|---|---|---|---|
-| 3 | `software-architect` | Software Architect | — | Owns the static-site + Netlify Functions design, the folder layout, the API contracts between pages and Functions, and the decision records, and blocks anything that adds a server. |
-| 4 | `netlify-engineer` | Netlify Platform Engineer | — | Sets up and runs the Netlify project: `netlify.toml`, build, Functions, environment variables and contexts, headers, continuous deployment from `main`, rollbacks and usage limits. |
-| 5 | `security-engineer` | Security Engineer | — | Threat-models the app and the Agent Console, owns secrets, owner sign-in, CSP, the editable-file allowlist and the GitHub token scope, and reviews every change that touches them. |
+| # | Agent ID | Name | Role | Model | Job |
+|---|---|---|---|---|---|
+| 6 | `frontend-engineer` | **Leo** | Front-end Engineer | sonnet | Builds the customer menu in plain HTML, CSS and ES modules: item cards with sizes, prices, calories, allergens and photos, search and filters, the language switch and the sold-out badge. |
+| 7 | `pwa-mobile-engineer` | **Kai** | Mobile and PWA Engineer | sonnet | Makes the menu installable and fast on iPhone and Android: manifest, icons, iOS tags, install hint, and a service worker that keeps the menu and photos working on weak café Wi-Fi. |
+| 8 | `agent-console-engineer` | **Nadia** | Agent Console Engineer | sonnet | Builds /console and its Functions: agent list with personalities, streamed chat, propose_menu_change operations validated by the schema, the diff, owner Approve → commit → redeploy, and background jobs. |
 
-### Build
+### Menu data and compliance (`menu-and-compliance`)
 
-| # | Agent ID | Role | Persona | Job description |
-|---|---|---|---|---|
-| 6 | `frontend-engineer` | Front-end Engineer (added) | — | Builds the customer pages in plain HTML, CSS and ES modules (drink pick, menu, hours badge, visit) from the designers' specs, bilingual-ready and accessible. |
-| 7 | `pwa-mobile-engineer` | Mobile and PWA Engineer | — | Makes the app installable and fast on iPhone and Android: manifest, icons, iOS tags, install hint, service worker caching and offline behaviour. |
-| 8 | `open-meteo-integration` | Open-Meteo API Integration Expert | — | Builds `/api/weather`: the Open-Meteo request, caching, timeouts and fallbacks, licence and quota compliance, and the tested `pickDrink` rules that turn Miami weather into an iced or hot pick. |
-| 9 | `agent-console-engineer` | Agent Console Engineer | — | Builds `/console` and its Functions: agent list, streamed chat through the Claude API, the `propose_change` tool, signed proposals, the diff view, and Approve → GitHub commit → redeploy. |
+| # | Agent ID | Name | Role | Model | Job |
+|---|---|---|---|---|---|
+| 9 | `menu-data-nutrition` | **Rafa** | Menu Data and Nutrition Expert (new) | sonnet | Owns data/menu.json and its JSON Schema, estimates nutrition from USDA FoodData Central, stores calories in FDA formats, and turns menu requests into valid, small operations. |
+| 10 | `food-labeling-compliance` | **Celeste** | Food Labeling and Allergen Compliance Expert (new) | opus | Reviews allergens (nine, including sesame), cross-contact wording, diet tags, FDA menu-labeling formats for a single shop, and the Miami-Dade sales-tax line before anything reaches customers. |
 
-### Design
+### Design (`design`)
 
-| # | Agent ID | Role | Persona | Job description |
-|---|---|---|---|---|
-| 10 | `ui-designer-apple-liquid-glass` | UI Designer, Apple Liquid Glass style | Sable | Designs the visual layer in Apple's Liquid Glass style (translucent layered materials, depth, soft light, rounded shapes) translated to the web, with design tokens, icons and solid fallbacks that keep text readable. |
-| 11 | `ux-designer-apple-hig` | UX Designer, Apple HIG | Wren | Designs flows, navigation, layout and microcopy that follow Apple's Human Interface Guidelines and feel native on iPhone, from first visit to install to the owner's approve flow, with accessibility built in. |
+| # | Agent ID | Name | Role | Model | Job |
+|---|---|---|---|---|---|
+| 11 | `ui-designer-apple-liquid-glass` | **Sable** | UI Designer, Apple Liquid Glass style | sonnet | Designs the visual layer in Apple's Liquid Glass style translated to the web (glass bars and chips, solid item cards), with tokens, icons and fallbacks that keep text readable. |
+| 12 | `ux-designer-apple-hig` | **Wren** | UX Designer, Apple HIG | sonnet | Designs flows, navigation and microcopy that feel native on iPhone: browse, search and filter, item detail with allergens, language switch, install, offline and the staff/owner console flow. |
 
-### Quality
+### Quality (`quality`)
 
-| # | Agent ID | Role | Persona | Job description |
-|---|---|---|---|---|
-| 12 | `qa-engineer` | QA and Test Engineer | — | Writes and runs unit, Function, end-to-end, accessibility and real-device install tests, and gives a pass or fail on every change before the owner approves or ships it. |
+| # | Agent ID | Name | Role | Model | Job |
+|---|---|---|---|---|---|
+| 13 | `qa-engineer` | **Omar** | QA and Test Engineer | sonnet | Writes and runs schema, display, search, Function, end-to-end, accessibility and real-device tests, and gives a pass or fail before the owner approves or ships anything. |
 
-### Business
+### Business (`business`)
 
-| # | Agent ID | Role | Persona | Job description |
-|---|---|---|---|---|
-| 13 | `coffee-business-advisor` | Coffee-Shop Business Advisor (carried over) | — | Knows the Miami Coffee Co. menu, brand ("specialty coffee with Miami soul") and Miami customers from the earlier Experts21 team, and keeps the app's content, drink picks and copy true to the business. |
+| # | Agent ID | Name | Role | Model | Job |
+|---|---|---|---|---|---|
+| 14 | `coffee-business-advisor` | **Lucía** | Coffee-Shop Business Advisor (carried over) | sonnet | Brings the Experts21 menu, pricing, brand and Miami customer knowledge into the app and keeps items, prices, descriptions and seasonal specials true to the business. |
 
-**Required roles:** all twelve you asked for are here. **Added:** `frontend-engineer`, because someone has to build the customer pages from Sable's and Wren's designs while the PWA expert focuses on install and offline. Accessibility is shared by Wren, Sable, the engineers and QA, rather than given to a separate agent.
+Personalities (Voice and Working style) live in each agent's `## Your personality` section; the build reads them for the console.
 
-## 2. Skills and the agents that use them
+## 2. Skills and who uses them
+
+Each skill is a folder in `.claude/skills/<skill>/SKILL.md`, preloaded into agents through the `skills:` field of their frontmatter. "Used by" shows which agents share each skill.
 
 ### Shared core
 
-| # | Skill ID | Skill | What it covers | Used by |
-|---|---|---|---|---|
-| 1 | `project-docs` | Project docs | Find, read and cite `docs/` (01–05, this roster) before answering, and say which doc a decision comes from. | All 13 agents |
-| 2 | `official-docs-check` | Official docs check | Check the current official docs (Netlify, Claude API, GitHub REST, MDN, Open-Meteo, Apple HIG, W3C) before relying on a limit, header, model ID or API shape, and update the docs when something changed. Adapted from Experts21 `web-verification`. | `software-architect`, `netlify-engineer`, `security-engineer`, `pwa-mobile-engineer`, `open-meteo-integration`, `agent-console-engineer`, `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig`, `qa-engineer`, `agent-builder` |
-| 3 | `decision-memo` | Decision memo | Write a one-page memo with options, evidence, cost and risk, ending in a clear recommendation for the owner. Carried over from Experts21. | `orchestrator`, `software-architect`, `security-engineer`, `netlify-engineer`, `coffee-business-advisor` |
+| # | Skill | What it does | Used by |
+|---|---|---|---|
+| 1 | `project-docs` | **Project docs.** Find, read and cite `docs/` (D1–D7, 01–05, samples, this roster) before answering. | all agents (14) |
+| 2 | `official-docs-check` | **Official docs check.** Check Netlify, Claude, GitHub, MDN, USDA, FDA/eCFR, Florida DOR, Apple, W3C docs before relying on a fact that can go stale. Adapted from Experts21 `web-verification`. | `agent-builder`, `software-architect`, `netlify-engineer`, `security-engineer`, `pwa-mobile-engineer`, `agent-console-engineer`, `menu-data-nutrition`, `food-labeling-compliance`, `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig`, `qa-engineer` (11) |
+| 3 | `decision-memo` | **Decision memo.** One-page memo with options, evidence, cost and risk, ending in a recommendation for the owner. Carried over from Experts21. | `orchestrator`, `software-architect`, `netlify-engineer`, `security-engineer`, `food-labeling-compliance`, `coffee-business-advisor` (6) |
 
 ### Team and agents
 
-| # | Skill ID | Skill | What it covers | Used by |
-|---|---|---|---|---|
-| 4 | `team-orchestration` | Team orchestration | Route a request to the right experts, brief them, run independent work in parallel, reconcile conflicts and merge the results. Carried over from Experts21. | `orchestrator` |
-| 5 | `agent-and-skill-authoring` | Agent and skill authoring | Write and test `.claude/agents/*.md` (YAML frontmatter `name`, `description`, `model`, `tools`, body = system prompt) and `.claude/skills/*/SKILL.md`, keeping roster and console in sync. Carried over from Experts21. | `agent-builder`, `orchestrator`, `agent-console-engineer` |
-| 6 | `release-checklist` | Release checklist | Run the pre-merge and pre-deploy checklist (tests green, accessibility pass, security review where needed, cache version bumped) and know how to roll back. | `orchestrator`, `qa-engineer`, `netlify-engineer`, `security-engineer` |
+| # | Skill | What it does | Used by |
+|---|---|---|---|
+| 4 | `team-orchestration` | **Team orchestration.** Route, brief in parallel, relay handoffs (max 3 rounds), reconcile and merge. Carried over from Experts21. | `orchestrator` (1) |
+| 5 | `agent-and-skill-authoring` | **Agent and skill authoring.** Write agents (frontmatter, `skills:`, `## Your personality`, Before you answer, Handoff) and skills, and keep roster, knowledge and validator in sync. Carried over from Experts21. | `orchestrator`, `agent-builder`, `agent-console-engineer` (3) |
+| 6 | `release-checklist` | **Release checklist.** Pre-push checks (menu valid, tests, axe, security and labeling review, cache bump), post-deploy smoke test, rollback. | `orchestrator`, `netlify-engineer`, `security-engineer`, `qa-engineer` (4) |
 
 ### Architecture and platform
 
-| # | Skill ID | Skill | What it covers | Used by |
-|---|---|---|---|---|
-| 7 | `architecture-records` | Architecture decision records | Record each design decision (context, options, choice, consequences) in `docs/decisions/` and check new work against them. | `software-architect`, `netlify-engineer`, `security-engineer`, `agent-console-engineer` |
-| 8 | `netlify-functions` | Netlify Functions | Write modern Functions (`export default async (req, context)`, `config.path`, `method`), stream responses, and design within the 60 s run-time and 6 MB payload limits. | `netlify-engineer`, `software-architect`, `agent-console-engineer`, `open-meteo-integration`, `security-engineer` |
-| 9 | `netlify-config-and-deploys` | Netlify config and deploys | Own `netlify.toml`, build command, publish and functions directories, headers, env variable scopes and deploy contexts, continuous deployment from `main`, build hooks and rollbacks. | `netlify-engineer`, `software-architect`, `security-engineer` |
-| 10 | `usage-and-cost-control` | Usage and cost control | Keep Claude spend, Open-Meteo calls and Netlify usage inside limits with caps, caching and alerts. | `netlify-engineer`, `agent-console-engineer`, `open-meteo-integration`, `orchestrator` |
+| # | Skill | What it does | Used by |
+|---|---|---|---|
+| 7 | `architecture-records` | **Architecture decision records.** Record decisions in `docs/decisions/` (D1–D7 become 0001–0007) and check work against them. | `software-architect`, `netlify-engineer`, `security-engineer`, `agent-console-engineer` (4) |
+| 8 | `netlify-functions` | **Netlify Functions.** Modern handlers, streaming, background jobs, code-based rate limits, 60 s / 15 min / 6 MB limits. | `software-architect`, `netlify-engineer`, `security-engineer`, `agent-console-engineer`, `menu-data-nutrition` (5) |
+| 9 | `netlify-config-and-deploys` | **Netlify config and deploys.** `netlify.toml`, the validating build, headers, env vars on Free, Image CDN rewrite, deploys and rollbacks. | `software-architect`, `netlify-engineer`, `security-engineer` (3) |
+| 10 | `netlify-blobs-availability` | **Blobs and "sold out today".** Availability store keyed by shop day, strong consistency, staff-only writes, merge over `menu.json`; `jobs` and `fdc` stores. | `software-architect`, `netlify-engineer`, `frontend-engineer`, `agent-console-engineer`, `qa-engineer` (5) |
+| 11 | `usage-and-cost-control` | **Usage and cost control.** Keep Claude spend, USDA calls and Netlify Free usage capped and visible. | `orchestrator`, `netlify-engineer`, `agent-console-engineer`, `menu-data-nutrition` (4) |
 
 ### Front end and PWA
 
-| # | Skill ID | Skill | What it covers | Used by |
-|---|---|---|---|---|
-| 11 | `vanilla-web-frontend` | Plain-web front end | Build with semantic HTML, modern CSS and ES modules, no framework, small enough for agents to edit safely. | `frontend-engineer`, `pwa-mobile-engineer`, `agent-console-engineer`, `ui-designer-apple-liquid-glass` |
-| 12 | `pwa-install` | PWA manifest and install | Write the manifest (name, 192/512 and maskable icons, `start_url`, `display`), iOS tags and touch icon, the Android install button and the iOS Share-menu hint. | `pwa-mobile-engineer`, `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig`, `qa-engineer` |
-| 13 | `service-worker-caching` | Service worker caching | Pre-cache the app shell, pick cache-first / stale-while-revalidate / network-first per route, never cache owner APIs, and bump the cache version every deploy. | `pwa-mobile-engineer`, `frontend-engineer`, `netlify-engineer`, `qa-engineer` |
-| 14 | `streaming-ui` | Streaming chat UI | Read server-sent events in the browser, render text safely as it arrives, handle errors and time-outs, and announce updates politely to screen readers. | `agent-console-engineer`, `frontend-engineer`, `ux-designer-apple-hig` |
+| # | Skill | What it does | Used by |
+|---|---|---|---|
+| 12 | `vanilla-web-frontend` | **Plain-web front end.** Semantic HTML, modern CSS, ES modules, safe rendering, item card structure. | `frontend-engineer`, `pwa-mobile-engineer`, `agent-console-engineer`, `ui-designer-apple-liquid-glass` (4) |
+| 13 | `pwa-install` | **PWA manifest and install.** Manifest, icons, iOS tags, Android install button, iOS Share-menu hint. | `pwa-mobile-engineer`, `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig`, `qa-engineer` (4) |
+| 14 | `service-worker-caching` | **Service worker caching.** Shell cache-first, menu stale-while-revalidate, photos bounded, availability network-first, staff routes never cached, versioned cache. | `netlify-engineer`, `frontend-engineer`, `pwa-mobile-engineer`, `qa-engineer` (4) |
+| 15 | `streaming-ui` | **Streaming chat UI.** SSE reading, safe rendering, proposal card with item-level diff, job progress, polite announcements. | `frontend-engineer`, `agent-console-engineer`, `ux-designer-apple-hig` (3) |
+| 16 | `menu-search-and-filters` | **Menu search and filters.** Filter chips and sliders plus a deterministic EN/ES parser, any-size semantics, accessible results. | `frontend-engineer`, `menu-data-nutrition`, `ux-designer-apple-hig`, `qa-engineer` (4) |
 
-### Weather and drink pick
+### Menu data, nutrition and labeling
 
-| # | Skill ID | Skill | What it covers | Used by |
-|---|---|---|---|---|
-| 15 | `open-meteo-api` | Open-Meteo API | Build and cache the forecast request (current + daily, `America/New_York`, °F), handle errors and time-outs, follow the licence (commercial key) and quotas, and credit the data. | `open-meteo-integration`, `netlify-engineer`, `qa-engineer` |
-| 16 | `drink-pick-rules` | Drink pick rules | Maintain and test `pickDrink`: feels-like thresholds, rain and storm codes, time of day, menu-tagged iced/hot items, alternative and plain-language reason. | `open-meteo-integration`, `coffee-business-advisor`, `qa-engineer`, `ux-designer-apple-hig` |
+| # | Skill | What it does | Used by |
+|---|---|---|---|
+| 17 | `menu-schema-and-validation` | **Menu schema and validation.** `data/menu.json` + JSON Schema 2020-12 (Ajv) + semantic checks, validated at proposal, Approve and build. | `software-architect`, `frontend-engineer`, `agent-console-engineer`, `menu-data-nutrition`, `food-labeling-compliance`, `qa-engineer`, `coffee-business-advisor` (7) |
+| 18 | `usda-fooddata-central` | **USDA FoodData Central.** FDC API, key in a Function only, nutrient ids, 1,000/hour limit, Blobs cache, CC0 credit, estimates as proposals. | `netlify-engineer`, `menu-data-nutrition`, `qa-engineer` (3) |
+| 19 | `fda-calorie-format` | **FDA calorie format.** 21 CFR 101.11 followed voluntarily: rounding, "150/210 Cal", "60-120 Cal", statements, "est." markers. | `frontend-engineer`, `menu-data-nutrition`, `food-labeling-compliance`, `ux-designer-apple-hig`, `qa-engineer`, `coffee-business-advisor` (6) |
+| 20 | `allergen-and-cross-contact` | **Allergens and cross-contact.** Nine major allergens incl. sesame, "Contains" in words, truthful "May contain", option allergens, notice wording, FALCPA for packaged items. | `frontend-engineer`, `menu-data-nutrition`, `food-labeling-compliance`, `ux-designer-apple-hig`, `qa-engineer`, `coffee-business-advisor` (6) |
+| 21 | `price-and-tax-display` | **Price and tax display.** Whole cents, `Intl.NumberFormat`, prices before tax, "7% in Miami-Dade" line, resort-tax and §212.07 caveats. | `frontend-engineer`, `menu-data-nutrition`, `food-labeling-compliance`, `qa-engineer`, `coffee-business-advisor` (5) |
 
 ### Agent Console and security
 
-| # | Skill ID | Skill | What it covers | Used by |
-|---|---|---|---|---|
-| 17 | `claude-messages-api` | Claude Messages API | Call `POST /v1/messages` through the SDK from a Function: pick the model ID, system prompt, `max_tokens`, streaming events, tool use and stop reasons. | `agent-console-engineer`, `agent-builder`, `security-engineer` |
-| 18 | `github-commit-api` | GitHub commit API | Use a fine-grained token (one repo, Contents read/write) to read files and make one atomic commit with the git trees → commit → ref steps, failing safely if `main` moved. | `agent-console-engineer`, `security-engineer`, `netlify-engineer` |
-| 19 | `proposal-review` | Proposal review | Check an agent's proposed change: allowlisted paths, size limits, readable diff, brand and accessibility fit, signature valid, before the owner clicks Approve. | `agent-console-engineer`, `security-engineer`, `qa-engineer`, `orchestrator`, `software-architect`, `coffee-business-advisor` |
-| 20 | `llm-threat-modeling` | LLM threat modeling | Apply the OWASP LLM Top 10 (prompt injection, excessive agency, output handling) to agents that can propose code, and keep a human approval on every action. | `security-engineer`, `agent-console-engineer`, `agent-builder`, `software-architect` |
-| 21 | `secrets-and-sessions` | Secrets and sessions | Keep secrets in Netlify env vars (Functions scope, marked secret, Production only for the GitHub token), hash the owner passphrase, sign `HttpOnly` `SameSite=Strict` cookies, check `Origin`, set CSP. | `security-engineer`, `netlify-engineer`, `agent-console-engineer` |
+| # | Skill | What it does | Used by |
+|---|---|---|---|
+| 22 | `claude-messages-api` | **Claude Messages API.** SDK call from a Function, model mapping, system prompt, streaming events, `propose_menu_change` tool. | `agent-builder`, `security-engineer`, `agent-console-engineer` (3) |
+| 23 | `github-commit-api` | **GitHub commit API.** Fine-grained token; one atomic commit (menu JSON + base64 photo blobs) via blobs → trees → commits → refs; 409 if `main` moved. | `netlify-engineer`, `security-engineer`, `agent-console-engineer` (3) |
+| 24 | `proposal-review` | **Proposal review.** Allowlist (D5), schema, item-level diff, labeling, brand, security and signature checks before Approve. | `orchestrator`, `software-architect`, `security-engineer`, `agent-console-engineer`, `menu-data-nutrition`, `food-labeling-compliance`, `qa-engineer`, `coffee-business-advisor` (8) |
+| 25 | `llm-threat-modeling` | **LLM threat modeling.** OWASP LLM Top 10 applied to the console; owner approval on every menu change. | `agent-builder`, `software-architect`, `security-engineer`, `agent-console-engineer` (4) |
+| 26 | `secrets-and-sessions` | **Secrets and sessions.** Env-var secrets, scrypt hashes for staff password and owner passphrase, signed `__Host-` cookies, Origin checks, step-up, proposal HMAC, CSP. | `netlify-engineer`, `security-engineer`, `agent-console-engineer` (3) |
 
 ### Design and accessibility
 
-| # | Skill ID | Skill | What it covers | Used by |
-|---|---|---|---|---|
-| 22 | `apple-liquid-glass-visual` | Liquid Glass visual design | Translate Apple's Liquid Glass look (translucent layers, blur, light, depth) to CSS with `backdrop-filter`, and fall back to solid surfaces for `prefers-reduced-transparency`, low contrast or weak devices. | `ui-designer-apple-liquid-glass` |
-| 23 | `apple-hig-ux` | Apple HIG UX | Apply Apple's Human Interface Guidelines to the web app: tab bar navigation, clear hierarchy, 44 pt touch targets, safe areas, familiar iOS patterns, plain microcopy. | `ux-designer-apple-hig`, `ui-designer-apple-liquid-glass`, `pwa-mobile-engineer` |
-| 24 | `design-tokens` | Design tokens | Keep colour, type, spacing, radius, blur and motion as named CSS variables with light and dark values, checked for contrast. | `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig`, `frontend-engineer` |
-| 25 | `accessibility-wcag22` | Accessibility (WCAG 2.2 AA) | Design, build and check to WCAG 2.2 AA: contrast, focus visible and not hidden, target size, labels, live regions, reflow, reduced motion, not colour alone. | `ux-designer-apple-hig`, `ui-designer-apple-liquid-glass`, `frontend-engineer`, `pwa-mobile-engineer`, `agent-console-engineer`, `qa-engineer` |
+| # | Skill | What it does | Used by |
+|---|---|---|---|
+| 27 | `apple-liquid-glass-visual` | **Liquid Glass visual design.** Glass for floating controls, solid content, CSS recipe with reduced-transparency and contrast fallbacks. | `ui-designer-apple-liquid-glass` (1) |
+| 28 | `apple-hig-ux` | **Apple HIG UX.** Tab bar (Menu, Search, Info), item sheet, 44 pt targets, safe areas, flows and microcopy. | `pwa-mobile-engineer`, `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig` (3) |
+| 29 | `design-tokens` | **Design tokens.** Colour, type, spacing, radius, blur and motion as CSS variables with light and dark values, contrast recorded. | `frontend-engineer`, `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig` (3) |
+| 30 | `accessibility-wcag22` | **Accessibility (WCAG 2.2 AA).** Item cards, allergens in words, EN/ES alt text, contrast, text size, `lang`, targets, filters, live regions. | `frontend-engineer`, `pwa-mobile-engineer`, `agent-console-engineer`, `food-labeling-compliance`, `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig`, `qa-engineer` (7) |
 
 ### Testing
 
-| # | Skill ID | Skill | What it covers | Used by |
-|---|---|---|---|---|
-| 26 | `test-automation` | Test automation | Write Vitest unit and Function tests with mocked `fetch`, Playwright end-to-end tests on mobile viewports against `netlify dev`, and axe checks in CI. | `qa-engineer`, `frontend-engineer`, `agent-console-engineer`, `open-meteo-integration`, `pwa-mobile-engineer` |
-| 27 | `real-device-testing` | Real-device testing | Install and test on a real iPhone and Android phone: icon, name, standalone launch, offline, sign-in inside the installed app, VoiceOver and TalkBack. | `qa-engineer`, `pwa-mobile-engineer`, `ux-designer-apple-hig` |
+| # | Skill | What it does | Used by |
+|---|---|---|---|
+| 31 | `test-automation` | **Test automation.** Schema negatives, display, search, Functions with mocks, Playwright phone e2e with offline, axe. | `frontend-engineer`, `pwa-mobile-engineer`, `agent-console-engineer`, `menu-data-nutrition`, `qa-engineer` (5) |
+| 32 | `real-device-testing` | **Real-device testing.** Install, offline, update prompt, staff sign-in, VoiceOver and TalkBack on real phones. | `pwa-mobile-engineer`, `ux-designer-apple-hig`, `qa-engineer` (3) |
 
 ### Coffee business (carried over)
 
-| # | Skill ID | Skill | What it covers | Used by |
-|---|---|---|---|---|
-| 28 | `menu-and-hours-content` | Menu and hours content | Own the `menu.json` / `hours.json` schema and content: items, prices, iced/hot and dietary tags, hours and holiday changes. | `coffee-business-advisor`, `frontend-engineer`, `open-meteo-integration`, `qa-engineer` |
-| 29 | `brand-messaging` | Brand messaging | Keep every word and visual on-brand for "specialty coffee with Miami soul": tone of voice, taglines, drink-pick lines. Carried over from Experts21. | `coffee-business-advisor`, `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig` |
-| 30 | `customer-segmentation` | Miami customer segments | Use the Experts21 segments (young professionals, remote workers, enthusiasts, Latin coffee traditionalists, tourists, students, wellness) to shape content and flows. Carried over from Experts21. | `coffee-business-advisor`, `ux-designer-apple-hig` |
-| 31 | `bilingual-localization` | Bilingual localization | Write and check English and Spanish text that sounds natural in Miami, with `lang` set correctly. Carried over from Experts21. | `coffee-business-advisor`, `ux-designer-apple-hig`, `frontend-engineer` |
-| 32 | `seasonality-planning` | Seasonality planning | Plan seasonal menu items and drink-pick tweaks for Miami's peak season, summer heat and hurricane season. Carried over from Experts21. | `coffee-business-advisor`, `open-meteo-integration` |
-
-### Most shared skills
-
-| Skill | Agents |
-|---|---|
-| `project-docs` | 13 |
-| `official-docs-check` | 10 |
-| `accessibility-wcag22` | 6 |
-| `proposal-review` | 6 |
-| `decision-memo` | 5 |
-| `netlify-functions` | 5 |
-| `test-automation` | 5 |
-| `architecture-records` | 4 |
+| # | Skill | What it does | Used by |
+|---|---|---|---|
+| 33 | `menu-content` | **Menu content.** Items, EN/ES names and descriptions, sizes, prices, tags, options, photos and alt text in `data/menu.json`. | `frontend-engineer`, `menu-data-nutrition`, `qa-engineer`, `coffee-business-advisor` (4) |
+| 34 | `brand-messaging` | **Brand messaging.** "Specialty coffee with Miami soul" voice in EN and ES; plain and exact for allergen, calorie and tax text. Carried over from Experts21. | `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig`, `coffee-business-advisor` (3) |
+| 35 | `customer-segmentation` | **Miami customer segments.** Experts21 segments plus customers with allergies, used to shape content, filters and flows. Carried over from Experts21. | `ux-designer-apple-hig`, `coffee-business-advisor` (2) |
+| 36 | `bilingual-localization` | **Bilingual localization.** Natural Miami English and Spanish, exact allergen words, `lang` set right. Carried over from Experts21. | `frontend-engineer`, `food-labeling-compliance`, `ux-designer-apple-hig`, `coffee-business-advisor` (4) |
+| 37 | `seasonal-menu-planning` | **Seasonal menu planning.** Seasonal and limited-time items with `availability.seasonal` windows and tags, planned around Miami's calendar. Adapted from Experts21. | `menu-data-nutrition`, `coffee-business-advisor` (2) |
 
 ## 3. Skills by agent
 
-| Agent | Persona | Skills |
+| Agent | Name | Skills (`skills:` field) |
 |---|---|---|
-| `orchestrator` | — | `project-docs`, `decision-memo`, `team-orchestration`, `agent-and-skill-authoring`, `release-checklist`, `usage-and-cost-control`, `proposal-review` |
-| `agent-builder` | — | `project-docs`, `official-docs-check`, `agent-and-skill-authoring`, `claude-messages-api`, `llm-threat-modeling` |
-| `software-architect` | — | `project-docs`, `official-docs-check`, `decision-memo`, `architecture-records`, `netlify-functions`, `netlify-config-and-deploys`, `proposal-review`, `llm-threat-modeling` |
-| `netlify-engineer` | — | `project-docs`, `official-docs-check`, `decision-memo`, `release-checklist`, `architecture-records`, `netlify-functions`, `netlify-config-and-deploys`, `usage-and-cost-control`, `service-worker-caching`, `open-meteo-api`, `github-commit-api`, `secrets-and-sessions` |
-| `security-engineer` | — | `project-docs`, `official-docs-check`, `decision-memo`, `release-checklist`, `architecture-records`, `netlify-functions`, `netlify-config-and-deploys`, `claude-messages-api`, `github-commit-api`, `proposal-review`, `llm-threat-modeling`, `secrets-and-sessions` |
-| `frontend-engineer` | — | `project-docs`, `vanilla-web-frontend`, `service-worker-caching`, `streaming-ui`, `design-tokens`, `accessibility-wcag22`, `test-automation`, `menu-and-hours-content`, `bilingual-localization` |
-| `pwa-mobile-engineer` | — | `project-docs`, `official-docs-check`, `vanilla-web-frontend`, `pwa-install`, `service-worker-caching`, `apple-hig-ux`, `accessibility-wcag22`, `test-automation`, `real-device-testing` |
-| `open-meteo-integration` | — | `project-docs`, `official-docs-check`, `netlify-functions`, `usage-and-cost-control`, `open-meteo-api`, `drink-pick-rules`, `test-automation`, `menu-and-hours-content`, `seasonality-planning` |
-| `agent-console-engineer` | — | `project-docs`, `official-docs-check`, `agent-and-skill-authoring`, `architecture-records`, `netlify-functions`, `usage-and-cost-control`, `vanilla-web-frontend`, `streaming-ui`, `claude-messages-api`, `github-commit-api`, `proposal-review`, `llm-threat-modeling`, `secrets-and-sessions`, `accessibility-wcag22`, `test-automation` |
+| `orchestrator` | Marisol | `project-docs`, `decision-memo`, `team-orchestration`, `agent-and-skill-authoring`, `release-checklist`, `usage-and-cost-control`, `proposal-review` |
+| `agent-builder` | Theo | `project-docs`, `official-docs-check`, `agent-and-skill-authoring`, `claude-messages-api`, `llm-threat-modeling` |
+| `software-architect` | Inés | `project-docs`, `official-docs-check`, `decision-memo`, `architecture-records`, `netlify-functions`, `netlify-config-and-deploys`, `netlify-blobs-availability`, `menu-schema-and-validation`, `proposal-review`, `llm-threat-modeling` |
+| `netlify-engineer` | Dario | `project-docs`, `official-docs-check`, `decision-memo`, `release-checklist`, `architecture-records`, `netlify-functions`, `netlify-config-and-deploys`, `netlify-blobs-availability`, `usage-and-cost-control`, `service-worker-caching`, `usda-fooddata-central`, `github-commit-api`, `secrets-and-sessions` |
+| `security-engineer` | Vera | `project-docs`, `official-docs-check`, `decision-memo`, `release-checklist`, `architecture-records`, `netlify-functions`, `netlify-config-and-deploys`, `claude-messages-api`, `github-commit-api`, `proposal-review`, `llm-threat-modeling`, `secrets-and-sessions` |
+| `frontend-engineer` | Leo | `project-docs`, `vanilla-web-frontend`, `service-worker-caching`, `streaming-ui`, `menu-search-and-filters`, `netlify-blobs-availability`, `menu-schema-and-validation`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `design-tokens`, `accessibility-wcag22`, `test-automation`, `menu-content`, `bilingual-localization` |
+| `pwa-mobile-engineer` | Kai | `project-docs`, `official-docs-check`, `vanilla-web-frontend`, `pwa-install`, `service-worker-caching`, `apple-hig-ux`, `accessibility-wcag22`, `test-automation`, `real-device-testing` |
+| `agent-console-engineer` | Nadia | `project-docs`, `official-docs-check`, `agent-and-skill-authoring`, `architecture-records`, `netlify-functions`, `netlify-blobs-availability`, `usage-and-cost-control`, `vanilla-web-frontend`, `streaming-ui`, `menu-schema-and-validation`, `claude-messages-api`, `github-commit-api`, `proposal-review`, `llm-threat-modeling`, `secrets-and-sessions`, `accessibility-wcag22`, `test-automation` |
+| `menu-data-nutrition` | Rafa | `project-docs`, `official-docs-check`, `netlify-functions`, `usage-and-cost-control`, `menu-schema-and-validation`, `usda-fooddata-central`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `menu-search-and-filters`, `proposal-review`, `test-automation`, `menu-content`, `seasonal-menu-planning` |
+| `food-labeling-compliance` | Celeste | `project-docs`, `official-docs-check`, `decision-memo`, `menu-schema-and-validation`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `accessibility-wcag22`, `bilingual-localization` |
 | `ui-designer-apple-liquid-glass` | Sable | `project-docs`, `official-docs-check`, `vanilla-web-frontend`, `pwa-install`, `apple-liquid-glass-visual`, `apple-hig-ux`, `design-tokens`, `accessibility-wcag22`, `brand-messaging` |
-| `ux-designer-apple-hig` | Wren | `project-docs`, `official-docs-check`, `pwa-install`, `streaming-ui`, `drink-pick-rules`, `apple-hig-ux`, `design-tokens`, `accessibility-wcag22`, `real-device-testing`, `brand-messaging`, `customer-segmentation`, `bilingual-localization` |
-| `qa-engineer` | — | `project-docs`, `official-docs-check`, `release-checklist`, `pwa-install`, `service-worker-caching`, `open-meteo-api`, `drink-pick-rules`, `proposal-review`, `accessibility-wcag22`, `test-automation`, `real-device-testing`, `menu-and-hours-content` |
-| `coffee-business-advisor` | — | `project-docs`, `decision-memo`, `drink-pick-rules`, `proposal-review`, `menu-and-hours-content`, `brand-messaging`, `customer-segmentation`, `bilingual-localization`, `seasonality-planning` |
+| `ux-designer-apple-hig` | Wren | `project-docs`, `official-docs-check`, `pwa-install`, `streaming-ui`, `menu-search-and-filters`, `fda-calorie-format`, `allergen-and-cross-contact`, `apple-hig-ux`, `design-tokens`, `accessibility-wcag22`, `real-device-testing`, `brand-messaging`, `customer-segmentation`, `bilingual-localization` |
+| `qa-engineer` | Omar | `project-docs`, `official-docs-check`, `release-checklist`, `pwa-install`, `service-worker-caching`, `netlify-blobs-availability`, `menu-search-and-filters`, `menu-schema-and-validation`, `usda-fooddata-central`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `accessibility-wcag22`, `test-automation`, `real-device-testing`, `menu-content` |
+| `coffee-business-advisor` | Lucía | `project-docs`, `decision-memo`, `menu-schema-and-validation`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `menu-content`, `brand-messaging`, `customer-segmentation`, `bilingual-localization`, `seasonal-menu-planning` |
 
 ## 4. Who does what
 
-| Stage | Lead | Supporting |
+| Task | Lead | Reviewers / helpers |
 |---|---|---|
 | Plan and route any request | `orchestrator` | agent-builder (when a new agent or skill is needed) |
-| Architecture and decisions | `software-architect` | netlify-engineer, security-engineer, agent-console-engineer |
-| UX flows, navigation, copy | `ux-designer-apple-hig` (Wren) | coffee-business-advisor, ui-designer-apple-liquid-glass, pwa-mobile-engineer |
-| Visual design, tokens, icons | `ui-designer-apple-liquid-glass` (Sable) | ux-designer-apple-hig, frontend-engineer |
-| Menu, hours, brand content | `coffee-business-advisor` | frontend-engineer, ux-designer-apple-hig |
-| Customer pages | `frontend-engineer` | ui-designer-apple-liquid-glass, ux-designer-apple-hig, qa-engineer |
-| Install and offline | `pwa-mobile-engineer` | netlify-engineer, qa-engineer |
-| Weather and drink pick | `open-meteo-integration` | coffee-business-advisor, qa-engineer |
-| Agent Console (list, chat, propose, approve) | `agent-console-engineer` | security-engineer, agent-builder, netlify-engineer |
-| Security review and secrets | `security-engineer` | netlify-engineer, agent-console-engineer |
-| Testing and accessibility checks | `qa-engineer` | frontend-engineer, pwa-mobile-engineer, ux-designer-apple-hig |
-| Deploy, env vars, rollback | `netlify-engineer` | security-engineer, qa-engineer |
-| Running the console day to day: reviewing proposals before you click Approve | `orchestrator` | security-engineer, qa-engineer, coffee-business-advisor |
-| Improving the agents over time | `agent-builder` | orchestrator |
+| Architecture, data flow and decisions | `software-architect` | `netlify-engineer`, `security-engineer`, `agent-console-engineer`, `menu-data-nutrition` |
+| Menu data, schema and nutrition estimates | `menu-data-nutrition` | `coffee-business-advisor`, `food-labeling-compliance`, `qa-engineer` |
+| Allergens, calorie formats, diet tags, tax line | `food-labeling-compliance` | `menu-data-nutrition`, `coffee-business-advisor`, `ux-designer-apple-hig` |
+| Menu items, prices, brand content, seasonal specials | `coffee-business-advisor` | `menu-data-nutrition`, `food-labeling-compliance`, `ux-designer-apple-hig` |
+| UX flows, navigation, copy | `ux-designer-apple-hig` | `coffee-business-advisor`, `food-labeling-compliance`, `ui-designer-apple-liquid-glass` |
+| Visual design, tokens, icons | `ui-designer-apple-liquid-glass` | `ux-designer-apple-hig`, `frontend-engineer` |
+| Customer pages, search and filters | `frontend-engineer` | `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig`, `menu-data-nutrition`, `qa-engineer` |
+| Install and offline | `pwa-mobile-engineer` | `netlify-engineer`, `qa-engineer` |
+| "Sold out today" (Blobs) | `netlify-engineer` | `frontend-engineer`, `agent-console-engineer`, `security-engineer` |
+| USDA nutrition-estimate Function | `menu-data-nutrition` | `netlify-engineer`, `security-engineer`, `qa-engineer` |
+| Agent Console (list, chat, propose, approve, jobs) | `agent-console-engineer` | `security-engineer`, `menu-data-nutrition`, `agent-builder`, `netlify-engineer` |
+| Security review and secrets | `security-engineer` | `netlify-engineer`, `agent-console-engineer` |
+| Testing and accessibility checks | `qa-engineer` | `frontend-engineer`, `pwa-mobile-engineer`, `ux-designer-apple-hig`, `food-labeling-compliance` |
+| Deploy, env vars, rollback | `netlify-engineer` | `security-engineer`, `qa-engineer` |
+| Reviewing a console proposal before the owner clicks Approve | `orchestrator` | `food-labeling-compliance`, `menu-data-nutrition`, `security-engineer`, `qa-engineer`, `coffee-business-advisor` |
+| Improving the agents over time | `agent-builder` | `orchestrator` |
 
-## 5. Notes for building the agents
+## 5. Notes
 
-- **Files:** each agent goes in `.claude/agents/<group>/<agent-id>.md` (group folders: `lead-and-meta`, `architecture-and-platform`, `build`, `design`, `quality`, `business`), each skill in `.claude/skills/<skill-id>/SKILL.md`. The Agent Console lists agents by their `name`, so subfolders are fine (see [04-agent-console-and-security.md](04-agent-console-and-security.md)).
-- **Models:** a suggested start is `opus` for `orchestrator`, `software-architect` and `security-engineer` (judgement-heavy, and they review others' work); `sonnet` for the builders, designers, QA and the business advisor; `haiku` for quick lookups if a cheaper helper is added later. Recheck model IDs and prices in the Claude docs before building.
-- **Personas:** Sable (`ui-designer-apple-liquid-glass`) is calm, precise and visual. She talks in materials, light, depth and spacing, shows tokens and CSS, and always gives a solid fallback when glass would hurt readability. Wren (`ux-designer-apple-hig`) is warm, plain-spoken and user-first. She thinks in tasks and flows, cites the HIG and WCAG, writes short microcopy, and pushes back on anything that adds a step for a customer in a hurry.
-- **Carried over from Experts21:** `coffee-business-advisor` condenses the earlier `menu-developer`, `brand-strategist`, `customer-insights` and `coffee-director` knowledge for this app. Copy the relevant research (customer segments, positioning, menu direction) into `knowledge/coffee-business-advisor/` here, or link to Experts21 by path. The skills `decision-memo`, `team-orchestration`, `agent-and-skill-authoring`, `brand-messaging`, `customer-segmentation`, `bilingual-localization` and `seasonality-planning` can be copied from Experts21 and edited for this project. `official-docs-check` is an adapted version of `web-verification`.
-- **The name is a working title:** in Experts21 the shop's name was still an open decision for `brand-strategist`. Confirm "Miami Coffee Co." before the brand goes into the app.
-- **Agent Console permissions:** every agent can chat in the console, but proposals are limited by the server-side allowlist in doc 04 (content, HTML, CSS and docs only, with no JavaScript, Functions, config or `.claude/` files). Agents that need to change code do it in Claude Code with a human reviewing, not through the console.
-- **Tools:** reviewers (`security-engineer`, `qa-engineer` when reviewing) start with read-only tools (`Read, Grep, Glob`). Builders get `Write, Edit, Bash`. Agents using `official-docs-check` get `WebSearch, WebFetch`.
-- **Start small if needed:** `orchestrator`, `software-architect`, `netlify-engineer`, `security-engineer`, `frontend-engineer`, `open-meteo-integration` and `qa-engineer` can ship the customer app. Add `agent-console-engineer` and `agent-builder` before the console, and the designers whenever the look and flows get serious attention.
-- Keep this file as the single source of truth. `agent-builder` updates it first, then the agent and skill files.
+- **Only the orchestrator spawns agents** (it has the Agent tool). Every other agent has `disallowedTools: Agent` and ends its work with a `### Handoff` block that the orchestrator relays.
+- **Knowledge:** every agent reads its whole `knowledge/<agent-id>/` folder (README, `docs/` notes from official sources with links, `examples/` with 2–3 worked examples) before answering and prefers it over memory. Run `cd knowledge && npm install && npm run examples` to check every example.
+- **Reviewers that don't edit:** `security-engineer` and `food-labeling-compliance` review and report; the owner of the file makes the fix.
+- **Menu changes** from the console are `propose_menu_change` operations, validated against the schema at proposal, at Approve and at build. Only the owner approves (D6).
+- **Planning guidance only:** allergen, labeling and tax answers are not legal or tax advice. Confirm with the kitchen, the roaster, a Florida CPA or attorney, or the FDA.
+- **Carried over from Experts21:** `coffee-business-advisor` and the skills `decision-memo`, `team-orchestration`, `agent-and-skill-authoring`, `brand-messaging`, `customer-segmentation`, `bilingual-localization`, adapted `official-docs-check` and `seasonal-menu-planning`.
+- **To change the team**, ask `agent-builder` (Theo); it follows `agent-and-skill-authoring` and runs `python3 scripts/validate_team.py`.

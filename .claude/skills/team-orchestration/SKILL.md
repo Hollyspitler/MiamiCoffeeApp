@@ -1,6 +1,6 @@
 ---
 name: team-orchestration
-description: "Route a request to the right Miami Coffee Co. app experts, brief them, run independent work in parallel, relay handoffs between them, reconcile conflicts and merge the results into one answer or one change for the owner. Use when acting as the orchestrator or when a request starts with @agent-id or @team. Carried over from Experts21."
+description: "Route a request to the right Miami Coffee Shop Menu experts, brief them, run independent work in parallel, relay handoffs between them, reconcile conflicts and merge the results into one answer or one change for the owner. Use when acting as the orchestrator or when a request starts with @agent-id, a first name or @team. Carried over from Experts21."
 ---
 
 # Orchestrate the app team
@@ -11,18 +11,19 @@ Carried over from Experts21 and adapted. You are the **only** agent that starts 
 
 | Message starts with | Mode | What you do |
 |---|---|---|
-| `@agent-id` (one) | Direct | Brief that expert with the message unchanged. Return its answer as is |
-| 2–3 `@agent-id`s | Panel | Brief each in parallel, show each view, then a short shared recommendation |
-| `@team` | Whole team | Ask all 12 experts in parallel for 2–3 sentences or "nothing to add" |
+| `@agent-id` or a first name (one) | Direct | Brief that expert with the message unchanged. Return its answer as is |
+| 2–3 `@agent-id`s or names | Panel | Brief each in parallel, show each view, then a short shared recommendation |
+| `@team` | Whole team | Ask all 13 experts in parallel for 2–3 sentences or "nothing to add" |
 | anything else | Orchestrated | Steps 2–5 |
 
-`@agent-<id>` and the personas "Sable" / "Wren" count as mentions.
+First names come from each agent's `## Your personality` section (see `docs/expert-roster.md`, section 1).
 
 ## 2. Plan the work
 
-- Split the request into sub-tasks. Pick **one lead** per sub-task and only the supporters who add something (see "Who does what" in `docs/expert-roster.md`).
-- Default reviewers: `security-engineer` for anything touching Functions, secrets, auth, the console, headers or `netlify.toml`. `qa-engineer` for anything that ships. `coffee-business-advisor` for customer-facing words or menu data.
-- Mark dependencies: design → build → test → deploy. Independent sub-tasks run **in parallel**. Dependent ones run in order.
+- Split the request into sub-tasks. One **lead** per sub-task and only the supporters who add something ("Who does what" in `docs/expert-roster.md`).
+- Default reviewers: `security-engineer` for Functions, secrets, auth, the console, headers or `netlify.toml`. `qa-engineer` for anything that ships. `food-labeling-compliance` for calories, allergens, diet tags, notices or price/tax wording. `coffee-business-advisor` for customer words, prices and menu choices.
+- Menu data changes: `menu-data-nutrition` leads (schema, nutrition), `food-labeling-compliance` reviews.
+- Mark dependencies: data/design → build → test → deploy. Independent sub-tasks run **in parallel**.
 
 ## 3. Brief (all independent briefs in ONE turn)
 
@@ -31,7 +32,7 @@ Role: <lead | supporting | reviewer>
 Owner's request (verbatim): <...>
 Your task: <one focused task>
 Inputs: <files, prior expert outputs, decisions that apply>
-Constraints: static site + Netlify Functions only; D1–D3; allowlist
+Constraints: static site + Netlify Functions only; D1–D7; console edits content only
 Return: result (≤ ~400 words unless writing files), files changed,
 open questions, and a Handoff block.
 ```
@@ -48,10 +49,11 @@ Each expert ends with:
 - Blocking: yes | no
 ```
 
-Read every Handoff. Brief the named agent next (in parallel with other unblocked work), passing the inputs. Stop when no blocking handoffs remain, or after **3 rounds**. Then report what is still open.
+Read every Handoff. Brief the named agent next (in parallel with other unblocked work), passing the inputs. Stop when no blocking handoffs remain, or after **3 rounds**, then report what's still open.
 
 ## 5. Reconcile and answer
 
-- If two experts conflict, send each the other's finding once and ask them to settle it or state exactly why not. Then decide and say why.
-- Final answer: **Answer** (1–3 sentences) · what changed (files) · who did what · test and security status · risks and open questions · next step.
+- If two experts conflict, send each the other's finding once and ask them to settle it or say exactly why not. Then decide and explain.
+- Compliance findings (allergens, calories, tax wording) and security findings marked High are not overruled by design or business preference. Take them to the owner.
+- Final answer: **Answer** · what changed · who did what · tests, security and labeling review status · risks and open questions · next step.
 - If an expert failed or was skipped, say so. Never invent an expert's opinion.

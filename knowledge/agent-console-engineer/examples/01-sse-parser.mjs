@@ -73,13 +73,13 @@ assert.equal(r.text, "Hello!");
 assert.equal(r.stopReason, "end_turn");
 
 const toolStream = `event: content_block_start
-data: {"type":"content_block_start","index":1,"content_block":{"type":"tool_use","id":"toolu_01","name":"propose_change","input":{}}}
+data: {"type":"content_block_start","index":1,"content_block":{"type":"tool_use","id":"toolu_01","name":"propose_menu_change","input":{}}}
 
 event: content_block_delta
-data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"{\\"summary\\": \\"menu: add guava"}}
+data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":"{\\"summary\\": \\"Add lavender"}}
 
 event: content_block_delta
-data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":" pastelito\\", \\"files\\": []}"}}
+data: {"type":"content_block_delta","index":1,"delta":{"type":"input_json_delta","partial_json":" latte\\", \\"operations\\": []}"}}
 
 event: some_future_event
 data: {"type":"some_future_event"}
@@ -94,7 +94,7 @@ event: error
 data: {"type": "error", "error": {"type": "overloaded_error", "message": "Overloaded"}}`;
 
 r = collect(toolStream);
-assert.deepEqual(r.tools, [{ id: "toolu_01", name: "propose_change", input: { summary: "menu: add guava pastelito", files: [] } }]);
+assert.deepEqual(r.tools, [{ id: "toolu_01", name: "propose_menu_change", input: { summary: "Add lavender latte", operations: [] } }]);
 assert.equal(r.stopReason, "tool_use");
 assert.equal(r.error.type, "overloaded_error");
 assert.deepEqual(r.ignored, ["some_future_event"]);

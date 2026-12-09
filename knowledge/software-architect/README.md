@@ -1,6 +1,6 @@
 # Knowledge: Software architect (`software-architect`)
 
-`software-architect` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D3 in `docs/README.md`), the decision wins and the note gets fixed.
+`software-architect` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D7 in `docs/README.md`), the decision wins and the note gets fixed.
 
 Notes were written on 2026-12-09 from the official sources listed in each file. Recheck a source before relying on a number that may have changed.
 
@@ -19,7 +19,7 @@ Notes were written on 2026-12-09 from the official sources listed in each file. 
 ## Worked examples (`examples/`)
 
 - [01-adr-0001-approve-commits-to-main.md](examples/01-adr-0001-approve-commits-to-main.md): 0001. Agent Console "Approve" commits straight to main
-- [02-api-contracts.mjs](examples/02-api-contracts.mjs): the /api/* contracts as executable checks. Builders and QA run responses through these,. Run from the repo root: `node knowledge/software-architect/examples/02-api-contracts.mjs`. **Ran and passed 2026-12-09**
+- [02-api-contracts.mjs](examples/02-api-contracts.mjs): the /api/* contracts as executable checks. Builders and QA run responses through these: `/api/availability`, `/api/nutrition/estimate`, `/api/agents`, Approve. Run from the repo root: `node knowledge/software-architect/examples/02-api-contracts.mjs`. **Ran and passed 2026-12-09**
 
 ## Adding to this folder
 

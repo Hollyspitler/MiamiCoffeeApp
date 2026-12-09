@@ -1,43 +1,46 @@
 # Example 3: a full orchestrated request, start to finish
 
-**Owner:** "Add a guava cold foam latte at $7.25 and let it show up as an iced pick on hot days."
+**Staff (Agent Console, signed in with the staff password):** "Add an oat milk lavender latte at $5.75, 210 calories."
 
 ## 1. Plan (pattern: orchestrator-workers + sectioning)
 
-Sub-tasks and waves from `01-plan-waves.mjs`:
+Waves from `01-plan-waves.mjs`:
 
-| Wave | Parallel briefs |
+| Wave | Briefs |
 |---|---|
-| 1 | `coffee-business-advisor` (item name, EN/ES, price check, tags) · `ux-designer-apple-hig` (pick reason lines) |
-| 2 | `open-meteo-integration` (confirm `featured` + `iced` makes it eligible, add test row) · `frontend-engineer` (render, bilingual) |
-| 3 | `security-engineer` (review) · `qa-engineer` (tests + axe) |
+| 1 (parallel) | `coffee-business-advisor` (Lucía: price check, EN/ES name and description) · `menu-data-nutrition` (Rafa: `add_item` operation, 16 oz size, estimate, schema check) |
+| 2 | `food-labeling-compliance` (Celeste: allergens, diet tags, options, Cal format, tax line) |
+| 3 | `menu-data-nutrition` (apply fixes, re-validate) |
+| 4 | `qa-engineer` (Omar: schema and display tests on the proposed menu) |
 
 ## 2. Brief (wave 1, both in the same turn)
 
 ```
 Role: lead
-Owner's request (verbatim): "Add a guava cold foam latte at $7.25 and let it show up as an iced pick on hot days."
-Your task: write the menu.json entry (id, EN/ES name and description, price, tags incl. iced+featured, dietary).
-Inputs: knowledge/coffee-business-advisor/docs/menu-and-pricing-direction.md; menu is still draft.
-Constraints: static site + Functions only; D1–D3; price within Experts21 signature-cold range.
-Return: the JSON entry, a price-range check, open questions, and a Handoff block. ≤ 300 words.
+Request (verbatim): "Add an oat milk lavender latte at $5.75, 210 calories."
+Your task: write one add_item operation for data/menu.json: id, EN/ES name and description, sizes
+(12 oz $5.75 / 210 Cal; propose a 16 oz), allergens, dietary, modifierGroupIds, nutritionSource.
+Inputs: knowledge/menu-data-nutrition/**; docs/samples/menu.schema.json.
+Constraints: D1–D7; operations only (D5); calories FDA-rounded; mark estimates "estimated".
+Return: the operation, validator output, open questions, and a Handoff block. ≤ 300 words.
 ```
 
 ## 3. Handoffs come back
 
-- Advisor: entry ready. $7.25 sits in the $6.75–$8.00 range. Handoff → orchestrator, not blocking.
-- Wren: two reason lines (EN/ES), one needs a native-speaker check. Handoff → `frontend-engineer`.
-- Routed by `02-handoff-router.mjs` → wave 2 briefs carry these inputs.
+- Lucía: $5.75 fits the Experts21 specialty-latte range; suggests 16 oz at $6.50. Handoff → orchestrator, not blocking.
+- Rafa: operation VALID; 16 oz estimated at 270 Cal from the 12 oz recipe scaled (oat milk spec + syrup); `status: "estimated"`, `method: "recipe-calculation"`. Handoff → `food-labeling-compliance`.
+- Celeste: PASS WITH FIXES. Drop "nut-free" (almond milk shares the steam wands); show "Guava cold foam: adds milk" on the option. Blocking.
+- Routed by `02-handoff-router.mjs` → wave 3 brief to Rafa carries Celeste's findings.
 
 ## 4. Reconcile
 
-Builder wanted "Guava Foam" as the short label, Wren wanted the full name. Sent each the other's reason once. Agreed: full name in the menu, short label only in the pick card. Decision recorded in the answer.
+Lucía wanted the description to say "dairy-free and allergy-friendly"; Celeste blocked "allergy-friendly". Shared each reason once. Agreed: the `dairy-free` tag stays, the marketing words go, allergens live in the allergen line.
 
-## 5. Final answer to the owner
+## 5. Final answer
 
-**Answer:** The guava cold foam latte ($7.25) is in the menu and can be the iced pick on hot days. It's ready for you to approve.
+**Answer:** The oat milk lavender latte (12 oz $5.75 / 210 Cal, 16 oz $6.50 / 270 Cal, both "est.") is ready as a proposal. Only the owner can approve it.
 
-- **What changed:** `public/menu.json` (+1 item), `docs/01…` table note. One commit after you approve.
-- **Who did what:** advisor (item, price), Wren (copy), Open-Meteo expert (rule test), front-end (render), security (pass), QA (pass, axe clean).
-- **Open:** Spanish line "espuma fría de guayaba" needs a native-speaker check.
-- **Next step:** review the diff and click Approve. Netlify deploys right after.
+- **What changed:** one `add_item` operation on `data/menu.json`, `menuVersion` 2026-12-09.1 → .2. One commit after the owner approves.
+- **Who did what:** Lucía (price, words), Rafa (operation, estimate, validation), Celeste (labeling: pass with fixes, fixed), Omar (tests: PASS).
+- **Open:** caffeine is a sample figure; confirm with the roaster. Staff confirm nutrition to clear "est.".
+- **Next step:** owner reviews the diff, enters the passphrase and clicks Approve. Netlify validates again and deploys.

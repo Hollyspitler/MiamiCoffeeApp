@@ -23,9 +23,9 @@ https://developer.apple.com/design/human-interface-guidelines/materials
 
 | Apple concept | Our CSS |
 |---|---|
-| Liquid Glass (regular), floating controls | `.glass`: `backdrop-filter: blur(20px) saturate(160%)` + semi-opaque tinted surface + hairline border + soft shadow. Used for the **tab bar, top bar, install hint and sheets only** |
-| Clear glass over the drink-pick photo | `.glass-clear` + a `rgb(0 0 0 / .35)` dimming layer when the photo is bright (`examples/03-glass-legibility.mjs` shows why) |
-| Standard materials in content | Solid or near-solid `--surface` cards for menu rows, prices, hours, chat bubbles. **No glass on content** |
+| Liquid Glass (regular), floating controls | `.glass`: `backdrop-filter: blur(20px) saturate(160%)` + semi-opaque tinted surface + hairline border + soft shadow. Used for the **tab bar, top bar, filter chips, install hint and sheet chrome only** |
+| Clear glass over the item-sheet photo (close button, grabber) | `.glass-clear` + a `rgb(0 0 0 / .35)` dimming layer when the photo is bright (`examples/03-glass-legibility.mjs` shows why) |
+| Standard materials in content | Solid or near-solid `--surface` cards for item cards, prices, calories, allergens, chat bubbles and the proposal diff. **No glass on content** |
 | Reduce Transparency / Increase Contrast | `@media (prefers-reduced-transparency: reduce), (prefers-contrast: more)` → solid surface, no blur |
 | Scroll edge effect | Fade or blur content under the floating bars instead of a hard solid bar |
 

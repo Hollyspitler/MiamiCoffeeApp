@@ -20,7 +20,7 @@ Sources (checked 2026-12-09):
 | Env var scopes | Pro/Enterprise only | On Free (D2) secrets reach the build too, so the build must stay our own code |
 | **Custom headers** | **Apply to static files only, not Function responses** | Every Function sets its own `Cache-Control`, `X-Content-Type-Options` and (if HTML) CSP |
 | Header-based basic auth | Pro/Enterprise only | Owner sign-in lives in a Function |
-| `rateLimit` in Function config | Exists (`windowLimit`, `windowSize`, `aggregateBy: ip`) | Candidate for `/api/auth/login`. Confirm it works on the Free plan before relying on it |
+| `rateLimit` in Function config | Exists (`windowLimit`, `windowSize`, `aggregateBy: ip`) | Candidates: `/api/staff/login`, `/api/agents/chat`, `/api/nutrition/estimate` (Free allows 2 code-based rules). Confirm it works on the Free plan before relying on it |
 | Continuous deployment | Every push to the production branch deploys | D1: Approve = commit to `main` = deploy. Keep deploys cheap and fast |
 
 ## Patterns we use (Anthropic, Building effective agents)
@@ -29,7 +29,7 @@ Sources (checked 2026-12-09):
 - **Orchestrator-workers**: a central model breaks down the task, delegates, and synthesises. That's our `orchestrator`, used when sub-tasks can't be predicted.
 - **Parallelization (sectioning)**: independent sub-tasks at once. That's the orchestrator's parallel briefs.
 - **Evaluator-optimizer**: one generates, another evaluates against clear criteria. That's builder → `security-engineer`/`qa-engineer` review.
-- Anthropic's advice: **start simple** and add multi-step agent systems only when simpler solutions fall short. Invest in the **agent-computer interface** (tool docs and tests), which for us means the `propose_change` schema and its validation.
+- Anthropic's advice: **start simple** and add multi-step agent systems only when simpler solutions fall short. Invest in the **agent-computer interface** (tool docs and tests), which for us means the `propose_menu_change` operations schema and its validation.
 
 ## Invariants (break only with an ADR + owner decision)
 

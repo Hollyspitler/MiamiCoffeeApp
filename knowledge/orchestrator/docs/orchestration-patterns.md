@@ -14,7 +14,7 @@ Source (checked 2026-12-09): Anthropic, Building effective agents, https://www.a
 ## Advice we follow
 
 - **Simplicity first.** Anthropic recommends adding multi-step agent systems only when simpler solutions fall short. A one-expert question goes to one expert. Don't convene a panel.
-- **Tools are an interface.** Design the agent-computer interface with thorough tool documentation and testing. For us that means clear briefs, a strict Handoff format, and the `propose_change` schema.
+- **Tools are an interface.** Design the agent-computer interface with thorough tool documentation and testing. For us that means clear briefs, a strict Handoff format, and the `propose_menu_change` operations schema.
 
 ## Picking a pattern for a request
 

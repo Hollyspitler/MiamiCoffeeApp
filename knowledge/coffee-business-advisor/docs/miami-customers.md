@@ -36,7 +36,8 @@ That file cites: US Census QuickFacts (Miami-Dade, City of Miami, 2025 estimates
 
 ## What this means for the app
 
-- Today tab built for the 30-second commuter (open now + pick + directions).
+- Menu and Search built for the 30-second commuter: price, calories and allergens on the card, filters one tap away.
+- Customers with allergies need allergens in words on every card and option, and an honest cross-contact notice.
 - Full Spanish, with local words kept (cafecito, colada, cortadito, pastelito).
 - Prices shown plainly. Price the cortadito to beat the "specialty is overpriced" objection.
 - Don't stereotype. Name the specific community when it matters.

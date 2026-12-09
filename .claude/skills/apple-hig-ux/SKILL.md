@@ -1,6 +1,6 @@
 ---
 name: apple-hig-ux
-description: "Apply Apple's Human Interface Guidelines to the Miami Coffee Co. web app so it feels native on iPhone: tab bar navigation, clear hierarchy, 44 pt touch targets, safe areas, familiar iOS patterns and plain microcopy. Use for flows, navigation, layout, empty, error and loading states, and the owner's console flow."
+description: "Apply Apple's Human Interface Guidelines to the Miami Coffee Shop Menu web app so it feels native on iPhone: tab bar navigation, clear hierarchy, 44 pt touch targets, safe areas, sheets for item detail, familiar search and filter patterns, and plain microcopy. Use for flows, navigation, layout, empty, error, loading and offline states, and the staff console flow."
 ---
 
 # Apple HIG UX
@@ -9,27 +9,27 @@ Check the current HIG (developer.apple.com/design/human-interface-guidelines) fo
 
 ## Structure
 
-- **Tab bar** at the bottom with 3–4 tabs: Today (drink pick + open-now), Menu, Visit (hours, map, call). The owner's Console is reached from a discreet link, not a tab.
-- One primary action per screen. Large title at the top of each tab.
-- Respect safe areas: `padding: env(safe-area-inset-*)` with `viewport-fit=cover`.
+- **Tab bar** at the bottom, 3 tabs: **Menu / Menú** (categories, item cards), **Search / Buscar** (search field, filter chips, results), **Info** (allergen notice, nutrition statements, tax line, language, about, USDA credit). The staff Console is a discreet link in Info, not a tab.
+- Item detail opens as a **sheet** (sizes, options with price/calorie deltas and allergens, nutrition "available upon request" set).
+- One primary action per screen. Large title on each tab. Safe areas with `env(safe-area-inset-*)` and `viewport-fit=cover`.
 
 ## Touch and type
 
-- Targets **≥ 44 × 44 pt** with spacing. Body text ≥ 17 px and supports text zoom (rem units). Never block pinch-zoom.
-- System font stack (`-apple-system, system-ui, …`), which gives SF on Apple devices.
+Targets **≥ 44 × 44 pt** with spacing. Body ≥ 17 px, `rem` units, supports text zoom. Never block pinch-zoom. System font stack (`-apple-system, system-ui, …`).
 
 ## Flows to design
 
-1. First visit → see today's pick within one screen → menu → visit.
-2. Install hint (iOS) / Install button (Android). Dismissible, never blocking.
-3. Weather unavailable → pick still shown, no scary error.
-4. Offline → cached content with an "as of" time.
-5. Owner: sign in → pick agent → chat → proposal card → review diff → Approve with passphrase → "Deploying" → done. Reject is just as easy as Approve.
+1. First visit → menu in one screen → open an item → see sizes, price, calories, allergens.
+2. "Dairy-free drinks under 200 calories" → chips or typed query → results that name the qualifying sizes.
+3. Language switch (EN ⇄ ES) keeps the place on the page.
+4. Install hint (iOS) / Install button (Android). Dismissible, never blocking.
+5. Offline → cached menu, "Availability may be out of date". "Menu updated — tap to refresh".
+6. Staff: sign in (name + password) → pick agent → chat → proposal card → "Waiting for owner approval". Owner: review diff → passphrase → Approve, or Reject (just as easy).
 
 ## Microcopy
 
-Short, warm, local, bilingual-ready. Verbs on buttons ("Get directions", "Call us", "Approve and publish"). Say what happens next ("This publishes to the live app in about a minute" only once that timing is measured).
+Short, warm, local, bilingual. Verbs on buttons ("Show results", "Approve and publish"). Say what happens next, and only promise timings that were measured.
 
 ## Deliver
 
-User flow (steps), wireframes or annotated layouts, copy table (EN/ES), states (empty, loading, error, offline), and accessibility notes.
+User flow (steps), annotated layouts or text wireframes, copy table (key · EN · ES), every state (empty, loading, error, offline, sold out), accessibility notes.

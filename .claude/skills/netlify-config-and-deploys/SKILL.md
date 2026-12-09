@@ -1,39 +1,46 @@
 ---
 name: netlify-config-and-deploys
-description: "Own netlify.toml, build command, publish and functions directories, security headers, environment variables and deploy contexts, continuous deployment from main, build hooks and rollbacks for the Miami Coffee Co. app on the Netlify Free plan. Use for any change to how the site builds, deploys or is configured."
+description: "Own netlify.toml, the build command (scripts/build.mjs), publish and functions directories, security headers, environment variables and deploy contexts on the Free plan, continuous deployment from main, Image CDN rewrites and rollbacks for the Miami Coffee Shop Menu. Use for any change to how the site builds, deploys or is configured."
 ---
 
 # Netlify config and deploys
+
+Source: `docs/03-architecture.md`.
 
 ## Baseline `netlify.toml`
 
 ```toml
 [build]
-  command = "node scripts/build-agents.mjs"
+  command = "node scripts/build.mjs"
   publish = "public"
 [functions]
   directory = "netlify/functions"
 ```
 
-Plus the `[[headers]]` blocks from `docs/03-architecture.md` (CSP, nosniff, referrer, permissions, `no-cache` for `/sw.js`). **Netlify custom headers apply only to static files, not to Function responses.** Every Function sets its own `Cache-Control`, `X-Content-Type-Options` (and a CSP if it ever returns HTML). **Never put secrets in `netlify.toml`.** It's committed, the repo is public, and file values override the UI.
+Plus the `[[headers]]` blocks from doc 03 (CSP, nosniff, referrer, `no-cache` for `/sw.js`, `max-age=0, must-revalidate` for `/data/menu.json`) and the Image CDN rewrite `/img/menu/* → /.netlify/images?url=/images/menu/:splat&w=600 200`. **Custom headers apply only to static files.** Never put secrets in `netlify.toml`: it's committed, the repo is public, and file values override the UI.
 
-## Environment variables (decision D2: Free plan)
+## The build (`scripts/build.mjs`)
 
-- Scopes can't be restricted on Free, so every variable also reaches the build. The build script must never print `process.env`.
-- Use per-context values: `GITHUB_TOKEN` is **Production only**. Deploy Previews and Branch deploys get no GitHub token.
-- Mark values "Contains secret values" if the plan offers it.
-- After changing a variable, trigger a new deploy.
+1. Validate `data/menu.json` against `data/menu.schema.json` + semantic checks. **Any error fails the deploy.**
+2. Copy it to `public/data/menu.json`.
+3. Write `menuVersion` + commit SHA into `public/sw.js` as the cache name.
+4. Generate the console agent list from `.claude/agents/**`: name, display name, role, model, personality. Never prompt bodies.
+5. Never print `process.env` (Free plan: every variable reaches the build).
+
+## Environment variables (D2: Free plan)
 
 | Variable | Contexts |
 |---|---|
-| `ANTHROPIC_API_KEY`, `SESSION_SECRET`, `OWNER_PASSPHRASE_HASH` | Production (+ Local dev with test values) |
-| `GITHUB_TOKEN`, `GITHUB_REPO` | Production only |
-| `OPEN_METEO_API_KEY` (if commercial plan), `CLAUDE_MODEL` | All |
+| `ANTHROPIC_API_KEY`, `SESSION_SECRET`, `STAFF_PASSWORD_HASH`, `OWNER_PASSPHRASE_HASH` | Production (+ local test values) |
+| `GITHUB_TOKEN`, `GITHUB_REPO` | **Production only** |
+| `USDA_FDC_API_KEY` | Production (+ local `DEMO_KEY`) |
+| `CLAUDE_MODEL` | All |
+
+Mark "Contains secret values" if the plan offers it. Redeploy after changing a variable.
 
 ## Deploys
 
-- Continuous deployment from `main` (D1: Approve commits there, which redeploys).
-- Local: `netlify dev`. Manual: `netlify deploy --prod` (rare).
-- Build hook URLs are secrets.
+- Continuous deployment from `main` (D1: Approve commits there).
+- Local: `netlify dev`. Build hook URLs are secrets.
 - Rollback: publish the previous deploy in Netlify, then `git revert` on `main`.
-- Watch Free-plan usage (build minutes, function calls, bandwidth) in the Netlify dashboard. See `usage-and-cost-control`.
+- Watch Free-plan usage (build minutes: every Approve is a build, function calls, bandwidth). Open: whether Blobs and Image CDN are included on Free. The fallback is pre-resizing images in the build.

@@ -1,33 +1,32 @@
 ---
 name: service-worker-caching
-description: "Design and review the Miami Coffee Co. service worker: app-shell pre-cache, per-route caching strategies, never caching owner APIs, and a cache version bumped on every deploy. Use for offline behaviour, stale content bugs or any change to sw.js."
+description: "Write and test the Miami Coffee Shop Menu service worker: pre-cache the app shell, stale-while-revalidate for /data/menu.json, bounded cache-first for menu photos, network-first for /api/availability, never cache staff or agent routes, and version the cache by menuVersion + commit SHA with a 'Menu updated — tap to refresh' prompt. Use for offline, caching or update behaviour."
 ---
 
 # Service worker caching
+
+Source: `docs/02-installability-and-offline.md`.
 
 ## Routes
 
 | Request | Strategy |
 |---|---|
-| App shell (`/`, CSS, JS, icons, manifest) | Pre-cache on install, **cache-first** |
-| `/menu.json`, `/hours.json` | **Stale-while-revalidate** |
-| `/api/weather` | **Network-first**, cached fallback shown as "as of 9:15 am" |
-| `/api/auth*`, `/api/agents*`, `/console*` | **Network only. Never cache** |
-| Anything else cross-origin | Don't intercept |
+| App shell (`/`, CSS, JS, icons, manifest, fonts) | Pre-cache on install, **cache first** |
+| `/data/menu.json` | **Stale-while-revalidate** |
+| Menu photos (`/.netlify/images?…`, `/img/menu/*`) | **Cache first**, capped ≈ 80 entries, oldest removed first |
+| `/api/availability` | **Network first**, cached fallback with "Availability may be out of date" |
+| `/api/staff/*`, `/api/agents/*`, `/api/nutrition/*`, `/console/*` | **Network only. Never cached** |
+| Non-GET, cross-origin | Don't intercept |
 
-## Lifecycle
+## Lifecycle and versioning
 
-1. `install`: `caches.open('mcc-<version>')` → `addAll(shell)`.
-2. `activate`: delete every cache whose name isn't the current version. `clients.claim()`.
-3. `fetch`: route by URL pathname as above. Only handle `GET`.
-
-## Versioning
-
-- `<version>` = short commit SHA, injected at build. Every deploy produces a new cache, so customers never get stuck on an old menu.
-- `/sw.js` is served with `Cache-Control: no-cache` (`netlify.toml`).
-- Optional: show "New version available — refresh" when a new worker is waiting.
+1. Cache name = `menu-<menuVersion>-<shortSha>`, written into `sw.js` by the build. Every deploy changes `sw.js` bytes, so the browser installs the new worker.
+2. `activate`: delete every cache that isn't the current name. `clients.claim()`.
+3. When a new worker is **waiting**, show "Menu updated — tap to refresh". Tap → `skipWaiting()` → reload. No surprise reloads.
+4. `/sw.js` is served `Cache-Control: no-cache`.
 
 ## Rules
 
-- `sw.js` is **not** in the agent-console allowlist. Changes go through Claude Code with review.
+- Wrap cache writes in try/catch (`QuotaExceededError`). Safari can evict script storage after 7 days without interaction, so the app must work from the network on a cold start.
+- `sw.js` is **not** console-editable (D5). Changes go through Claude Code with review.
 - Test offline in Playwright (`context.setOffline(true)`) and on a real phone.

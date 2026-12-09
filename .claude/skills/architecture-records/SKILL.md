@@ -1,6 +1,6 @@
 ---
 name: architecture-records
-description: "Record architecture decisions (context, options, choice, consequences) in docs/decisions/ and check new work against them. Use when choosing a library, API pattern, caching rule, auth approach, file layout or anything that is expensive to change later."
+description: "Record architecture decisions (context, options, choice, consequences) in docs/decisions/ and check new work against them. Use when choosing a library, API pattern, caching rule, auth approach, schema change, file layout or anything that is expensive to change later."
 ---
 
 # Architecture decision records
@@ -12,7 +12,7 @@ description: "Record architecture decisions (context, options, choice, consequen
 ```markdown
 # NNNN. <Title>
 Date: YYYY-MM-DD · Status: proposed | accepted | superseded by NNNN
-Deciders: <agents> + owner (if it changes cost, security or customers)
+Deciders: <agents> + owner (if it changes cost, security, compliance or customers)
 
 ## Context
 ## Options considered (2–3, with trade-offs)
@@ -23,7 +23,8 @@ Deciders: <agents> + owner (if it changes cost, security or customers)
 
 ## Rules
 
-- Owner decisions D1–D3 (`docs/README.md`) are ADRs 0001–0003 if the folder is created. Write them first.
-- Anything that would add a server, database, framework or paid service needs an ADR **and** an owner decision memo.
+- Owner decisions D1–D7 (`docs/README.md`) become ADRs 0001–0007 when the folder is created. Write them first.
+- Anything that adds a server, database, framework or paid service needs an ADR **and** an owner decision memo.
+- A `data/menu.schema.json` change that breaks old menus (a new required field, a renamed enum) needs an ADR and a `schemaVersion` bump.
 - Before building, check the work against accepted ADRs. If it conflicts, stop and hand off to `software-architect`.
 - Supersede, don't edit: a changed decision gets a new ADR that links the old one.
