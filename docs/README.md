@@ -1,43 +1,49 @@
-# Miami Coffee Co. — research docs
+# Miami Coffee Shop Menu: research docs
 
-Research for the **Miami Coffee Co. customer app**: a mobile-friendly, installable web app (PWA) on Netlify. Customers see the menu, hours, location and a **"today's drink pick"** (iced or hot, based on Miami's weather from Open-Meteo). The owner gets an **Agent Console** for chatting with the shop's expert agents (`.claude/agents/`). Agents can propose code changes, and nothing is committed until the owner clicks **Approve**.
+Research for **Miami Coffee Shop Menu**, the installable digital menu (PWA) for Miami Coffee Co., deployed on Netlify. Customers browse drinks, food and seasonal specials. Each item shows its photo, price and calories per size, caffeine, sugar, allergens, dietary tags, milk and add-on options with their cost and calories, and whether it's sold out today. They can search, filter by category or diet, and switch between English and Spanish.
 
-These docs give context to the team of expert agents we build next. Each file stands on its own and ends with its sources.
+The menu lives in the repo as **`data/menu.json`**, validated by a JSON Schema, as the single source of truth. Missing nutrition is estimated from **USDA FoodData Central** and marked "estimated" until staff confirm. Staff use an **Agent Console** to chat with the expert agents, and an agent's proposed menu change is committed only when the **owner** approves it.
+
+These docs are context for the expert agents. Each file stands on its own and ends with its sources.
 
 | # | File | What it covers |
-|---|------|----------------|
-| 1 | [01-use-case-and-drink-pick.md](01-use-case-and-drink-pick.md) | Who the app is for, the Open-Meteo request, and the rules that turn weather into a drink pick |
-| 2 | [02-pwa-installability.md](02-pwa-installability.md) | What makes the app installable on iPhone and Android: manifest, icons, service worker, iOS tags |
-| 3 | [03-architecture.md](03-architecture.md) | Static Netlify site + Netlify Functions: folder layout, endpoints, limits, environment variables |
-| 4 | [04-agent-console-and-security.md](04-agent-console-and-security.md) | Agent Console design: listing agents, chatting through a Function, propose → Approve → commit → redeploy, and the security model |
-| 5 | [05-testing-and-accessibility.md](05-testing-and-accessibility.md) | Unit, end-to-end, install, security and accessibility tests (WCAG 2.2 AA) |
-| — | [expert-roster.md](expert-roster.md) | The 13 expert agents that design, build, test, deploy and run the app, and the skills they share |
+|---|---|---|
+| 1 | [01-use-case-and-menu-data-model.md](01-use-case-and-menu-data-model.md) | Fields a coffee menu needs, the JSON Schema, USDA estimates, FDA calorie and allergen rules for a single shop, prices and Miami-Dade sales tax, search and filters |
+| 2 | [02-installability-and-offline.md](02-installability-and-offline.md) | Installing on iPhone and Android, caching the menu and photos for weak Wi-Fi, updating the cache, when Capacitor would be needed |
+| 3 | [03-architecture.md](03-architecture.md) | Static site + Netlify Functions, menu change → build → redeploy, image optimization, "sold out today" with Netlify Blobs, limits, env vars |
+| 4 | [04-agent-console-and-security.md](04-agent-console-and-security.md) | Agent list with personalities, chat, schema-checked proposals and diff, owner Approve → commit → redeploy, long jobs, staff password, token, allowlist, rate limits |
+| 5 | [05-testing-and-accessibility.md](05-testing-and-accessibility.md) | Schema, display, search/filter, offline and console tests, and WCAG 2.2 AA for item cards, allergens, photos, contrast, text size and `lang` |
+| — | [samples/](samples/) | `menu.schema.json`, a valid `menu.sample.json`, the validator, 19 passing tests, the USDA estimate demo |
+| — | [expert-roster.md](expert-roster.md) | The agent team. **Being updated for the menu scope (see "Next")** |
 
-## Owner decisions (recorded 2026-12-09)
+## Owner decisions
 
-| # | Decision | What it means | Where it's applied |
-|---|---|---|---|
-| D1 | **Approve commits straight to `main`.** No pull request and no proposal branch | One click on Approve makes one commit on `main`, and Netlify redeploys production from it. The safety net is the server-side allowlist, the signed proposal, the `baseSha` check, the owner's passphrase on Approve, and `git revert` / Netlify rollback to undo | Doc 4, section 4.3 |
-| D2 | **Stay on the Netlify Free plan for now** | Environment-variable **scopes** can't be restricted on Free, so every variable reaches builds as well as Functions. Per-deploy-context values are still used, so `GITHUB_TOKEN` is set for **Production only** | Doc 3, environment variables |
-| D3 | **Use a fine-grained personal access token** for GitHub | One repo only (`MiamiCoffeeApp`), **Contents: read and write**, no Workflows permission, 90-day expiry, rotated on a calendar reminder | Doc 4, GitHub token |
+| # | Decision | Date |
+|---|---|---|
+| D1 | **Approve commits straight to `main`.** One click = one commit = a production deploy | 2026-12-09 |
+| D2 | **Netlify Free plan** for now. No env-var scopes. 2 code-based rate-limit rules | 2026-12-09 |
+| D3 | **Fine-grained personal access token**: this repo only, Contents read/write, no Workflows, 90-day expiry | 2026-12-09 |
+| D4 | **Scope is the digital menu app only.** The earlier weather "drink pick" is dropped | 2026-12-09 |
+| D5 | **The console edits content only:** `data/menu.json` (via validated operations) and `public/images/menu/`. Code changes go through Claude Code with review | 2026-12-09 |
+| D6 | **Staff chat with a shared staff password. Only the owner approves** (owner passphrase at Approve) | 2026-12-09 |
+| D7 | **Every agent has a name and personality**, shown in the console | 2026-12-09 |
 
-### Still open
+## Still open
 
-1. **Open-Meteo licence.** The free tier is for non-commercial use only. A business's customer app probably counts as commercial use, so plan on a paid Open-Meteo API key (it goes in an environment variable). See doc 1.
-2. **The repo is public.** Anything in it, agent prompts included, can be read by anyone. Never commit secrets. Consider making the repo private before agents can write to it. See doc 4.
-3. **Claude model and spend.** Pick a default model for agent chat (Haiku 5.5 is cheapest, Sonnet 5.5 is the middle option) and set a monthly spend limit in the Claude Console. See doc 4.
-4. **Shop name.** "Miami Coffee Co." is a working title. In Experts21 the name was still open. See the expert roster.
+1. **Netlify Free plan features to confirm:** whether **Blobs** and **Image CDN** are included or metered on Free. The docs pages don't say. Fallbacks are in doc 03.
+2. **Sales tax at the shop's address:** 7% in most of Miami-Dade. Some resort-tax cities add a local food-and-beverage tax. Confirm with an accountant (doc 01).
+3. **Allergen notice wording:** match it to what the kitchen really handles (doc 01).
+4. **Real menu, prices and nutrition:** the sample is illustrative. Caffeine for espresso and cold brew should come from the roaster.
+5. **The repo is public:** agent prompts and the menu are readable by anyone. Consider making it private before agent commits go live.
+6. **Claude model defaults and a monthly spend limit** in the Claude Console.
 
-## Key facts at a glance
+## Next
 
-- Shop coordinates for the weather call: Miami, 25.7617, -80.1918, time zone `America/New_York`. Replace these with the shop's exact address once it's confirmed.
-- Netlify synchronous and streaming functions stop after **60 seconds**. Agent chat must stream and cap `max_tokens`.
-- A commit to `main` triggers a Netlify production deploy through continuous deployment, so **Approve = commit = redeploy**.
-- The GitHub token is a **fine-grained personal access token** limited to this one repo, with **Contents: read and write** only, and an expiry date.
+The agent team (`docs/expert-roster.md`, `.claude/agents`, `.claude/skills`, `knowledge/`) was built for the earlier weather-pick scope. To match D4–D7 it needs: the `open-meteo-integration` agent replaced by a **menu-data and nutrition** expert (USDA, schema, FDA formats), a **food-labelling and allergen compliance** role, menu-focused skills and knowledge, and a **name and personality for every agent**. The old weather knowledge should then be retired.
 
-## Glossary
+## Key facts
 
-- **PWA**: Progressive Web App. A website that can be installed to the home screen and opened like an app.
-- **Netlify Function**: server code that runs on request. This is where secrets (Claude key, GitHub token) live. The browser never sees them.
-- **Agent**: a Markdown file in `.claude/agents/` with YAML frontmatter (`name`, `description`, optional `model`, `tools`), followed by a body that becomes the agent's system prompt.
-- **Proposal**: a set of file changes an agent suggests. It's shown as a diff and committed only on Approve.
+- Menu prices are shown **before tax**. Calories follow FDA formats (rounding, "150/210 Cal", "60-120 Cal", the 2,000-calorie statement) voluntarily, since a single shop isn't covered by the chain rule.
+- The **nine** major allergens include **sesame** (since 2023-01-01).
+- Netlify sync and streaming Functions stop at **60 s**. Background Functions run up to **15 min** (Free plan included).
+- USDA FDC: **1,000 requests/hour/IP** with a key, CC0 data, credit FDC.

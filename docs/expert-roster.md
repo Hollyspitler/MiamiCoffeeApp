@@ -1,5 +1,7 @@
 # Expert roster: Miami Coffee Co. app team
 
+> **Needs updating (2026-12-09):** this roster was built for the earlier weather drink-pick scope. Decision D4 made this a menu-only app, so `open-meteo-integration` should be replaced by a menu-data and nutrition expert, a food-labelling/allergen compliance role added, and every agent given a name and personality (D7). See "Next" in [README.md](README.md).
+
 The experts (agents) needed to design, build, test and deploy the Miami Coffee Co. PWA and to run its Agent Console. The architecture is fixed: **a static front end on Netlify, Netlify Functions for the Claude and GitHub calls (and the weather call), and no other servers** (see [03-architecture.md](03-architecture.md)).
 
 **How to read this file**

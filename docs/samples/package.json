@@ -1,0 +1,15 @@
+{
+  "name": "menu-schema-samples",
+  "private": true,
+  "type": "module",
+  "description": "Validates the sample menu against its JSON Schema. Dev-only.",
+  "scripts": {
+    "validate": "node validate-menu.mjs",
+    "estimate": "node estimate-nutrition.mjs",
+    "test": "node --test test-schema.mjs search-filter.mjs"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  }
+}

@@ -1,0 +1,507 @@
+{
+  "$schema": "./menu.schema.json",
+  "schemaVersion": "1.0.0",
+  "menuVersion": "2026-12-09.1",
+  "updated": "2026-12-09",
+  "currency": "USD",
+  "pricesIncludeTax": false,
+  "locales": [
+    "en",
+    "es"
+  ],
+  "categories": [
+    {
+      "id": "espresso",
+      "name": {
+        "en": "Espresso & Cuban coffee",
+        "es": "Espresso y café cubano"
+      },
+      "order": 1
+    },
+    {
+      "id": "cold",
+      "name": {
+        "en": "Cold drinks",
+        "es": "Bebidas frías"
+      },
+      "order": 2
+    },
+    {
+      "id": "food",
+      "name": {
+        "en": "Food",
+        "es": "Comida"
+      },
+      "order": 3
+    }
+  ],
+  "modifierGroups": [
+    {
+      "id": "milk",
+      "name": {
+        "en": "Milk",
+        "es": "Leche"
+      },
+      "selection": "single",
+      "min": 1,
+      "max": 1,
+      "defaultOptionId": "whole-milk",
+      "options": [
+        {
+          "id": "whole-milk",
+          "name": {
+            "en": "Whole milk",
+            "es": "Leche entera"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "oat-milk",
+          "name": {
+            "en": "Oat milk",
+            "es": "Leche de avena"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": 10,
+            "12oz": 10,
+            "16oz": 15
+          },
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-09"
+          }
+        },
+        {
+          "id": "almond-milk",
+          "name": {
+            "en": "Almond milk",
+            "es": "Leche de almendra"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": -60,
+            "12oz": -60,
+            "16oz": -80
+          },
+          "allergens": [
+            "tree-nuts"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-09"
+          }
+        }
+      ]
+    },
+    {
+      "id": "add-milk",
+      "name": {
+        "en": "Add milk",
+        "es": "Agregar leche"
+      },
+      "selection": "single",
+      "min": 0,
+      "max": 1,
+      "options": [
+        {
+          "id": "whole-milk",
+          "name": {
+            "en": "Whole milk",
+            "es": "Leche entera"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "oat-milk",
+          "name": {
+            "en": "Oat milk",
+            "es": "Leche de avena"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": 10,
+            "12oz": 10,
+            "16oz": 15
+          },
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-09"
+          }
+        },
+        {
+          "id": "almond-milk",
+          "name": {
+            "en": "Almond milk",
+            "es": "Leche de almendra"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": -60,
+            "12oz": -60,
+            "16oz": -80
+          },
+          "allergens": [
+            "tree-nuts"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-09"
+          }
+        }
+      ]
+    },
+    {
+      "id": "extras",
+      "name": {
+        "en": "Extras",
+        "es": "Extras"
+      },
+      "selection": "multiple",
+      "min": 0,
+      "max": 3,
+      "options": [
+        {
+          "id": "extra-shot",
+          "name": {
+            "en": "Extra espresso shot",
+            "es": "Shot extra de espresso"
+          },
+          "priceDelta": 1.0,
+          "calorieDelta": {
+            "default": 5
+          },
+          "caffeineMgDelta": 64
+        },
+        {
+          "id": "guava-cold-foam",
+          "name": {
+            "en": "Guava cold foam",
+            "es": "Espuma fría de guayaba"
+          },
+          "priceDelta": 1.25,
+          "calorieDelta": {
+            "default": 70
+          },
+          "allergens": [
+            "milk"
+          ]
+        }
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "cortadito",
+      "categoryId": "espresso",
+      "name": {
+        "en": "Cortadito",
+        "es": "Cortadito"
+      },
+      "description": {
+        "en": "Specialty espresso with steamed, sweetened milk",
+        "es": "Espresso de especialidad con leche vaporizada endulzada"
+      },
+      "photo": {
+        "src": "/images/menu/cortadito.jpg",
+        "width": 1200,
+        "height": 1200,
+        "alt": {
+          "en": "Cortadito in a small glass, espresso layered under steamed milk",
+          "es": "Cortadito en vaso pequeño, espresso bajo leche vaporizada"
+        }
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "4oz",
+          "label": {
+            "en": "4 oz",
+            "es": "4 oz"
+          },
+          "volumeFlOz": 4,
+          "price": 3.75,
+          "calories": 70,
+          "caffeineMg": 128,
+          "sugarG": 11
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "dietary": [
+        "vegetarian",
+        "gluten-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "milk",
+        "extras"
+      ],
+      "tags": [
+        "featured"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "usda-fdc",
+        "fdcIds": [
+          171890
+        ],
+        "estimatedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "lavender-latte",
+      "categoryId": "espresso",
+      "name": {
+        "en": "Oat milk lavender latte",
+        "es": "Latte de lavanda con leche de avena"
+      },
+      "description": {
+        "en": "Double espresso, oat milk and house lavender syrup",
+        "es": "Doble espresso, leche de avena y sirope de lavanda de la casa"
+      },
+      "temperature": [
+        "hot",
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 5.75,
+          "calories": 210,
+          "caffeineMg": 128,
+          "sugarG": 22
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.5,
+          "calories": 270,
+          "caffeineMg": 192,
+          "sugarG": 29
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "dairy-free"
+      ],
+      "modifierGroupIds": [
+        "extras"
+      ],
+      "tags": [
+        "new",
+        "seasonal"
+      ],
+      "availability": {
+        "status": "available",
+        "seasonal": {
+          "start": "2026-12-01",
+          "end": "2027-02-28"
+        }
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "cold-brew",
+      "categoryId": "cold",
+      "name": {
+        "en": "Cuban cold brew",
+        "es": "Cold brew cubano"
+      },
+      "description": {
+        "en": "Slow-steeped for 18 hours, lightly sweetened",
+        "es": "Infusionado en frío por 18 horas, ligeramente endulzado"
+      },
+      "photo": {
+        "src": "/images/menu/cold-brew.jpg",
+        "width": 1200,
+        "height": 1500,
+        "alt": {
+          "en": "Tall glass of dark cold brew over ice",
+          "es": "Vaso alto de cold brew oscuro con hielo"
+        }
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 5.5,
+          "calories": 60,
+          "caffeineMg": 155,
+          "sugarG": 15
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.0,
+          "calories": 80,
+          "caffeineMg": 205,
+          "sugarG": 19
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 6.5,
+          "calories": 120,
+          "caffeineMg": 310,
+          "sugarG": 28
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "add-milk",
+        "extras"
+      ],
+      "tags": [
+        "featured"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "usda-fdc",
+        "fdcIds": [
+          171890
+        ],
+        "estimatedAt": "2026-12-09"
+      }
+    },
+    {
+      "id": "guava-pastelito",
+      "categoryId": "food",
+      "name": {
+        "en": "Guava & cheese pastelito",
+        "es": "Pastelito de guayaba y queso"
+      },
+      "description": {
+        "en": "Flaky puff pastry filled with guava and cream cheese",
+        "es": "Hojaldre relleno de guayaba y queso crema"
+      },
+      "photo": {
+        "src": "/images/menu/guava-pastelito.jpg",
+        "width": 1200,
+        "height": 900,
+        "alt": {
+          "en": "Golden square pastry with guava filling showing at the edges",
+          "es": "Pastelito dorado con relleno de guayaba visible en los bordes"
+        }
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 2.75,
+          "calories": 290,
+          "sugarG": 14,
+          "nutrition": {
+            "totalFatG": 16,
+            "saturatedFatG": 8,
+            "transFatG": 0,
+            "cholesterolMg": 35,
+            "sodiumMg": 210,
+            "totalCarbohydrateG": 33,
+            "fiberG": 1,
+            "proteinG": 4
+          }
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "sesame"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "tags": [],
+      "availability": {
+        "status": "sold-out"
+      },
+      "nutritionSource": {
+        "status": "confirmed",
+        "method": "supplier-spec",
+        "confirmedBy": "Bakery supplier spec sheet (sample)",
+        "confirmedAt": "2026-12-09"
+      }
+    }
+  ]
+}

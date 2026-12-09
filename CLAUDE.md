@@ -1,13 +1,15 @@
 # Miami Coffee Co. app: the expert team
 
-This repo builds the **Miami Coffee Co. customer app**: a phone-first, installable web app (PWA) on Netlify. It's a static front end plus Netlify Functions for the weather, Claude and GitHub calls, with **no other servers**. Customers see the menu, hours, location and today's iced-or-hot drink pick from Miami weather. The owner (Holly) uses an **Agent Console** inside the app to chat with the expert agents below. An agent can propose a change, and it's committed to `main` only when she clicks **Approve**.
+This repo builds **Miami Coffee Shop Menu**, the installable digital menu (PWA) for Miami Coffee Co. on Netlify: a static front end plus Netlify Functions (Claude, GitHub, USDA FoodData Central, Netlify Blobs), with **no other servers**. `data/menu.json` (validated by a JSON Schema) is the single source of truth. Staff use an **Agent Console** to chat with the expert agents below. An agent's proposed menu change is committed to `main` only when the **owner** clicks **Approve**.
+
+> **Scope changed on 2026-12-09 (decision D4):** the weather "drink pick" was dropped. `docs/01`–`05` describe the menu app. The team files below still reflect the earlier scope and are being updated (see "Next" in `docs/README.md`).
 
 ## Read first
 
 | Path | What it is |
 |---|---|
-| `docs/README.md` | Index, **owner decisions D1–D3**, open questions |
-| `docs/01`–`05` | Use case and drink pick · PWA install · architecture · Agent Console and security · testing and accessibility |
+| `docs/README.md` | Index, **owner decisions D1–D7**, open questions |
+| `docs/01`–`05` | Menu data model (+ `docs/samples/` schema and tests) · installability and offline · architecture · Agent Console and security · testing and accessibility |
 | `docs/expert-roster.md` | **Source of truth** for the team: 13 agents, 32 skills, who uses which, who does what |
 | `.claude/agents/<group>/<agent-id>.md` | The 13 project subagents |
 | `.claude/skills/<skill-id>/SKILL.md` | The 32 project skills, preloaded into agents through each agent's `skills:` field |
@@ -15,7 +17,7 @@ This repo builds the **Miami Coffee Co. customer app**: a phone-first, installab
 | `knowledge/README.md` | Index of the knowledge folders. `cd knowledge && npm install && npm run examples` runs every worked example (30/30 passed on 2026-12-09) |
 | `scripts/validate_team.py` | Checks that roster, agents, skills and knowledge folders agree. Run it after any team change |
 
-**Owner decisions:** **D1** Approve commits straight to `main` (which redeploys production). **D2** Netlify Free plan. **D3** fine-grained GitHub personal access token (this repo only, Contents read/write). Don't reopen them without a decision memo.
+**Owner decisions:** **D1** Approve commits straight to `main` (which redeploys production). **D2** Netlify Free plan. **D3** fine-grained GitHub personal access token (this repo only, Contents read/write). **D4** menu app only. **D5** the console edits content only (`data/menu.json`, `public/images/menu/`). **D6** staff chat with a shared password, and only the owner approves. **D7** every agent has a name and personality. Don't reopen them without a decision memo.
 
 ## The team
 
@@ -48,6 +50,6 @@ This repo builds the **Miami Coffee Co. customer app**: a phone-first, installab
 
 - Stay inside the architecture: static files + Netlify Functions. No new server, database, framework or paid service without an architecture decision record and the owner's decision.
 - Secrets live only in Netlify environment variables and are read only inside Functions. Never write a key, token or passphrase into the repo, which is **public**, or into logs or chat.
-- The Agent Console can only change allowlisted files (content, HTML, CSS, docs). No JavaScript, Functions, config or `.claude/` files. Code changes happen here in Claude Code with review.
+- The Agent Console can only change `data/menu.json` (through schema-validated operations) and `public/images/menu/` (D5). No code, config, docs or `.claude/` files. Code changes happen here in Claude Code with review.
 - Check facts that can go stale (limits, model IDs, prices, API fields) against the official docs and the agent's knowledge folder, not memory.
 - Write commit messages that say what changed and why.
