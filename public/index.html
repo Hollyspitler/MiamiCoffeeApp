@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Miami Coffee Co. Menu</title>
+  <meta name="description" content="Menu, prices, calories and allergens for Miami Coffee Co., in English and Spanish.">
+  <meta name="theme-color" content="#3B2416">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-title" content="Coffee Menu">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main" data-i18n="skip">Skip to the menu</a>
+  <header class="topbar glass">
+    <h1 class="brand"><span data-i18n="appName">Miami Coffee Co.</span></h1>
+    <button type="button" id="lang-btn" class="pill" lang="es" aria-label="Ver en español">Español</button>
+  </header>
+
+  <div id="banners" class="banners" role="status" aria-live="polite"></div>
+
+  <main id="main" tabindex="-1">
+    <section id="view-menu" class="view" aria-labelledby="menu-heading">
+      <h2 id="menu-heading" class="visually-hidden" data-i18n="menu">Menu</h2>
+      <nav class="cat-nav" id="cat-nav" aria-label="Categories"></nav>
+      <div id="menu-list"><p class="loading" data-i18n="loading">Loading the menu…</p></div>
+      <p class="tax-line" data-i18n="taxLine">Prices don't include sales tax (7% in Miami-Dade).</p>
+    </section>
+
+    <section id="view-search" class="view" aria-labelledby="search-heading" hidden>
+      <h2 id="search-heading" data-i18n="search">Search</h2>
+      <form id="search-form" role="search" class="search-form">
+        <label for="q" class="visually-hidden" data-i18n="searchLabel">Search the menu</label>
+        <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search">
+      </form>
+      <details class="filters-box">
+        <summary id="filters-summary" data-i18n="filters">Filters</summary>
+        <div id="filters" class="filters"></div>
+      </details>
+      <p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="results"></div>
+    </section>
+
+    <section id="view-info" class="view" aria-labelledby="info-heading" hidden>
+      <h2 id="info-heading" data-i18n="info">Info</h2>
+      <div id="info-body"></div>
+    </section>
+  </main>
+
+  <nav class="tabbar glass" aria-label="Sections">
+    <a href="#menu" data-tab="menu" class="tab" aria-current="page"><span class="tab-icon" aria-hidden="true">☕</span><span data-i18n="menu">Menu</span></a>
+    <a href="#search" data-tab="search" class="tab"><span class="tab-icon" aria-hidden="true">⌕</span><span data-i18n="search">Search</span></a>
+    <a href="#info" data-tab="info" class="tab"><span class="tab-icon" aria-hidden="true">ⓘ</span><span data-i18n="info">Info</span></a>
+  </nav>
+
+  <dialog id="item-sheet" class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner" id="sheet-body"></div>
+  </dialog>
+
+  <noscript><p class="noscript">This menu needs JavaScript. Please ask our staff for a printed menu. · Este menú necesita JavaScript. Pida un menú impreso al personal.</p></noscript>
+</body>
+</html>

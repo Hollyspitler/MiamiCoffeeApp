@@ -1,3 +1,9 @@
 node_modules/
 test-results/
 playwright-report/
+
+# Build outputs (scripts/build.mjs)
+public/data/
+public/sw.js
+netlify/functions/_generated/
+.netlify/

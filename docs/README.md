@@ -15,6 +15,7 @@ These docs are context for the expert agents. Each file stands on its own and en
 | 5 | [05-testing-and-accessibility.md](05-testing-and-accessibility.md) | Schema, display, search/filter, offline and console tests, and WCAG 2.2 AA for item cards, allergens, photos, contrast, text size and `lang` |
 | — | [decisions/](decisions/) | Architecture decision records 0001–0011, one per owner decision D1–D11 |
 | — | [build-plan.md](build-plan.md) | Phased plan to build Supabase Auth later (setup, SQL, Functions, console UI, step-up, CSP/SW, tests, rollout) |
+| – | [setup.md](setup.md) | Owner's go-live steps: Netlify environment variables, password hashes, GitHub token scope, spend limit, checks and rollback. Describes the app as deployed today (shared staff password, D6); `build-plan.md` phase 7 replaces it for Supabase Auth |
 | — | [samples/](samples/) | `menu.schema.json`, a valid `menu.sample.json`, the validator, 19 passing tests, the USDA estimate demo |
 | — | [expert-roster.md](expert-roster.md) | The agent team (now including `supabase-auth-engineer`): names and personalities, skills, who uses which, who does what |
 
