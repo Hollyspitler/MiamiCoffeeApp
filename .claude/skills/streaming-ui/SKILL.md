@@ -20,7 +20,7 @@ Source: `docs/04-agent-console-and-security.md`.
 
 ## Proposal card
 
-Summary · item-level diff ("+ Oat milk lavender latte $5.75 · 210 Cal") · raw JSON diff (collapsible) · green validation report · photo preview with EN/ES alt. Staff see "Waiting for owner approval". The owner sees **Approve** (opens the passphrase field) and **Reject**, both 44 px targets, Reject as easy as Approve. On 409: "The menu changed since this proposal — ask again."
+Summary · item-level diff ("+ Oat milk lavender latte $5.75 · 210 Cal") · raw JSON diff (collapsible) · green validation report · photo preview with EN/ES alt. A `super_admin` sees **Approve** (D11 proposed: asks for the authenticator code first if the session is only `aal1`) and **Reject**, both 44 px targets, Reject as easy as Approve. On 409: "The menu changed since this proposal — ask again."
 
 ## Background jobs
 

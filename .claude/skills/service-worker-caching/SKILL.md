@@ -15,7 +15,7 @@ Source: `docs/02-installability-and-offline.md`.
 | `/data/menu.json` | **Stale-while-revalidate** |
 | Menu photos (`/.netlify/images?…`, `/img/menu/*`) | **Cache first**, capped ≈ 80 entries, oldest removed first |
 | `/api/availability` | **Network first**, cached fallback with "Availability may be out of date" |
-| `/api/staff/*`, `/api/agents/*`, `/api/nutrition/*`, `/console/*` | **Network only. Never cached** |
+| `/api/me`, `/api/agents/*`, `/api/nutrition/*`, `/console/*`, `*.supabase.co` | **Network only. Never cached** |
 | Non-GET, cross-origin | Don't intercept |
 
 ## Lifecycle and versioning

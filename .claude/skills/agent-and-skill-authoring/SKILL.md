@@ -39,6 +39,7 @@ Carried over from Experts21, updated to the Claude Code docs (code.claude.com/do
 ## Workflow
 
 1. Update `docs/expert-roster.md` first (role, name, job, skills and who shares them). It's the source of truth.
+   Also add or update the agent's row in `docs/agent-brains.md` (id, name, model `opus`/`sonnet`/`haiku`, why that model, voice, working style). The validator fails if the model or name differs from the agent file or the roster.
 2. Create or edit the skill, agent and knowledge files to match. Update `orchestrator.md`'s `Agent(...)` list and team list.
 3. Run `python3 scripts/validate_team.py` and fix every error.
 4. Update `CLAUDE.md` if the team list or routing changed.

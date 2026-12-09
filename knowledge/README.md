@@ -9,12 +9,12 @@ Each agent in `.claude/agents/` has a folder here. Agents read **every file in t
 
 ```bash
 cd knowledge
-npm install          # dev-only: Ajv, jsdom, smol-toml, Playwright, axe (not part of the deployed app)
+npm install          # dev-only: Ajv, jsdom, smol-toml, Playwright, axe, PGlite, supabase-js (not part of the deployed app)
 npm run examples     # all Node examples
 npm run examples:e2e # plus the Playwright phone-viewport suite (needs a browser: `npx playwright install`, or Chrome)
 ```
 
-Last run 2026-12-09: **32/32 passed** (31 Node examples + the Playwright suite of 14 tests on iPhone 13 and Pixel 7 viewports).
+Last run 2026-12-09, after the Supabase Auth changes (D8–D10): **34/34 Node examples passed**. The Playwright suite (14 tests on iPhone 13 and Pixel 7 viewports) passed earlier the same day and was not rerun.
 
 Network note: this session couldn't reach Playwright's browser CDN, so the Playwright suite runs on the installed Google Chrome (`channel: "chrome"`) with iPhone 13 and Pixel 7 viewports rather than WebKit. USDA FoodData Central examples use responses in FDC's documented shape (no key, no network).
 
@@ -35,4 +35,5 @@ Network note: this session couldn't reach Playwright's browser CDN, so the Playw
 | [`ui-designer-apple-liquid-glass`](ui-designer-apple-liquid-glass/) | Sable | 2 | 3 |
 | [`ux-designer-apple-hig`](ux-designer-apple-hig/) | Wren | 2 | 4 |
 | [`qa-engineer`](qa-engineer/) | Omar | 2 | 2 |
+| [`supabase-auth-engineer`](supabase-auth-engineer/) | Tomás | 11 | 3 (+ `profiles.sql` and the gate in `lib/`) |
 | [`coffee-business-advisor`](coffee-business-advisor/) | Lucía | 3 | 3 |

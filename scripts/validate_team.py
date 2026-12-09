@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""Check that docs/expert-roster.md, .claude/agents, .claude/skills and knowledge/ agree, that every
-agent has a valid personality (D7), and that no weather feature is left anywhere (D4).
+"""Check that docs/expert-roster.md, docs/agent-brains.md, .claude/agents, .claude/skills and knowledge/ agree,
+that every agent has a valid personality (D7) and model, and that no weather feature is left anywhere (D4).
 
 Run from the repo root:  python3 scripts/validate_team.py
 Exits 1 and lists every problem if anything is out of sync.
@@ -94,8 +94,8 @@ for f in sorted((ROOT / ".claude/agents").rglob("*.md")):
         errors.append(f"{f}: missing the 'Before you answer' section")
     elif "read **every** file" not in body or "prefer" not in body.split("## Before you answer")[1][:900]:
         errors.append(f"{f}: 'Before you answer' must say to read the whole knowledge folder first and prefer it over memory")
-    if "D1–D7" not in body:
-        errors.append(f"{f}: should point to the owner decisions D1–D7")
+    if "D1–D11" not in body:
+        errors.append(f"{f}: should point to the owner decisions D1–D11")
     # D7: exactly three personality lines, in this order, parsed by scripts/build.mjs for the console.
     m = re.search(r"^## Your personality\s*\n(.*?)(?=^#{1,3} |\Z)", body, re.M | re.S)
     if not m:
@@ -122,6 +122,33 @@ roster_names = dict(re.findall(r"^\|\s*\d+\s*\|\s*`([a-z0-9-]+)`\s*\|\s*\*\*([^*
 for pname, aid in persona_names.items():
     if roster_names.get(aid) != pname:
         errors.append(f"{aid}: name '{pname}' differs from the roster ('{roster_names.get(aid)}')")
+# docs/agent-brains.md: one row per agent with the same first name and model as its file (and as the roster).
+brains_path = ROOT / "docs/agent-brains.md"
+if not brains_path.exists():
+    errors.append("docs/agent-brains.md is missing")
+else:
+    brains = {}
+    for m in re.finditer(r"^\|\s*`([a-z0-9-]+)`\s*\|\s*\*\*([^*]+)\*\*\s*\|\s*([a-z0-9-]+)\s*\|", brains_path.read_text(encoding="utf-8"), re.M):
+        if m.group(1) in brains:
+            errors.append(f"docs/agent-brains.md: {m.group(1)} listed twice")
+        brains[m.group(1)] = (m.group(2).strip(), m.group(3))
+    if set(brains) != set(agents):
+        errors.append(f"docs/agent-brains.md vs agents on disk differ: {sorted(set(brains) ^ set(agents))}")
+    pname_by_agent = {aid: p for p, aid in persona_names.items()}
+    for aid, (bname, bmodel) in brains.items():
+        if aid not in agents:
+            continue
+        if bmodel != agents[aid].get("model"):
+            errors.append(f"docs/agent-brains.md: {aid} model '{bmodel}' differs from its file ('{agents[aid].get('model')}')")
+        if bname != pname_by_agent.get(aid):
+            errors.append(f"docs/agent-brains.md: {aid} name '{bname}' differs from its file ('{pname_by_agent.get(aid)}')")
+roster_models = dict(re.findall(r"^\|\s*\d+\s*\|\s*`([a-z0-9-]+)`\s*\|[^|]*\|[^|]*\|\s*([a-z0-9-]+)\s*\|", roster, re.M))
+for aid, fm in agents.items():
+    if fm.get("model") not in ("opus", "sonnet", "haiku"):
+        errors.append(f"{aid}: model must be opus, sonnet or haiku (got '{fm.get('model')}')")
+    elif roster_models.get(aid) != fm.get("model"):
+        errors.append(f"{aid}: model '{fm.get('model')}' differs from the roster ('{roster_models.get(aid)}')")
+
 orch = agents.get("orchestrator", {}).get("tools", "")
 listed = set(re.findall(r"[a-z0-9-]+", (re.search(r"Agent\(([^)]*)\)", orch) or [None, ""])[1]))
 if listed != set(want) - {"orchestrator"}:
@@ -147,4 +174,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"OK: {len(agents)} agents ({len(persona_names)} named), {len(skills)} skills, roster, personalities and knowledge folders in sync, no weather")
+print(f"OK: {len(agents)} agents ({len(persona_names)} named), {len(skills)} skills, roster, agent-brains, personalities, models and knowledge folders in sync, no weather")

@@ -82,7 +82,7 @@ assert.match(buildProposal({ operations: [{ op: "set_price", itemId: "cold-brew"
 for (const p of ["netlify.toml", "data/menu.schema.json", ".claude/agents/x.md", "public/sw.js", "scripts/build.mjs"]) assert.match(checkPath(p), /D5/, p);
 
 const secret = "test-secret-at-least-32-bytes-long!!";
-const proposal = { id: randomUUID(), agent: "menu-data-nutrition", requestedBy: "Ana (staff)", summary: input.summary,
+const proposal = { id: randomUUID(), agent: "menu-data-nutrition", requestedBy: "00000000-0000-4000-8000-000000000001" /* Supabase user id (sub), never a name or email */, summary: input.summary,
   baseSha: "a".repeat(40), operations: input.operations, files: built.files, exp: Date.now() + 30 * 60_000 };
 const sig = sign(proposal, secret);
 assert.equal(verify(proposal, sig, secret), null);

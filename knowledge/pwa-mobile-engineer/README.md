@@ -1,6 +1,6 @@
 # Knowledge: Mobile and PWA engineer (`pwa-mobile-engineer`)
 
-`pwa-mobile-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D7 in `docs/README.md`), the decision wins and the note gets fixed.
+`pwa-mobile-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D11 in `docs/README.md`), the decision wins and the note gets fixed.
 
 Notes were written on 2026-12-09 from the official sources listed in each file. Recheck a source before relying on a number that may have changed.
 
@@ -20,7 +20,7 @@ Notes were written on 2026-12-09 from the official sources listed in each file. 
 ## Worked examples (`examples/`)
 
 - [01-check-manifest.mjs](examples/01-check-manifest.mjs): check a manifest against MDN's Chromium installability minimum plus our iOS needs. Run from the repo root: `node knowledge/pwa-mobile-engineer/examples/01-check-manifest.mjs`. **Ran and passed 2026-12-09**
-- [02-sw-routing.mjs](examples/02-sw-routing.mjs): our service-worker route table (menu, photos, availability, staff routes) as a pure, testable function, plus the photo-cache cap. Run from the repo root: `node knowledge/pwa-mobile-engineer/examples/02-sw-routing.mjs`. **Ran and passed 2026-12-09**
+- [02-sw-routing.mjs](examples/02-sw-routing.mjs): our service-worker route table (menu, photos, availability, signed-in console routes, Supabase passthrough) as a pure, testable function, plus the photo-cache cap. Run from the repo root: `node knowledge/pwa-mobile-engineer/examples/02-sw-routing.mjs`. **Ran and passed 2026-12-09**
 - [03-install-ui.mjs](examples/03-install-ui.mjs): decide which install UI to show: Android button, iOS hint, or nothing. Run from the repo root: `node knowledge/pwa-mobile-engineer/examples/03-install-ui.mjs`. **Ran and passed 2026-12-09**
 
 ## Adding to this folder

@@ -43,7 +43,8 @@ A service worker is **not** required to install on current Chrome, but we need o
 | `/data/menu.json` | **Stale-while-revalidate** | Shows the saved menu instantly and fetches the new one in the background |
 | Menu photos (`/.netlify/images?...`) | **Cache first**, capped at ~80 entries, oldest removed first | Photos are the heaviest part. Keep them, but bounded |
 | `/api/availability` (sold-out today) | **Network first**, fall back to cache with "Availability may be out of date" | Freshness matters, and it must still work offline |
-| `/api/staff/*`, `/api/agents/*`, `/console/*` | **Network only, never cached** | Staff data and sessions never go in a cache |
+| `/api/me`, `/api/agents/*`, `/api/nutrition/*`, `/console/*`, `/vendor/*`, any request with an `Authorization` header | **Network only, never cached** | Console data and tokens never go in a cache (Agent Console, D8–D10) |
+| Supabase (`https://<project>.supabase.co/*`: sign-in, token refresh, password reset, profile reads) | **Not intercepted at all**: the service worker ignores every cross-origin request | Auth requests and tokens must never touch a cache, and the worker must not break sign-in |
 
 ### Updating the cache when the menu changes
 
@@ -54,6 +55,10 @@ A service worker is **not** required to install on current Chrome, but we need o
 5. `/sw.js` is served with `Cache-Control: no-cache` so update checks aren't blocked by the HTTP cache.
 
 Stale-while-revalidate on `menu.json` means even before the new worker activates, the **next** open shows the new menu.
+
+### Customers never sign in
+
+Only the Agent Console at `/console/` has sign-in (Supabase Auth, email + password or Google; doc 03 and D8–D10). The customer menu works with no account, never loads supabase-js and never calls Supabase. In the service worker the first rule is: if the request's origin isn't ours, `return` without calling `respondWith`, so the browser handles it normally. Then `/console/*`, `/vendor/*` and console `/api/*` calls go straight to the network. The console's own session lives in `localStorage`, so the Safari 7-day storage rule below just means the owner signs in again.
 
 ### Storage limits and eviction (MDN)
 

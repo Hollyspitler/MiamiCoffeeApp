@@ -24,7 +24,7 @@ Targets **≥ 44 × 44 pt** with spacing. Body ≥ 17 px, `rem` units, supports 
 3. Language switch (EN ⇄ ES) keeps the place on the page.
 4. Install hint (iOS) / Install button (Android). Dismissible, never blocking.
 5. Offline → cached menu, "Availability may be out of date". "Menu updated — tap to refresh".
-6. Staff: sign in (name + password) → pick agent → chat → proposal card → "Waiting for owner approval". Owner: review diff → passphrase → Approve, or Reject (just as easy).
+6. Console: sign in (email + password or Continue with Google; sign up and Forgot password one tap away) → a `user` sees "You don't have access to the Agent Console" → a `super_admin` picks agent → chat → proposal card → review diff → authenticator code if needed (D11) → Approve, or Reject (just as easy).
 
 ## Microcopy
 

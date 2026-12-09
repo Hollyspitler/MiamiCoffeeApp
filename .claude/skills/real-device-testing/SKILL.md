@@ -1,6 +1,6 @@
 ---
 name: real-device-testing
-description: "Install and test the Miami Coffee Shop Menu PWA on a real iPhone and Android phone: icon, name, standalone launch, offline menu and photos, menu-update prompt, staff sign-in inside the installed app, VoiceOver and TalkBack reading item cards and allergens in both languages. Use before launch, after manifest, icon, service-worker or console changes, and when a phone-only bug is reported."
+description: "Install and test the Miami Coffee Shop Menu PWA on a real iPhone and Android phone: icon, name, standalone launch, offline menu and photos, menu-update prompt, console sign-in (Supabase, email + password and Google) inside the installed app, VoiceOver and TalkBack reading item cards and allergens in both languages. Use before launch, after manifest, icon, service-worker or console changes, and when a phone-only bug is reported."
 ---
 
 # Real-device testing

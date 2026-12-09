@@ -25,7 +25,7 @@ Agents in the deployed Agent Console can propose file changes. The owner wants n
   - server-side allowlist (content, HTML, CSS and docs only, no JS/Functions/config),
   - HMAC-signed proposal (exactly what was reviewed is what's committed),
   - `baseSha` check (409 if `main` moved),
-  - owner passphrase again at Approve,
+  - a `super_admin` token with `aal2` (authenticator code, D11 proposed) at Approve; the shared passphrase was retired by D8–D10,
   - `proposal-review` by security, QA and business agents before Approve.
 - Follow-ups: document rollback (Netlify "publish previous deploy" + `git revert`). Revisit if more than one person gets console access.
 

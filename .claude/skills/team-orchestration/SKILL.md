@@ -32,7 +32,7 @@ Role: <lead | supporting | reviewer>
 Owner's request (verbatim): <...>
 Your task: <one focused task>
 Inputs: <files, prior expert outputs, decisions that apply>
-Constraints: static site + Netlify Functions only; D1–D7; console edits content only
+Constraints: static site + Netlify Functions only; D1–D11; console edits content only
 Return: result (≤ ~400 words unless writing files), files changed,
 open questions, and a Handoff block.
 ```

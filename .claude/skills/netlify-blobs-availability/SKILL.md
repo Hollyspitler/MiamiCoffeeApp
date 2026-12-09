@@ -1,6 +1,6 @@
 ---
 name: netlify-blobs-availability
-description: "Handle 'sold out today' as runtime state in Netlify Blobs: the availability store keyed by shop-local date, strong consistency, staff-only writes with a log, the GET/POST /api/availability contract, merging over menu.json status, and offline fallback. Also covers the jobs and fdc stores. Use for any sold-out feature, Blobs store, its UI or its tests."
+description: "Handle 'sold out today' as runtime state in Netlify Blobs: the availability store keyed by shop-local date, strong consistency, super_admin-only writes with a log, the GET/POST /api/availability contract, merging over menu.json status, and offline fallback. Also covers the jobs and fdc stores. Use for any sold-out feature, Blobs store, its UI or its tests."
 ---
 
 # Netlify Blobs: availability and other stores
@@ -20,7 +20,7 @@ Blobs hold **operational state only**. The menu itself stays in `data/menu.json`
 ## Contract
 
 - `GET /api/availability` → `{ date: "YYYY-MM-DD", items: { <itemId>: { soldOut, by, at } } }` for today (shop date). The client ignores a `date` that isn't today. The Function sets `Cache-Control: public, max-age=30` itself (custom headers don't apply to Function responses).
-- `POST /api/availability` `{ itemId, soldOut }`: **staff session** + `Origin` check. Validates `itemId` against the built menu. Logs `by` (self-reported staff name) and `at`. No owner approval: it's operational, not a code or menu change (D5, D6).
+- `POST /api/availability` `{ itemId, soldOut }`: `super_admin` (auth gate, D10; a future `staff` role if the owner adds it) + `Origin` check. Validates `itemId` against the built menu. Logs `by` (the verified user id) and `at`. No owner approval: it's operational, not a code or menu change (D5, D10).
 - `getStore({ name: "availability", consistency: "strong" })`. Last write wins. Use `onlyIfMatch` with the ETag if two staff could race.
 
 ## Rules

@@ -1,6 +1,6 @@
 # Knowledge: Sable, UI designer (Apple Liquid Glass) (`ui-designer-apple-liquid-glass`)
 
-`ui-designer-apple-liquid-glass` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D7 in `docs/README.md`), the decision wins and the note gets fixed.
+`ui-designer-apple-liquid-glass` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D11 in `docs/README.md`), the decision wins and the note gets fixed.
 
 Notes were written on 2026-12-09 from the official sources listed in each file. Recheck a source before relying on a number that may have changed.
 

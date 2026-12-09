@@ -23,7 +23,7 @@ tests/e2e/         Playwright (iPhone and Pixel viewports) + axe
 - Availability: Blobs sold-out over JSON `available` → "Sold out today". New shop day → empty map. Unknown item 400, no session 401, bad Origin 403.
 - Search: EN and ES parse to the same filters, accents ignored, any size qualifies, results name the sizes.
 - Nutrition Function: FDC JSON mocked, 429 → clear message, no fake values.
-- Console: staff can chat, Approve needs the owner passphrase, wrong passphrase → zero GitHub calls. Invalid operations → `is_error` back to the agent. Tampered, expired or moved `main` → rejected (409), no writes. `public/app.js` path rejected. 429 shown kindly. Background job retries don't duplicate work.
+- Console auth (D8–D11): every console Function → 401 `auth_required` with no/expired/forged token, 403 `not_super_admin` for a `user`, 403 `cross_origin`, 503 `auth_unavailable` when Supabase is down (never 200); Approve with `aal1` → 403 `mfa_required` and zero GitHub calls; `GET /api/availability` stays public. Use the offline patterns in `knowledge/supabase-auth-engineer/examples/` (fake JWKS + `getClaims`, PGlite for `profiles.sql`). Invalid operations → `is_error` back to the agent. Tampered, expired or moved `main` → rejected (409), no writes. `public/app.js` path rejected. 429 shown kindly. Background job retries don't duplicate work.
 - e2e: browse → filter → item, language switch sets `lang`, offline reload shows the menu and cached photos, "Menu updated — tap to refresh".
 - axe tags `wcag2a`, `wcag2aa`, `wcag21a`, `wcag21aa`, `wcag22aa`, plus one test that injects a known violation so a broken scan can't pass silently.
 

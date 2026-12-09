@@ -32,7 +32,7 @@ Sources (checked 2026-12-09):
 | Cache first | Cache, then network if missing | Speed over freshness: app shell, icons |
 | Network first | Network, then cache if it fails | Freshness over speed: `/api/availability` (sold out today) |
 | Stale while revalidate | Serve cache, refresh in the background. New version shows on the next request | `/data/menu.json` |
-| Network only | Network or error | Staff traffic: `/api/staff/*`, `/api/agents/*`, `/api/nutrition/*`, `/console/*` |
+| Network only | Network or error | Signed-in traffic: `/api/me`, `/api/agents/*`, `/api/nutrition/*`, `/console/*`. Cross-origin Supabase Auth calls (`https://<ref>.supabase.co`) pass through untouched |
 | Cache only | Cache or error. Must be pre-cached in `install` | Fully pre-cached assets |
 
 web.dev notes that pre-cached assets update only when the worker changes and a new `install` runs, which is why our cache name includes the `menuVersion` and the commit SHA (`menu-2026-12-09.1-abc123`). Menu photos use cache first with a cap of about 80 entries.

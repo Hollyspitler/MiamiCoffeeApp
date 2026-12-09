@@ -1,6 +1,6 @@
 # Knowledge: Security engineer (`security-engineer`)
 
-`security-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D7 in `docs/README.md`), the decision wins and the note gets fixed.
+`security-engineer` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D11 in `docs/README.md`), the decision wins and the note gets fixed.
 
 Notes were written on 2026-12-09 from the official sources listed in each file. Recheck a source before relying on a number that may have changed.
 
@@ -15,15 +15,17 @@ Notes were written on 2026-12-09 from the official sources listed in each file. 
 - [owasp-llm-top-10.md](docs/owasp-llm-top-10.md): OWASP Top 10 for LLM Applications, applied to the Agent Console
   - Source: https://genai.owasp.org/llm-top-10/
   - Source: https://genai.owasp.org/llmrisk/llm01-prompt-injection/
-- [sessions-and-passphrase.md](docs/sessions-and-passphrase.md): Staff and owner sign-in: password storage and session cookies
-  - Source: https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html
-  - Source: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html
-  - Source: https://nodejs.org/api/crypto.html
+- [supabase-auth-security.md](docs/supabase-auth-security.md): security review checklist for Supabase Auth (D8–D11): keys, grants, RLS, triggers, the Function gate, fail closed, CSP, step-up, proposal HMAC. Replaces the retired staff password / owner passphrase / session cookie note
+  - Source: https://supabase.com/docs/guides/getting-started/api-keys
+  - Source: https://supabase.com/docs/guides/database/postgres/row-level-security
+  - Source: https://supabase.com/docs/reference/javascript/auth-getclaims
+  - Source: https://supabase.com/docs/guides/auth/auth-mfa
+  - Source: https://www.postgresql.org/docs/current/sql-revoke.html
 
 ## Worked examples (`examples/`)
 
-- [01-passphrase-scrypt.mjs](examples/01-passphrase-scrypt.mjs): hash and verify the owner passphrase with scrypt at OWASP's minimum (N=2^17, r=8, p=1). Run from the repo root: `node knowledge/security-engineer/examples/01-passphrase-scrypt.mjs`. **Ran and passed 2026-12-09**
-- [02-session-cookie.mjs](examples/02-session-cookie.mjs): stateless signed session cookie (__Host- prefix) with absolute + idle timeouts and an Origin check. Run from the repo root: `node knowledge/security-engineer/examples/02-session-cookie.mjs`. **Ran and passed 2026-12-09**
+- [01-auth-config-audit.mjs](examples/01-auth-config-audit.mjs): static audit of `knowledge/supabase-auth-engineer/examples/profiles.sql` and the Function gate (table-level revoke, RLS, role-scoped policies, `security definer` hygiene, sign-up trigger forces `user`, no secret key, iss/aud/role/anonymous checks, fail closed), plus a broken file it catches. Run from the repo root: `node knowledge/security-engineer/examples/01-auth-config-audit.mjs`. **Ran and passed 2026-12-09**
+- [02-csp-check.mjs](examples/02-csp-check.mjs): check the console CSP for the Supabase design (`script-src 'self'`, `connect-src 'self'` + the project origin only, no inline, `frame-ancestors 'none'`). Run from the repo root: `node knowledge/security-engineer/examples/02-csp-check.mjs`. **Ran and passed 2026-12-09**
 - [03-proposal-scan.mjs](examples/03-proposal-scan.mjs): deterministic output check on proposal content on every string a `propose_menu_change` would write (OWASP LLM01, LLM05). Run from the repo root: `node knowledge/security-engineer/examples/03-proposal-scan.mjs`. **Ran and passed 2026-12-09**
 
 ## Adding to this folder

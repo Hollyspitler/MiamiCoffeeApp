@@ -22,13 +22,13 @@ https://developer.apple.com/design/human-interface-guidelines/tab-bars
 |---|---|---|
 | 1 | **Menu / Menú** | Categories, item cards (photo, sizes, prices, Cal, allergens, sold out); tap opens the item sheet |
 | 2 | **Search / Buscar** | Search field, filter chips (category, diet, allergen-free, under N Cal, caffeine), results with a live count |
-| 3 | **Info / Info** | Allergen and cross-contact notice, the 2,000-calorie statement, the tax line, language, install hint, USDA credit, staff link |
+| 3 | **Info / Info** | Allergen and cross-contact notice, the 2,000-calorie statement, the tax line, language, install hint, USDA credit, console link |
 
 - Three tabs, one word each, never hidden, never disabled. If the menu fails to load, the Menu tab still opens and explains ("Menu couldn't load — showing the last saved menu").
 - The tab bar is `<nav aria-label="Main">` with links. The current tab gets `aria-current="page"`. Icons are decorative (`aria-hidden="true"`), so the label text is the accessible name.
 - Tab bar on glass (Sable's `.glass`), fixed to the bottom with `padding-bottom: env(safe-area-inset-bottom)`.
 - **Item detail is a sheet**, not a tab: it slides up over the Menu or Search tab, keeps the tab bar's place, and closes with a 44 pt Close button or a swipe.
-- The **staff Console is not a tab**: a discreet "Staff" link at the end of Info, so customers aren't confused. It's still reachable by keyboard and screen reader.
+- The **Agent Console is not a tab**: a discreet "Console" link (sign-in with Supabase, D8; only `super_admin` gets in, D9) at the end of Info, so customers aren't confused. It's still reachable by keyboard and screen reader.
 - Actions ("Install app", "Clear filters") are buttons inside the page, never tabs.
 
 See `examples/03-tab-bar.html` and `examples/03-check-tab-bar.mjs`.

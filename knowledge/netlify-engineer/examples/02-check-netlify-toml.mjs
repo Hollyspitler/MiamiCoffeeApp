@@ -19,7 +19,7 @@ export function lintNetlifyToml(text) {
   if (/unsafe-inline/.test(all["Content-Security-Policy"] ?? "")) problems.push("CSP must not allow 'unsafe-inline'");
   const sw = headers.find((h) => h.for === "/sw.js")?.values ?? {};
   if (!/no-cache/.test(sw["Cache-Control"] ?? "")) problems.push("/sw.js needs Cache-Control: no-cache");
-  if (/(sk-ant-|github_pat_|ghp_|ANTHROPIC_API_KEY\s*=|GITHUB_TOKEN\s*=|SESSION_SECRET\s*=|USDA_FDC_API_KEY\s*=)/.test(text))
+  if (/(sk-ant-|github_pat_|ghp_|ANTHROPIC_API_KEY\s*=|GITHUB_TOKEN\s*=|PROPOSAL_SIGNING_SECRET\s*=|sb_secret_|SUPABASE_SECRET_KEY\s*=|SUPABASE_SERVICE_ROLE_KEY\s*=|USDA_FDC_API_KEY\s*=)/.test(text))
     problems.push("SECRET IN netlify.toml: remove it and rotate the key now");
   return problems;
 }

@@ -31,7 +31,8 @@ Plus the `[[headers]]` blocks from doc 03 (CSP, nosniff, referrer, `no-cache` fo
 
 | Variable | Contexts |
 |---|---|
-| `ANTHROPIC_API_KEY`, `SESSION_SECRET`, `STAFF_PASSWORD_HASH`, `OWNER_PASSPHRASE_HASH` | Production (+ local test values) |
+| `ANTHROPIC_API_KEY`, `PROPOSAL_SIGNING_SECRET` | Production (+ local test values) |
+| `SUPABASE_URL`, `SUPABASE_PUBLISHABLE_KEY` (public values, injected into the console at build; never a Supabase secret key, D10) | All |
 | `GITHUB_TOKEN`, `GITHUB_REPO` | **Production only** |
 | `USDA_FDC_API_KEY` | Production (+ local `DEMO_KEY`) |
 | `CLAUDE_MODEL` | All |

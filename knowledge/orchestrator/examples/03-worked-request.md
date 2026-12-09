@@ -1,6 +1,6 @@
 # Example 3: a full orchestrated request, start to finish
 
-**Staff (Agent Console, signed in with the staff password):** "Add an oat milk lavender latte at $5.75, 210 calories."
+**Staff (Agent Console, signed in with Supabase as a `super_admin`):** "Add an oat milk lavender latte at $5.75, 210 calories."
 
 ## 1. Plan (pattern: orchestrator-workers + sectioning)
 
@@ -21,7 +21,7 @@ Request (verbatim): "Add an oat milk lavender latte at $5.75, 210 calories."
 Your task: write one add_item operation for data/menu.json: id, EN/ES name and description, sizes
 (12 oz $5.75 / 210 Cal; propose a 16 oz), allergens, dietary, modifierGroupIds, nutritionSource.
 Inputs: knowledge/menu-data-nutrition/**; docs/samples/menu.schema.json.
-Constraints: D1–D7; operations only (D5); calories FDA-rounded; mark estimates "estimated".
+Constraints: D1–D11; operations only (D5); calories FDA-rounded; mark estimates "estimated".
 Return: the operation, validator output, open questions, and a Handoff block. ≤ 300 words.
 ```
 
@@ -43,4 +43,4 @@ Lucía wanted the description to say "dairy-free and allergy-friendly"; Celeste 
 - **What changed:** one `add_item` operation on `data/menu.json`, `menuVersion` 2026-12-09.1 → .2. One commit after the owner approves.
 - **Who did what:** Lucía (price, words), Rafa (operation, estimate, validation), Celeste (labeling: pass with fixes, fixed), Omar (tests: PASS).
 - **Open:** caffeine is a sample figure; confirm with the roaster. Staff confirm nutrition to clear "est.".
-- **Next step:** owner reviews the diff, enters the passphrase and clicks Approve. Netlify validates again and deploys.
+- **Next step:** the `super_admin` reviews the diff, enters the authenticator code (`aal2`, D11 proposed) and clicks Approve. Netlify validates again and deploys.

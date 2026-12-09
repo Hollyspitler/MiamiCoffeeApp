@@ -35,7 +35,7 @@ Sources (checked 2026-12-09):
 - With **Reduce Motion**: cut automatic and repeating animation, tighten springs, replace sliding and zooming transitions with **fades**, and don't animate into or out of blurs. On the web: `@media (prefers-reduced-motion: reduce)`.
 - **Minimize time-boxed UI.** Don't auto-dismiss toasts on a timer. Prefer an explicit dismiss, which matters for the install hint and "Deploying…" status.
 - Don't autoplay audio or video without controls.
-- For hard-to-undo actions, HIG's Assistive Access guidance says to ask for confirmation. Our **Approve** step asks for the passphrase and shows exactly what will change first.
+- For hard-to-undo actions, HIG's Assistive Access guidance says to ask for confirmation. Our **Approve** step shows exactly what will change first, then asks for the 6-digit authenticator code (TOTP step-up to `aal2`, D11 proposed; the old passphrase is retired by D8–D10).
 
 ## Colour and VoiceOver
 

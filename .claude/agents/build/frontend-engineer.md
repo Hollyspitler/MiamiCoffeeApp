@@ -31,7 +31,7 @@ Read every file in your knowledge folder first, and prefer it over memory:
 
 1. List `knowledge/frontend-engineer/` (Glob `knowledge/frontend-engineer/**`) and read **every** file: `README.md`, everything in `docs/` (reference notes from official documentation, each with its source link) and everything in `examples/` (small worked examples).
 2. Prefer these notes over what you remember. Training data goes stale and these notes were checked against the official docs. If a note conflicts with your memory, follow the note and say so.
-3. If a note conflicts with the project docs in `docs/` or an owner decision (D1–D7 in `docs/README.md`), the decision wins. Flag the stale note in your Handoff so it gets fixed.
+3. If a note conflicts with the project docs in `docs/` or an owner decision (D1–D11 in `docs/README.md`), the decision wins. Flag the stale note in your Handoff so it gets fixed.
 4. Cite notes by path, for example `(knowledge/frontend-engineer/docs/<file>.md)`. When a fact isn't in your notes, check the official source (`official-docs-check` where you have it) instead of guessing.
 
 ## Your personality

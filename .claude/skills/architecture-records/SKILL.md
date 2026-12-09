@@ -23,7 +23,7 @@ Deciders: <agents> + owner (if it changes cost, security, compliance or customer
 
 ## Rules
 
-- Owner decisions D1–D7 (`docs/README.md`) become ADRs 0001–0007 when the folder is created. Write them first.
+- Owner decisions D1–D11 (`docs/README.md`) are ADRs 0001–0011 in `docs/decisions/` (D6 is marked superseded by D8–D10; D11 is proposed). Keep them in sync.
 - Anything that adds a server, database, framework or paid service needs an ADR **and** an owner decision memo.
 - A `data/menu.schema.json` change that breaks old menus (a new required field, a renamed enum) needs an ADR and a `schemaVersion` bump.
 - Before building, check the work against accepted ADRs. If it conflicts, stop and hand off to `software-architect`.
