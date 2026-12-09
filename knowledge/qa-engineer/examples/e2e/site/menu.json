@@ -1,0 +1,9 @@
+{
+  "updated": "2026-12-09",
+  "draft": true,
+  "items": [
+    { "id": "cortadito", "name": { "en": "Cortadito", "es": "Cortadito" }, "price": 3.75, "tags": ["hot", "featured"] },
+    { "id": "cold-brew", "name": { "en": "Cuban cold brew", "es": "Cold brew cubano" }, "price": 5.25, "tags": ["iced", "featured"] },
+    { "id": "pastelito", "name": { "en": "Guava pastelito", "es": "Pastelito de guayaba" }, "price": 2.5, "tags": [] }
+  ]
+}

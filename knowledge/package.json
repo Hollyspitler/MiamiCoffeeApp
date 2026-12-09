@@ -1,0 +1,16 @@
+{
+  "name": "miamicoffeeapp-knowledge-examples",
+  "private": true,
+  "description": "Dev-only dependencies for the worked examples in knowledge/*/examples. Not part of the deployed app.",
+  "type": "module",
+  "scripts": {
+    "examples": "node run-examples.mjs",
+    "examples:e2e": "node run-examples.mjs --e2e"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.65.2",
+    "jsdom": "^31.0.1",
+    "smol-toml": "^1.9.1"
+  }
+}

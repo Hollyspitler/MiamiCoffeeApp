@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Miami Coffee Co. (test fixture)</title>
+  <style>
+    body { font: 400 1.0625rem/1.4 -apple-system, system-ui, sans-serif; margin: 0; background: #FFF8F0; color: #3B2416; }
+    main { padding: 1rem; }
+    .pick { border-radius: 22px; padding: 1rem; background: #fff; }
+    nav a { display: inline-block; min-width: 44px; min-height: 44px; padding: .75rem; color: #3B2416; }
+  </style>
+</head>
+<body>
+  <header><h1>Miami Coffee Co.</h1></header>
+  <nav aria-label="Main"><a href="#pick">Today</a> <a href="#menu">Menu</a> <a href="#visit">Visit</a></nav>
+  <main>
+    <section id="pick" class="pick" aria-labelledby="pick-h">
+      <h2 id="pick-h">Today's pick</h2>
+      <p id="pick-style">Loading…</p>
+      <p id="pick-reason"></p>
+    </section>
+    <section id="menu" aria-labelledby="menu-h"><h2 id="menu-h">Menu</h2><ul id="menu-list"></ul></section>
+    <section id="visit" aria-labelledby="visit-h"><h2 id="visit-h">Visit</h2><p>Open daily 7 am – 6 pm</p></section>
+  </main>
+  <footer><p><a href="https://open-meteo.com/">Weather data by Open-Meteo.com</a></p></footer>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
