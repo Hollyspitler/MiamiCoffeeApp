@@ -5,6 +5,15 @@
 
 export const SHOP_TZ = "America/New_York";
 export const ALLERGENS = ["milk", "eggs", "fish", "crustacean-shellfish", "tree-nuts", "peanuts", "wheat", "soybeans", "sesame"];
+// Second group, "Other ingredients and sensitivities" (data/menu.schema.json $defs.sensitivity). Not FDA major
+// allergens; the ids never overlap with ALLERGENS, so one list of ids can hold both.
+export const SENSITIVITIES = ["gluten", "coconut", "corn", "sulfites", "mustard", "celery", "lupin", "cocoa", "cinnamon", "caffeine", "alcohol", "gelatin", "honey", "banana", "avocado", "strawberry"];
+export const AVOIDABLE = [...ALLERGENS, ...SENSITIVITIES];
+// What an item or option contains / may contain / removes, across both groups.
+const hasAll = (x) => [...(x?.allergens ?? []), ...(x?.sensitivities ?? [])];
+const mayAll = (x) => [...(x?.mayContain ?? []), ...(x?.mayContainSensitivities ?? [])];
+const removesAll = (x) => [...(x?.removesAllergens ?? []), ...(x?.removesSensitivities ?? [])];
+export const itemHas = hasAll, itemMay = mayAll;
 export const DIETS = ["vegan", "vegetarian", "gluten-free", "dairy-free", "nut-free"];
 
 export const STRINGS = {
@@ -51,7 +60,19 @@ export const STRINGS = {
     tags: { featured: "Featured", new: "New", seasonal: "Seasonal", "staff-pick": "Staff pick" },
     diets: { vegan: "Vegan", vegetarian: "Vegetarian", "gluten-free": "Gluten-free", "dairy-free": "Dairy-free", "nut-free": "Nut-free" },
     allergens: { milk: "milk", eggs: "eggs", fish: "fish", "crustacean-shellfish": "shellfish", "tree-nuts": "tree nuts",
-      peanuts: "peanuts", wheat: "wheat", soybeans: "soy", sesame: "sesame" },
+      peanuts: "peanuts", wheat: "wheat", soybeans: "soy", sesame: "sesame",
+      gluten: "gluten", coconut: "coconut", corn: "corn", sulfites: "sulfites", mustard: "mustard", celery: "celery", lupin: "lupin",
+      cocoa: "cocoa/chocolate", cinnamon: "cinnamon", caffeine: "caffeine", alcohol: "alcohol", gelatin: "gelatin", honey: "honey",
+      banana: "banana", avocado: "avocado", strawberry: "strawberry" },
+    // "Other ingredients and sensitivities": the second picker group. Wording by food-labeling-compliance.
+    sens: {
+      groupMajor: "Major food allergens (FDA)", groupOther: "Other ingredients and sensitivities",
+      groupOtherNote: "These are not FDA major allergens. Our information on them is a draft the owner has not reviewed yet, so please ask staff.",
+      otherContains: (a) => `Other ingredients in the recipe: ${a}.`, otherMay: (a) => `Other ingredients that may be in it: ${a}. Ask staff.`,
+      mayWord: "may contain", optionMay: (o, a) => `${o} may contain ${a}. Ask staff.`,
+      hints: { gluten: "from barley, rye or oats (wheat is listed above)", coconut: "no longer an FDA tree nut; some people still avoid it", corn: "including corn syrup",
+        sulfites: "a preservative in some syrups and dried fruit", cocoa: "cocoa and chocolate", caffeine: "coffee, tea and espresso shots" },
+    },
     nutrients: { totalFatG: "Total fat", saturatedFatG: "Saturated fat", transFatG: "Trans fat", cholesterolMg: "Cholesterol",
       sodiumMg: "Sodium", totalCarbohydrateG: "Total carbohydrate", fiberG: "Fiber", sugarG: "Total sugars", proteinG: "Protein" },
   },
@@ -98,7 +119,18 @@ export const STRINGS = {
     tags: { featured: "Destacado", new: "Nuevo", seasonal: "De temporada", "staff-pick": "Favorito del equipo" },
     diets: { vegan: "Vegano", vegetarian: "Vegetariano", "gluten-free": "Sin gluten", "dairy-free": "Sin lácteos", "nut-free": "Sin nueces" },
     allergens: { milk: "leche", eggs: "huevo", fish: "pescado", "crustacean-shellfish": "mariscos", "tree-nuts": "frutos secos",
-      peanuts: "maní", wheat: "trigo", soybeans: "soya", sesame: "ajonjolí" },
+      peanuts: "maní", wheat: "trigo", soybeans: "soya", sesame: "ajonjolí",
+      gluten: "gluten", coconut: "coco", corn: "maíz", sulfites: "sulfitos", mustard: "mostaza", celery: "apio", lupin: "altramuz",
+      cocoa: "cacao/chocolate", cinnamon: "canela", caffeine: "cafeína", alcohol: "alcohol", gelatin: "gelatina", honey: "miel",
+      banana: "plátano", avocado: "aguacate", strawberry: "fresa" },
+    sens: {
+      groupMajor: "Alérgenos principales (FDA)", groupOther: "Otros ingredientes y sensibilidades",
+      groupOtherNote: "No son alérgenos principales de la FDA. Nuestra información sobre ellos es un borrador que el dueño aún no ha revisado; pregunte al personal.",
+      otherContains: (a) => `Otros ingredientes en la receta: ${a}.`, otherMay: (a) => `Otros ingredientes que podría tener: ${a}. Pregunte al personal.`,
+      mayWord: "puede contener", optionMay: (o, a) => `${o} puede contener ${a}. Pregunte al personal.`,
+      hints: { gluten: "de cebada, centeno o avena (el trigo está arriba)", coconut: "la FDA ya no lo cuenta como fruto seco; algunas personas lo evitan", corn: "incluye el jarabe de maíz",
+        sulfites: "un conservante en algunos siropes y frutas secas", cocoa: "cacao y chocolate", caffeine: "café, té y shots de espresso" },
+    },
     nutrients: { totalFatG: "Grasa total", saturatedFatG: "Grasa saturada", transFatG: "Grasa trans", cholesterolMg: "Colesterol",
       sodiumMg: "Sodio", totalCarbohydrateG: "Carbohidratos totales", fiberG: "Fibra", sugarG: "Azúcares totales", proteinG: "Proteína" },
   },
@@ -146,7 +178,19 @@ export const STRINGS = {
     tags: { featured: "An vedèt", new: "Nouvo", seasonal: "Sezon", "staff-pick": "Chwa ekip la" },
     diets: { vegan: "Vegan", vegetarian: "Vejetaryen", "gluten-free": "San gluten", "dairy-free": "San lèt", "nut-free": "San nwa" },
     allergens: { milk: "lèt", eggs: "ze", fish: "pwason", "crustacean-shellfish": "kristase (fwi de mè)", "tree-nuts": "nwa (pye bwa)",
-      peanuts: "pistach", wheat: "ble", soybeans: "soya", sesame: "wowoli" },
+      peanuts: "pistach", wheat: "ble", soybeans: "soya", sesame: "wowoli",
+      gluten: "gliten", coconut: "kokoye", corn: "mayi", sulfites: "sulfit", mustard: "moutad", celery: "seleri", lupin: "lipen",
+      cocoa: "kakao/chokola", cinnamon: "kanèl", caffeine: "kafeyin", alcohol: "alkòl", gelatin: "jelatin", honey: "siwo myèl",
+      banana: "fig (banann)", avocado: "zaboka", strawberry: "frèz" },
+    // DRAFT Kreyòl: native-speaker review needed before launch.
+    sens: {
+      groupMajor: "Gwo alèjèn manje (FDA)", groupOther: "Lòt engredyan ak sansibilite",
+      groupOtherNote: "Sa yo pa gwo alèjèn FDA. Enfòmasyon nou sou yo se yon bouyon mèt la poko revize; tanpri mande anplwaye a.",
+      otherContains: (a) => `Lòt engredyan nan resèt la: ${a}.`, otherMay: (a) => `Lòt engredyan ki ka ladan l: ${a}. Mande anplwaye a.`,
+      mayWord: "ka genyen", optionMay: (o, a) => `${o} ka genyen ${a}. Mande anplwaye a.`,
+      hints: { gluten: "nan lòj, sèg oswa avwan (ble a nan lis anlè a)", coconut: "FDA pa konsidere l kòm nwa pye bwa ankò; gen moun ki toujou evite l", corn: "ansanm ak siwo mayi",
+        sulfites: "yon konsèvatè nan kèk siwo ak fwi sèk", cocoa: "kakao ak chokola", caffeine: "kafe, te ak shots espresso" },
+    },
     nutrients: { totalFatG: "Grès total", saturatedFatG: "Grès satire", transFatG: "Grès trans", cholesterolMg: "Kolestewòl",
       sodiumMg: "Sodyòm", totalCarbohydrateG: "Idrat kabòn total", fiberG: "Fib", sugarG: "Sik total", proteinG: "Pwoteyin" },
   },
@@ -199,13 +243,23 @@ export function containsLine(allergens, lang = "en") {
 export function mayContainLine(item, lang = "en") {
   return item.mayContain?.length ? `${t(lang).mayContain}: ${words(item.mayContain, lang)}.` : "";
 }
+// Second group, in words: "Other ingredients in the recipe: caffeine, gluten." and the may-contain line.
+const sensWords = (ids, lang) => SENSITIVITIES.filter((a) => ids.includes(a)).map((a) => t(lang).allergens[a]).join(", ");
+export function otherContainsLine(item, lang = "en") {
+  return item.sensitivities?.length ? t(lang).sens.otherContains(sensWords(item.sensitivities, lang)) : "";
+}
+export function otherMayLine(item, lang = "en") {
+  return item.mayContainSensitivities?.length ? t(lang).sens.otherMay(sensWords(item.mayContainSensitivities, lang)) : "";
+}
 // What an option changes for this item, in words: "adds tree nuts; removes milk".
 export function optionAllergenNote(item, option, lang = "en") {
   const s = t(lang), parts = [];
-  const adds = (option.allergens ?? []).filter((a) => !item.allergens.includes(a));
-  const removes = (option.removesAllergens ?? []).filter((a) => item.allergens.includes(a));
+  const adds = hasAll(option).filter((a) => !hasAll(item).includes(a));
+  const removes = removesAll(option).filter((a) => hasAll(item).includes(a));
   if (adds.length) parts.push(`${s.adds} ${words(adds, lang)}`);
   if (removes.length) parts.push(`${s.removes} ${words(removes, lang)}`);
+  const may = (option.mayContainSensitivities ?? []).filter((a) => !hasAll(item).includes(a));
+  if (may.length) parts.push(`${s.sens.mayWord} ${words(may, lang)}`);
   for (const d of option.removesDietary ?? []) if (item.dietary?.includes(d) && s.notDiet[d]) parts.push(s.notDiet[d]);
   return parts.join("; ");
 }
@@ -227,7 +281,8 @@ export function buildTotals(menu, item, sizeId, selections = defaultSelections(m
   const size = item.sizes.find((s) => s.id === sizeId) ?? item.sizes[0];
   const groups = groupsById(menu);
   let price = size.price, calories = size.calories, caffeine = size.caffeineMg ?? null;
-  let allergens = new Set(item.allergens);
+  let allergens = new Set(hasAll(item));
+  const may = new Set(item.mayContainSensitivities ?? []);
   const removed = new Set();
   for (const gid of item.modifierGroupIds ?? []) {
     const g = groups.get(gid);
@@ -237,21 +292,25 @@ export function buildTotals(menu, item, sizeId, selections = defaultSelections(m
       price += o.priceDelta;
       calories += calorieDelta(o, size.id);
       if (o.caffeineMgDelta) caffeine = (caffeine ?? 0) + o.caffeineMgDelta;
-      for (const a of o.removesAllergens ?? []) removed.add(a);
-      for (const a of o.allergens ?? []) allergens.add(a);
+      for (const a of removesAll(o)) removed.add(a);
+      for (const a of hasAll(o)) allergens.add(a);
+      for (const a of o.mayContainSensitivities ?? []) may.add(a);
     }
   }
   // An option that removes an allergen (oat milk replaces dairy) only removes the item's own one,
   // never one another selected option adds back (guava cold foam still adds milk).
   const added = new Set();
   for (const gid of item.modifierGroupIds ?? []) for (const oid of selections[gid] ?? []) {
-    for (const a of groups.get(gid)?.options.find((x) => x.id === oid)?.allergens ?? []) added.add(a);
+    for (const a of hasAll(groups.get(gid)?.options.find((x) => x.id === oid))) added.add(a);
   }
   for (const a of removed) if (!added.has(a)) allergens.delete(a);
   return {
     // Base calories and option deltas are each FDA-rounded already; the sum is shown as is.
     sizeId: size.id, price: Math.round(price * 100) / 100, calories: Math.max(0, calories), caffeineMg: caffeine,
     allergens: ALLERGENS.filter((a) => allergens.has(a)),
+    // Second group: what the chosen build contains, and what it may contain.
+    sensitivities: SENSITIVITIES.filter((a) => allergens.has(a)),
+    maySensitivities: SENSITIVITIES.filter((a) => may.has(a) && !allergens.has(a)),
   };
 }
 
@@ -277,6 +336,24 @@ export function todaysSpecial(menu, override = null, live = {}, now = new Date()
   const item = pick && menu.items.find((it) => it.id === pick.itemId);
   if (!item || itemState(item, live, now) !== "available") return null;
   return { item, note: pick.note ?? null };
+}
+
+// ---------- weather pick (Home) ----------
+// Live weather comes from /api/weather ({ tempF, shortForecast, ... }). The owner's pick per kind of weather lives in
+// menu.json "weatherPicks". Pure and offline-safe: no weather or no pick means no widget.
+export function weatherKind(w) {
+  if (!w || !Number.isFinite(w.tempF)) return null;
+  if (/\b(rain|showers?|thunder\w*|storms?|drizzle)\b/i.test(w.shortForecast ?? "")) return "rain";
+  return w.tempF >= 85 ? "hot" : w.tempF >= 75 ? "warm" : w.tempF >= 60 ? "mild" : "cool";
+}
+// → { kind, item, note } or null. Skips an item that is hidden, sold out or that contains something the customer avoids.
+export function weatherPick(menu, weather, { live = {}, avoid = [], now = new Date() } = {}) {
+  const kind = weatherKind(weather);
+  const pick = kind && menu?.weatherPicks?.[kind];
+  const item = pick && menu.items.find((it) => it.id === pick.itemId);
+  if (!item || itemState(item, live, now) !== "available") return null;
+  if (avoid.length && allergyCheck(menu, item, avoid).status === "contains") return null;
+  return { kind, item, note: pick.note ?? null };
 }
 
 // "available" | "sold-out" | "back-soon" | "hidden". Live sold-out (Blobs) wins over the JSON default.
@@ -349,7 +426,7 @@ export function filterItems(menu, f = {}, live = {}, now = new Date()) {
     if (f.kind === "drinks" && !isDrink(menu, it)) continue;
     if (f.kind === "food" && isDrink(menu, it)) continue;
     if ((f.diet ?? []).some((d) => !it.dietary.includes(d))) continue;
-    if ((f.allergenFree ?? []).some((a) => it.allergens.includes(a) || (it.mayContain ?? []).includes(a))) continue;
+    if ((f.allergenFree ?? []).some((a) => hasAll(it).includes(a) || mayAll(it).includes(a))) continue;
     if (f.temp && !(it.temperature ?? []).includes(f.temp)) continue;
     if (f.caffeine === "none" && it.sizes.some((s) => (s.caffeineMg ?? 0) > 0)) continue;
     if (f.caffeine === "some" && !it.sizes.some((s) => (s.caffeineMg ?? 0) > 0)) continue;
@@ -378,39 +455,46 @@ export function allergyCheck(menu, item, avoid = []) {
   const A = new Set(avoid);
   const groups = groupsById(menu);
   const inA = (list) => (list ?? []).filter((a) => A.has(a));
-  const base = inA(item.allergens);
-  const mayContain = inA(item.mayContain);
-  const avoidOptions = [], swaps = [];
+  const base = inA(hasAll(item));
+  const mayContain = inA(mayAll(item));
+  const avoidOptions = [], askOptions = [], swaps = [];
   const singles = [];
   for (const gid of item.modifierGroupIds ?? []) {
     const g = groups.get(gid);
     if (!g) continue;
-    for (const o of g.options) if (o.available !== false && inA(o.allergens).length) avoidOptions.push({ groupId: gid, optionId: o.id, allergens: inA(o.allergens) });
+    for (const o of g.options) {
+      if (o.available === false) continue;
+      if (inA(hasAll(o)).length) avoidOptions.push({ groupId: gid, optionId: o.id, allergens: inA(hasAll(o)) });
+      // An option that only MAY contain one of them (oat milk and gluten): shown as "ask staff", never hidden.
+      const ask = inA(o.mayContainSensitivities).filter((a) => !inA(hasAll(o)).includes(a));
+      if (ask.length) askOptions.push({ groupId: gid, optionId: o.id, allergens: ask, isDefault: g.defaultOptionId === o.id });
+    }
     if (g.selection === "single") singles.push(g);
   }
-  if (!A.size) return { status: "ok", base: [], mayContain: [], swaps: [], avoidOptions: [] };
+  if (!A.size) return { status: "ok", base: [], mayContain: [], swaps: [], avoidOptions: [], askOptions: [] };
   // Choices needed per single-choice group: remove base allergens (once, by one group) and replace a default that adds one.
   let remaining = new Set(base);
   const need = new Map(); // gid → predicate list
   if (remaining.size) {
-    const g = singles.find((g) => g.options.some((o) => o.available !== false && [...remaining].every((a) => (o.removesAllergens ?? []).includes(a)) && !inA(o.allergens).length));
-    if (!g) return { status: "contains", base, mayContain, swaps: [], avoidOptions };
-    need.set(g.id, (o) => [...remaining].every((a) => (o.removesAllergens ?? []).includes(a)));
+    const g = singles.find((g) => g.options.some((o) => o.available !== false && [...remaining].every((a) => removesAll(o).includes(a)) && !inA(hasAll(o)).length));
+    if (!g) return { status: "contains", base, mayContain, swaps: [], avoidOptions, askOptions };
+    need.set(g.id, (o) => [...remaining].every((a) => removesAll(o).includes(a)));
     remaining = new Set();
   }
   for (const g of singles) {
     const def = g.options.find((o) => o.id === g.defaultOptionId);
-    if (def && inA(def.allergens).length && !need.has(g.id)) need.set(g.id, () => true);
+    if (def && inA(hasAll(def)).length && !need.has(g.id)) need.set(g.id, () => true);
   }
   for (const [gid, pred] of need) {
     const g = groups.get(gid);
-    const ok = g.options.filter((o) => o.available !== false && !inA(o.allergens).length && pred(o));
+    const ok = g.options.filter((o) => o.available !== false && !inA(hasAll(o)).length && pred(o));
     const noneOk = g.min === 0 && !base.length; // "None" is only a fix for a default, never for the recipe
-    if (!ok.length && !noneOk) return { status: "contains", base, mayContain, swaps: [], avoidOptions };
+    if (!ok.length && !noneOk) return { status: "contains", base, mayContain, swaps: [], avoidOptions, askOptions };
     swaps.push({ groupId: gid, optionIds: ok.map((o) => o.id), none: noneOk && !ok.length });
   }
-  const status = mayContain.length ? "ask" : swaps.length ? "swap" : "ok";
-  return { status, base, mayContain, swaps, avoidOptions };
+  const askByDefault = askOptions.some((o) => o.isDefault);
+  const status = mayContain.length || askByDefault ? "ask" : swaps.length ? "swap" : "ok";
+  return { status, base, mayContain, swaps, avoidOptions, askOptions };
 }
 
 // Names of the options in a swap, in the customer's language.
@@ -424,6 +508,9 @@ export const FORBIDDEN_CLAIMS = [
   /\bsafe(?:ly|ty)?\b/i, /\bunsafe\b/i, /allergen[\s-]*free/i, /free\s+(?:of|from)\s+(?:all\s+)?allergens?/i,
   /\b(?:nut|peanut|milk|dairy|gluten|egg|soy|wheat|sesame|fish|shellfish|lactose)[\s-]*free\b/i, /\bguarantee/i,
   /\bsegur[oa]s?\b/i, /\bsin\s+al[eé]rgenos\b/i, /libre\s+de\s+al[eé]rgenos/i, /\bgarantiz/i,
+  /\b(?:coconut|corn|sulfite|sulphite|mustard|celery|lupin|cocoa|chocolate|cinnamon|alcohol|gelatin|honey|banana|avocado|strawberry)s?[\s-]*free\b/i,
+  /\bsin\s+(?:coco|ma[ií]z|sulfitos|mostaza|apio|altramuz|cacao|canela|alcohol|gelatina|miel|pl[aá]tano|aguacate|fresa)\b/i,
+  /\bsan\s+(?:kokoye|mayi|sulfit|moutad|seleri|lipen|kakao|kanèl|alkòl|jelatin|siwo|banann|zaboka|frèz)\b/i,
   /\bsan\s+danje\b/i, /\bsekirite\b/i, /\bsan\s+al[eè]j[eè]n\b/i, /\bgaranti\b/i,
 ];
 export const hasForbiddenClaim = (text) => FORBIDDEN_CLAIMS.some((re) => re.test(String(text).normalize("NFC")));
@@ -445,7 +532,7 @@ export function itemDiff(before, after, lang = "en") {
       if (os.price !== s.price) changes.push(`${s.label[lang]} ${formatPrice(os.price, lang)} → ${formatPrice(s.price, lang)}`);
       if (os.calories !== s.calories) changes.push(`${s.label[lang]} ${os.calories} → ${s.calories} Cal`);
     }
-    for (const k of ["name", "description", "allergens", "mayContain", "dietary", "availability", "photo", "nutritionSource", "modifierGroupIds", "tags", "temperature"]) {
+    for (const k of ["name", "description", "allergens", "mayContain", "sensitivities", "mayContainSensitivities", "dietary", "availability", "photo", "nutritionSource", "modifierGroupIds", "tags", "temperature"]) {
       if (JSON.stringify(old[k]) !== JSON.stringify(i[k])) changes.push(`${k} changed`);
     }
     lines.push({ kind: "change", text: `~ ${i.name[lang]}: ${changes.join("; ") || "details changed"}` });

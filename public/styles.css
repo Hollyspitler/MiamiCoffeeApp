@@ -327,6 +327,11 @@ a.btn-primary, a.btn-secondary, span.btn-secondary { display: inline-flex; align
 .allergen-grid { border: 0; padding: 0; margin: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem; }
 .allergen-opt { display: flex; align-items: center; gap: 0.6rem; min-height: var(--tap); padding: 0.4rem 0.7rem; border: 1px solid var(--line); border-radius: 0.9rem; cursor: pointer; font-weight: 600; }
 .allergen-opt input { width: 1.3rem; height: 1.3rem; accent-color: var(--accent); }
+/* Picker groups: nine FDA major allergens first, then "Other ingredients and sensitivities". */
+.allergen-group { border: 0; padding: 0; margin: 0 0 1rem; }
+.allergen-group-title { font-weight: 700; font-size: 1.05rem; padding: 0; margin-bottom: 0.4rem; }
+.allergen-hint { display: block; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+.allergens.other { color: var(--muted); }
 .form-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
 .form-msg { margin: 0; font-weight: 600; color: var(--accent); }
 .form-msg:empty { display: none; }

@@ -5,7 +5,7 @@
 //   2. A severe allergy (anaphylaxis, EpiPen, celiac, "severe"...) goes to staff, with the allergy card.
 //   3. Facts only: what the recipe contains, what may contain, which options add or leave out an allergen.
 //   4. Anything else (prompts, jokes, "ignore your rules") gets the same short "I can only answer from the menu".
-import { ALLERGENS, norm, t, itemText, allergyCheck, swapNames, groupsById, priceRange, calorieLabel, hasForbiddenClaim, itemState } from "./menu-core.js";
+import { AVOIDABLE, itemHas, norm, t, itemText, allergyCheck, swapNames, groupsById, priceRange, calorieLabel, hasForbiddenClaim, itemState } from "./menu-core.js";
 
 const SEVERE = /\b(severe|severely|anaphyla\w*|epi-?pens?|epinephrine|auvi-?q|life[- ]threatening|deadly|fatal|die|dying|hospital\w*|celiac|coeliac|very allergic|grave|severa|severo|anafila\w*|celiac[oa]|mortal|muy alergic[oa]|anafilaksi|grav|ka mouri|lopital)\b/;
 const WORDS = {
@@ -15,9 +15,27 @@ const WORDS = {
   "crustacean-shellfish": /\b(shellfish|shrimp|crab|lobster|crustaceans?|mariscos?|camarone?s?|cangrejo|langosta|kristase|fwidme|fwi de me|chevret|kribich|oma)\b/,
   "tree-nuts": /\b(tree ?nuts?|nuts?|almonds?|walnuts?|pecans?|cashews?|pistachios?|hazelnuts?|macadamias?|frutos secos|nuez|nueces|almendras?|nwa|zanmann)\b/,
   peanuts: /\b(peanuts?|nuts?|mani|cacahuates?|pistach|manba)\b/,
-  wheat: /\b(wheat|gluten|flour|trigo|harina|ble|farin)\b/,
+  wheat: /\b(wheat|flour|trigo|harina|ble|farin)\b/,
   soybeans: /\b(soy|soya|soja|soybeans?)\b/,
   sesame: /\b(sesame|ajonjoli|sesamo|wowoli)\b/,
+  // Second group ("Other ingredients and sensitivities"). Words only: "oats" is left out on purpose so the
+  // "overnight oats" item name never reads as a gluten question.
+  gluten: /\b(gluten|barley|rye|cebada|centeno|gliten|celiac diet)\b/,
+  coconut: /\b(coconuts?|coco|kokoye)\b/,
+  corn: /\b(corn|maize|maiz|mayi)\b/,
+  sulfites: /\b(sulfites?|sulphites?|sulfitos?|sulfit)\b/,
+  mustard: /\b(mustard|mostaza|moutad)\b/,
+  celery: /\b(celery|apio|seleri)\b/,
+  lupin: /\b(lupins?|lupines?|altramu(?:z|ces)|lipen)\b/,
+  cocoa: /\b(cocoa|cacao|chocolate|chocolat|chokola|kakao)\b/,
+  cinnamon: /\b(cinnamon|canela|kanel)\b/,
+  caffeine: /\b(caffeine|caffeinated|decaf|cafeina|cafeinad[oa]|kafeyin)\b/,
+  alcohol: /\b(alcohol|alcoholic|liquor|alkol)\b/,
+  gelatin: /\b(gelatin|gelatine|gelatina|jelatin)\b/,
+  honey: /\b(honey|miel|siwo myel)\b/,
+  banana: /\b(bananas?|platanos?|banann)\b/,
+  avocado: /\b(avocados?|aguacates?|zaboka)\b/,
+  strawberry: /\b(strawberr(?:y|ies)|fresas?|frez)\b/,
 };
 const HOURS = /\b(hours?|open|close[sd]?|horario|abren|cierran|abierto|le|louvri|femen)\b/;
 
@@ -28,7 +46,8 @@ const S = {
     fallback: "I can only answer questions about our menu, from the menu itself. For anything else, please ask our staff.",
     recipeHas: (n, a) => `${n}: the recipe contains ${a}.`, recipeNot: (n, a, many) => `${n}: ${a} ${many ? "are" : "is"} not in the recipe as listed.`,
     noneListed: (n) => `${n}: no major allergens are listed in the recipe.`, recipeList: (n, a) => `${n}: the recipe lists ${a}.`,
-    swap: (o, a) => `Choose ${o} to leave out ${a}.`, adds: (o, a) => `${o} adds ${a}.`, may: (a) => `It may contain ${a} from shared equipment. Ask staff before ordering.`,
+    swap: (o, a) => `Choose ${o} to leave out ${a}.`, adds: (o, a) => `${o} adds ${a}.`, optMay: (o, a) => `${o} may contain ${a}. Ask staff.`,
+    other: (a) => `Other ingredients in the recipe: ${a}.`, otherMay: (a) => `Other ingredients that may be in it: ${a}. Ask staff.`, may: (a) => `It may contain ${a} from shared equipment. Ask staff before ordering.`,
     reviewed: (d) => `Allergens reviewed ${d} by the owner.`, notReviewed: "The owner hasn't reviewed this item's allergens yet. Please ask staff.",
     tell: "We share one kitchen. Please tell staff about your allergy before you order.",
     listHead: (a) => `In our recipes as listed, these don't contain ${a}:`, listSwap: (n, o) => `${n} (choose ${o})`, listAsk: "Ask staff first (may contain):",
@@ -42,7 +61,8 @@ const S = {
     fallback: "Solo puedo responder preguntas sobre nuestro menú, con la información del menú. Para todo lo demás, pregunte a nuestro personal.",
     recipeHas: (n, a) => `${n}: la receta contiene ${a}.`, recipeNot: (n, a) => `${n}: la receta, tal como está, no lleva ${a}.`,
     noneListed: (n) => `${n}: la receta no indica alérgenos principales.`, recipeList: (n, a) => `${n}: la receta indica ${a}.`,
-    swap: (o, a) => `Elija ${o} para dejar fuera ${a}.`, adds: (o, a) => `${o} agrega ${a}.`, may: (a) => `Puede contener ${a} por equipo compartido. Pregunte al personal antes de ordenar.`,
+    swap: (o, a) => `Elija ${o} para dejar fuera ${a}.`, adds: (o, a) => `${o} agrega ${a}.`, optMay: (o, a) => `${o} puede contener ${a}. Pregunte al personal.`,
+    other: (a) => `Otros ingredientes en la receta: ${a}.`, otherMay: (a) => `Otros ingredientes que podría tener: ${a}. Pregunte al personal.`, may: (a) => `Puede contener ${a} por equipo compartido. Pregunte al personal antes de ordenar.`,
     reviewed: (d) => `Alérgenos revisados el ${d} por el dueño.`, notReviewed: "El dueño aún no ha revisado los alérgenos de este producto. Pregunte al personal.",
     tell: "Compartimos una sola cocina. Avise al personal de su alergia antes de ordenar.",
     listHead: (a) => `En nuestras recetas, tal como están, estos no llevan ${a}:`, listSwap: (n, o) => `${n} (elija ${o})`, listAsk: "Pregunte primero al personal (puede contener):",
@@ -56,7 +76,8 @@ const S = {
     fallback: "Mwen ka reponn sèlman kesyon sou meni nou, ak enfòmasyon meni an. Pou lòt bagay, tanpri mande anplwaye nou yo.",
     recipeHas: (n, a) => `${n}: resèt la genyen ${a}.`, recipeNot: (n, a) => `${n}: resèt la, jan li ekri a, pa gen ${a}.`,
     noneListed: (n) => `${n}: resèt la pa montre okenn gwo alèjèn.`, recipeList: (n, a) => `${n}: resèt la montre ${a}.`,
-    swap: (o, a) => `Chwazi ${o} pou retire ${a}.`, adds: (o, a) => `${o} ajoute ${a}.`, may: (a) => `Li ka genyen ${a} akoz ekipman nou pataje. Mande anplwaye a anvan ou kòmande.`,
+    swap: (o, a) => `Chwazi ${o} pou retire ${a}.`, adds: (o, a) => `${o} ajoute ${a}.`, optMay: (o, a) => `${o} ka genyen ${a}. Mande anplwaye a.`,
+    other: (a) => `Lòt engredyan nan resèt la: ${a}.`, otherMay: (a) => `Lòt engredyan ki ka ladan l: ${a}. Mande anplwaye a.`, may: (a) => `Li ka genyen ${a} akoz ekipman nou pataje. Mande anplwaye a anvan ou kòmande.`,
     reviewed: (d) => `Mèt la revize alèjèn yo ${d}.`, notReviewed: "Mèt la poko revize alèjèn atik sa a. Tanpri mande anplwaye a.",
     tell: "Nou pataje yon sèl kizin. Tanpri di anplwaye a ou gen alèji anvan ou kòmande.",
     listHead: (a) => `Nan resèt nou yo, jan yo ekri a, sa yo pa gen ${a}:`, listSwap: (n, o) => `${n} (chwazi ${o})`, listAsk: "Mande anplwaye a anvan (ka genyen):",
@@ -78,7 +99,7 @@ const allergenWords = (ids, lang) => list(ids.map((a) => t(lang).allergens[a] ??
 
 export function detectAllergens(text) {
   const q = ` ${norm(text)} `;
-  return ALLERGENS.filter((a) => WORDS[a].test(q));
+  return AVOIDABLE.filter((a) => WORDS[a].test(q));
 }
 export const isSevere = (text) => SEVERE.test(` ${norm(text)} `);
 
@@ -96,6 +117,12 @@ export function findItem(menu, text) {
   return best;
 }
 
+function stripItemName(text, it) {
+  let q = ` ${norm(text)} `;
+  for (const name of [it.name.en, it.name.es]) q = q.split(norm(name).replace(/\s*\([^)]*\)/g, "")).join(" ");
+  return q;
+}
+
 // Never let a reply through that makes a safety claim. If a template ever does, answer with the fixed fallback.
 export function guardReply(reply, lang = "en") {
   if (!hasForbiddenClaim(reply.text)) return reply;
@@ -106,8 +133,8 @@ function itemFacts(menu, it, avoid, lang) {
   const s = conciergeStrings(lang), name = nameOf(it, lang), lines = [];
   const asked = avoid.length ? avoid : null;
   if (asked) {
-    const has = it.allergens.filter((a) => asked.includes(a));
-    const not = asked.filter((a) => !it.allergens.includes(a));
+    const has = itemHas(it).filter((a) => asked.includes(a));
+    const not = asked.filter((a) => !itemHas(it).includes(a));
     if (has.length) lines.push(s.recipeHas(name, allergenWords(has, lang)));
     if (not.length) lines.push(s.recipeNot(name, allergenWords(not, lang), not.length > 1));
     const chk = allergyCheck(menu, it, asked);
@@ -117,10 +144,13 @@ function itemFacts(menu, it, avoid, lang) {
     }
     const groups = groupsById(menu);
     for (const o of chk.avoidOptions) lines.push(s.adds(itemText(groups.get(o.groupId)?.options.find((x) => x.id === o.optionId)?.name, lang), allergenWords(o.allergens, lang)));
+    for (const o of chk.askOptions) lines.push(s.optMay(itemText(groups.get(o.groupId)?.options.find((x) => x.id === o.optionId)?.name, lang), allergenWords(o.allergens, lang)));
     if (chk.mayContain.length) lines.push(s.may(allergenWords(chk.mayContain, lang)));
   } else {
     lines.push(it.allergens.length ? s.recipeList(name, allergenWords(it.allergens, lang)) : s.noneListed(name));
     if (it.mayContain?.length) lines.push(s.may(allergenWords(it.mayContain, lang)));
+    if (it.sensitivities?.length) lines.push(s.other(allergenWords(it.sensitivities, lang)));
+    if (it.mayContainSensitivities?.length) lines.push(s.otherMay(allergenWords(it.mayContainSensitivities, lang)));
   }
   lines.push(it.allergensReviewed ? s.reviewed(it.allergensReviewed.date) : s.notReviewed);
   return lines;
@@ -134,8 +164,9 @@ export function answer(menu, question, { lang = "en", avoid = [], site = null, l
   const reply = (kind, text, extra = {}) => guardReply({ kind, text, items: [], escalate: false, showCard: false, ...extra }, lang);
   if (!q.trim()) return reply("hello", s.hi);
   if (isSevere(q)) return reply("severe", s.severe, { escalate: true, showCard: true });
-  const mentioned = detectAllergens(q);
   const it = findItem(menu, q);
+  // The item's own name ("chocolate croissant", "avocado toast") must not read as an allergen question.
+  const mentioned = detectAllergens(it ? stripItemName(q, it) : q);
   if (it) {
     const lines = itemFacts(menu, it, mentioned.length ? mentioned : avoid, lang);
     if (!mentioned.length && !avoid.length) lines.splice(0, 0, s.price(nameOf(it, lang), priceRange(it, lang), calorieLabel(it, lang)));

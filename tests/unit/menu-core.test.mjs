@@ -116,7 +116,10 @@ test("filters: any size counts, and results say which sizes qualify", () => {
 test("diet sections: dairy-free and gluten-free come from tags; milk swaps only when they really remove all dairy", () => {
   assert.ok(dietItems(menu, "dairy-free").every((i) => !i.allergens.includes("milk")));
   assert.ok(dietItems(menu, "gluten-free").every((i) => !i.allergens.includes("wheat")));
-  assert.ok(dietItems(menu, "gluten-free").some((i) => i.categoryId === "pastries"), "a gluten-free pastry");
+  // The almond-orange muffin was tagged gluten-free but may contain wheat (shared oven): a claim we can't support.
+  assert.ok(dietItems(menu, "gluten-free").every((i) => !(i.mayContain ?? []).includes("wheat") && !(i.sensitivities ?? []).includes("gluten") && !(i.mayContainSensitivities ?? []).includes("gluten")));
+  assert.ok(!dietItems(menu, "gluten-free").some((i) => i.id === "almond-orange-muffin"));
+  assert.doesNotMatch(item("almond-orange-muffin").name.en + item("almond-orange-muffin").name.es, /gluten/i, "no gluten claim in the muffin's name");
   assert.ok(dietItems(menu, "dairy-free").some((i) => i.categoryId === "breakfast"), "a dairy-free breakfast");
   const swaps = menu.items.filter((i) => dairyFreeSwaps(menu, i).length).map((i) => i.id);
   assert.deepEqual(swaps, ["cortadito", "cafe-con-leche", "frozen-mocha", "frozen-vanilla-creme"]);

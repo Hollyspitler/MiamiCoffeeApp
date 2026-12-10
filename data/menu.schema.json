@@ -70,6 +70,18 @@
         "$ref": "#/$defs/item"
       }
     },
+    "weatherPicks": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Owner's weather-appropriate pick for the Home page, one existing item per kind of Miami weather. hot: 85 F and up, warm: 75-84, mild: 60-74, cool: below 60, rain: rain or storms. Used only when the live weather loads; an item that is hidden, sold out or has an allergen the customer avoids is skipped.",
+      "properties": {
+        "hot": { "$ref": "#/$defs/special" },
+        "warm": { "$ref": "#/$defs/special" },
+        "mild": { "$ref": "#/$defs/special" },
+        "cool": { "$ref": "#/$defs/special" },
+        "rain": { "$ref": "#/$defs/special" }
+      }
+    },
     "dailySpecials": {
       "type": "object",
       "additionalProperties": false,
@@ -143,6 +155,27 @@
         "wheat",
         "soybeans",
         "sesame"
+      ]
+    },
+    "sensitivity": {
+      "description": "Second group, 'Other ingredients and sensitivities': not FDA major allergens, but common reasons a coffee-shop customer avoids something (EU-list items, intolerances, personal avoidance). gluten means gluten from wheat, barley, rye or oats; wheat itself stays a major allergen. Planning data: shown to customers as 'not yet reviewed by the owner' until a super_admin reviews them. Optional everywhere, so older menus stay valid.",
+      "enum": [
+        "gluten",
+        "coconut",
+        "corn",
+        "sulfites",
+        "mustard",
+        "celery",
+        "lupin",
+        "cocoa",
+        "cinnamon",
+        "caffeine",
+        "alcohol",
+        "gelatin",
+        "honey",
+        "banana",
+        "avocado",
+        "strawberry"
       ]
     },
     "dietary": {
@@ -431,6 +464,24 @@
           "uniqueItems": true,
           "description": "e.g. oat milk removes milk when it replaces dairy"
         },
+        "sensitivities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sensitivity" },
+          "uniqueItems": true,
+          "description": "Other ingredients this option adds, e.g. coconut milk adds coconut, chocolate drizzle adds cocoa."
+        },
+        "mayContainSensitivities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sensitivity" },
+          "uniqueItems": true,
+          "description": "Cross-contact or typical-ingredient risk for this option, e.g. oat milk may contain gluten unless certified."
+        },
+        "removesSensitivities": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/sensitivity" },
+          "uniqueItems": true,
+          "description": "Other ingredients of the item this option replaces."
+        },
         "available": {
           "type": "boolean",
           "default": true
@@ -567,6 +618,18 @@
           "items": {
             "$ref": "#/$defs/allergen"
           },
+          "uniqueItems": true
+        },
+        "sensitivities": {
+          "description": "Other ingredients and sensitivities in the recipe (second group, after the nine major allergens). Wheat items list gluten too.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/sensitivity" },
+          "uniqueItems": true
+        },
+        "mayContainSensitivities": {
+          "description": "Typical-ingredient or shared-equipment risk for the second group, shown as 'may contain'. Must be truthful.",
+          "type": "array",
+          "items": { "$ref": "#/$defs/sensitivity" },
           "uniqueItems": true
         },
         "dietary": {
@@ -762,6 +825,14 @@
                     "const": "wheat"
                   }
                 },
+                "type": "array"
+              },
+              "sensitivities": {
+                "not": { "contains": { "const": "gluten" } },
+                "type": "array"
+              },
+              "mayContainSensitivities": {
+                "not": { "contains": { "const": "gluten" } },
                 "type": "array"
               }
             }

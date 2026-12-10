@@ -1,7 +1,7 @@
 {
   "$schema": "./menu.schema.json",
   "schemaVersion": "1.0.0",
-  "menuVersion": "2026-12-10.2",
+  "menuVersion": "2026-12-10.3",
   "updated": "2026-12-10",
   "currency": "USD",
   "pricesIncludeTax": false,
@@ -128,7 +128,10 @@
             "status": "estimated",
             "method": "supplier-spec",
             "estimatedAt": "2026-12-09"
-          }
+          },
+          "mayContainSensitivities": [
+            "gluten"
+          ]
         },
         {
           "id": "almond-milk",
@@ -199,7 +202,10 @@
             "status": "estimated",
             "method": "supplier-spec",
             "estimatedAt": "2026-12-09"
-          }
+          },
+          "mayContainSensitivities": [
+            "gluten"
+          ]
         },
         {
           "id": "almond-milk",
@@ -247,7 +253,10 @@
           "calorieDelta": {
             "default": 5
           },
-          "caffeineMgDelta": 64
+          "caffeineMgDelta": 64,
+          "sensitivities": [
+            "caffeine"
+          ]
         },
         {
           "id": "guava-cold-foam",
@@ -309,7 +318,10 @@
             "status": "estimated",
             "method": "supplier-spec",
             "estimatedAt": "2026-12-09"
-          }
+          },
+          "mayContainSensitivities": [
+            "gluten"
+          ]
         },
         {
           "id": "almond-milk",
@@ -357,7 +369,10 @@
           "calorieDelta": {
             "default": 5
           },
-          "caffeineMgDelta": 64
+          "caffeineMgDelta": 64,
+          "sensitivities": [
+            "caffeine"
+          ]
         },
         {
           "id": "whipped-cream",
@@ -385,6 +400,9 @@
           },
           "allergens": [
             "milk"
+          ],
+          "mayContainSensitivities": [
+            "corn"
           ]
         },
         {
@@ -396,7 +414,10 @@
           "priceDelta": 0.5,
           "calorieDelta": {
             "default": 30
-          }
+          },
+          "sensitivities": [
+            "cocoa"
+          ]
         }
       ]
     },
@@ -488,7 +509,10 @@
           "priceDelta": 0,
           "calorieDelta": {
             "default": 0
-          }
+          },
+          "sensitivities": [
+            "strawberry"
+          ]
         }
       ]
     },
@@ -663,10 +687,12 @@
       "allergens": [
         "milk"
       ],
+      "sensitivities": [
+        "caffeine"
+      ],
       "dietary": [
         "vegetarian",
-        "gluten-free",
-        "nut-free"
+        "gluten-free"
       ],
       "modifierGroupIds": [
         "milk",
@@ -716,6 +742,9 @@
         }
       ],
       "allergens": [],
+      "sensitivities": [
+        "caffeine"
+      ],
       "dietary": [
         "vegan",
         "vegetarian",
@@ -782,10 +811,12 @@
       "allergens": [
         "milk"
       ],
+      "sensitivities": [
+        "caffeine"
+      ],
       "dietary": [
         "vegetarian",
-        "gluten-free",
-        "nut-free"
+        "gluten-free"
       ],
       "modifierGroupIds": [
         "milk",
@@ -845,6 +876,13 @@
         }
       ],
       "allergens": [],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "mayContainSensitivities": [
+        "gluten",
+        "corn"
+      ],
       "dietary": [
         "vegan",
         "vegetarian",
@@ -923,12 +961,14 @@
         }
       ],
       "allergens": [],
+      "sensitivities": [
+        "caffeine"
+      ],
       "dietary": [
         "vegan",
         "vegetarian",
         "gluten-free",
-        "dairy-free",
-        "nut-free"
+        "dairy-free"
       ],
       "modifierGroupIds": [
         "add-milk",
@@ -990,6 +1030,9 @@
       "mayContain": [
         "tree-nuts",
         "sesame"
+      ],
+      "sensitivities": [
+        "gluten"
       ],
       "dietary": [
         "vegetarian"
@@ -1059,6 +1102,12 @@
       "allergens": [
         "milk"
       ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "mayContainSensitivities": [
+        "corn"
+      ],
       "dietary": [
         "vegetarian",
         "gluten-free",
@@ -1123,10 +1172,16 @@
       "allergens": [
         "milk"
       ],
+      "sensitivities": [
+        "cocoa",
+        "caffeine"
+      ],
+      "mayContainSensitivities": [
+        "corn"
+      ],
       "dietary": [
         "vegetarian",
-        "gluten-free",
-        "nut-free"
+        "gluten-free"
       ],
       "modifierGroupIds": [
         "frozen-milk",
@@ -1185,10 +1240,12 @@
       "allergens": [
         "milk"
       ],
+      "mayContainSensitivities": [
+        "corn"
+      ],
       "dietary": [
         "vegetarian",
-        "gluten-free",
-        "nut-free"
+        "gluten-free"
       ],
       "modifierGroupIds": [
         "frozen-milk",
@@ -1236,6 +1293,9 @@
         "tree-nuts",
         "sesame"
       ],
+      "sensitivities": [
+        "gluten"
+      ],
       "dietary": [
         "vegetarian"
       ]
@@ -1281,6 +1341,9 @@
         "tree-nuts",
         "sesame"
       ],
+      "sensitivities": [
+        "gluten"
+      ],
       "dietary": []
     },
     {
@@ -1323,6 +1386,9 @@
       "mayContain": [
         "tree-nuts",
         "sesame"
+      ],
+      "sensitivities": [
+        "gluten"
       ],
       "dietary": [
         "vegetarian"
@@ -1370,6 +1436,10 @@
         "tree-nuts",
         "sesame"
       ],
+      "sensitivities": [
+        "gluten",
+        "cocoa"
+      ],
       "dietary": [
         "vegetarian"
       ]
@@ -1415,6 +1485,13 @@
         "tree-nuts",
         "sesame"
       ],
+      "sensitivities": [
+        "gluten",
+        "banana"
+      ],
+      "mayContainSensitivities": [
+        "cinnamon"
+      ],
       "dietary": [
         "vegan",
         "vegetarian",
@@ -1436,12 +1513,12 @@
       "id": "almond-orange-muffin",
       "categoryId": "pastries",
       "name": {
-        "en": "Almond-orange muffin (gluten-free)",
-        "es": "Muffin de almendra y naranja (sin gluten)"
+        "en": "Almond-orange muffin",
+        "es": "Muffin de almendra y naranja"
       },
       "description": {
-        "en": "Almond flour, orange zest and olive oil. Made without gluten ingredients and without dairy",
-        "es": "Harina de almendra, ralladura de naranja y aceite de oliva. Hecho sin ingredientes con gluten y sin lácteos"
+        "en": "Almond flour, orange zest and olive oil. No wheat flour in the recipe, but it is baked next to wheat pastries, so it may contain wheat",
+        "es": "Harina de almendra, ralladura de naranja y aceite de oliva. La receta no lleva harina de trigo, pero se hornea junto a pasteles con trigo, así que puede contener trigo"
       },
       "sizes": [
         {
@@ -1464,9 +1541,11 @@
         "milk",
         "sesame"
       ],
+      "mayContainSensitivities": [
+        "gluten"
+      ],
       "dietary": [
         "vegetarian",
-        "gluten-free",
         "dairy-free"
       ]
     },
@@ -1510,6 +1589,9 @@
       ],
       "mayContain": [
         "sesame"
+      ],
+      "sensitivities": [
+        "gluten"
       ],
       "dietary": [
         "vegetarian"
@@ -1555,6 +1637,9 @@
       "mayContain": [
         "sesame"
       ],
+      "sensitivities": [
+        "gluten"
+      ],
       "dietary": [
         "vegetarian"
       ]
@@ -1596,6 +1681,10 @@
       ],
       "mayContain": [
         "sesame"
+      ],
+      "sensitivities": [
+        "gluten",
+        "avocado"
       ],
       "dietary": [
         "vegan",
@@ -1682,6 +1771,10 @@
         "milk",
         "tree-nuts"
       ],
+      "mayContainSensitivities": [
+        "honey",
+        "strawberry"
+      ],
       "dietary": [
         "vegetarian",
         "gluten-free"
@@ -1706,8 +1799,8 @@
         "es": "Avena remojada"
       },
       "description": {
-        "en": "Gluten-free oats soaked in oat milk with chia, banana and cinnamon",
-        "es": "Avena sin gluten remojada en leche de avena con chía, plátano y canela"
+        "en": "Oats soaked in oat milk with chia, banana and cinnamon",
+        "es": "Avena remojada en leche de avena con chía, plátano y canela"
       },
       "sizes": [
         {
@@ -1722,10 +1815,16 @@
         }
       ],
       "allergens": [],
+      "sensitivities": [
+        "cinnamon",
+        "banana"
+      ],
+      "mayContainSensitivities": [
+        "gluten"
+      ],
       "dietary": [
         "vegan",
         "vegetarian",
-        "gluten-free",
         "dairy-free",
         "nut-free"
       ]
@@ -1799,6 +1898,9 @@
         "milk",
         "eggs"
       ],
+      "sensitivities": [
+        "gluten"
+      ],
       "dietary": [],
       "tags": [],
       "availability": {
@@ -1863,6 +1965,9 @@
         }
       ],
       "allergens": [],
+      "sensitivities": [
+        "caffeine"
+      ],
       "dietary": [
         "vegan",
         "vegetarian",
@@ -1927,6 +2032,9 @@
         }
       ],
       "allergens": [],
+      "sensitivities": [
+        "caffeine"
+      ],
       "dietary": [
         "vegan",
         "vegetarian",
@@ -1992,6 +2100,9 @@
         }
       ],
       "allergens": [],
+      "sensitivities": [
+        "caffeine"
+      ],
       "dietary": [
         "vegan",
         "vegetarian",
@@ -2054,6 +2165,9 @@
         }
       ],
       "allergens": [],
+      "mayContainSensitivities": [
+        "corn"
+      ],
       "dietary": [
         "vegan",
         "vegetarian",
@@ -2105,6 +2219,9 @@
         "milk",
         "eggs"
       ],
+      "mayContainSensitivities": [
+        "gluten"
+      ],
       "dietary": [
         "vegan",
         "vegetarian",
@@ -2151,6 +2268,9 @@
         "wheat",
         "eggs",
         "milk"
+      ],
+      "sensitivities": [
+        "gluten"
       ],
       "dietary": [
         "vegetarian",
@@ -2201,6 +2321,9 @@
       "mayContain": [
         "sesame"
       ],
+      "sensitivities": [
+        "gluten"
+      ],
       "dietary": [
         "vegetarian",
         "nut-free"
@@ -2249,6 +2372,9 @@
       ],
       "mayContain": [
         "milk"
+      ],
+      "sensitivities": [
+        "gluten"
       ],
       "dietary": [
         "nut-free"
@@ -2306,6 +2432,43 @@
       "note": {
         "en": "Weekend fuel: our breakfast burrito.",
         "es": "Energía de fin de semana: nuestro burrito de desayuno."
+      }
+    }
+  },
+  "weatherPicks": {
+    "hot": {
+      "itemId": "frozen-caramel-coffee",
+      "note": {
+        "en": "Beat the Miami heat with something frozen.",
+        "es": "Combata el calor de Miami con algo frozen."
+      }
+    },
+    "warm": {
+      "itemId": "cold-brew",
+      "note": {
+        "en": "Warm day, cold brew: slow-steeped and smooth.",
+        "es": "Día cálido, café frío: infusionado lento y suave."
+      }
+    },
+    "mild": {
+      "itemId": "cortadito",
+      "note": {
+        "en": "A perfect day for a cortadito.",
+        "es": "Un día perfecto para un cortadito."
+      }
+    },
+    "cool": {
+      "itemId": "cafe-con-leche",
+      "note": {
+        "en": "A cool Miami morning calls for café con leche.",
+        "es": "Una mañana fresca en Miami pide café con leche."
+      }
+    },
+    "rain": {
+      "itemId": "cuban-toast",
+      "note": {
+        "en": "Rainy day: Cuban toast for dunking in your café con leche.",
+        "es": "Día de lluvia: tostada cubana para mojar en su café con leche."
       }
     }
   }

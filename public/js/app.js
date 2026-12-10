@@ -3,7 +3,7 @@
 // markup. Data: /data/menu.json, /data/site.json, /data/team.json (built from the repo) + /api/availability (sold out).
 // Allergy Safe Mode is saved only in this browser's localStorage ("allergySafe"); nothing about it is ever sent.
 import {
-  t, LANGS, ALLERGENS, DIETS, formatPrice, calorieLabel, priceRange, containsLine, mayContainLine, optionAllergenNote,
+  t, LANGS, ALLERGENS, SENSITIVITIES, AVOIDABLE, itemHas, otherContainsLine, otherMayLine, DIETS, formatPrice, calorieLabel, priceRange, containsLine, mayContainLine, optionAllergenNote,
   calorieDelta, deltaLabel, defaultSelections, buildTotals, buildSummary, itemState, filterItems, parseQuery, isEstimated,
   dietItems, dairyFreeSwaps, itemText, itemTextLang, allergyCheck, swapNames, groupsById,
   todaysSpecial as ownerSpecial,
@@ -33,7 +33,7 @@ function pickLang() {
 function loadAllergy() {
   try {
     const v = JSON.parse(localStorage.getItem("allergySafe") ?? "null");
-    if (v && Array.isArray(v.avoid)) return { on: Boolean(v.on), avoid: v.avoid.filter((a) => ALLERGENS.includes(a)) };
+    if (v && Array.isArray(v.avoid)) return { on: Boolean(v.on), avoid: v.avoid.filter((a) => AVOIDABLE.includes(a)) };
   } catch { /* corrupted value: start fresh */ }
   return { on: false, avoid: [] };
 }
@@ -146,22 +146,29 @@ function openPicker() {
       h("h2", { id: "picker-title" }, ss().pickerTitle),
       h("button", { type: "button", class: "close", "aria-label": s().close, onclick: () => dlg.close() }, "✕")),
     h("p", { class: "fine" }, ss().pickerNote),
-    h("fieldset", { class: "allergen-grid" },
-      h("legend", { class: "visually-hidden" }, ss().pickerTitle),
-      ALLERGENS.map((a) => h("label", { class: "allergen-opt" },
-        h("input", { type: "checkbox", value: a, checked: chosen.has(a), onchange: (e) => { if (e.target.checked) chosen.add(a); else chosen.delete(a); } }),
-        h("span", {}, cap(s().allergens[a]))))),
+    pickerGroup(s().sens.groupMajor, ALLERGENS, chosen, null),
+    pickerGroup(s().sens.groupOther, SENSITIVITIES, chosen, s().sens.groupOtherNote),
     msg,
     h("div", { class: "form-actions" },
       h("button", { type: "button", class: "btn-primary", onclick: () => {
         if (!chosen.size) { msg.textContent = ss().pickerNeedOne; return; }
-        state.allergy = { on: true, avoid: ALLERGENS.filter((a) => chosen.has(a)) };
+        state.allergy = { on: true, avoid: AVOIDABLE.filter((a) => chosen.has(a)) };
         saveAllergy(); dlg.close(); render();
       } }, ss().pickerOn),
       state.allergy.on ? h("button", { type: "button", class: "btn-secondary", onclick: () => { state.allergy = { ...state.allergy, on: false }; saveAllergy(); dlg.close(); render(); } }, ss().pickerOff) : null));
   state.lastFocus = document.activeElement;
   dlg.showModal();
   dlg.querySelector("input")?.focus();
+}
+// One labelled group of checkboxes in the picker: the nine FDA major allergens first, then the second group.
+function pickerGroup(title, ids, chosen, note) {
+  const hints = s().sens.hints;
+  return h("fieldset", { class: "allergen-group" },
+    h("legend", { class: "allergen-group-title" }, title),
+    note ? h("p", { class: "fine" }, note) : null,
+    h("div", { class: "allergen-grid" }, ids.map((a) => h("label", { class: "allergen-opt" },
+      h("input", { type: "checkbox", value: a, checked: chosen.has(a), onchange: (e) => { if (e.target.checked) chosen.add(a); else chosen.delete(a); } }),
+      h("span", {}, cap(s().allergens[a]), hints[a] && ids === SENSITIVITIES ? h("small", { class: "allergen-hint" }, ` (${hints[a]})`) : null)))));
 }
 const cap = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : x);
 
@@ -178,7 +185,7 @@ function allergyLines(it) {
   }
   for (const sw of chk.swaps) {
     const names = swapNames(state.menu, sw, state.lang);
-    const what = chk.base.length ? chk.base : A.filter((a) => (groups.get(sw.groupId)?.options.find((o) => o.id === groups.get(sw.groupId)?.defaultOptionId)?.allergens ?? []).includes(a));
+    const what = chk.base.length ? chk.base : A.filter((a) => itemHas(groups.get(sw.groupId)?.options.find((o) => o.id === groups.get(sw.groupId)?.defaultOptionId) ?? {}).includes(a));
     if (names.length) lines.push(h("p", { class: "al al-swap" }, ss().stSwap(listJoin(names, state.lang, true), words(what))));
   }
   if (chk.avoidOptions.length) {
@@ -186,6 +193,9 @@ function allergyLines(it) {
     lines.push(h("p", { class: "al al-avoid" }, ss().stAvoid(names.join(", "))));
   }
   if (chk.mayContain.length) lines.push(h("p", { class: "al al-ask" }, h("span", { "aria-hidden": "true" }, "⚠ "), ss().stAsk(words(chk.mayContain))));
+  for (const o of chk.askOptions ?? []) {
+    lines.push(h("p", { class: "al al-ask" }, h("span", { "aria-hidden": "true" }, "⚠ "), s().sens.optionMay(itxt(groups.get(o.groupId)?.options.find((x) => x.id === o.optionId)?.name), words(o.allergens))));
+  }
   lines.push(h("p", { class: "al al-review" }, it.allergensReviewed ? ss().reviewed(it.allergensReviewed.date) : ss().notReviewed));
   return h("div", { class: `allergy-box status-${chk.status}` }, lines);
 }
@@ -276,6 +286,8 @@ function card(it, matchSizes = null, ctx = matchSizes ? "r" : "m", note = null) 
       matchSizes ? h("p", { class: "qualifies" }, `${s().qualifies}: ${matchSizes.map((sz) => `${itxt(sz.label)}: ${sz.calories} Cal`).join(", ")}`) : null,
       h("p", { class: "allergens" }, containsLine(it.allergens, state.lang)),
       may ? h("p", { class: "allergens may" }, may) : null,
+      otherContainsLine(it, state.lang) ? h("p", { class: "allergens other" }, otherContainsLine(it, state.lang)) : null,
+      otherMayLine(it, state.lang) ? h("p", { class: "allergens may other-may" }, otherMayLine(it, state.lang)) : null,
       allergyLines(it),
       // The accessible name starts with the visible label (WCAG 2.5.3) and adds which item.
       h("button", { type: "button", class: "btn-secondary", "aria-label": `${s().details}: ${itxt(it.name)}`, onclick: (e) => openSheet(it, e.currentTarget) },
@@ -295,8 +307,10 @@ function openSheet(it, opener) {
   const update = () => {
     const tot = buildTotals(state.menu, it, sel.size, sel.options);
     summary.textContent = `${s().total}: ${buildSummary(tot, it, state.lang)}`;
-    buildAllergens.textContent = containsLine(tot.allergens, state.lang);
-    const bad = tot.allergens.filter((a) => avoid().includes(a));
+    buildAllergens.textContent = [containsLine(tot.allergens, state.lang),
+      tot.sensitivities.length ? s().sens.otherContains(words(tot.sensitivities)) : "",
+      tot.maySensitivities.length ? s().sens.otherMay(words(tot.maySensitivities)) : ""].filter(Boolean).join(" ");
+    const bad = [...tot.allergens, ...tot.sensitivities].filter((a) => avoid().includes(a));
     buildWarn.textContent = bad.length ? `⚠ ${ss().buildHas(words(bad))}` : "";
     buildWarn.hidden = !bad.length;
     showNutrition();
@@ -324,7 +338,8 @@ function openSheet(it, opener) {
     }
     for (const o of g.options.filter((x) => x.available !== false)) {
       const checked = (sel.options[gid] ?? []).includes(o.id);
-      const hits = (o.allergens ?? []).filter((a) => avoid().includes(a));
+      const hits = itemHas(o).filter((a) => avoid().includes(a));
+      const maybe = (o.mayContainSensitivities ?? []).filter((a) => avoid().includes(a) && !hits.includes(a));
       inputs.push(h("label", { class: "opt" },
         h("input", {
           type: single ? "radio" : "checkbox", name: `g-${gid}`, value: o.id, checked,
@@ -342,7 +357,8 @@ function openSheet(it, opener) {
         }),
         h("span", {}, h("span", { class: "opt-name", lang: ilang(o.name) }, itxt(o.name)), " ",
           h("span", { class: "opt-meta", "data-delta-for": o.id, "data-group": gid }, ""),
-          hits.length ? h("span", { class: "opt-warn" }, ` ⚠ ${ss().optionHas(words(hits))}`) : null)));
+          hits.length ? h("span", { class: "opt-warn" }, ` ⚠ ${ss().optionHas(words(hits))}`) : null,
+          maybe.length ? h("span", { class: "opt-warn" }, ` ⚠ ${s().sens.mayWord} ${words(maybe)}`) : null)));
     }
     return h("fieldset", { class: "choice" }, h("legend", {}, `${itxt(g.name)} `, h("span", { class: "hint" }, `(${hint})`)), inputs);
   });
@@ -428,6 +444,7 @@ function renderFilters() {
     group(s().category, categories().map((c) => chip(itxt(c.name), f.categoryId === c.id, toggle("categoryId", c.id)))),
     group(s().diet, DIETS.map((d) => chip(s().diets[d], f.diet.includes(d), toggle("diet", d)))),
     group(s().allergenFree, ALLERGENS.map((a) => chip(s().allergens[a], f.allergenFree.includes(a), toggle("allergenFree", a)))),
+    group(`${s().allergenFree}: ${s().sens.groupOther}`, SENSITIVITIES.map((a) => chip(s().allergens[a], f.allergenFree.includes(a), toggle("allergenFree", a)))),
     group(s().temperature, ["hot", "iced"].map((x) => chip(s()[x], f.temp === x, toggle("temp", x)))),
     group(s().caffeineFilter, [chip(s().withCaffeine, f.caffeine === "some", toggle("caffeine", "some")), chip(s().noCaffeine, f.caffeine === "none", toggle("caffeine", "none"))]),
     h("div", { class: "slider" }, h("label", { for: "max-cal" }, s().maxCal), slider, calOut),
@@ -621,6 +638,7 @@ function renderClub() {
 function renderCard() {
   const box = clear($("card-body")), L = ss();
   const A = state.allergy.avoid;
+  const majors = A.filter((a) => ALLERGENS.includes(a)), others = A.filter((a) => SENSITIVITIES.includes(a));
   if (!A.length) {
     add(box, h("p", {}, L.cardNone), h("button", { type: "button", class: "btn-primary", onclick: openPicker }, L.cardChoose));
     return;
@@ -629,9 +647,10 @@ function renderCard() {
     h("p", { class: "fine" }, L.cardIntro),
     h("div", { class: "allergy-cards" }, ["en", "es", "ht"].map((lg) => h("article", { class: "allergy-card", lang: lg, "aria-labelledby": `ac-${lg}` },
       h("p", { class: "allergy-card-lang" }, { en: "English", es: "Español", ht: "Kreyòl" }[lg]),
-      h("h3", { id: `ac-${lg}` }, st(lg).cardHead),
+      h("h3", { id: `ac-${lg}` }, majors.length ? st(lg).cardHead : st(lg).cardHeadSens),
       h("p", { class: "allergy-card-list" }, A.map((a) => t(lg).allergens[a]).join(" · ")),
-      h("p", {}, st(lg).cardBody(words(A, lg)))))),
+      majors.length ? h("p", {}, st(lg).cardBody(words(majors, lg))) : null,
+      others.length ? h("p", {}, st(lg).cardBodyOther(words(others, lg))) : null))),
     h("button", { type: "button", class: "btn-secondary", onclick: openPicker }, L.allergyEdit));
 }
 

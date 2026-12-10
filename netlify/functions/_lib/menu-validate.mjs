@@ -32,9 +32,17 @@ export function semanticCheck(m) {
       if ((o.allergens ?? []).some((a) => a === "tree-nuts" || a === "peanuts") && it.dietary.includes("nut-free")) warnings.push(`${it.id}: "nut-free" but option ${o.id} adds nuts (shown on the option)`);
       if ((o.allergens ?? []).includes("milk") && (it.dietary.includes("vegan") || it.dietary.includes("dairy-free"))) warnings.push(`${it.id}: ${it.dietary.includes("vegan") ? "vegan" : "dairy-free"} item offers ${o.id} (milk; shown on the option)`);
     }
+    // Second group (sensitivities): wheat items should say gluten too, and an option that adds a sensitivity to a
+    // diet-tagged item is shown on the option (same pattern as nut-free and almond milk).
+    if (it.allergens.includes("wheat") && !(it.sensitivities ?? []).includes("gluten")) warnings.push(`${it.id}: contains wheat but "gluten" is missing from sensitivities`);
+    if ((it.mayContain ?? []).includes("wheat") && !(it.mayContainSensitivities ?? []).includes("gluten") && !(it.sensitivities ?? []).includes("gluten")) warnings.push(`${it.id}: may contain wheat but "gluten" is missing from mayContainSensitivities`);
+    for (const gid of it.modifierGroupIds ?? []) for (const o of groups.get(gid)?.options ?? []) {
+      if (it.dietary.includes("gluten-free") && ((o.sensitivities ?? []).includes("gluten") || (o.mayContainSensitivities ?? []).includes("gluten"))) warnings.push(`${it.id}: "gluten-free" but option ${o.id} may bring in gluten (shown on the option)`);
+    }
     if (it.nutritionSource?.status === "estimated") warnings.push(`${it.id}: nutrition is estimated (labelled "est." until confirmed)`);
   }
   const itemIds = new Set(m.items.map((i) => i.id));
+  for (const [k, pick] of Object.entries(m.weatherPicks ?? {})) if (!itemIds.has(pick.itemId)) errors.push(`weatherPicks.${k}: unknown item "${pick.itemId}"`);
   for (const [day, sp] of Object.entries(m.dailySpecials ?? {})) if (!itemIds.has(sp.itemId)) errors.push(`dailySpecials.${day}: unknown item "${sp.itemId}"`);
   return { errors, warnings };
 }
@@ -50,6 +58,7 @@ export function contradictions(m) {
     for (const [diet, bad] of CONFLICTS) {
       if (!it?.dietary?.includes(diet)) continue;
       const hit = bad.filter((a) => it.allergens?.includes(a) || (diet === "nut-free" && it.mayContain?.includes(a)));
+      if (diet === "gluten-free" && (it.sensitivities?.includes("gluten") || it.mayContainSensitivities?.includes("gluten"))) hit.push("gluten");
       if (hit.length) out.push(`/items/${i} (${it.id}) is marked ${diet} but contains ${hit.join(", ")}`);
     }
   }
