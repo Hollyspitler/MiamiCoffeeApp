@@ -2,7 +2,7 @@
 // same code runs in the Functions and in the browser (the Live demo page applies its operations with this).
 import { shopDay } from "../../../public/js/menu-core.js";
 
-export const OPS = ["add_item", "update_item", "remove_item", "set_price", "set_nutrition", "add_modifier_option", "add_image"];
+export const OPS = ["add_item", "update_item", "remove_item", "set_price", "set_nutrition", "add_modifier_option", "update_modifier_option", "add_image"];
 export const IMAGE_TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/avif": "avif" };
 export const MAX_IMAGE_BYTES = 2 * 1024 * 1024;
 
@@ -65,6 +65,17 @@ export async function applyOperations(base, operations, { getUpload = async () =
         if (!op.option?.id) return fail(i, "add_modifier_option needs an option");
         if (g.options.some((o) => o.id === op.option.id)) return fail(i, `option "${op.option.id}" already exists in ${g.id}`);
         g.options.push(structuredClone(op.option));
+        break;
+      }
+      case "update_modifier_option": {
+        const g = m.modifierGroups.find((x) => x.id === op.groupId);
+        const o = g?.options.find((x) => x.id === op.optionId);
+        if (!o) return fail(i, `unknown option "${op.groupId}/${op.optionId}"`);
+        if (!op.changes || typeof op.changes !== "object") return fail(i, "update_modifier_option needs changes");
+        for (const [k, v] of Object.entries(op.changes)) {
+          if (k === "id") return fail(i, "an option's id can't change");
+          if (v === null) delete o[k]; else o[k] = structuredClone(v);
+        }
         break;
       }
       case "add_image": {

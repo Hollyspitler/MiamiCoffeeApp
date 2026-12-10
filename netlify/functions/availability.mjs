@@ -52,7 +52,13 @@ export default handle("availability", async (req) => {
   if (!ITEM_IDS.has(body.itemId)) return error(400, "unknown item");
   if (typeof body.soldOut !== "boolean") return error(400, "soldOut must be true or false");
   const key = `${shopDay()}/${body.itemId}`;
-  if (body.soldOut) await store("availability").setJSON(key, { soldOut: true, by: "staff", at: new Date().toISOString() });
+  if (body.soldOut) {
+    await store("availability").setJSON(key, { soldOut: true, by: "staff", at: new Date().toISOString() });
+    // Counts per day for the weekly owner review ("sold out most often"): item ids and numbers only.
+    const log = store("soldlog"), day = `day/${shopDay()}`, doc = (await log.get(day, { type: "json" })) ?? {};
+    doc[body.itemId] = (doc[body.itemId] ?? 0) + 1;
+    await log.setJSON(day, doc);
+  }
   else await store("availability").delete(key);
   console.log(`[availability] ${body.itemId} soldOut=${body.soldOut} user=${user.userId}`);
   return json(await today());

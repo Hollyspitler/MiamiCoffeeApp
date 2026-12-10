@@ -7,7 +7,9 @@ import { verify, checkFiles, commitMessage } from "./_lib/proposal.mjs";
 import { validateMenu } from "./_lib/menu-validate.mjs";
 import { getProposal, updateProposal, proposalView } from "./_lib/proposals-store.mjs";
 import { getUploadBytes } from "./_lib/uploads.mjs";
-import { headSha, commitFiles } from "./_lib/github.mjs";
+import { headSha, commitFiles, readFileAt } from "./_lib/github.mjs";
+import { store } from "./_lib/stores.mjs";
+import { allergenChanges, auditEntry } from "./_lib/owner-core.mjs";
 import { createHash } from "node:crypto";
 
 export default handle("agents-approve", async (req) => {
@@ -57,6 +59,15 @@ export default handle("agents-approve", async (req) => {
     throw e;
   }
   const next = await updateProposal(p.id, { status: "approved", commitSha, approvedAt: Date.now(), approvedBy: user.userId });
+  // Allergen audit trail (owner-audit): a failure here never undoes a commit that already happened.
+  try {
+    const before = JSON.parse(await readFileAt("data/menu.json", p.baseSha));
+    const changes = allergenChanges(before, menu);
+    if (changes.length) {
+      const at = Date.now();
+      await store("audit").setJSON(`e/${String(at).padStart(14, "0")}-${p.id}`, auditEntry({ proposal: p, approvedBy: user.userId, at, commitSha, changes: changes.slice(0, 60) }));
+    }
+  } catch { console.error("[agents-approve] audit entry not written"); }
   console.log(`[agents-approve] proposal=${p.id} agent=${p.agent} files=${files.map((f) => f.path).join(",")} commit=${commitSha}`);
   return json({ ok: true, commitSha, proposal: proposalView(next) }, { headers });
 });

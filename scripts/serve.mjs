@@ -15,7 +15,8 @@ import { setClaudeClientFactory } from "../netlify/functions/_lib/claude.mjs";
 import { setFdcFetch } from "../netlify/functions/_lib/fdc.mjs";
 import { setAuthFetch } from "../netlify/functions/_lib/auth.mjs";
 import { setWeatherFetch, resetWeatherCache } from "../netlify/functions/weather.mjs";
-import { fakeGitHub, fakeClaude, fakeFdc, fakeSupabase, fakeWeather } from "../tests/fakes.mjs";
+import { setSquareFetch } from "../netlify/functions/_lib/square.mjs";
+import { fakeGitHub, fakeClaude, fakeFdc, fakeSupabase, fakeWeather, fakeSquare } from "../tests/fakes.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const PORT = Number(process.env.PORT ?? 4173);
@@ -29,6 +30,9 @@ process.env.ANTHROPIC_API_KEY = "local-fake";
 process.env.GITHUB_TOKEN = "local-fake";
 process.env.GITHUB_REPO = "local/fake";
 process.env.USDA_FDC_API_KEY = "local-fake";
+process.env.SQUARE_ACCESS_TOKEN = "sq-test-token"; // local fake Square sandbox only
+process.env.POLL_PRESENTER_CODE = "class-demo"; // local only; set your own in Netlify
+process.env.INSIGHTS_ENABLED = "1"; // local only; default OFF on Netlify
 // Fresh fakes; POST /__reset (this local server only) starts over so e2e runs don't affect each other.
 // GET /__mail?to=… returns the last email link the fake Supabase "sent" (e2e and local dev only).
 let sb;
@@ -41,6 +45,7 @@ function resetFakes() {
   setGitHubFetch(fakeGitHub().fetch);
   setClaudeClientFactory(() => fakeClaude({ delayMs: 15 }).client);
   setFdcFetch(fakeFdc().fetch);
+  setSquareFetch(fakeSquare().fetch);
   // Weather: a fake NWS (88 F, mostly sunny) so the Home widget works offline from api.weather.gov.
   weather = fakeWeather();
   setWeatherFetch(weather.fetch);

@@ -32,6 +32,7 @@ export const TOOL_INPUT_SCHEMA = {
           },
           nutritionSource: { type: "object", description: "set_nutrition: { status: estimated|confirmed, method, fdcIds?, estimatedAt?, confirmedBy?, confirmedAt? }" },
           groupId: id,
+          optionId: id,
           option: { type: "object", description: "add_modifier_option: a modifier option object" },
           uploadId: { type: "string", pattern: "^[a-f0-9-]{36}$", description: "add_image: id of a photo staff uploaded in this chat" },
           alt: { ...text, description: "add_image: short description of what the photo shows, EN and ES" },

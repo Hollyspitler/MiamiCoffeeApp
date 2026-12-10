@@ -309,3 +309,26 @@ export function fakeSupabase({ url = "https://fake-project.supabase.co", siteUrl
   };
   return sb;
 }
+
+// ---------- Square Catalog API (sandbox): a scripted ListCatalog. Records every call; any non-GET is a test failure. ----------
+export const SQUARE_CATALOG = {
+  objects: [
+    { type: "CATEGORY", id: "CAT1", category_data: { name: "Smoothies & batidos" } },
+    { type: "ITEM", id: "SQ1", item_data: { name: "Cortadito", variations: [{ type: "ITEM_VARIATION", id: "V1", item_variation_data: { name: "Regular", price_money: { amount: 400, currency: "USD" } } }] } },
+    { type: "ITEM", id: "SQ2", item_data: { name: "Mamey Batido", variations: [{ type: "ITEM_VARIATION", id: "V2", item_variation_data: { name: "16 oz", price_money: { amount: 650, currency: "USD" } } }, { type: "ITEM_VARIATION", id: "V3", item_variation_data: { name: "24 oz", price_money: { amount: 800, currency: "USD" } } }] } },
+    { type: "ITEM", id: "SQ3", item_data: { name: "Pistachio Cronut", description: "New in the POS", category_id: "CAT1", variations: [{ type: "ITEM_VARIATION", id: "V4", item_variation_data: { name: "Regular", price_money: { amount: 575, currency: "USD" } } }] } },
+    { type: "ITEM", id: "SQ4", is_deleted: true, item_data: { name: "Old Thing", variations: [] } },
+  ],
+};
+export function fakeSquare(catalog = SQUARE_CATALOG) {
+  const f = { calls: [], token: null };
+  f.fetch = async (url, init = {}) => {
+    const u = new URL(url);
+    f.calls.push(`${init.method ?? "GET"} ${u.origin}${u.pathname}`);
+    f.token = init.headers?.Authorization;
+    if ((init.method ?? "GET") !== "GET") return new Response("{}", { status: 405 });
+    if (init.headers?.Authorization !== "Bearer sq-test-token") return new Response("{}", { status: 401 });
+    return new Response(JSON.stringify(catalog), { headers: { "Content-Type": "application/json" } });
+  };
+  return f;
+}
