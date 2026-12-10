@@ -139,7 +139,7 @@ test("today: mark an item sold out and the menu shows it", async ({ page, browse
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   const customer = await browser.newPage();
   await customer.goto("/#menu");
-  await expect(customer.locator("#cat-pastries article.card", { has: customer.getByRole("heading", { name: /guava/i }) })).toContainText("Sold out today");
+  await expect(customer.locator("#cat-pastries article.card", { has: customer.getByRole("heading", { name: "Guava & cheese pastelito" }) })).toContainText("Sold out today");
   await customer.close();
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "false");

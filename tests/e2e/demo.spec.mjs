@@ -30,21 +30,21 @@ test("weather: live Miami temperature and the owner's pick for it (hot day)", as
   const w = page.locator("#weather");
   await expect(w).toContainText("88°F");
   await expect(w).toContainText("Mostly Sunny");
-  await expect(w).toContainText("Frozen caramel coffee");
-  await expect(w).toContainText("Beat the Miami heat with something frozen.");
-  await expect(w).toContainText("Contains: milk.");
+  await expect(w).toContainText("Mango smoothie");
+  await expect(w).toContainText("Beat the Miami heat with something frozen and fruity.");
+  await expect(w).toContainText("No major allergens in the recipe.");
   await expect(w).toContainText("U.S. National Weather Service");
   // CSP stays tight: only our own origin is asked; the NWS call happens on the server.
   expect(requested.filter((u) => /weather\.gov/.test(u))).toEqual([]);
   expect(requested.some((u) => u.endsWith("/api/weather"))).toBe(true);
-  await w.getByRole("button", { name: /See details: Frozen caramel coffee/ }).click();
+  await w.getByRole("button", { name: /See details: Mango smoothie/ }).click();
   await expect(page.locator("dialog#item-sheet")).toBeVisible();
 });
 
 test("weather: other kinds of weather pick other existing items; Spanish text; allergy mode skips a pick with your allergen", async ({ page }) => {
   await weatherRoute(page, { tempF: 55, shortForecast: "Cloudy", isDaytime: true, source: "api.weather.gov" });
   await page.goto("/#home");
-  await expect(page.locator("#weather")).toContainText("Café con leche");
+  await expect(page.locator("#weather")).toContainText("Cuban chocolate");
   await page.unroute("**/api/weather");
   await weatherRoute(page, { tempF: 80, shortForecast: "Light Rain", isDaytime: true });
   await page.reload();
@@ -54,10 +54,10 @@ test("weather: other kinds of weather pick other existing items; Spanish text; a
   await expect(page.locator("#weather")).toContainText("Día de lluvia");
   // A pick that contains something the customer avoids is not shown (temperature still is).
   await page.unroute("**/api/weather");
-  await weatherRoute(page, { tempF: 90, shortForecast: "Sunny", isDaytime: true });
+  await weatherRoute(page, { tempF: 55, shortForecast: "Cloudy", isDaytime: true });
   await page.evaluate(() => localStorage.setItem("allergySafe", JSON.stringify({ on: true, avoid: ["milk"] })));
   await page.reload();
-  await expect(page.locator("#weather")).toContainText("90°F");
+  await expect(page.locator("#weather")).toContainText("55°F");
   await expect(page.locator("#weather .weather-pick")).toHaveCount(0);
 });
 

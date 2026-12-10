@@ -13,7 +13,9 @@ export function shopClock(now = new Date(), tz = SHOP_TZ) {
 }
 const toMin = (hhmm) => { const [h, m] = hhmm.split(":").map(Number); return h * 60 + m; };
 
-// { open, closesAt?: "15:00", opensAt?: "06:00", opensDay?: "mon" } from site.hours, e.g. { mon: [["06:00","15:00"]] }.
+// { open, closesAt?: "21:00", opensAt?: "07:00", opensDay?: "mon" } from site.hours, e.g. { mon: [["07:00","21:00"]] }.
+// A close time of "24:00" is midnight at the end of that day: minutes < 1440 is always true, so the café is open until 11:59 p.m.
+// and the next day's own hours start at their opening time (Saturday 24:00 then Sunday 06:00).
 export function openStatus(hours, now = new Date(), tz = SHOP_TZ) {
   const { day, minutes } = shopClock(now, tz);
   for (const [from, to] of hours?.[day] ?? []) {
@@ -30,12 +32,24 @@ export function openStatus(hours, now = new Date(), tz = SHOP_TZ) {
   return { open: false };
 }
 
-// "6:00 a.m." style, used on the Visit page.
+// "6:00 a.m." style, used on the Visit page; "24:00" (and "00:00") read "midnight".
+export const MIDNIGHT = { en: "midnight", es: "medianoche", ht: "minwi" };
 export function formatTime(hhmm, lang = "en") {
   const [h, m] = hhmm.split(":").map(Number);
+  if (h === 24 || (h === 0 && m === 0)) return MIDNIGHT[lang] ?? MIDNIGHT.en; // a close time of "24:00" is midnight at the end of that day
   if (lang === "es" || lang === "ht") return `${h}:${String(m).padStart(2, "0")}`;
   const suffix = h < 12 ? "a.m." : "p.m.";
   return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")} ${suffix}`;
+}
+
+// Consecutive days with the same hours, for one short line: [{ days: ["mon", ..., "fri"], ranges: [["07:00","21:00"]] }, ...].
+export function hoursGroups(hours) {
+  const order = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"], out = [];
+  for (const d of order) {
+    const ranges = hours?.[d] ?? [], last = out.at(-1);
+    if (last && JSON.stringify(last.ranges) === JSON.stringify(ranges)) last.days.push(d); else out.push({ days: [d], ranges });
+  }
+  return out;
 }
 
 // Today's special: one featured item, rotating by the shop's calendar day. In Allergy Safe Mode it skips
@@ -62,7 +76,7 @@ export function placeholders(site, menu) {
   if (!site.address) out.push("address");
   if (!site.phone) out.push("phone");
   if (!site.hoursConfirmed) out.push("hours");
-  if (!site.ownerStory) out.push("ownerStory");
+  if (!site.story) out.push("story");
   if (!site.cateringEmail) out.push("cateringEmail");
   if (!site.clubEmail) out.push("clubEmail");
   if (!site.menuguard?.salesEmail) out.push("menuguard.salesEmail");

@@ -18,3 +18,7 @@ One decision per file, numbered in order and never renumbered. Owner decisions D
 
 Template and rules: `.claude/skills/architecture-records/SKILL.md`.
 | [0013](0013-live-weather-on-home-and-live-demo-page.md) | D13 | Live Miami weather on Home (NWS) and a sandboxed Live demo page | **proposed** |
+| [0014](0014-square-pos-catalog-sync.md) | (new) | Square POS catalog sync: read-only, owner-approved proposals | **proposed** |
+| [0015](0015-claude-vision-for-photo-import-and-supplier-labels.md) | (new) | Claude vision for menu-photo import and supplier labels (console agents, optional) | **proposed** |
+| [0016](0016-anonymous-opt-in-owner-insights.md) | (new) | Anonymous, opt-in owner insights (counts only, default OFF) | **proposed** |
+| [0017](0017-class-demo-live-poll.md) | (new) | Class demo: live poll on Netlify Blobs (anonymous, one vote per device) | **proposed** |

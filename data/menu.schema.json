@@ -75,11 +75,21 @@
       "additionalProperties": false,
       "description": "Owner's weather-appropriate pick for the Home page, one existing item per kind of Miami weather. hot: 85 F and up, warm: 75-84, mild: 60-74, cool: below 60, rain: rain or storms. Used only when the live weather loads; an item that is hidden, sold out or has an allergen the customer avoids is skipped.",
       "properties": {
-        "hot": { "$ref": "#/$defs/special" },
-        "warm": { "$ref": "#/$defs/special" },
-        "mild": { "$ref": "#/$defs/special" },
-        "cool": { "$ref": "#/$defs/special" },
-        "rain": { "$ref": "#/$defs/special" }
+        "hot": {
+          "$ref": "#/$defs/special"
+        },
+        "warm": {
+          "$ref": "#/$defs/special"
+        },
+        "mild": {
+          "$ref": "#/$defs/special"
+        },
+        "cool": {
+          "$ref": "#/$defs/special"
+        },
+        "rain": {
+          "$ref": "#/$defs/special"
+        }
       }
     },
     "dailySpecials": {
@@ -109,6 +119,10 @@
           "$ref": "#/$defs/special"
         }
       }
+    },
+    "htDraft": {
+      "type": "boolean",
+      "description": "True while the Haitian Creole (ht) texts are drafts that a native speaker has not reviewed yet."
     }
   },
   "$defs": {
@@ -134,6 +148,12 @@
           "type": "string",
           "minLength": 1,
           "maxLength": 200
+        },
+        "ht": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "description": "Haitian Creole (Kreyòl), optional. Shown to customers who choose Kreyòl; falls back to English when missing. Marked as a draft until a native speaker reviews it (menu.htDraft)."
         }
       }
     },
@@ -282,7 +302,7 @@
       "properties": {
         "src": {
           "type": "string",
-          "pattern": "^/images/menu/[a-z0-9-]+\\.(jpg|jpeg|png|webp|avif)$"
+          "pattern": "^/images/menu/[a-z0-9-]+\\.(jpg|jpeg|png|webp|avif|svg)$"
         },
         "alt": {
           "$ref": "#/$defs/text",
@@ -295,6 +315,10 @@
         "height": {
           "type": "integer",
           "minimum": 1
+        },
+        "illustration": {
+          "type": "boolean",
+          "description": "True when the picture is an original drawing, not a photo. The site then labels it 'Illustration – real photo coming'."
         }
       }
     },
@@ -466,19 +490,25 @@
         },
         "sensitivities": {
           "type": "array",
-          "items": { "$ref": "#/$defs/sensitivity" },
+          "items": {
+            "$ref": "#/$defs/sensitivity"
+          },
           "uniqueItems": true,
           "description": "Other ingredients this option adds, e.g. coconut milk adds coconut, chocolate drizzle adds cocoa."
         },
         "mayContainSensitivities": {
           "type": "array",
-          "items": { "$ref": "#/$defs/sensitivity" },
+          "items": {
+            "$ref": "#/$defs/sensitivity"
+          },
           "uniqueItems": true,
           "description": "Cross-contact or typical-ingredient risk for this option, e.g. oat milk may contain gluten unless certified."
         },
         "removesSensitivities": {
           "type": "array",
-          "items": { "$ref": "#/$defs/sensitivity" },
+          "items": {
+            "$ref": "#/$defs/sensitivity"
+          },
           "uniqueItems": true,
           "description": "Other ingredients of the item this option replaces."
         },
@@ -606,10 +636,18 @@
           "description": "Set only when a super_admin (the owner) has checked this item's allergens with the kitchen; shown as 'Allergens reviewed <date> by the owner'. Agents must not propose it unless the owner asked.",
           "type": "object",
           "additionalProperties": false,
-          "required": ["date", "by"],
+          "required": [
+            "date",
+            "by"
+          ],
           "properties": {
-            "date": { "type": "string", "format": "date" },
-            "by": { "const": "owner" }
+            "date": {
+              "type": "string",
+              "format": "date"
+            },
+            "by": {
+              "const": "owner"
+            }
           }
         },
         "mayContain": {
@@ -623,13 +661,17 @@
         "sensitivities": {
           "description": "Other ingredients and sensitivities in the recipe (second group, after the nine major allergens). Wheat items list gluten too.",
           "type": "array",
-          "items": { "$ref": "#/$defs/sensitivity" },
+          "items": {
+            "$ref": "#/$defs/sensitivity"
+          },
           "uniqueItems": true
         },
         "mayContainSensitivities": {
           "description": "Typical-ingredient or shared-equipment risk for the second group, shown as 'may contain'. Must be truthful.",
           "type": "array",
-          "items": { "$ref": "#/$defs/sensitivity" },
+          "items": {
+            "$ref": "#/$defs/sensitivity"
+          },
           "uniqueItems": true
         },
         "dietary": {
@@ -828,11 +870,19 @@
                 "type": "array"
               },
               "sensitivities": {
-                "not": { "contains": { "const": "gluten" } },
+                "not": {
+                  "contains": {
+                    "const": "gluten"
+                  }
+                },
                 "type": "array"
               },
               "mayContainSensitivities": {
-                "not": { "contains": { "const": "gluten" } },
+                "not": {
+                  "contains": {
+                    "const": "gluten"
+                  }
+                },
                 "type": "array"
               }
             }

@@ -101,16 +101,23 @@ test("search parser: English and Spanish give the same filters", () => {
 test("filters: any size counts, and results say which sizes qualify", () => {
   const now = new Date("2026-12-09T15:00:00Z");
   const r = filterItems(menu, parseQuery("dairy-free drinks under 200 calories"), {}, now);
-  assert.deepEqual(r.map((x) => x.item.id), ["cafecito", "cold-brew", "green-tea", "black-tea", "mango-tea", "bubbly-refresher"]);
-  assert.deepEqual(r[1].sizes.map((s) => s.calories), [60, 80, 120]);
+  const ids = r.map((x) => x.item.id);
+  for (const id of ["cafecito", "cold-brew", "green-tea", "black-tea", "mango-tea", "bubbly-refresher"]) assert.ok(ids.includes(id), id);
+  assert.ok(r.every((x) => !x.item.allergens.includes("milk") && x.item.dietary.includes("dairy-free") && x.sizes.every((s) => s.calories <= 200)), "dairy-free, drinks, every listed size at most 200");
+  assert.ok(r.every((x) => menu.categories.find((c) => c.id === x.item.categoryId).kind === "drinks"));
+  assert.deepEqual(r.find((x) => x.item.id === "cold-brew").sizes.map((s) => s.calories), [60, 80, 120]);
   const r220 = filterItems(menu, parseQuery("dairy-free drinks under 220 calories"), {}, now);
   assert.deepEqual(r220.find((x) => x.item.id === "lavender-latte").sizes.map((s) => s.id), ["12oz"]);
-  assert.deepEqual(filterItems(menu, parseQuery("guayaba"), {}, now).map((x) => x.item.id), ["guava-pastelito"]);
-  assert.deepEqual(filterItems(menu, { allergenFree: ["milk", "tree-nuts"] }, {}, now).map((x) => x.item.id),
-    ["cafecito", "lavender-latte", "cold-brew", "avocado-toast", "spanish-tortilla", "overnight-oats", "tropical-fruit-cup", "green-tea", "black-tea", "mango-tea", "bubbly-refresher"]);
-  assert.deepEqual(filterItems(menu, parseQuery("frozen"), {}, now).map((x) => x.item.id), ["frozen-caramel-coffee", "frozen-mocha", "frozen-vanilla-creme"]);
-  assert.ok(filterItems(menu, parseQuery("drinks"), {}, now).every((x) => ["espresso", "cold", "frozen", "tea", "refreshers"].includes(x.item.categoryId)));
-  assert.ok(filterItems(menu, parseQuery("food"), {}, now).every((x) => ["pastries", "breakfast", "food"].includes(x.item.categoryId)));
+  const guava = filterItems(menu, parseQuery("guayaba"), {}, now).map((x) => x.item.id);
+  assert.ok(guava.includes("guava-pastelito") && guava.includes("guava-lemonade") && guava.length > 3);
+  const noMilkNuts = filterItems(menu, { allergenFree: ["milk", "tree-nuts"] }, {}, now).map((x) => x.item);
+  assert.ok(noMilkNuts.length > 15 && noMilkNuts.every((i) => !i.allergens.includes("milk") && !i.allergens.includes("tree-nuts")));
+  for (const id of ["cafecito", "lavender-latte", "cold-brew", "avocado-toast", "spanish-tortilla", "overnight-oats", "tropical-fruit-cup", "green-tea"]) assert.ok(noMilkNuts.some((i) => i.id === id), id);
+  const frozenIds = filterItems(menu, parseQuery("frozen"), {}, now).map((x) => x.item.id);
+  for (const id of ["frozen-caramel-coffee", "frozen-mocha", "frozen-vanilla-creme"]) assert.ok(frozenIds.includes(id), id);
+  const kind = (id) => menu.categories.find((c) => c.id === id).kind;
+  assert.ok(filterItems(menu, parseQuery("drinks"), {}, now).every((x) => kind(x.item.categoryId) === "drinks"));
+  assert.ok(filterItems(menu, parseQuery("food"), {}, now).every((x) => kind(x.item.categoryId) === "food"));
 });
 
 test("diet sections: dairy-free and gluten-free come from tags; milk swaps only when they really remove all dairy", () => {
@@ -122,7 +129,8 @@ test("diet sections: dairy-free and gluten-free come from tags; milk swaps only 
   assert.doesNotMatch(item("almond-orange-muffin").name.en + item("almond-orange-muffin").name.es, /gluten/i, "no gluten claim in the muffin's name");
   assert.ok(dietItems(menu, "dairy-free").some((i) => i.categoryId === "breakfast"), "a dairy-free breakfast");
   const swaps = menu.items.filter((i) => dairyFreeSwaps(menu, i).length).map((i) => i.id);
-  assert.deepEqual(swaps, ["cortadito", "cafe-con-leche", "frozen-mocha", "frozen-vanilla-creme"]);
+  for (const id of ["cortadito", "cafe-con-leche", "frozen-mocha", "frozen-vanilla-creme", "iced-latte", "matcha-latte"]) assert.ok(swaps.includes(id), `${id} offers a dairy-free swap`);
+  assert.ok(swaps.every((id) => item(id).allergens.every((a) => a === "milk")), "a swap is offered only when milk is the only thing in the way");
   assert.deepEqual(dairyFreeSwaps(menu, item("frozen-mocha"), "es"), ["Leche de avena", "Leche de almendra"]);
   assert.deepEqual(dairyFreeSwaps(menu, item("frozen-caramel-coffee")), [], "caramel sauce has cream: no swap claim");
   assert.deepEqual(dairyFreeSwaps(menu, item("guava-pastelito")), [], "wheat and eggs too: no swap claim");

@@ -42,7 +42,7 @@ export function checkSite(site) {
   if (typeof site?.name !== "string") errs.push("name must be a string");
   const days = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"];
   for (const d of days) {
-    for (const r of site?.hours?.[d] ?? []) if (!Array.isArray(r) || r.length !== 2 || !r.every((x) => /^([01]\d|2[0-3]):[0-5]\d$/.test(x)) || r[0] >= r[1]) errs.push(`hours.${d} must be [["HH:MM","HH:MM"]]`);
+    for (const r of site?.hours?.[d] ?? []) if (!Array.isArray(r) || r.length !== 2 || !/^([01]\d|2[0-3]):[0-5]\d$/.test(r[0]) || !/^(([01]\d|2[0-3]):[0-5]\d|24:00)$/.test(r[1]) || r[0] >= r[1]) errs.push(`hours.${d} must be [["HH:MM","HH:MM"]]`);
   }
   for (const k of ["orderUrl", "mapUrl", "url"]) if (site?.[k] != null && !/^https:\/\//.test(site[k])) errs.push(`${k} must be an https:// URL or null`);
   for (const k of ["cateringEmail", "clubEmail"]) if (site?.[k] != null && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(site[k])) errs.push(`${k} must be an email address or null`);
@@ -69,8 +69,9 @@ export function buildJsonLd(site, menu) {
   if (site.address) ld.address = { "@type": "PostalAddress", streetAddress: site.address.street, addressLocality: site.address.city, addressRegion: site.address.region, postalCode: site.address.postalCode, addressCountry: "US" };
   if (site.hoursConfirmed) {
     const names = { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" };
-    ld.openingHoursSpecification = Object.entries(site.hours).flatMap(([d, ranges]) => ranges.map(([opens, closes]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: names[d], opens, closes })));
+    ld.openingHoursSpecification = Object.entries(site.hours).flatMap(([d, ranges]) => ranges.map(([opens, closes]) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: names[d], opens, closes: closes === "24:00" ? "23:59" : closes })));
   }
+  if (site.cofounders?.length) ld.founder = site.cofounders.map((c) => ({ "@type": "Person", name: c.name }));
   if (site.orderUrl) ld.potentialAction = { "@type": "OrderAction", target: site.orderUrl };
   // "<" escaped so menu text can never close the <script> element.
   return JSON.stringify(ld).replace(/</g, "\\u003c");
@@ -185,7 +186,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   if (!template.includes(marker)) fail("src/index.html: the seo:jsonld marker is missing");
   const siteUrl = (site.url ?? "").replace(/\/$/, "");
   writeFileSync(p("public/index.html"), template.replace(marker, `<script type="application/ld+json">${buildJsonLd(site, menu)}</script>`).replaceAll("__SITE_URL__", siteUrl));
-  const todo = ["orderUrl", "address", "phone", "ownerStory", "cateringEmail", "clubEmail"].filter((k) => site[k] == null);
+  const todo = ["orderUrl", "address", "phone", "story", "cateringEmail", "clubEmail"].filter((k) => site[k] == null);
   if (!site.hoursConfirmed) todo.push("hoursConfirmed");
   if (!site.menuguard?.salesEmail) todo.push("menuguard.salesEmail");
   console.log(`site  ${todo.length ? `placeholders to fill (docs/placeholders.md): ${todo.join(", ")}` : "all details set"}`);

@@ -1,5 +1,5 @@
 {
-  "$comment": "Shop details for the customer site. Values set to null are PLACEHOLDERS the owner must fill (see docs/placeholders.md). Edited in Claude Code with review, not by the Agent Console (D5). SCHOOL PROJECT: address and phone are Florida Atlantic University's main campus (fau.edu/about/contact), used as stand-ins; replace with the real shop's before any real launch.",
+  "$comment": "Shop details for the customer site. Values set to null are PLACEHOLDERS the owner must fill (see docs/placeholders.md). Edited in Claude Code with review, not by the Agent Console (D5). SCHOOL PROJECT: address and phone are Florida Atlantic University's main campus (fau.edu/about/contact), used as stand-ins; replace with the real shop's before any real launch. Hours: a close time of \"24:00\" means midnight at the end of that day (Miami time).",
   "name": "Miami Coffee Co.",
   "url": "https://miami-best-coffee-shop.netlify.app",
   "timezone": "America/New_York",
@@ -12,52 +12,51 @@
   },
   "phone": "(561) 297-3000",
   "mapUrl": null,
-  "hoursConfirmed": false,
+  "hoursConfirmed": true,
   "hours": {
     "mon": [
       [
-        "06:00",
-        "15:00"
+        "07:00",
+        "21:00"
       ]
     ],
     "tue": [
       [
-        "06:00",
-        "15:00"
+        "07:00",
+        "21:00"
       ]
     ],
     "wed": [
       [
-        "06:00",
-        "15:00"
+        "07:00",
+        "21:00"
       ]
     ],
     "thu": [
       [
-        "06:00",
-        "15:00"
+        "07:00",
+        "21:00"
       ]
     ],
     "fri": [
       [
-        "06:00",
-        "15:00"
+        "07:00",
+        "21:00"
       ]
     ],
     "sat": [
       [
         "06:00",
-        "15:00"
+        "24:00"
       ]
     ],
     "sun": [
       [
         "06:00",
-        "15:00"
+        "24:00"
       ]
     ]
   },
-  "ownerStory": null,
   "cateringEmail": null,
   "clubEmail": null,
   "menuguard": {
@@ -79,5 +78,21 @@
         "priceMonthly": null
       }
     ]
+  },
+  "cofounders": [
+    {
+      "name": "Abdur"
+    },
+    {
+      "name": "Naomi"
+    },
+    {
+      "name": "Holly"
+    }
+  ],
+  "story": {
+    "en": "Miami Coffee Co. started the way the best things in Miami do: with friends, a tiny cup and a long conversation. We are Abdur, Naomi and Holly, students at Florida Atlantic University in South Florida, and we are the co-founders.\n\nA cafecito is more than coffee. In Miami it is how you say hello, how you say thank you, how you sit down with someone and stay a while. It is the little cup that gets passed around the office, the counter and the family table. We wanted our café to feel like that: a place where everyone gets a cup and everyone gets a seat.\n\nHere people speak English, Spanish and Kreyòl, sometimes in the same sentence, and we love it. So our menu speaks all three, and so does our allergy card. Nobody should have to translate their own breakfast.\n\nWe have all watched someone hesitate at a counter. They read the menu twice, lower their voice and ask, \"Does this have milk? Are you sure?\" Then they wait, and sometimes they walk away with a guess, or with nothing. Ordering with a food allergy should never feel like a gamble. It should not take courage to buy a pastry.\n\nSo the three of us started two things together: Miami Coffee Co., the café, and MenuGuard AI, the team of AI helpers behind our menu. MenuGuard helps us keep every ingredient, allergen and calorie in plain words and in three languages, and nothing on the menu changes until a person approves it.\n\nOur promise is to be honest about what we know. We list what is in every cup and every plate. When we have not confirmed something yet, we say \"ask our staff\" instead of guessing for you. Pull up a chair. Your cafecito is on its way.",
+    "es": "Miami Coffee Co. nació como nacen las mejores cosas de Miami: entre amigos, con una tacita y una conversación larga. Somos Abdur, Naomi y Holly, estudiantes de Florida Atlantic University en el sur de la Florida, y somos los cofundadores.\n\nUn cafecito es más que café. En Miami es la forma de decir hola, de dar las gracias, de sentarte con alguien y quedarte un rato. Es la tacita que pasa por la oficina, por el mostrador y por la mesa de la familia. Quisimos que nuestro café se sintiera así: un lugar donde todos reciben una taza y todos tienen un asiento.\n\nAquí se habla inglés, español y kreyòl, a veces en la misma frase, y nos encanta. Por eso nuestro menú habla los tres idiomas, y nuestra tarjeta de alergias también. Nadie debería tener que traducir su propio desayuno.\n\nTodos hemos visto a alguien dudar frente a un mostrador. Lee el menú dos veces, baja la voz y pregunta: «¿Esto tiene leche? ¿Seguro?». Luego espera, y a veces se va con una suposición, o con nada. Pedir con una alergia alimentaria nunca debería sentirse como una apuesta. No debería hacer falta valentía para comprar un pastelito.\n\nAsí que los tres empezamos dos cosas juntos: Miami Coffee Co., el café, y MenuGuard AI, el equipo de ayudantes de inteligencia artificial detrás de nuestro menú. MenuGuard nos ayuda a mantener cada ingrediente, alérgeno y caloría en palabras claras y en tres idiomas, y nada en el menú cambia hasta que una persona lo aprueba.\n\nNuestra promesa es ser honestos con lo que sabemos. Listamos lo que lleva cada taza y cada plato. Cuando todavía no hemos confirmado algo, decimos «pregunte al personal» en vez de adivinar por usted. Acérquese una silla. Su cafecito ya viene en camino.",
+    "ht": "Miami Coffee Co. te kòmanse jan pi bon bagay Miami yo kòmanse: ak zanmi, yon ti tas ak yon konvèsasyon ki long. Se nou menm Abdur, Naomi ak Holly, etidyan nan Florida Atlantic University nan sid Florid, e nou se kofondatè yo.\n\nYon cafecito se plis pase kafe. Nan Miami, se fason ou di bonjou, fason ou di mèsi, fason ou chita ak yon moun epi rete yon ti moman. Se ti tas la ki pase nan biwo a, sou kontwa a ak sou tab fanmi an. Nou te vle kafe nou an santi l konsa: yon kote kote tout moun jwenn yon tas e tout moun gen yon plas pou chita.\n\nIsit la moun pale Anglè, Panyòl ak Kreyòl, pafwa nan menm fraz la, e nou renmen sa. Se poutèt sa meni nou an pale twa lang yo, kat alèji nou an tou. Pèsonn pa ta dwe bezwen tradwi manje maten pa l.\n\nNou tout te wè yon moun ezite devan yon kontwa. Li li meni an de fwa, li bese vwa l epi li mande: « Èske sa gen lèt ladan l? Ou sèten? » Apre sa li tann, e pafwa li ale ak yon devine, oswa ak anyen. Kòmande ak yon alèji manje pa ta dwe santi l tankou yon parye. Li pa ta dwe mande kouraj pou achte yon pastelito.\n\nSe konsa nou tout twa te kòmanse de bagay ansanm: Miami Coffee Co., kafe a, ak MenuGuard AI, ekip èd entèlijans atifisyèl ki dèyè meni nou an. MenuGuard ede nou kenbe chak engredyan, alèjèn ak kalori an mo klè ak nan twa lang, e anyen sou meni an pa chanje jiskaske yon moun apwouve l.\n\nPwomès nou an se pou nou onèt sou sa nou konnen. Nou make sa ki nan chak tas ak chak asyèt. Lè nou poko konfime yon bagay, nou di « mande anplwaye yo » olye nou devine pou ou. Rale yon chèz. Cafecito ou an ap vini."
   }
 }

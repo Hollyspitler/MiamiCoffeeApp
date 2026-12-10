@@ -87,7 +87,7 @@ test("home: promise, Menu / Order ahead / Directions, open-now label, today's sp
   await expect(home.getByRole("link", { name: "See the menu" })).toBeVisible();
   await expect(home).toContainText("Order ahead · coming soon"); // [ORDER LINK] placeholder
   await expect(home.getByRole("link", { name: "Directions" })).toHaveAttribute("href", /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=777%20Glades%20Road/); // FAU stand-in address
-  await expect(home.locator(".open-label")).toContainText(/Open now · until 3:00 p\.m\.|Closed · opens/);
+  await expect(home.locator(".open-label")).toContainText(/Open now · until (9:00 p\.m\.|midnight)|Closed · opens/);
   await expect(home.getByRole("heading", { level: 3, name: "Today's special" })).toBeVisible();
   await expect(home.getByRole("heading", { level: 3, name: "Our story" })).toBeVisible();
   await page.getByLabel("Language").selectOption("es");
@@ -115,12 +115,13 @@ test("unknown pages show a friendly bilingual 404 that links back to the menu", 
 test("search: plain language in English and Spanish", async ({ page }) => {
   await page.goto("/#search");
   await page.fill("#q", "dairy-free drinks under 200 calories");
-  await expect(page.locator("#result-count")).toHaveText("6 items");
+  await expect(page.locator("#result-count")).toHaveText(/^\d+ items$/);
   await expect(page.locator("#results")).toContainText("Cafecito");
   await expect(page.locator("#results")).toContainText("Cuban cold brew");
   await expect(page.locator("#results")).toContainText("Bubbly refresher");
+  const english = await page.locator("#result-count").textContent();
   await page.fill("#q", "bebidas sin lácteos menos de 200 calorías");
-  await expect(page.locator("#result-count")).toHaveText("6 items");
+  await expect(page.locator("#result-count")).toHaveText(english);
 });
 
 test("filters: chips narrow results and the summary counts them", async ({ page }) => {
@@ -129,7 +130,9 @@ test("filters: chips narrow results and the summary counts them", async ({ page 
   await page.getByRole("button", { name: /^Vegan$/ }).click();
   await expect(page.locator("#filters-summary")).toContainText("1");
   await expect(page.locator("#results article").first()).toBeVisible();
-  expect(await page.locator("#results article h3").allTextContents()).toEqual(["Cafecito", "Oat milk lavender latte", "Cuban cold brew", "Vegan banana bread", "Avocado toast", "Overnight oats", "Tropical fruit cup", "Green tea", "Black tea", "Mango tea", "Bubbly refresher", "Hash browns"]);
+  const names = await page.locator("#results article h3").allTextContents();
+  for (const n of ["Cafecito", "Oat milk lavender latte", "Cuban cold brew", "Vegan banana bread", "Avocado toast", "Overnight oats", "Tropical fruit cup", "Green tea", "Hash browns", "Mango smoothie", "Fresh orange juice"]) expect(names).toContain(n);
+  expect(names).not.toContain("Cortadito"); // has milk, no vegan tag
 });
 
 test("Spanish: the language picker switches text and <html lang>, and it is remembered", async ({ page }) => {

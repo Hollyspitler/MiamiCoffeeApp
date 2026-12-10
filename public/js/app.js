@@ -8,7 +8,7 @@ import {
   dietItems, dairyFreeSwaps, itemText, itemTextLang, allergyCheck, swapNames, groupsById,
   todaysSpecial as ownerSpecial, weatherPick,
 } from "./menu-core.js";
-import { openStatus, formatTime, todaysSpecial, savings, mapsLink, DAYS } from "./site-core.js";
+import { openStatus, formatTime, todaysSpecial, savings, mapsLink, DAYS, hoursGroups } from "./site-core.js";
 import { answer as conciergeAnswer } from "./concierge.js";
 import { st, ownersLang } from "./site-strings.js";
 import { h, add, clear } from "./dom.js";
@@ -255,13 +255,17 @@ function scrollToCategory(id) {
   el.querySelector("h2")?.focus({ preventScroll: true });
 }
 
+// A menu picture: a real photo goes through the Netlify Image CDN; an original SVG illustration is served as is, with a visible
+// "Illustration · real photo coming" label (docs/placeholders.md lists every picture to replace with a real photo).
 function photo(it, cls = "card-photo") {
   if (!it.photo) return null;
   const file = it.photo.src.replace(/^\/images\/menu\//, "");
-  return h("img", {
-    class: cls, src: `/img/menu/${file}`, alt: itxt(it.photo.alt), width: it.photo.width, height: it.photo.height,
+  const img = h("img", {
+    class: cls, src: file.endsWith(".svg") ? it.photo.src : `/img/menu/${file}`, alt: itxt(it.photo.alt), width: it.photo.width, height: it.photo.height,
     loading: "lazy", decoding: "async",
   });
+  if (!it.photo.illustration) return img;
+  return h("figure", { class: `ph card-fig ${cls}-fig` }, img, h("figcaption", { class: "ph-label" }, ss().illustrationLabel));
 }
 
 function sizeLine(it, size) {
@@ -494,13 +498,14 @@ function openLabel() {
     site.hoursConfirmed ? null : h("span", { class: "tbd" }, ` · ${L.hoursTbd}`));
 }
 const openStatusDay = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short" }).format(new Date()).toLowerCase().slice(0, 3);
-function hoursText() {
+function hoursText(short = false) {
   const site = state.site, L = ss();
   if (!site?.hours) return "";
-  const first = site.hours.mon?.[0];
-  const same = first && DAYS.every((d) => JSON.stringify(site.hours[d]) === JSON.stringify(site.hours.mon));
-  if (same) return `${formatTime(first[0], state.lang)} – ${formatTime(first[1], state.lang)}`;
-  return ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map((d) => `${L.days[d]} ${(site.hours[d] ?? []).map(([a, b]) => `${formatTime(a, state.lang)}–${formatTime(b, state.lang)}`).join(", ") || L.closed}`).join("; ");
+  const day = (d) => (short ? L.daysShort[d] : L.days[d]);
+  return hoursGroups(site.hours).map(({ days, ranges }) => {
+    const label = days.length === 1 ? day(days[0]) : `${day(days[0])}–${day(days.at(-1))}`;
+    return `${label} ${ranges.map(([a, b]) => `${formatTime(a, state.lang)} – ${formatTime(b, state.lang)}`).join(", ") || L.closed}`;
+  }).join("; ");
 }
 
 // Forms compose an email to the café (no server stores customer data). Without an address set, they say so.
@@ -614,7 +619,7 @@ function renderHome() {
     h("section", { class: "home-section", "aria-labelledby": "special-h" },
       h("h3", { id: "special-h", class: "section-title" }, L.specialTitle),
       special ? h("article", { class: "special" },
-        placeholderImg("item", "special-img"),
+        special.photo ? photo(special, "special-photo") : placeholderImg("item", "special-img"),
         h("div", { class: "special-body" },
           h("p", { class: "special-name", lang: ilang(special.name) }, itxt(special.name)),
           note ? h("p", { class: "card-desc", lang: note[state.lang] ? null : "en" }, note[state.lang] ?? note.en)
@@ -653,6 +658,7 @@ function renderVisit() {
       h("table", { class: "hours-table" }, h("tbody", {}, ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map((d) => h("tr", {},
         h("th", { scope: "row" }, cap(L.days[d])),
         h("td", {}, (site.hours?.[d] ?? []).map(([f, to]) => `${formatTime(f, state.lang)} – ${formatTime(to, state.lang)}`).join(", ") || L.closed))))),
+      h("p", { class: "hours-summary" }, hoursText()),
       h("p", { class: "fine" }, L.holidaysClosed),
       h("p", { class: "fine" }, site.hoursConfirmed ? L.miamiTime : `${L.hoursTbd} · ${L.miamiTime}`)),
     site.phone ? h("section", { class: "info-block" }, h("h3", {}, L.phoneTitle), h("a", { href: `tel:${site.phone.replace(/[^\d+]/g, "")}` }, site.phone)) : null);
@@ -660,10 +666,19 @@ function renderVisit() {
 
 // ---------- Story ----------
 function renderStory() {
-  const box = clear($("story-body")), L = ss(), story = state.site?.ownerStory;
+  const box = clear($("story-body")), L = ss(), site = state.site ?? {}, story = site.story;
+  const founders = (site.cofounders ?? []).map((c) => c.name).filter(Boolean);
   add(box, placeholderImg("story"),
-    story ? (story[state.lang] ?? story.en ?? "").split(/\n\n+/).map((p) => h("p", { class: "story-p", lang: story[state.lang] ? null : "en" }, p))
-      : h("p", { class: "tbd-text" }, L.storyTbd));
+    story ? (story[state.lang] ?? story.en ?? "").split(/\n\n+/).map((p, i) => h("p", { class: `story-p${i === 0 ? " story-lead" : ""}`, lang: story[state.lang] ? null : "en" }, p))
+      : h("p", { class: "tbd-text" }, L.storyTbd),
+    founders.length ? h("section", { class: "cofounders", "aria-labelledby": "cofounders-h" },
+      h("h3", { id: "cofounders-h", class: "section-title" }, L.cofoundersTitle),
+      h("ul", { class: "team" }, founders.map((n) => h("li", { class: "team-member" },
+        h("span", { class: "avatar", "aria-hidden": "true" }, n.charAt(0)),
+        h("span", {}, h("span", { class: "team-name" }, n), h("span", { class: "team-role" }, L.cofounderRole)))))) : null,
+    h("div", { class: "home-actions" },
+      h("a", { href: "#menu", class: "btn-primary" }, L.ctaMenu),
+      h("a", { href: "#visit", class: "btn-secondary" }, L.visitTitle)));
 }
 
 // ---------- Catering ----------
@@ -840,11 +855,23 @@ function renderMore() {
 }
 
 // ---------- Footer ----------
+// Address, phone and hours on every page (the school-project stand-ins in data/site.json until the real shop's are set).
+function footerContact() {
+  const site = state.site ?? {}, a = site.address, dirs = mapsLink(site);
+  if (!a && !site.phone) return null;
+  return h("div", { class: "footer-contact" },
+    a ? h("address", {}, h("span", { class: "addr-line" }, a.street), h("span", { class: "addr-line" }, `${a.city}, ${a.region} ${a.postalCode ?? ""}`.trim())) : null,
+    site.phone ? h("p", {}, h("a", { href: `tel:${site.phone.replace(/[^\d+]/g, "")}` }, site.phone)) : null,
+    hoursText(true) ? h("p", { class: "fine" }, hoursText(true)) : null,
+    dirs ? h("a", { href: dirs, rel: "noopener" }, ss().ctaDirections) : null);
+}
+
 function renderFooter() {
   const box = clear($("site-footer")), L = ss();
   add(box,
     h("p", { class: "footer-brand" }, s().appName),
     h("p", { class: "fine" }, L.footerTag),
+    footerContact(),
     h("nav", { "aria-label": L.nav.more },
       h("ul", { class: "footer-links" }, [["#visit", L.visitTitle], ["#story", L.storyPageTitle], ["#catering", L.cateringTitle], ["#club", L.clubTitle], ["#owners", L.moreOwners], ["#demo", L.demoLink], ["/console/", L.staffSignIn]]
         .map(([href, label]) => h("li", {}, h("a", { href }, label))))),

@@ -146,7 +146,7 @@ test("three languages: every key exists in en, es and ht", () => {
 });
 
 test("open now: computed in Miami time whatever the phone's zone", () => {
-  const hours = site.hours;
+  const hours = Object.fromEntries(["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map((d) => [d, [["06:00", "15:00"]]])); // the function's rules, on simple hours (the real hours: hours.test.mjs)
   assert.deepEqual(openStatus(hours, new Date("2026-12-10T14:30:00Z")), { open: true, closesAt: "15:00" }); // 9:30 a.m. EST
   assert.deepEqual(openStatus(hours, new Date("2026-12-10T10:30:00Z")), { open: false, opensAt: "06:00", opensDay: "thu" }); // 5:30 a.m.
   assert.deepEqual(openStatus(hours, new Date("2026-12-10T21:00:00Z")), { open: false, opensAt: "06:00", opensDay: "fri" }); // 4 p.m. Thu
@@ -190,7 +190,8 @@ test("JSON-LD: CafeOrCoffeeShop + Menu, no placeholders, no estimated nutrition,
   assert.ok(ld.hasMenu.hasMenuSection.every((s) => s["@type"] === "MenuSection" && s.hasMenuItem.every((i) => i["@type"] === "MenuItem" && i.offers.priceCurrency === "USD")));
   assert.equal(ld.address.streetAddress, "777 Glades Road");
   assert.equal(ld.address.addressLocality, "Boca Raton");
-  assert.equal(ld.openingHoursSpecification, undefined, "hours are placeholders until confirmed");
+  assert.equal(ld.openingHoursSpecification.length, 7, "confirmed hours are published");
+  assert.equal(JSON.parse(buildJsonLd({ ...site, hoursConfirmed: false }, menu)).openingHoursSpecification, undefined, "hours are left out until confirmed");
   const withNutrition = ld.hasMenu.hasMenuSection.flatMap((sec) => sec.hasMenuItem).filter((i) => i.nutrition).map((i) => i.name);
   const confirmed = menu.items.filter((i) => i.nutritionSource.status === "confirmed").map((i) => i.name.en);
   assert.deepEqual(withNutrition.sort(), confirmed.sort(), "only confirmed calories are published to search engines");

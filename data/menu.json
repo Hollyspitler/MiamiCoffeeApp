@@ -1,7 +1,7 @@
 {
   "$schema": "./menu.schema.json",
   "schemaVersion": "1.0.0",
-  "menuVersion": "2026-12-10.3",
+  "menuVersion": "2026-12-10.4",
   "updated": "2026-12-10",
   "currency": "USD",
   "pricesIncludeTax": false,
@@ -14,72 +14,160 @@
       "id": "espresso",
       "name": {
         "en": "Espresso & Cuban coffee",
-        "es": "Espresso y café cubano"
+        "es": "Espresso y café cubano",
+        "ht": "Espresso ak kafe kiben"
       },
       "order": 1,
       "kind": "drinks"
     },
     {
-      "id": "cold",
+      "id": "iced-coffee",
       "name": {
-        "en": "Cold drinks",
-        "es": "Bebidas frías"
+        "en": "Iced coffee",
+        "es": "Café helado",
+        "ht": "Kafe glase"
       },
       "order": 2,
+      "kind": "drinks"
+    },
+    {
+      "id": "cold",
+      "name": {
+        "en": "Cold brew",
+        "es": "Café frío (cold brew)",
+        "ht": "Kafe frèt (cold brew)"
+      },
+      "order": 3,
       "kind": "drinks"
     },
     {
       "id": "frozen",
       "name": {
         "en": "Frozen drinks",
-        "es": "Bebidas congeladas"
-      },
-      "order": 3,
-      "kind": "drinks"
-    },
-    {
-      "id": "tea",
-      "name": {
-        "en": "Tea",
-        "es": "Té"
+        "es": "Bebidas congeladas",
+        "ht": "Bwason ki jele"
       },
       "order": 4,
       "kind": "drinks"
     },
     {
-      "id": "refreshers",
+      "id": "tea",
       "name": {
-        "en": "Bubbly refreshers",
-        "es": "Refrescos burbujeantes"
+        "en": "Tea, matcha & chai",
+        "es": "Té, matcha y chai",
+        "ht": "Te, matcha ak chai"
       },
       "order": 5,
       "kind": "drinks"
     },
     {
-      "id": "pastries",
+      "id": "refreshers",
       "name": {
-        "en": "Pastries",
-        "es": "Pastelería"
+        "en": "Refreshers & lemonades",
+        "es": "Refrescos y limonadas",
+        "ht": "Rafrechisman ak limonad"
       },
       "order": 6,
+      "kind": "drinks"
+    },
+    {
+      "id": "smoothies",
+      "name": {
+        "en": "Smoothies & batidos",
+        "es": "Smoothies y batidos",
+        "ht": "Smoothie ak batido"
+      },
+      "order": 7,
+      "kind": "drinks"
+    },
+    {
+      "id": "juices",
+      "name": {
+        "en": "Fresh juices",
+        "es": "Jugos frescos",
+        "ht": "Ji fre"
+      },
+      "order": 8,
+      "kind": "drinks"
+    },
+    {
+      "id": "chocolate",
+      "name": {
+        "en": "Hot chocolate & kids",
+        "es": "Chocolate caliente y niños",
+        "ht": "Chokola cho ak timoun"
+      },
+      "order": 9,
+      "kind": "drinks"
+    },
+    {
+      "id": "pastries",
+      "name": {
+        "en": "Pastelitos & pastries",
+        "es": "Pastelitos y pastelería",
+        "ht": "Pastelito ak patisri"
+      },
+      "order": 10,
+      "kind": "food"
+    },
+    {
+      "id": "cookies",
+      "name": {
+        "en": "Cookies & galletas",
+        "es": "Galletas y cookies",
+        "ht": "Bonbon ak galèt"
+      },
+      "order": 11,
+      "kind": "food"
+    },
+    {
+      "id": "donuts",
+      "name": {
+        "en": "Donuts",
+        "es": "Donuts",
+        "ht": "Donut"
+      },
+      "order": 12,
+      "kind": "food"
+    },
+    {
+      "id": "desserts",
+      "name": {
+        "en": "Flan & sweets",
+        "es": "Flan y dulces",
+        "ht": "Flan ak dous"
+      },
+      "order": 13,
       "kind": "food"
     },
     {
       "id": "breakfast",
       "name": {
         "en": "Breakfast",
-        "es": "Desayuno"
+        "es": "Desayuno",
+        "ht": "Manje maten"
       },
-      "order": 7,
+      "order": 14,
       "kind": "food"
     },
     {
       "id": "food",
       "name": {
         "en": "Savory bites",
-        "es": "Bocaditos salados"
+        "es": "Bocaditos salados",
+        "ht": "Ti manje sale"
       },
-      "order": 8,
+      "order": 15,
+      "kind": "food"
+    },
+    {
+      "id": "sandwiches",
+      "name": {
+        "en": "Sandwiches",
+        "es": "Sándwiches",
+        "ht": "Sandwich"
+      },
+      "order": 16,
       "kind": "food"
     }
   ],
@@ -88,7 +176,8 @@
       "id": "milk",
       "name": {
         "en": "Milk",
-        "es": "Leche"
+        "es": "Leche",
+        "ht": "Lèt"
       },
       "selection": "single",
       "min": 1,
@@ -99,7 +188,8 @@
           "id": "whole-milk",
           "name": {
             "en": "Whole milk",
-            "es": "Leche entera"
+            "es": "Leche entera",
+            "ht": "Lèt antye"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -113,7 +203,8 @@
           "id": "oat-milk",
           "name": {
             "en": "Oat milk",
-            "es": "Leche de avena"
+            "es": "Leche de avena",
+            "ht": "Lèt avwan"
           },
           "priceDelta": 0.75,
           "calorieDelta": {
@@ -137,7 +228,8 @@
           "id": "almond-milk",
           "name": {
             "en": "Almond milk",
-            "es": "Leche de almendra"
+            "es": "Leche de almendra",
+            "ht": "Lèt zamann"
           },
           "priceDelta": 0.75,
           "calorieDelta": {
@@ -163,7 +255,8 @@
       "id": "add-milk",
       "name": {
         "en": "Add milk",
-        "es": "Agregar leche"
+        "es": "Agregar leche",
+        "ht": "Ajoute lèt"
       },
       "selection": "single",
       "min": 0,
@@ -173,7 +266,8 @@
           "id": "whole-milk",
           "name": {
             "en": "Whole milk",
-            "es": "Leche entera"
+            "es": "Leche entera",
+            "ht": "Lèt antye"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -187,7 +281,8 @@
           "id": "oat-milk",
           "name": {
             "en": "Oat milk",
-            "es": "Leche de avena"
+            "es": "Leche de avena",
+            "ht": "Lèt avwan"
           },
           "priceDelta": 0.75,
           "calorieDelta": {
@@ -211,7 +306,8 @@
           "id": "almond-milk",
           "name": {
             "en": "Almond milk",
-            "es": "Leche de almendra"
+            "es": "Leche de almendra",
+            "ht": "Lèt zamann"
           },
           "priceDelta": 0.75,
           "calorieDelta": {
@@ -237,7 +333,8 @@
       "id": "extras",
       "name": {
         "en": "Extras",
-        "es": "Extras"
+        "es": "Extras",
+        "ht": "Siplemantè"
       },
       "selection": "multiple",
       "min": 0,
@@ -247,7 +344,8 @@
           "id": "extra-shot",
           "name": {
             "en": "Extra espresso shot",
-            "es": "Shot extra de espresso"
+            "es": "Shot extra de espresso",
+            "ht": "Shot espresso siplemantè"
           },
           "priceDelta": 1,
           "calorieDelta": {
@@ -262,7 +360,8 @@
           "id": "guava-cold-foam",
           "name": {
             "en": "Guava cold foam",
-            "es": "Espuma fría de guayaba"
+            "es": "Espuma fría de guayaba",
+            "ht": "Mous frèt gwayav"
           },
           "priceDelta": 1.25,
           "calorieDelta": {
@@ -278,7 +377,8 @@
       "id": "frozen-milk",
       "name": {
         "en": "Milk",
-        "es": "Leche"
+        "es": "Leche",
+        "ht": "Lèt"
       },
       "selection": "single",
       "min": 1,
@@ -289,7 +389,8 @@
           "id": "whole-milk",
           "name": {
             "en": "Whole milk",
-            "es": "Leche entera"
+            "es": "Leche entera",
+            "ht": "Lèt antye"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -303,7 +404,8 @@
           "id": "oat-milk",
           "name": {
             "en": "Oat milk",
-            "es": "Leche de avena"
+            "es": "Leche de avena",
+            "ht": "Lèt avwan"
           },
           "priceDelta": 0.75,
           "calorieDelta": {
@@ -327,7 +429,8 @@
           "id": "almond-milk",
           "name": {
             "en": "Almond milk",
-            "es": "Leche de almendra"
+            "es": "Leche de almendra",
+            "ht": "Lèt zamann"
           },
           "priceDelta": 0.75,
           "calorieDelta": {
@@ -353,7 +456,8 @@
       "id": "frozen-addins",
       "name": {
         "en": "Add-ins",
-        "es": "Adiciones"
+        "es": "Adiciones",
+        "ht": "Ajoutman"
       },
       "selection": "multiple",
       "min": 0,
@@ -363,7 +467,8 @@
           "id": "espresso-shot",
           "name": {
             "en": "Espresso shot",
-            "es": "Shot de espresso"
+            "es": "Shot de espresso",
+            "ht": "Shot espresso"
           },
           "priceDelta": 1,
           "calorieDelta": {
@@ -378,7 +483,8 @@
           "id": "whipped-cream",
           "name": {
             "en": "Whipped cream",
-            "es": "Crema batida"
+            "es": "Crema batida",
+            "ht": "Krèm bat"
           },
           "priceDelta": 0.5,
           "calorieDelta": {
@@ -392,7 +498,8 @@
           "id": "caramel-drizzle",
           "name": {
             "en": "Caramel drizzle",
-            "es": "Hilo de caramelo"
+            "es": "Hilo de caramelo",
+            "ht": "Fil karamèl"
           },
           "priceDelta": 0.5,
           "calorieDelta": {
@@ -409,7 +516,8 @@
           "id": "chocolate-drizzle",
           "name": {
             "en": "Chocolate drizzle",
-            "es": "Hilo de chocolate"
+            "es": "Hilo de chocolate",
+            "ht": "Fil chokola"
           },
           "priceDelta": 0.5,
           "calorieDelta": {
@@ -425,7 +533,8 @@
       "id": "hot-or-iced",
       "name": {
         "en": "Hot or iced",
-        "es": "Caliente o frío"
+        "es": "Caliente o frío",
+        "ht": "Cho oswa glase"
       },
       "selection": "single",
       "min": 1,
@@ -436,7 +545,8 @@
           "id": "hot",
           "name": {
             "en": "Hot",
-            "es": "Caliente"
+            "es": "Caliente",
+            "ht": "Cho"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -447,7 +557,8 @@
           "id": "iced",
           "name": {
             "en": "Iced",
-            "es": "Con hielo"
+            "es": "Con hielo",
+            "ht": "Glase"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -460,7 +571,8 @@
       "id": "refresher-flavors",
       "name": {
         "en": "Flavors (mix any two)",
-        "es": "Sabores (mezcla dos)"
+        "es": "Sabores (mezcla dos)",
+        "ht": "Gou (melanje de)"
       },
       "selection": "multiple",
       "min": 1,
@@ -471,7 +583,8 @@
           "id": "orange",
           "name": {
             "en": "Orange",
-            "es": "Naranja"
+            "es": "Naranja",
+            "ht": "Zoranj"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -482,7 +595,8 @@
           "id": "grape",
           "name": {
             "en": "Grape",
-            "es": "Uva"
+            "es": "Uva",
+            "ht": "Rezen"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -493,7 +607,8 @@
           "id": "apple",
           "name": {
             "en": "Apple",
-            "es": "Manzana"
+            "es": "Manzana",
+            "ht": "Pòm"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -504,7 +619,8 @@
           "id": "strawberry",
           "name": {
             "en": "Strawberry",
-            "es": "Fresa"
+            "es": "Fresa",
+            "ht": "Frèz"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -520,7 +636,8 @@
       "id": "grilled-cheese-addons",
       "name": {
         "en": "Add to it",
-        "es": "Agrégale"
+        "es": "Agrégale",
+        "ht": "Ajoute sou li"
       },
       "selection": "multiple",
       "min": 0,
@@ -530,7 +647,8 @@
           "id": "add-bacon",
           "name": {
             "en": "Bacon",
-            "es": "Tocineta"
+            "es": "Tocineta",
+            "ht": "Bekonn"
           },
           "priceDelta": 1,
           "calorieDelta": {
@@ -544,7 +662,8 @@
           "id": "add-tomato",
           "name": {
             "en": "Tomato",
-            "es": "Tomate"
+            "es": "Tomate",
+            "ht": "Tomat"
           },
           "priceDelta": 1,
           "calorieDelta": {
@@ -557,7 +676,8 @@
       "id": "burrito-filling",
       "name": {
         "en": "Filling",
-        "es": "Relleno"
+        "es": "Relleno",
+        "ht": "Ranpli"
       },
       "selection": "single",
       "min": 1,
@@ -568,7 +688,8 @@
           "id": "egg-cheese-only",
           "name": {
             "en": "Just egg & cheese",
-            "es": "Solo huevo y queso"
+            "es": "Solo huevo y queso",
+            "ht": "Sèlman ze ak fwomaj"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -579,7 +700,8 @@
           "id": "sausage",
           "name": {
             "en": "Sausage",
-            "es": "Salchicha"
+            "es": "Salchicha",
+            "ht": "Sosis"
           },
           "priceDelta": 1,
           "calorieDelta": {
@@ -593,7 +715,8 @@
           "id": "bacon",
           "name": {
             "en": "Bacon",
-            "es": "Tocineta"
+            "es": "Tocineta",
+            "ht": "Bekonn"
           },
           "priceDelta": 1,
           "calorieDelta": {
@@ -609,7 +732,8 @@
       "id": "empanada-filling",
       "name": {
         "en": "Filling",
-        "es": "Relleno"
+        "es": "Relleno",
+        "ht": "Ranpli"
       },
       "selection": "single",
       "min": 1,
@@ -620,7 +744,8 @@
           "id": "beef",
           "name": {
             "en": "Beef picadillo",
-            "es": "Picadillo de res"
+            "es": "Picadillo de res",
+            "ht": "Picadillo vyann bèf"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -631,7 +756,8 @@
           "id": "chicken",
           "name": {
             "en": "Chicken",
-            "es": "Pollo"
+            "es": "Pollo",
+            "ht": "Poulè"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -642,7 +768,8 @@
           "id": "ham-cheese",
           "name": {
             "en": "Ham & cheese",
-            "es": "Jamón y queso"
+            "es": "Jamón y queso",
+            "ht": "Jambon ak fwomaj"
           },
           "priceDelta": 0,
           "calorieDelta": {
@@ -661,11 +788,13 @@
       "categoryId": "espresso",
       "name": {
         "en": "Cortadito",
-        "es": "Cortadito"
+        "es": "Cortadito",
+        "ht": "Cortadito"
       },
       "description": {
         "en": "Specialty espresso with steamed, sweetened milk",
-        "es": "Espresso de especialidad con leche vaporizada endulzada"
+        "es": "Espresso de especialidad con leche vaporizada endulzada",
+        "ht": "Espresso espesyalite ak lèt chofe ki dousi"
       },
       "temperature": [
         "hot"
@@ -675,7 +804,8 @@
           "id": "4oz",
           "label": {
             "en": "4 oz",
-            "es": "4 oz"
+            "es": "4 oz",
+            "ht": "4 oz"
           },
           "volumeFlOz": 4,
           "price": 3.75,
@@ -711,6 +841,17 @@
           171890
         ],
         "estimatedAt": "2026-12-09"
+      },
+      "photo": {
+        "src": "/images/menu/cortadito.svg",
+        "alt": {
+          "en": "Illustration: Cortadito. Real photo coming.",
+          "es": "Ilustración: Cortadito. Foto real próximamente.",
+          "ht": "Ilistrasyon: Cortadito. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
       }
     },
     {
@@ -718,11 +859,13 @@
       "categoryId": "espresso",
       "name": {
         "en": "Cafecito",
-        "es": "Cafecito"
+        "es": "Cafecito",
+        "ht": "Cafecito"
       },
       "description": {
         "en": "Cuban-style espresso whipped with sugar into a sweet espuma",
-        "es": "Espresso al estilo cubano batido con azúcar hasta formar espumita"
+        "es": "Espresso al estilo cubano batido con azúcar hasta formar espumita",
+        "ht": "Espresso ak sik bat jiskaske li fè yon ti mous dous, jan Kiben yo fè l"
       },
       "temperature": [
         "hot"
@@ -732,7 +875,8 @@
           "id": "2oz",
           "label": {
             "en": "2 oz",
-            "es": "2 oz"
+            "es": "2 oz",
+            "ht": "2 oz"
           },
           "volumeFlOz": 2,
           "price": 2.5,
@@ -765,6 +909,17 @@
         "status": "estimated",
         "method": "recipe-calculation",
         "estimatedAt": "2026-12-09"
+      },
+      "photo": {
+        "src": "/images/menu/cafecito.svg",
+        "alt": {
+          "en": "Illustration: Cafecito. Real photo coming.",
+          "es": "Ilustración: Cafecito. Foto real próximamente.",
+          "ht": "Ilistrasyon: Cafecito. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
       }
     },
     {
@@ -772,11 +927,13 @@
       "categoryId": "espresso",
       "name": {
         "en": "Café con leche",
-        "es": "Café con leche"
+        "es": "Café con leche",
+        "ht": "Kafe ak lèt (café con leche)"
       },
       "description": {
         "en": "Espresso with plenty of steamed milk, sweetened the Miami way",
-        "es": "Espresso con bastante leche vaporizada, endulzado al estilo de Miami"
+        "es": "Espresso con bastante leche vaporizada, endulzado al estilo de Miami",
+        "ht": "Espresso ak anpil lèt chofe, dousi jan yo fè l Miami"
       },
       "temperature": [
         "hot",
@@ -787,7 +944,8 @@
           "id": "12oz",
           "label": {
             "en": "12 oz",
-            "es": "12 oz"
+            "es": "12 oz",
+            "ht": "12 oz"
           },
           "volumeFlOz": 12,
           "price": 4.75,
@@ -799,7 +957,8 @@
           "id": "16oz",
           "label": {
             "en": "16 oz",
-            "es": "16 oz"
+            "es": "16 oz",
+            "ht": "16 oz"
           },
           "volumeFlOz": 16,
           "price": 5.5,
@@ -832,6 +991,17 @@
         "status": "estimated",
         "method": "recipe-calculation",
         "estimatedAt": "2026-12-09"
+      },
+      "photo": {
+        "src": "/images/menu/cafe-con-leche.svg",
+        "alt": {
+          "en": "Illustration: Café con leche. Real photo coming.",
+          "es": "Ilustración: Café con leche. Foto real próximamente.",
+          "ht": "Ilistrasyon: Kafe ak lèt (café con leche). Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
       }
     },
     {
@@ -839,11 +1009,13 @@
       "categoryId": "espresso",
       "name": {
         "en": "Oat milk lavender latte",
-        "es": "Latte de lavanda con leche de avena"
+        "es": "Latte de lavanda con leche de avena",
+        "ht": "Latte lavand ak lèt avwan"
       },
       "description": {
         "en": "Double espresso, oat milk and house lavender syrup",
-        "es": "Doble espresso, leche de avena y sirope de lavanda de la casa"
+        "es": "Doble espresso, leche de avena y sirope de lavanda de la casa",
+        "ht": "Doub espresso, lèt avwan ak siwo lavand lakay"
       },
       "temperature": [
         "hot",
@@ -854,7 +1026,8 @@
           "id": "12oz",
           "label": {
             "en": "12 oz",
-            "es": "12 oz"
+            "es": "12 oz",
+            "ht": "12 oz"
           },
           "volumeFlOz": 12,
           "price": 5.75,
@@ -866,7 +1039,8 @@
           "id": "16oz",
           "label": {
             "en": "16 oz",
-            "es": "16 oz"
+            "es": "16 oz",
+            "ht": "16 oz"
           },
           "volumeFlOz": 16,
           "price": 6.5,
@@ -906,6 +1080,17 @@
         "status": "estimated",
         "method": "recipe-calculation",
         "estimatedAt": "2026-12-09"
+      },
+      "photo": {
+        "src": "/images/menu/lavender-latte.svg",
+        "alt": {
+          "en": "Illustration: Oat milk lavender latte. Real photo coming.",
+          "es": "Ilustración: Latte de lavanda con leche de avena. Foto real próximamente.",
+          "ht": "Ilistrasyon: Latte lavand ak lèt avwan. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
       }
     },
     {
@@ -913,11 +1098,13 @@
       "categoryId": "cold",
       "name": {
         "en": "Cuban cold brew",
-        "es": "Cold brew cubano"
+        "es": "Cold brew cubano",
+        "ht": "Cold brew kiben"
       },
       "description": {
         "en": "Slow-steeped for 18 hours, lightly sweetened",
-        "es": "Infusionado en frío por 18 horas, ligeramente endulzado"
+        "es": "Infusionado en frío por 18 horas, ligeramente endulzado",
+        "ht": "Kafe ki tranpe nan dlo frèt pandan 18 è, yon ti kras dousi"
       },
       "temperature": [
         "iced"
@@ -927,7 +1114,8 @@
           "id": "12oz",
           "label": {
             "en": "12 oz",
-            "es": "12 oz"
+            "es": "12 oz",
+            "ht": "12 oz"
           },
           "volumeFlOz": 12,
           "price": 5.5,
@@ -939,7 +1127,8 @@
           "id": "16oz",
           "label": {
             "en": "16 oz",
-            "es": "16 oz"
+            "es": "16 oz",
+            "ht": "16 oz"
           },
           "volumeFlOz": 16,
           "price": 6,
@@ -951,7 +1140,8 @@
           "id": "24oz",
           "label": {
             "en": "24 oz",
-            "es": "24 oz"
+            "es": "24 oz",
+            "ht": "24 oz"
           },
           "volumeFlOz": 24,
           "price": 6.5,
@@ -987,6 +1177,17 @@
           171890
         ],
         "estimatedAt": "2026-12-09"
+      },
+      "photo": {
+        "src": "/images/menu/cold-brew.svg",
+        "alt": {
+          "en": "Illustration: Cuban cold brew. Real photo coming.",
+          "es": "Ilustración: Cold brew cubano. Foto real próximamente.",
+          "ht": "Ilistrasyon: Cold brew kiben. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
       }
     },
     {
@@ -994,18 +1195,21 @@
       "categoryId": "pastries",
       "name": {
         "en": "Guava & cheese pastelito",
-        "es": "Pastelito de guayaba y queso"
+        "es": "Pastelito de guayaba y queso",
+        "ht": "Pastelito gwayav ak fwomaj"
       },
       "description": {
         "en": "Flaky puff pastry filled with guava and cream cheese",
-        "es": "Hojaldre relleno de guayaba y queso crema"
+        "es": "Hojaldre relleno de guayaba y queso crema",
+        "ht": "Pat fèyte ki gen gwayav ak fwomaj krèm anndan"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 2.75,
           "calories": 290,
@@ -1046,6 +1250,17 @@
         "method": "supplier-spec",
         "confirmedBy": "Bakery supplier spec sheet (sample)",
         "confirmedAt": "2026-12-09"
+      },
+      "photo": {
+        "src": "/images/menu/guava-pastelito.svg",
+        "alt": {
+          "en": "Illustration: Guava & cheese pastelito. Real photo coming.",
+          "es": "Ilustración: Pastelito de guayaba y queso. Foto real próximamente.",
+          "ht": "Ilistrasyon: Pastelito gwayav ak fwomaj. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
       }
     },
     {
@@ -1067,18 +1282,21 @@
       "categoryId": "frozen",
       "name": {
         "en": "Frozen caramel coffee",
-        "es": "Café congelado de caramelo"
+        "es": "Café congelado de caramelo",
+        "ht": "Kafe jele ak karamèl"
       },
       "description": {
         "en": "Cold brew blended with milk, caramel sauce and ice. The caramel sauce is made with cream, so this one always contains milk",
-        "es": "Cold brew licuado con leche, salsa de caramelo y hielo. La salsa de caramelo lleva crema, así que siempre contiene leche"
+        "es": "Cold brew licuado con leche, salsa de caramelo y hielo. La salsa de caramelo lleva crema, así que siempre contiene leche",
+        "ht": "Cold brew melanje ak lèt, sòs karamèl ak glas. Sòs karamèl la fèt ak krèm, kidonk li toujou gen lèt"
       },
       "sizes": [
         {
           "id": "16oz",
           "label": {
             "en": "16 oz",
-            "es": "16 oz"
+            "es": "16 oz",
+            "ht": "16 oz"
           },
           "volumeFlOz": 16,
           "price": 6.25,
@@ -1090,7 +1308,8 @@
           "id": "24oz",
           "label": {
             "en": "24 oz",
-            "es": "24 oz"
+            "es": "24 oz",
+            "ht": "24 oz"
           },
           "volumeFlOz": 24,
           "price": 7.25,
@@ -1115,7 +1334,18 @@
       ],
       "modifierGroupIds": [
         "frozen-addins"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/frozen-caramel-coffee.svg",
+        "alt": {
+          "en": "Illustration: Frozen caramel coffee. Real photo coming.",
+          "es": "Ilustración: Café congelado de caramelo. Foto real próximamente.",
+          "ht": "Ilistrasyon: Kafe jele ak karamèl. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "temperature": [
@@ -1137,18 +1367,21 @@
       "categoryId": "frozen",
       "name": {
         "en": "Frozen mocha",
-        "es": "Mocha congelado"
+        "es": "Mocha congelado",
+        "ht": "Mocha jele"
       },
       "description": {
-        "en": "Espresso, dark chocolate sauce, milk and ice, blended smooth. Ask for oat milk to make it dairy-free",
-        "es": "Espresso, salsa de chocolate oscuro, leche y hielo, licuado. Pídelo con leche de avena para que sea sin lácteos"
+        "en": "Espresso, dark chocolate sauce, milk and ice, blended smooth. Ask for oat milk to leave the milk out",
+        "es": "Espresso, salsa de chocolate oscuro, leche y hielo, licuado. Pídelo con leche de avena para que sea sin lácteos",
+        "ht": "Espresso, sòs chokola nwa, lèt ak glas, melanje byen lis. Mande lèt avwan pou l pa gen lèt bèf"
       },
       "sizes": [
         {
           "id": "16oz",
           "label": {
             "en": "16 oz",
-            "es": "16 oz"
+            "es": "16 oz",
+            "ht": "16 oz"
           },
           "volumeFlOz": 16,
           "price": 6.25,
@@ -1160,7 +1393,8 @@
           "id": "24oz",
           "label": {
             "en": "24 oz",
-            "es": "24 oz"
+            "es": "24 oz",
+            "ht": "24 oz"
           },
           "volumeFlOz": 24,
           "price": 7.25,
@@ -1186,7 +1420,18 @@
       "modifierGroupIds": [
         "frozen-milk",
         "frozen-addins"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/frozen-mocha.svg",
+        "alt": {
+          "en": "Illustration: Frozen mocha. Real photo coming.",
+          "es": "Ilustración: Mocha congelado. Foto real próximamente.",
+          "ht": "Ilistrasyon: Mocha jele. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "temperature": [
@@ -1207,18 +1452,21 @@
       "categoryId": "frozen",
       "name": {
         "en": "Frozen vanilla bean crème",
-        "es": "Crema congelada de vainilla"
+        "es": "Crema congelada de vainilla",
+        "ht": "Krèm vaniy jele"
       },
       "description": {
         "en": "Vanilla bean syrup, milk and ice, blended. No coffee; add an espresso shot if you like",
-        "es": "Sirope de vainilla, leche y hielo, licuado. Sin café; agrégale un shot de espresso si quieres"
+        "es": "Sirope de vainilla, leche y hielo, licuado. Sin café; agrégale un shot de espresso si quieres",
+        "ht": "Siwo vaniy, lèt ak glas, melanje. Pa gen kafe; ajoute yon shot espresso si ou vle"
       },
       "sizes": [
         {
           "id": "16oz",
           "label": {
             "en": "16 oz",
-            "es": "16 oz"
+            "es": "16 oz",
+            "ht": "16 oz"
           },
           "volumeFlOz": 16,
           "price": 5.75,
@@ -1229,7 +1477,8 @@
           "id": "24oz",
           "label": {
             "en": "24 oz",
-            "es": "24 oz"
+            "es": "24 oz",
+            "ht": "24 oz"
           },
           "volumeFlOz": 24,
           "price": 6.75,
@@ -1250,7 +1499,18 @@
       "modifierGroupIds": [
         "frozen-milk",
         "frozen-addins"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/frozen-vanilla-creme.svg",
+        "alt": {
+          "en": "Illustration: Frozen vanilla bean crème. Real photo coming.",
+          "es": "Ilustración: Crema congelada de vainilla. Foto real próximamente.",
+          "ht": "Ilistrasyon: Krèm vaniy jele. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1266,18 +1526,21 @@
       "categoryId": "pastries",
       "name": {
         "en": "Cheese pastelito",
-        "es": "Pastelito de queso"
+        "es": "Pastelito de queso",
+        "ht": "Pastelito fwomaj"
       },
       "description": {
         "en": "Flaky puff pastry filled with sweet cream cheese",
-        "es": "Hojaldre relleno de queso crema dulce"
+        "es": "Hojaldre relleno de queso crema dulce",
+        "ht": "Pat fèyte ki gen fwomaj krèm dous anndan"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 2.5,
           "calories": 270,
@@ -1298,7 +1561,18 @@
       ],
       "dietary": [
         "vegetarian"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/cheese-pastelito.svg",
+        "alt": {
+          "en": "Illustration: Cheese pastelito. Real photo coming.",
+          "es": "Ilustración: Pastelito de queso. Foto real próximamente.",
+          "ht": "Ilistrasyon: Pastelito fwomaj. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1314,18 +1588,21 @@
       "categoryId": "pastries",
       "name": {
         "en": "Beef pastelito",
-        "es": "Pastelito de carne"
+        "es": "Pastelito de carne",
+        "ht": "Pastelito vyann bèf"
       },
       "description": {
         "en": "Puff pastry with savory-sweet picadillo (seasoned ground beef)",
-        "es": "Hojaldre con picadillo de res, dulce y salado"
+        "es": "Hojaldre con picadillo de res, dulce y salado",
+        "ht": "Pat fèyte ak picadillo (vyann bèf mawonnen), yon ti jan dous ak sale"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 3.25,
           "calories": 330,
@@ -1344,7 +1621,18 @@
       "sensitivities": [
         "gluten"
       ],
-      "dietary": []
+      "dietary": [],
+      "photo": {
+        "src": "/images/menu/beef-pastelito.svg",
+        "alt": {
+          "en": "Illustration: Beef pastelito. Real photo coming.",
+          "es": "Ilustración: Pastelito de carne. Foto real próximamente.",
+          "ht": "Ilistrasyon: Pastelito vyann bèf. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1360,18 +1648,21 @@
       "categoryId": "pastries",
       "name": {
         "en": "Butter croissant",
-        "es": "Croissant de mantequilla"
+        "es": "Croissant de mantequilla",
+        "ht": "Croissant bè"
       },
       "description": {
         "en": "Golden, all-butter croissant baked every morning",
-        "es": "Croissant dorado de pura mantequilla, horneado cada mañana"
+        "es": "Croissant dorado de pura mantequilla, horneado cada mañana",
+        "ht": "Croissant dore ki fèt ak bè sèlman, kwit chak maten"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 3.5,
           "calories": 270,
@@ -1392,7 +1683,18 @@
       ],
       "dietary": [
         "vegetarian"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/butter-croissant.svg",
+        "alt": {
+          "en": "Illustration: Butter croissant. Real photo coming.",
+          "es": "Ilustración: Croissant de mantequilla. Foto real próximamente.",
+          "ht": "Ilistrasyon: Croissant bè. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1408,18 +1710,21 @@
       "categoryId": "pastries",
       "name": {
         "en": "Chocolate croissant",
-        "es": "Croissant de chocolate"
+        "es": "Croissant de chocolate",
+        "ht": "Croissant chokola"
       },
       "description": {
         "en": "Butter croissant with two bars of dark chocolate",
-        "es": "Croissant de mantequilla con dos barras de chocolate oscuro"
+        "es": "Croissant de mantequilla con dos barras de chocolate oscuro",
+        "ht": "Croissant bè ak de ti ba chokola nwa"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 3.95,
           "calories": 330,
@@ -1442,7 +1747,18 @@
       ],
       "dietary": [
         "vegetarian"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/chocolate-croissant.svg",
+        "alt": {
+          "en": "Illustration: Chocolate croissant. Real photo coming.",
+          "es": "Ilustración: Croissant de chocolate. Foto real próximamente.",
+          "ht": "Ilistrasyon: Croissant chokola. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1460,18 +1776,21 @@
       "categoryId": "pastries",
       "name": {
         "en": "Vegan banana bread",
-        "es": "Pan de plátano vegano"
+        "es": "Pan de plátano vegano",
+        "ht": "Pen bannann vegan"
       },
       "description": {
         "en": "Moist banana bread made with oil instead of butter, no eggs",
-        "es": "Pan de plátano húmedo hecho con aceite en vez de mantequilla, sin huevo"
+        "es": "Pan de plátano húmedo hecho con aceite en vez de mantequilla, sin huevo",
+        "ht": "Pen bannann mou ki fèt ak lwil olye de bè, san ze"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 3.5,
           "calories": 290,
@@ -1496,7 +1815,18 @@
         "vegan",
         "vegetarian",
         "dairy-free"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/vegan-banana-bread.svg",
+        "alt": {
+          "en": "Illustration: Vegan banana bread. Real photo coming.",
+          "es": "Ilustración: Pan de plátano vegano. Foto real próximamente.",
+          "ht": "Ilistrasyon: Pen bannann vegan. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1514,18 +1844,21 @@
       "categoryId": "pastries",
       "name": {
         "en": "Almond-orange muffin",
-        "es": "Muffin de almendra y naranja"
+        "es": "Muffin de almendra y naranja",
+        "ht": "Muffin zamann ak zoranj"
       },
       "description": {
         "en": "Almond flour, orange zest and olive oil. No wheat flour in the recipe, but it is baked next to wheat pastries, so it may contain wheat",
-        "es": "Harina de almendra, ralladura de naranja y aceite de oliva. La receta no lleva harina de trigo, pero se hornea junto a pasteles con trigo, así que puede contener trigo"
+        "es": "Harina de almendra, ralladura de naranja y aceite de oliva. La receta no lleva harina de trigo, pero se hornea junto a pasteles con trigo, así que puede contener trigo",
+        "ht": "Farin zamann, ze zoranj ak lwil oliv. Resèt la pa gen farin ble, men li kwit bò kote patisri ki gen ble, kidonk li kapab gen ble"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 3.75,
           "calories": 340,
@@ -1547,7 +1880,18 @@
       "dietary": [
         "vegetarian",
         "dairy-free"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/almond-orange-muffin.svg",
+        "alt": {
+          "en": "Illustration: Almond-orange muffin. Real photo coming.",
+          "es": "Ilustración: Muffin de almendra y naranja. Foto real próximamente.",
+          "ht": "Ilistrasyon: Muffin zamann ak zoranj. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1565,18 +1909,21 @@
       "categoryId": "breakfast",
       "name": {
         "en": "Cuban toast",
-        "es": "Tostada cubana"
+        "es": "Tostada cubana",
+        "ht": "Tòs kiben"
       },
       "description": {
         "en": "Pressed Cuban bread with butter; perfect for dunking in café con leche",
-        "es": "Pan cubano a la plancha con mantequilla, ideal para mojar en café con leche"
+        "es": "Pan cubano a la plancha con mantequilla, ideal para mojar en café con leche",
+        "ht": "Pen kiben peze ak bè; pafè pou tranpe nan kafe ak lèt"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 3.25,
           "calories": 280,
@@ -1595,7 +1942,18 @@
       ],
       "dietary": [
         "vegetarian"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/cuban-toast.svg",
+        "alt": {
+          "en": "Illustration: Cuban toast. Real photo coming.",
+          "es": "Ilustración: Tostada cubana. Foto real próximamente.",
+          "ht": "Ilistrasyon: Tòs kiben. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1611,18 +1969,21 @@
       "categoryId": "breakfast",
       "name": {
         "en": "Egg & cheese on Cuban bread",
-        "es": "Huevo y queso en pan cubano"
+        "es": "Huevo y queso en pan cubano",
+        "ht": "Ze ak fwomaj sou pen kiben"
       },
       "description": {
         "en": "Scrambled eggs and melted Swiss on pressed Cuban bread",
-        "es": "Huevos revueltos y queso suizo derretido en pan cubano a la plancha"
+        "es": "Huevos revueltos y queso suizo derretido en pan cubano a la plancha",
+        "ht": "Ze brase ak fwomaj swis fondi sou pen kiben peze"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 6.5,
           "calories": 450,
@@ -1642,7 +2003,18 @@
       ],
       "dietary": [
         "vegetarian"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/egg-cheese-cuban.svg",
+        "alt": {
+          "en": "Illustration: Egg & cheese on Cuban bread. Real photo coming.",
+          "es": "Ilustración: Huevo y queso en pan cubano. Foto real próximamente.",
+          "ht": "Ilistrasyon: Ze ak fwomaj sou pen kiben. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1658,18 +2030,21 @@
       "categoryId": "breakfast",
       "name": {
         "en": "Avocado toast",
-        "es": "Tostada de aguacate"
+        "es": "Tostada de aguacate",
+        "ht": "Tòs zaboka"
       },
       "description": {
         "en": "Smashed avocado, lime and chili flakes on toasted sourdough",
-        "es": "Aguacate machacado, limón y hojuelas de chile sobre pan de masa madre tostado"
+        "es": "Aguacate machacado, limón y hojuelas de chile sobre pan de masa madre tostado",
+        "ht": "Zaboka kraze, sitwon vèt ak pwav chili sou pen sourdough griye"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 8.5,
           "calories": 380,
@@ -1691,7 +2066,18 @@
         "vegetarian",
         "dairy-free",
         "nut-free"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/avocado-toast.svg",
+        "alt": {
+          "en": "Illustration: Avocado toast. Real photo coming.",
+          "es": "Ilustración: Tostada de aguacate. Foto real próximamente.",
+          "ht": "Ilistrasyon: Tòs zaboka. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1707,18 +2093,21 @@
       "categoryId": "breakfast",
       "name": {
         "en": "Spanish tortilla",
-        "es": "Tortilla española"
+        "es": "Tortilla española",
+        "ht": "Tortilla espanyòl"
       },
       "description": {
         "en": "A thick slice of potato and onion omelet, served warm",
-        "es": "Una porción gruesa de tortilla de papa y cebolla, servida tibia"
+        "es": "Una porción gruesa de tortilla de papa y cebolla, servida tibia",
+        "ht": "Yon gwo moso omlèt pòmdetè ak zonyon, sèvi cho"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 5.5,
           "calories": 290,
@@ -1733,7 +2122,18 @@
         "gluten-free",
         "dairy-free",
         "nut-free"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/spanish-tortilla.svg",
+        "alt": {
+          "en": "Illustration: Spanish tortilla. Real photo coming.",
+          "es": "Ilustración: Tortilla española. Foto real próximamente.",
+          "ht": "Ilistrasyon: Tortilla espanyòl. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1749,18 +2149,21 @@
       "categoryId": "breakfast",
       "name": {
         "en": "Greek yogurt parfait",
-        "es": "Parfait de yogur griego"
+        "es": "Parfait de yogur griego",
+        "ht": "Parfait yogout grèk"
       },
       "description": {
-        "en": "Greek yogurt, mango, berries and gluten-free almond granola",
-        "es": "Yogur griego, mango, frutos rojos y granola de almendra sin gluten"
+        "en": "Greek yogurt, mango, berries and almond granola",
+        "es": "Yogur griego, mango, frutos rojos y granola de almendra",
+        "ht": "Yogout grèk, mango, ti frwi ak granola zamann"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 6.25,
           "calories": 320,
@@ -1778,7 +2181,18 @@
       "dietary": [
         "vegetarian",
         "gluten-free"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/yogurt-parfait.svg",
+        "alt": {
+          "en": "Illustration: Greek yogurt parfait. Real photo coming.",
+          "es": "Ilustración: Parfait de yogur griego. Foto real próximamente.",
+          "ht": "Ilistrasyon: Parfait yogout grèk. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1796,18 +2210,21 @@
       "categoryId": "breakfast",
       "name": {
         "en": "Overnight oats",
-        "es": "Avena remojada"
+        "es": "Avena remojada",
+        "ht": "Avwan tranpe"
       },
       "description": {
         "en": "Oats soaked in oat milk with chia, banana and cinnamon",
-        "es": "Avena remojada en leche de avena con chía, plátano y canela"
+        "es": "Avena remojada en leche de avena con chía, plátano y canela",
+        "ht": "Avwan ki tranpe nan lèt avwan ak chia, bannann ak kanèl"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 5.75,
           "calories": 360,
@@ -1827,7 +2244,18 @@
         "vegetarian",
         "dairy-free",
         "nut-free"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/overnight-oats.svg",
+        "alt": {
+          "en": "Illustration: Overnight oats. Real photo coming.",
+          "es": "Ilustración: Avena remojada. Foto real próximamente.",
+          "ht": "Ilistrasyon: Avwan tranpe. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1843,18 +2271,21 @@
       "categoryId": "breakfast",
       "name": {
         "en": "Tropical fruit cup",
-        "es": "Vaso de frutas tropicales"
+        "es": "Vaso de frutas tropicales",
+        "ht": "Gode frwi twopikal"
       },
       "description": {
         "en": "Fresh mango, pineapple and papaya with a squeeze of lime",
-        "es": "Mango, piña y papaya frescos con un toque de limón"
+        "es": "Mango, piña y papaya frescos con un toque de limón",
+        "ht": "Mango, anana ak papay fre ak yon ti jis sitwon vèt"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 5.25,
           "calories": 120,
@@ -1868,25 +2299,39 @@
         "gluten-free",
         "dairy-free",
         "nut-free"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/tropical-fruit-cup.svg",
+        "alt": {
+          "en": "Illustration: Tropical fruit cup. Real photo coming.",
+          "es": "Ilustración: Vaso de frutas tropicales. Foto real próximamente.",
+          "ht": "Ilistrasyon: Gode frwi twopikal. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "id": "ham-croqueta",
       "categoryId": "food",
       "name": {
         "en": "Ham croqueta",
-        "es": "Croqueta de jamón"
+        "es": "Croqueta de jamón",
+        "ht": "Croqueta jambon"
       },
       "description": {
         "en": "Crispy breaded croqueta with a creamy ham filling",
-        "es": "Croqueta empanizada y crujiente con relleno cremoso de jamón"
+        "es": "Croqueta empanizada y crujiente con relleno cremoso de jamón",
+        "ht": "Croqueta kwoustiyan ak ranpli jambon krèmè anndan"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 1.75,
           "calories": 110,
@@ -1910,6 +2355,17 @@
         "status": "estimated",
         "method": "recipe-calculation",
         "estimatedAt": "2026-12-09"
+      },
+      "photo": {
+        "src": "/images/menu/ham-croqueta.svg",
+        "alt": {
+          "en": "Illustration: Ham croqueta. Real photo coming.",
+          "es": "Ilustración: Croqueta de jamón. Foto real próximamente.",
+          "ht": "Ilistrasyon: Croqueta jambon. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
       }
     },
     {
@@ -1928,11 +2384,13 @@
       "categoryId": "tea",
       "name": {
         "en": "Green tea",
-        "es": "Té verde"
+        "es": "Té verde",
+        "ht": "Te vèt"
       },
       "description": {
         "en": "Brewed green tea, light and grassy. Hot or iced, unsweetened",
-        "es": "Té verde recién hecho, ligero y herbal. Caliente o con hielo, sin azúcar"
+        "es": "Té verde recién hecho, ligero y herbal. Caliente o con hielo, sin azúcar",
+        "ht": "Te vèt prepare, lejè ak gou zèb. Cho oswa glase, san sik"
       },
       "temperature": [
         "hot",
@@ -1943,7 +2401,8 @@
           "id": "12oz",
           "label": {
             "en": "12 oz",
-            "es": "12 oz"
+            "es": "12 oz",
+            "ht": "12 oz"
           },
           "volumeFlOz": 12,
           "price": 3.25,
@@ -1955,7 +2414,8 @@
           "id": "16oz",
           "label": {
             "en": "16 oz",
-            "es": "16 oz"
+            "es": "16 oz",
+            "ht": "16 oz"
           },
           "volumeFlOz": 16,
           "price": 3.75,
@@ -1977,7 +2437,18 @@
       ],
       "modifierGroupIds": [
         "hot-or-iced"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/green-tea.svg",
+        "alt": {
+          "en": "Illustration: Green tea. Real photo coming.",
+          "es": "Ilustración: Té verde. Foto real próximamente.",
+          "ht": "Ilistrasyon: Te vèt. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -1995,11 +2466,13 @@
       "categoryId": "tea",
       "name": {
         "en": "Black tea",
-        "es": "Té negro"
+        "es": "Té negro",
+        "ht": "Te nwa"
       },
       "description": {
         "en": "Bold brewed black tea. Hot or iced, unsweetened",
-        "es": "Té negro intenso recién hecho. Caliente o con hielo, sin azúcar"
+        "es": "Té negro intenso recién hecho. Caliente o con hielo, sin azúcar",
+        "ht": "Te nwa fò prepare. Cho oswa glase, san sik"
       },
       "temperature": [
         "hot",
@@ -2010,7 +2483,8 @@
           "id": "12oz",
           "label": {
             "en": "12 oz",
-            "es": "12 oz"
+            "es": "12 oz",
+            "ht": "12 oz"
           },
           "volumeFlOz": 12,
           "price": 3.25,
@@ -2022,7 +2496,8 @@
           "id": "16oz",
           "label": {
             "en": "16 oz",
-            "es": "16 oz"
+            "es": "16 oz",
+            "ht": "16 oz"
           },
           "volumeFlOz": 16,
           "price": 3.75,
@@ -2044,7 +2519,18 @@
       ],
       "modifierGroupIds": [
         "hot-or-iced"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/black-tea.svg",
+        "alt": {
+          "en": "Illustration: Black tea. Real photo coming.",
+          "es": "Ilustración: Té negro. Foto real próximamente.",
+          "ht": "Ilistrasyon: Te nwa. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -2063,11 +2549,13 @@
       "categoryId": "tea",
       "name": {
         "en": "Mango tea",
-        "es": "Té de mango"
+        "es": "Té de mango",
+        "ht": "Te mango"
       },
       "description": {
         "en": "Black tea with tropical mango flavor. Hot or iced, unsweetened",
-        "es": "Té negro con sabor a mango tropical. Caliente o con hielo, sin azúcar"
+        "es": "Té negro con sabor a mango tropical. Caliente o con hielo, sin azúcar",
+        "ht": "Te nwa ak gou mango twopikal. Cho oswa glase, san sik"
       },
       "temperature": [
         "hot",
@@ -2078,7 +2566,8 @@
           "id": "12oz",
           "label": {
             "en": "12 oz",
-            "es": "12 oz"
+            "es": "12 oz",
+            "ht": "12 oz"
           },
           "volumeFlOz": 12,
           "price": 3.25,
@@ -2090,7 +2579,8 @@
           "id": "16oz",
           "label": {
             "en": "16 oz",
-            "es": "16 oz"
+            "es": "16 oz",
+            "ht": "16 oz"
           },
           "volumeFlOz": 16,
           "price": 3.75,
@@ -2112,7 +2602,18 @@
       ],
       "modifierGroupIds": [
         "hot-or-iced"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/mango-tea.svg",
+        "alt": {
+          "en": "Illustration: Mango tea. Real photo coming.",
+          "es": "Ilustración: Té de mango. Foto real próximamente.",
+          "ht": "Ilistrasyon: Te mango. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -2131,11 +2632,13 @@
       "categoryId": "refreshers",
       "name": {
         "en": "Bubbly refresher",
-        "es": "Refresco burbujeante"
+        "es": "Refresco burbujeante",
+        "ht": "Rafrechisman ak gaz"
       },
       "description": {
         "en": "Sparkling water and fruit syrup over ice. Choose orange, grape, apple or strawberry, or mix two flavors",
-        "es": "Agua con gas y sirope de fruta con hielo. Elige naranja, uva, manzana o fresa, o mezcla dos sabores"
+        "es": "Agua con gas y sirope de fruta con hielo. Elige naranja, uva, manzana o fresa, o mezcla dos sabores",
+        "ht": "Dlo ak gaz ak siwo frwi sou glas. Chwazi zoranj, rezen, pòm oswa frèz, oswa melanje de gou"
       },
       "temperature": [
         "iced"
@@ -2145,7 +2648,8 @@
           "id": "16oz",
           "label": {
             "en": "16 oz",
-            "es": "16 oz"
+            "es": "16 oz",
+            "ht": "16 oz"
           },
           "volumeFlOz": 16,
           "price": 4.75,
@@ -2156,7 +2660,8 @@
           "id": "24oz",
           "label": {
             "en": "24 oz",
-            "es": "24 oz"
+            "es": "24 oz",
+            "ht": "24 oz"
           },
           "volumeFlOz": 24,
           "price": 5.75,
@@ -2177,7 +2682,18 @@
       ],
       "modifierGroupIds": [
         "refresher-flavors"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/bubbly-refresher.svg",
+        "alt": {
+          "en": "Illustration: Bubbly refresher. Real photo coming.",
+          "es": "Ilustración: Refresco burbujeante. Foto real próximamente.",
+          "ht": "Ilistrasyon: Rafrechisman ak gaz. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -2195,18 +2711,21 @@
       "categoryId": "breakfast",
       "name": {
         "en": "Hash browns",
-        "es": "Papas hash brown"
+        "es": "Papas hash brown",
+        "ht": "Hash browns"
       },
       "description": {
         "en": "Two crispy golden potato hash browns. Fried in a shared fryer",
-        "es": "Dos papas hash brown doradas y crujientes. Fritas en freidora compartida"
+        "es": "Dos papas hash brown doradas y crujientes. Fritas en freidora compartida",
+        "ht": "De hash brown pòmdetè dore ak kwoustiyan. Fri nan menm friti ak lòt manje"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 3.25,
           "calories": 280,
@@ -2227,7 +2746,18 @@
         "vegetarian",
         "dairy-free",
         "nut-free"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/hash-browns.svg",
+        "alt": {
+          "en": "Illustration: Hash browns. Real photo coming.",
+          "es": "Ilustración: Papas hash brown. Foto real próximamente.",
+          "ht": "Ilistrasyon: Hash browns. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -2246,18 +2776,21 @@
       "categoryId": "breakfast",
       "name": {
         "en": "Breakfast burrito",
-        "es": "Burrito de desayuno"
+        "es": "Burrito de desayuno",
+        "ht": "Burrito manje maten"
       },
       "description": {
         "en": "Scrambled eggs, cheddar and potatoes in a warm flour tortilla. Add sausage or bacon, or keep it egg & cheese",
-        "es": "Huevos revueltos, queso cheddar y papas en una tortilla de harina caliente. Agrégale salchicha o tocineta, o déjalo solo de huevo y queso"
+        "es": "Huevos revueltos, queso cheddar y papas en una tortilla de harina caliente. Agrégale salchicha o tocineta, o déjalo solo de huevo y queso",
+        "ht": "Ze brase, fwomaj cheddar ak pòmdetè nan yon tortilla farin cho. Ajoute sosis oswa bekonn, oswa kite l ze ak fwomaj"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 7.5,
           "calories": 520,
@@ -2278,7 +2811,18 @@
       ],
       "modifierGroupIds": [
         "burrito-filling"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/breakfast-burrito.svg",
+        "alt": {
+          "en": "Illustration: Breakfast burrito. Real photo coming.",
+          "es": "Ilustración: Burrito de desayuno. Foto real próximamente.",
+          "ht": "Ilistrasyon: Burrito manje maten. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -2296,18 +2840,21 @@
       "categoryId": "food",
       "name": {
         "en": "Grilled cheese",
-        "es": "Sándwich de queso a la plancha"
+        "es": "Sándwich de queso a la plancha",
+        "ht": "Sandwich fwomaj griye"
       },
       "description": {
         "en": "Melted cheddar and Swiss on pressed Cuban bread. Add bacon or tomato for $1 each",
-        "es": "Queso cheddar y suizo derretidos en pan cubano a la plancha. Agrégale tocineta o tomate por $1 cada uno"
+        "es": "Queso cheddar y suizo derretidos en pan cubano a la plancha. Agrégale tocineta o tomate por $1 cada uno",
+        "ht": "Fwomaj cheddar ak swis fondi sou pen kiben peze. Ajoute bekonn oswa tomat pou $1 chak"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 7,
           "calories": 540,
@@ -2330,7 +2877,18 @@
       ],
       "modifierGroupIds": [
         "grilled-cheese-addons"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/grilled-cheese.svg",
+        "alt": {
+          "en": "Illustration: Grilled cheese. Real photo coming.",
+          "es": "Ilustración: Sándwich de queso a la plancha. Foto real próximamente.",
+          "ht": "Ilistrasyon: Sandwich fwomaj griye. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     },
     {
       "availability": {
@@ -2348,18 +2906,21 @@
       "categoryId": "food",
       "name": {
         "en": "Empanada",
-        "es": "Empanada"
+        "es": "Empanada",
+        "ht": "Empanada"
       },
       "description": {
         "en": "Golden baked empanada. Choose beef picadillo, chicken, or ham & cheese",
-        "es": "Empanada dorada al horno. Elige picadillo de res, pollo, o jamón y queso"
+        "es": "Empanada dorada al horno. Elige picadillo de res, pollo, o jamón y queso",
+        "ht": "Empanada dore ki kwit nan fou. Chwazi picadillo vyann bèf, poulè, oswa jambon ak fwomaj"
       },
       "sizes": [
         {
           "id": "each",
           "label": {
             "en": "Each",
-            "es": "Unidad"
+            "es": "Unidad",
+            "ht": "Chak"
           },
           "price": 3.5,
           "calories": 300,
@@ -2381,7 +2942,3429 @@
       ],
       "modifierGroupIds": [
         "empanada-filling"
-      ]
+      ],
+      "photo": {
+        "src": "/images/menu/empanada.svg",
+        "alt": {
+          "en": "Illustration: Empanada. Real photo coming.",
+          "es": "Ilustración: Empanada. Foto real próximamente.",
+          "ht": "Ilistrasyon: Empanada. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "cappuccino",
+      "categoryId": "espresso",
+      "name": {
+        "en": "Cappuccino",
+        "es": "Capuchino",
+        "ht": "Cappuccino"
+      },
+      "description": {
+        "en": "Espresso under equal parts steamed milk and thick foam",
+        "es": "Espresso con partes iguales de leche vaporizada y espuma densa",
+        "ht": "Espresso ak menm kantite lèt chofe ak mous epè"
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "8oz",
+          "label": {
+            "en": "8 oz",
+            "es": "8 oz",
+            "ht": "8 oz"
+          },
+          "volumeFlOz": 8,
+          "price": 4.5,
+          "calories": 110,
+          "caffeineMg": 64,
+          "sugarG": 9
+        },
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 5,
+          "calories": 150,
+          "caffeineMg": 128,
+          "sugarG": 12
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk",
+        "extras"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/cappuccino.svg",
+        "alt": {
+          "en": "Illustration: Cappuccino. Real photo coming.",
+          "es": "Ilustración: Capuchino. Foto real próximamente.",
+          "ht": "Ilistrasyon: Cappuccino. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "latte",
+      "categoryId": "espresso",
+      "name": {
+        "en": "Latte",
+        "es": "Latte",
+        "ht": "Latte"
+      },
+      "description": {
+        "en": "Double espresso with silky steamed milk",
+        "es": "Doble espresso con leche vaporizada sedosa",
+        "ht": "Doub espresso ak lèt chofe swa"
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 5.25,
+          "calories": 190,
+          "caffeineMg": 128,
+          "sugarG": 17
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6,
+          "calories": 250,
+          "caffeineMg": 128,
+          "sugarG": 22
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk",
+        "extras"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/latte.svg",
+        "alt": {
+          "en": "Illustration: Latte. Real photo coming.",
+          "es": "Ilustración: Latte. Foto real próximamente.",
+          "ht": "Ilistrasyon: Latte. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "americano",
+      "categoryId": "espresso",
+      "name": {
+        "en": "Americano",
+        "es": "Americano",
+        "ht": "Americano"
+      },
+      "description": {
+        "en": "Espresso topped with hot water, black. Hot or iced",
+        "es": "Espresso con agua caliente, negro. Caliente o con hielo",
+        "ht": "Espresso ak dlo cho, nwa. Cho oswa glase"
+      },
+      "temperature": [
+        "hot",
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 3.75,
+          "calories": 15,
+          "caffeineMg": 128,
+          "sugarG": 0
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 4.25,
+          "calories": 20,
+          "caffeineMg": 128,
+          "sugarG": 0
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "modifierGroupIds": [
+        "hot-or-iced",
+        "extras"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/americano.svg",
+        "alt": {
+          "en": "Illustration: Americano. Real photo coming.",
+          "es": "Ilustración: Americano. Foto real próximamente.",
+          "ht": "Ilistrasyon: Americano. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "iced-latte",
+      "categoryId": "iced-coffee",
+      "name": {
+        "en": "Iced latte",
+        "es": "Latte helado",
+        "ht": "Latte glase"
+      },
+      "description": {
+        "en": "Double espresso and cold milk over ice",
+        "es": "Doble espresso y leche fría con hielo",
+        "ht": "Doub espresso ak lèt frèt sou glas"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 5.75,
+          "calories": 150,
+          "caffeineMg": 128,
+          "sugarG": 12
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 6.75,
+          "calories": 220,
+          "caffeineMg": 192,
+          "sugarG": 18
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk",
+        "extras"
+      ],
+      "tags": [
+        "new"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/iced-latte.svg",
+        "alt": {
+          "en": "Illustration: Iced latte. Real photo coming.",
+          "es": "Ilustración: Latte helado. Foto real próximamente.",
+          "ht": "Ilistrasyon: Latte glase. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "iced-cafe-con-leche",
+      "categoryId": "iced-coffee",
+      "name": {
+        "en": "Iced café con leche",
+        "es": "Café con leche helado",
+        "ht": "Kafe ak lèt glase"
+      },
+      "description": {
+        "en": "Sweetened espresso and milk over ice, the Miami afternoon classic",
+        "es": "Espresso endulzado con leche y hielo, el clásico de las tardes en Miami",
+        "ht": "Espresso dousi ak lèt sou glas, klasik apremidi Miami"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 5.5,
+          "calories": 210,
+          "caffeineMg": 128,
+          "sugarG": 24
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 6.5,
+          "calories": 310,
+          "caffeineMg": 192,
+          "sugarG": 36
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk",
+        "extras"
+      ],
+      "tags": [
+        "new",
+        "featured"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/iced-cafe-con-leche.svg",
+        "alt": {
+          "en": "Illustration: Iced café con leche. Real photo coming.",
+          "es": "Ilustración: Café con leche helado. Foto real próximamente.",
+          "ht": "Ilistrasyon: Kafe ak lèt glase. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "iced-mocha",
+      "categoryId": "iced-coffee",
+      "name": {
+        "en": "Iced mocha",
+        "es": "Mocha helado",
+        "ht": "Mocha glase"
+      },
+      "description": {
+        "en": "Espresso, dark chocolate sauce and milk over ice",
+        "es": "Espresso, salsa de chocolate oscuro y leche con hielo",
+        "ht": "Espresso, sòs chokola nwa ak lèt sou glas"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.25,
+          "calories": 290,
+          "caffeineMg": 128,
+          "sugarG": 30
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.25,
+          "calories": 410,
+          "caffeineMg": 192,
+          "sugarG": 42
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [
+        "soybeans"
+      ],
+      "sensitivities": [
+        "caffeine",
+        "cocoa"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk",
+        "extras"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/iced-mocha.svg",
+        "alt": {
+          "en": "Illustration: Iced mocha. Real photo coming.",
+          "es": "Ilustración: Mocha helado. Foto real próximamente.",
+          "ht": "Ilistrasyon: Mocha glase. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "iced-caramel-latte",
+      "categoryId": "iced-coffee",
+      "name": {
+        "en": "Iced caramel latte",
+        "es": "Latte de caramelo helado",
+        "ht": "Latte karamèl glase"
+      },
+      "description": {
+        "en": "Espresso, milk and caramel sauce over ice. The sauce is made with cream",
+        "es": "Espresso, leche y salsa de caramelo con hielo. La salsa lleva crema",
+        "ht": "Espresso, lèt ak sòs karamèl sou glas. Sòs la fèt ak krèm"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.25,
+          "calories": 270,
+          "caffeineMg": 128,
+          "sugarG": 32
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.25,
+          "calories": 380,
+          "caffeineMg": 192,
+          "sugarG": 46
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "mayContainSensitivities": [
+        "corn"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk",
+        "extras"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/iced-caramel-latte.svg",
+        "alt": {
+          "en": "Illustration: Iced caramel latte. Real photo coming.",
+          "es": "Ilustración: Latte de caramelo helado. Foto real próximamente.",
+          "ht": "Ilistrasyon: Latte karamèl glase. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "miami-iced-latte",
+      "categoryId": "iced-coffee",
+      "name": {
+        "en": "Miami iced latte",
+        "es": "Latte helado Miami",
+        "ht": "Latte glase Miami"
+      },
+      "description": {
+        "en": "Espresso, milk and house guava syrup over ice, our Miami signature",
+        "es": "Espresso, leche y sirope de guayaba de la casa con hielo, nuestra firma de Miami",
+        "ht": "Espresso, lèt ak siwo gwayav lakay sou glas, siyati Miami nou an"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.25,
+          "calories": 250,
+          "caffeineMg": 128,
+          "sugarG": 30
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.25,
+          "calories": 360,
+          "caffeineMg": 192,
+          "sugarG": 43
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "mayContainSensitivities": [
+        "corn"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk",
+        "extras"
+      ],
+      "tags": [
+        "new",
+        "featured"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/miami-iced-latte.svg",
+        "alt": {
+          "en": "Illustration: Miami iced latte. Real photo coming.",
+          "es": "Ilustración: Latte helado Miami. Foto real próximamente.",
+          "ht": "Ilistrasyon: Latte glase Miami. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "vietnamese-iced-coffee",
+      "categoryId": "iced-coffee",
+      "name": {
+        "en": "Vietnamese-style iced coffee",
+        "es": "Café helado estilo vietnamita",
+        "ht": "Kafe glase style Vyetnam"
+      },
+      "description": {
+        "en": "Strong coffee over ice with sweetened condensed milk",
+        "es": "Café fuerte con hielo y leche condensada azucarada",
+        "ht": "Kafe fò sou glas ak lèt kondanse sikre"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 5.75,
+          "calories": 190,
+          "caffeineMg": 128,
+          "sugarG": 26
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.5,
+          "calories": 260,
+          "caffeineMg": 128,
+          "sugarG": 36
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "extras"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/vietnamese-iced-coffee.svg",
+        "alt": {
+          "en": "Illustration: Vietnamese-style iced coffee. Real photo coming.",
+          "es": "Ilustración: Café helado estilo vietnamita. Foto real próximamente.",
+          "ht": "Ilistrasyon: Kafe glase style Vyetnam. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "iced-colada",
+      "categoryId": "iced-coffee",
+      "name": {
+        "en": "Iced colada (to share)",
+        "es": "Colada helada (para compartir)",
+        "ht": "Colada glase (pou pataje)"
+      },
+      "description": {
+        "en": "A big sweet Cuban coffee over ice with small cups for sharing, the Miami way",
+        "es": "Un gran café cubano dulce con hielo y vasitos para compartir, al estilo de Miami",
+        "ht": "Yon gwo kafe kiben dous sou glas ak ti gode pou pataje, jan Miami fè l"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "32oz",
+          "label": {
+            "en": "32 oz (4 small cups)",
+            "es": "32 oz (4 vasitos)",
+            "ht": "32 oz (4 ti gode)"
+          },
+          "volumeFlOz": 32,
+          "price": 8.5,
+          "calories": 200,
+          "caffeineMg": 320,
+          "sugarG": 48
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "modifierGroupIds": [
+        "extras"
+      ],
+      "tags": [
+        "new",
+        "featured"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/iced-colada.svg",
+        "alt": {
+          "en": "Illustration: Iced colada (to share). Real photo coming.",
+          "es": "Ilustración: Colada helada (para compartir). Foto real próximamente.",
+          "ht": "Ilistrasyon: Colada glase (pou pataje). Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "sweet-cream-cold-brew",
+      "categoryId": "cold",
+      "name": {
+        "en": "Sweet cream cold brew",
+        "es": "Cold brew con crema dulce",
+        "ht": "Cold brew ak krèm dous"
+      },
+      "description": {
+        "en": "Slow-steeped cold brew topped with vanilla sweet cream",
+        "es": "Cold brew infusionado lento con crema dulce de vainilla",
+        "ht": "Cold brew tranpe dousman ak krèm dous vaniy anwo"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.25,
+          "calories": 150,
+          "caffeineMg": 205,
+          "sugarG": 14
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.25,
+          "calories": 220,
+          "caffeineMg": 310,
+          "sugarG": 21
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "extras"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/sweet-cream-cold-brew.svg",
+        "alt": {
+          "en": "Illustration: Sweet cream cold brew. Real photo coming.",
+          "es": "Ilustración: Cold brew con crema dulce. Foto real próximamente.",
+          "ht": "Ilistrasyon: Cold brew ak krèm dous. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "coconut-cream-cold-brew",
+      "categoryId": "cold",
+      "name": {
+        "en": "Coconut cream cold brew",
+        "es": "Cold brew de crema de coco",
+        "ht": "Cold brew krèm kokoye"
+      },
+      "description": {
+        "en": "Cold brew with coconut milk and a hint of vanilla. No dairy in the recipe",
+        "es": "Cold brew con leche de coco y un toque de vainilla. La receta no lleva lácteos",
+        "ht": "Cold brew ak lèt kokoye ak yon ti vaniy. Resèt la pa gen lèt bèf"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.5,
+          "calories": 110,
+          "caffeineMg": 205,
+          "sugarG": 12
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.5,
+          "calories": 160,
+          "caffeineMg": 310,
+          "sugarG": 17
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "caffeine",
+        "coconut"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "dairy-free"
+      ],
+      "modifierGroupIds": [
+        "extras"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/coconut-cream-cold-brew.svg",
+        "alt": {
+          "en": "Illustration: Coconut cream cold brew. Real photo coming.",
+          "es": "Ilustración: Cold brew de crema de coco. Foto real próximamente.",
+          "ht": "Ilistrasyon: Cold brew krèm kokoye. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "guava-cold-brew-tonic",
+      "categoryId": "cold",
+      "name": {
+        "en": "Guava cold brew tonic",
+        "es": "Cold brew tónico de guayaba",
+        "ht": "Cold brew tonik gwayav"
+      },
+      "description": {
+        "en": "Cold brew, guava purée and sparkling tonic over ice. Bright and bubbly",
+        "es": "Cold brew, puré de guayaba y tónica con gas con hielo. Vivo y burbujeante",
+        "ht": "Cold brew, pire gwayav ak tonik ak gaz sou glas. Fre e plen ti boul"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.5,
+          "calories": 110,
+          "caffeineMg": 205,
+          "sugarG": 22
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "tags": [
+        "new"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/guava-cold-brew-tonic.svg",
+        "alt": {
+          "en": "Illustration: Guava cold brew tonic. Real photo coming.",
+          "es": "Ilustración: Cold brew tónico de guayaba. Foto real próximamente.",
+          "ht": "Ilistrasyon: Cold brew tonik gwayav. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "matcha-latte",
+      "categoryId": "tea",
+      "name": {
+        "en": "Matcha latte",
+        "es": "Latte de matcha",
+        "ht": "Latte matcha"
+      },
+      "description": {
+        "en": "Ceremonial-grade matcha whisked with milk. Hot or iced",
+        "es": "Matcha de grado ceremonial batido con leche. Caliente o con hielo",
+        "ht": "Matcha bat ak lèt. Cho oswa glase"
+      },
+      "temperature": [
+        "hot",
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 5.5,
+          "calories": 180,
+          "caffeineMg": 70,
+          "sugarG": 20
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.25,
+          "calories": 230,
+          "caffeineMg": 95,
+          "sugarG": 26
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "hot-or-iced",
+        "milk"
+      ],
+      "tags": [
+        "new"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/matcha-latte.svg",
+        "alt": {
+          "en": "Illustration: Matcha latte. Real photo coming.",
+          "es": "Ilustración: Latte de matcha. Foto real próximamente.",
+          "ht": "Ilistrasyon: Latte matcha. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "chai-latte",
+      "categoryId": "tea",
+      "name": {
+        "en": "Chai latte",
+        "es": "Latte chai",
+        "ht": "Latte chai"
+      },
+      "description": {
+        "en": "Spiced black tea with steamed milk and cinnamon. Hot or iced",
+        "es": "Té negro especiado con leche vaporizada y canela. Caliente o con hielo",
+        "ht": "Te nwa epise ak lèt chofe ak kanèl. Cho oswa glase"
+      },
+      "temperature": [
+        "hot",
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 5.25,
+          "calories": 190,
+          "caffeineMg": 50,
+          "sugarG": 28
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 5.95,
+          "calories": 250,
+          "caffeineMg": 70,
+          "sugarG": 36
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine",
+        "cinnamon"
+      ],
+      "mayContainSensitivities": [
+        "honey"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "hot-or-iced",
+        "milk"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/chai-latte.svg",
+        "alt": {
+          "en": "Illustration: Chai latte. Real photo coming.",
+          "es": "Ilustración: Latte chai. Foto real próximamente.",
+          "ht": "Ilistrasyon: Latte chai. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "hibiscus-iced-tea",
+      "categoryId": "tea",
+      "name": {
+        "en": "Hibiscus iced tea",
+        "es": "Té helado de jamaica",
+        "ht": "Te glase ibiskis"
+      },
+      "description": {
+        "en": "Tart ruby hibiscus tea, lightly sweetened, over ice",
+        "es": "Té de jamaica (flor de hibisco) rojo y ácido, ligeramente endulzado, con hielo",
+        "ht": "Te ibiskis wouj ak yon ti gou si, yon ti kras dousi, sou glas"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 3.95,
+          "calories": 60,
+          "caffeineMg": 0,
+          "sugarG": 14
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 4.5,
+          "calories": 90,
+          "caffeineMg": 0,
+          "sugarG": 21
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "tags": [
+        "new"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/hibiscus-iced-tea.svg",
+        "alt": {
+          "en": "Illustration: Hibiscus iced tea. Real photo coming.",
+          "es": "Ilustración: Té helado de jamaica. Foto real próximamente.",
+          "ht": "Ilistrasyon: Te glase ibiskis. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "chamomile-tea",
+      "categoryId": "tea",
+      "name": {
+        "en": "Chamomile tea",
+        "es": "Té de manzanilla",
+        "ht": "Te kamomil"
+      },
+      "description": {
+        "en": "Soothing caffeine-free herbal tea. Hot or iced, unsweetened",
+        "es": "Té de hierbas relajante sin cafeína. Caliente o con hielo, sin azúcar",
+        "ht": "Te zèb ki kalme san kafeyin. Cho oswa glase, san sik"
+      },
+      "temperature": [
+        "hot",
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 3.25,
+          "calories": 0,
+          "caffeineMg": 0,
+          "sugarG": 0
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 3.75,
+          "calories": 0,
+          "caffeineMg": 0,
+          "sugarG": 0
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "modifierGroupIds": [
+        "hot-or-iced"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/chamomile-tea.svg",
+        "alt": {
+          "en": "Illustration: Chamomile tea. Real photo coming.",
+          "es": "Ilustración: Té de manzanilla. Foto real próximamente.",
+          "ht": "Ilistrasyon: Te kamomil. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "guava-lemonade",
+      "categoryId": "refreshers",
+      "name": {
+        "en": "Guava lemonade",
+        "es": "Limonada de guayaba",
+        "ht": "Limonad gwayav"
+      },
+      "description": {
+        "en": "Fresh-squeezed lemonade shaken with guava purée over ice",
+        "es": "Limonada recién exprimida mezclada con puré de guayaba y hielo",
+        "ht": "Limonad fre prese ak pire gwayav sou glas"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 4.95,
+          "calories": 150,
+          "sugarG": 36
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 5.95,
+          "calories": 220,
+          "sugarG": 53
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "tags": [
+        "new",
+        "featured"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/guava-lemonade.svg",
+        "alt": {
+          "en": "Illustration: Guava lemonade. Real photo coming.",
+          "es": "Ilustración: Limonada de guayaba. Foto real próximamente.",
+          "ht": "Ilistrasyon: Limonad gwayav. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "passion-fruit-lemonade",
+      "categoryId": "refreshers",
+      "name": {
+        "en": "Passion-fruit lemonade",
+        "es": "Limonada de maracuyá",
+        "ht": "Limonad frwi pasyon"
+      },
+      "description": {
+        "en": "Tart lemonade with sweet passion-fruit purée and ice",
+        "es": "Limonada ácida con puré dulce de maracuyá y hielo",
+        "ht": "Limonad si ak pire frwi pasyon dous ak glas"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 4.95,
+          "calories": 140,
+          "sugarG": 33
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 5.95,
+          "calories": 210,
+          "sugarG": 49
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/passion-fruit-lemonade.svg",
+        "alt": {
+          "en": "Illustration: Passion-fruit lemonade. Real photo coming.",
+          "es": "Ilustración: Limonada de maracuyá. Foto real próximamente.",
+          "ht": "Ilistrasyon: Limonad frwi pasyon. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "mango-refresher",
+      "categoryId": "refreshers",
+      "name": {
+        "en": "Mango refresher",
+        "es": "Refresco de mango",
+        "ht": "Rafrechisman mango"
+      },
+      "description": {
+        "en": "Mango and lime shaken with sparkling water over ice",
+        "es": "Mango y limón con agua con gas y hielo",
+        "ht": "Mango ak sitwon vèt souke ak dlo ak gaz sou glas"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 4.95,
+          "calories": 130,
+          "sugarG": 30
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 5.95,
+          "calories": 190,
+          "sugarG": 44
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/mango-refresher.svg",
+        "alt": {
+          "en": "Illustration: Mango refresher. Real photo coming.",
+          "es": "Ilustración: Refresco de mango. Foto real próximamente.",
+          "ht": "Ilistrasyon: Rafrechisman mango. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "mamey-batido",
+      "categoryId": "smoothies",
+      "name": {
+        "en": "Mamey batido",
+        "es": "Batido de mamey",
+        "ht": "Batido mamey"
+      },
+      "description": {
+        "en": "Creamy Cuban-style shake of ripe mamey blended with milk and ice",
+        "es": "Batido cremoso al estilo cubano de mamey maduro con leche y hielo",
+        "ht": "Batido krèmè style Kiben ak mamey mi, lèt ak glas"
+      },
+      "temperature": [
+        "frozen"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.5,
+          "calories": 330,
+          "sugarG": 44
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.75,
+          "calories": 470,
+          "sugarG": 63
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "frozen-milk"
+      ],
+      "tags": [
+        "new",
+        "featured"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/mamey-batido.svg",
+        "alt": {
+          "en": "Illustration: Mamey batido. Real photo coming.",
+          "es": "Ilustración: Batido de mamey. Foto real próximamente.",
+          "ht": "Ilistrasyon: Batido mamey. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "mango-smoothie",
+      "categoryId": "smoothies",
+      "name": {
+        "en": "Mango smoothie",
+        "es": "Smoothie de mango",
+        "ht": "Smoothie mango"
+      },
+      "description": {
+        "en": "Mango, orange juice and ice blended smooth. No dairy in the recipe",
+        "es": "Mango, jugo de naranja y hielo licuados. La receta no lleva lácteos",
+        "ht": "Mango, ji zoranj ak glas melanje lis. Resèt la pa gen lèt bèf"
+      },
+      "temperature": [
+        "frozen"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.25,
+          "calories": 220,
+          "sugarG": 40
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.25,
+          "calories": 320,
+          "sugarG": 58
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/mango-smoothie.svg",
+        "alt": {
+          "en": "Illustration: Mango smoothie. Real photo coming.",
+          "es": "Ilustración: Smoothie de mango. Foto real próximamente.",
+          "ht": "Ilistrasyon: Smoothie mango. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "strawberry-banana-smoothie",
+      "categoryId": "smoothies",
+      "name": {
+        "en": "Strawberry-banana smoothie",
+        "es": "Smoothie de fresa y plátano",
+        "ht": "Smoothie frèz ak bannann"
+      },
+      "description": {
+        "en": "Strawberries, banana and yogurt blended with ice",
+        "es": "Fresas, plátano y yogur licuados con hielo",
+        "ht": "Frèz, bannann ak yogout melanje ak glas"
+      },
+      "temperature": [
+        "frozen"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.25,
+          "calories": 250,
+          "sugarG": 38
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.25,
+          "calories": 360,
+          "sugarG": 55
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "banana",
+        "strawberry"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/strawberry-banana-smoothie.svg",
+        "alt": {
+          "en": "Illustration: Strawberry-banana smoothie. Real photo coming.",
+          "es": "Ilustración: Smoothie de fresa y plátano. Foto real próximamente.",
+          "ht": "Ilistrasyon: Smoothie frèz ak bannann. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "papaya-batido",
+      "categoryId": "smoothies",
+      "name": {
+        "en": "Papaya batido",
+        "es": "Batido de papaya",
+        "ht": "Batido papay"
+      },
+      "description": {
+        "en": "Papaya blended with milk, a little sugar and ice",
+        "es": "Papaya licuada con leche, un poco de azúcar y hielo",
+        "ht": "Papay melanje ak lèt, yon ti kras sik ak glas"
+      },
+      "temperature": [
+        "frozen"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.25,
+          "calories": 280,
+          "sugarG": 36
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.25,
+          "calories": 400,
+          "sugarG": 52
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "frozen-milk"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/papaya-batido.svg",
+        "alt": {
+          "en": "Illustration: Papaya batido. Real photo coming.",
+          "es": "Ilustración: Batido de papaya. Foto real próximamente.",
+          "ht": "Ilistrasyon: Batido papay. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "fresh-orange-juice",
+      "categoryId": "juices",
+      "name": {
+        "en": "Fresh orange juice",
+        "es": "Jugo de naranja fresco",
+        "ht": "Ji zoranj fre"
+      },
+      "description": {
+        "en": "Oranges squeezed to order, nothing added",
+        "es": "Naranjas exprimidas al momento, sin nada añadido",
+        "ht": "Zoranj prese lè ou kòmande, pa gen anyen ajoute"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 4.5,
+          "calories": 150,
+          "sugarG": 28
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 5.5,
+          "calories": 200,
+          "sugarG": 37
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "tags": [
+        "new"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/fresh-orange-juice.svg",
+        "alt": {
+          "en": "Illustration: Fresh orange juice. Real photo coming.",
+          "es": "Ilustración: Jugo de naranja fresco. Foto real próximamente.",
+          "ht": "Ilistrasyon: Ji zoranj fre. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "carrot-orange-juice",
+      "categoryId": "juices",
+      "name": {
+        "en": "Carrot-orange juice",
+        "es": "Jugo de zanahoria y naranja",
+        "ht": "Ji kawòt ak zoranj"
+      },
+      "description": {
+        "en": "Fresh carrot and orange juice, pressed to order",
+        "es": "Jugo fresco de zanahoria y naranja, exprimido al momento",
+        "ht": "Ji kawòt ak zoranj fre, prese lè ou kòmande"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 4.95,
+          "calories": 130,
+          "sugarG": 22
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 5.95,
+          "calories": 180,
+          "sugarG": 30
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/carrot-orange-juice.svg",
+        "alt": {
+          "en": "Illustration: Carrot-orange juice. Real photo coming.",
+          "es": "Ilustración: Jugo de zanahoria y naranja. Foto real próximamente.",
+          "ht": "Ilistrasyon: Ji kawòt ak zoranj. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "hot-chocolate",
+      "categoryId": "chocolate",
+      "name": {
+        "en": "Hot chocolate",
+        "es": "Chocolate caliente",
+        "ht": "Chokola cho"
+      },
+      "description": {
+        "en": "Dark chocolate and steamed milk. Add whipped cream if you like",
+        "es": "Chocolate oscuro y leche vaporizada. Agrega crema batida si quieres",
+        "ht": "Chokola nwa ak lèt chofe. Ajoute krèm bat si ou vle"
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 4.5,
+          "calories": 300,
+          "caffeineMg": 10,
+          "sugarG": 32
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 5.25,
+          "calories": 380,
+          "caffeineMg": 15,
+          "sugarG": 41
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [
+        "soybeans"
+      ],
+      "sensitivities": [
+        "cocoa",
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk",
+        "frozen-addins"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/hot-chocolate.svg",
+        "alt": {
+          "en": "Illustration: Hot chocolate. Real photo coming.",
+          "es": "Ilustración: Chocolate caliente. Foto real próximamente.",
+          "ht": "Ilistrasyon: Chokola cho. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "cuban-chocolate",
+      "categoryId": "chocolate",
+      "name": {
+        "en": "Cuban chocolate",
+        "es": "Chocolate cubano",
+        "ht": "Chokola kiben"
+      },
+      "description": {
+        "en": "Thick, rich chocolate with a pinch of cinnamon, made for dunking churros or toast",
+        "es": "Chocolate espeso y rico con una pizca de canela, ideal para mojar churros o tostadas",
+        "ht": "Chokola epè ak yon ti kanèl, bon pou tranpe churro oswa tòs"
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "8oz",
+          "label": {
+            "en": "8 oz",
+            "es": "8 oz",
+            "ht": "8 oz"
+          },
+          "volumeFlOz": 8,
+          "price": 5.25,
+          "calories": 330,
+          "caffeineMg": 10,
+          "sugarG": 34
+        },
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 6.25,
+          "calories": 450,
+          "caffeineMg": 15,
+          "sugarG": 46
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [
+        "soybeans"
+      ],
+      "sensitivities": [
+        "cocoa",
+        "cinnamon",
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "tags": [
+        "new"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/cuban-chocolate.svg",
+        "alt": {
+          "en": "Illustration: Cuban chocolate. Real photo coming.",
+          "es": "Ilustración: Chocolate cubano. Foto real próximamente.",
+          "ht": "Ilistrasyon: Chokola kiben. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "kids-hot-chocolate",
+      "categoryId": "chocolate",
+      "name": {
+        "en": "Kids' hot chocolate",
+        "es": "Chocolate caliente para niños",
+        "ht": "Chokola cho pou timoun"
+      },
+      "description": {
+        "en": "A kid-size warm (not hot) chocolate",
+        "es": "Un chocolate tibio (no caliente) en tamaño para niños",
+        "ht": "Yon ti chokola tyèd (pa two cho) pou timoun"
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "8oz",
+          "label": {
+            "en": "8 oz",
+            "es": "8 oz",
+            "ht": "8 oz"
+          },
+          "volumeFlOz": 8,
+          "price": 2.95,
+          "calories": 190,
+          "caffeineMg": 5,
+          "sugarG": 22
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [
+        "soybeans"
+      ],
+      "sensitivities": [
+        "cocoa",
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/kids-hot-chocolate.svg",
+        "alt": {
+          "en": "Illustration: Kids' hot chocolate. Real photo coming.",
+          "es": "Ilustración: Chocolate caliente para niños. Foto real próximamente.",
+          "ht": "Ilistrasyon: Chokola cho pou timoun. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "kids-chocolate-milk",
+      "categoryId": "chocolate",
+      "name": {
+        "en": "Kids' chocolate milk",
+        "es": "Leche con chocolate para niños",
+        "ht": "Lèt chokola pou timoun"
+      },
+      "description": {
+        "en": "Cold milk with chocolate syrup",
+        "es": "Leche fría con sirope de chocolate",
+        "ht": "Lèt frèt ak siwo chokola"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "8oz",
+          "label": {
+            "en": "8 oz",
+            "es": "8 oz",
+            "ht": "8 oz"
+          },
+          "volumeFlOz": 8,
+          "price": 2.95,
+          "calories": 190,
+          "caffeineMg": 5,
+          "sugarG": 22
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [
+        "soybeans"
+      ],
+      "sensitivities": [
+        "cocoa",
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/kids-chocolate-milk.svg",
+        "alt": {
+          "en": "Illustration: Kids' chocolate milk. Real photo coming.",
+          "es": "Ilustración: Leche con chocolate para niños. Foto real próximamente.",
+          "ht": "Ilistrasyon: Lèt chokola pou timoun. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "kids-steamer",
+      "categoryId": "chocolate",
+      "name": {
+        "en": "Kids' vanilla steamer",
+        "es": "Leche vaporizada de vainilla para niños",
+        "ht": "Lèt chofe vaniy pou timoun"
+      },
+      "description": {
+        "en": "Warm steamed milk with a little vanilla. No coffee",
+        "es": "Leche vaporizada tibia con un poco de vainilla. Sin café",
+        "ht": "Lèt chofe tyèd ak yon ti vaniy. Pa gen kafe"
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "8oz",
+          "label": {
+            "en": "8 oz",
+            "es": "8 oz",
+            "ht": "8 oz"
+          },
+          "volumeFlOz": 8,
+          "price": 2.75,
+          "calories": 130,
+          "sugarG": 12
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/kids-steamer.svg",
+        "alt": {
+          "en": "Illustration: Kids' vanilla steamer. Real photo coming.",
+          "es": "Ilustración: Leche vaporizada de vainilla para niños. Foto real próximamente.",
+          "ht": "Ilistrasyon: Lèt chofe vaniy pou timoun. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "kids-apple-juice",
+      "categoryId": "chocolate",
+      "name": {
+        "en": "Kids' apple juice",
+        "es": "Jugo de manzana para niños",
+        "ht": "Ji pòm pou timoun"
+      },
+      "description": {
+        "en": "Cold apple juice, small cup",
+        "es": "Jugo de manzana frío, vasito pequeño",
+        "ht": "Ji pòm frèt, ti gode"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "8oz",
+          "label": {
+            "en": "8 oz",
+            "es": "8 oz",
+            "ht": "8 oz"
+          },
+          "volumeFlOz": 8,
+          "price": 2.5,
+          "calories": 110,
+          "sugarG": 24
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/kids-apple-juice.svg",
+        "alt": {
+          "en": "Illustration: Kids' apple juice. Real photo coming.",
+          "es": "Ilustración: Jugo de manzana para niños. Foto real próximamente.",
+          "ht": "Ilistrasyon: Ji pòm pou timoun. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "guava-only-pastelito",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Guava pastelito",
+        "es": "Pastelito de guayaba",
+        "ht": "Pastelito gwayav"
+      },
+      "description": {
+        "en": "Flaky puff pastry filled with sweet guava paste",
+        "es": "Hojaldre relleno de pasta de guayaba dulce",
+        "ht": "Pat fèyte ki gen pat gwayav dous anndan"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 2.5,
+          "calories": 260,
+          "sugarG": 14
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts",
+        "sesame"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/guava-only-pastelito.svg",
+        "alt": {
+          "en": "Illustration: Guava pastelito. Real photo coming.",
+          "es": "Ilustración: Pastelito de guayaba. Foto real próximamente.",
+          "ht": "Ilistrasyon: Pastelito gwayav. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "coconut-pastelito",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Coconut pastelito",
+        "es": "Pastelito de coco",
+        "ht": "Pastelito kokoye"
+      },
+      "description": {
+        "en": "Puff pastry with sweet shredded coconut filling",
+        "es": "Hojaldre con relleno dulce de coco rallado",
+        "ht": "Pat fèyte ak ranpli kokoye rape dous"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 2.75,
+          "calories": 300,
+          "sugarG": 15
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten",
+        "coconut"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/coconut-pastelito.svg",
+        "alt": {
+          "en": "Illustration: Coconut pastelito. Real photo coming.",
+          "es": "Ilustración: Pastelito de coco. Foto real próximamente.",
+          "ht": "Ilistrasyon: Pastelito kokoye. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "ham-cheese-croissant",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Ham & cheese croissant",
+        "es": "Croissant de jamón y queso",
+        "ht": "Croissant jambon ak fwomaj"
+      },
+      "description": {
+        "en": "Butter croissant baked with sliced ham and Swiss",
+        "es": "Croissant de mantequilla horneado con jamón y queso suizo",
+        "ht": "Croissant bè kwit ak jambon ak fwomaj swis"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 5.25,
+          "calories": 400,
+          "sugarG": 3
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "sesame"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/ham-cheese-croissant.svg",
+        "alt": {
+          "en": "Illustration: Ham & cheese croissant. Real photo coming.",
+          "es": "Ilustración: Croissant de jamón y queso. Foto real próximamente.",
+          "ht": "Ilistrasyon: Croissant jambon ak fwomaj. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "blueberry-muffin",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Blueberry muffin",
+        "es": "Muffin de arándanos",
+        "ht": "Muffin myrtil"
+      },
+      "description": {
+        "en": "Tender muffin full of blueberries with a sugar-crisp top",
+        "es": "Muffin suave lleno de arándanos con tope crujiente de azúcar",
+        "ht": "Muffin mou ki plen myrtil ak yon tèt sik kwoustiyan"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 3.75,
+          "calories": 420,
+          "sugarG": 32
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/blueberry-muffin.svg",
+        "alt": {
+          "en": "Illustration: Blueberry muffin. Real photo coming.",
+          "es": "Ilustración: Muffin de arándanos. Foto real próximamente.",
+          "ht": "Ilistrasyon: Muffin myrtil. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "chocolate-chip-cookie",
+      "categoryId": "cookies",
+      "name": {
+        "en": "Chocolate chip cookie",
+        "es": "Galleta con chispas de chocolate",
+        "ht": "Bonbon ak moso chokola"
+      },
+      "description": {
+        "en": "Big, soft cookie with melty dark chocolate chunks",
+        "es": "Galleta grande y suave con trozos de chocolate oscuro derretido",
+        "ht": "Gwo bonbon mou ak moso chokola nwa ki fonn"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 2.75,
+          "calories": 330,
+          "sugarG": 24
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs",
+        "soybeans"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten",
+        "cocoa"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "tags": [
+        "new"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/chocolate-chip-cookie.svg",
+        "alt": {
+          "en": "Illustration: Chocolate chip cookie. Real photo coming.",
+          "es": "Ilustración: Galleta con chispas de chocolate. Foto real próximamente.",
+          "ht": "Ilistrasyon: Bonbon ak moso chokola. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "oatmeal-raisin-cookie",
+      "categoryId": "cookies",
+      "name": {
+        "en": "Oatmeal raisin cookie",
+        "es": "Galleta de avena y pasas",
+        "ht": "Bonbon avwan ak rezen sèk"
+      },
+      "description": {
+        "en": "Chewy oatmeal cookie with plump raisins and cinnamon",
+        "es": "Galleta masticable de avena con pasas y canela",
+        "ht": "Bonbon avwan ki mou ak rezen sèk ak kanèl"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 2.75,
+          "calories": 280,
+          "sugarG": 20
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten",
+        "cinnamon"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/oatmeal-raisin-cookie.svg",
+        "alt": {
+          "en": "Illustration: Oatmeal raisin cookie. Real photo coming.",
+          "es": "Ilustración: Galleta de avena y pasas. Foto real próximamente.",
+          "ht": "Ilistrasyon: Bonbon avwan ak rezen sèk. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "guava-cream-cheese-cookie",
+      "categoryId": "cookies",
+      "name": {
+        "en": "Guava & cream cheese cookie",
+        "es": "Galleta de guayaba y queso crema",
+        "ht": "Bonbon gwayav ak fwomaj krèm"
+      },
+      "description": {
+        "en": "Soft cookie with a swirl of guava and cream cheese",
+        "es": "Galleta suave con un remolino de guayaba y queso crema",
+        "ht": "Bonbon mou ak yon vire gwayav ak fwomaj krèm"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 3,
+          "calories": 310,
+          "sugarG": 22
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "tags": [
+        "new",
+        "staff-pick"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/guava-cream-cheese-cookie.svg",
+        "alt": {
+          "en": "Illustration: Guava & cream cheese cookie. Real photo coming.",
+          "es": "Ilustración: Galleta de guayaba y queso crema. Foto real próximamente.",
+          "ht": "Ilistrasyon: Bonbon gwayav ak fwomaj krèm. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "galletas-cubanas",
+      "categoryId": "cookies",
+      "name": {
+        "en": "Cuban butter cookies (galletas)",
+        "es": "Galletas cubanas de mantequilla",
+        "ht": "Galèt bè kiben (galletas)"
+      },
+      "description": {
+        "en": "Two crumbly, buttery galletas, just right with a cafecito",
+        "es": "Dos galletas de mantequilla desmenuzables, perfectas con un cafecito",
+        "ht": "De galèt bè ki fonn nan bouch, pafè ak yon cafecito"
+      },
+      "sizes": [
+        {
+          "id": "two",
+          "label": {
+            "en": "2 cookies",
+            "es": "2 galletas",
+            "ht": "2 galèt"
+          },
+          "price": 2.5,
+          "calories": 190,
+          "sugarG": 10
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/galletas-cubanas.svg",
+        "alt": {
+          "en": "Illustration: Cuban butter cookies (galletas). Real photo coming.",
+          "es": "Ilustración: Galletas cubanas de mantequilla. Foto real próximamente.",
+          "ht": "Ilistrasyon: Galèt bè kiben (galletas). Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "glazed-donut",
+      "categoryId": "donuts",
+      "name": {
+        "en": "Glazed donut",
+        "es": "Donut glaseado",
+        "ht": "Donut ak glasaj"
+      },
+      "description": {
+        "en": "Classic yeast donut with a thin sugar glaze",
+        "es": "Donut clásico de levadura con un glaseado fino de azúcar",
+        "ht": "Donut klasik ak ledven ak yon glasaj sik mens"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 2.95,
+          "calories": 260,
+          "sugarG": 14
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/glazed-donut.svg",
+        "alt": {
+          "en": "Illustration: Glazed donut. Real photo coming.",
+          "es": "Ilustración: Donut glaseado. Foto real próximamente.",
+          "ht": "Ilistrasyon: Donut ak glasaj. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "guava-filled-donut",
+      "categoryId": "donuts",
+      "name": {
+        "en": "Guava-filled donut",
+        "es": "Donut relleno de guayaba",
+        "ht": "Donut ranpli ak gwayav"
+      },
+      "description": {
+        "en": "Soft donut filled with guava jam and dusted with sugar",
+        "es": "Donut suave relleno de mermelada de guayaba y azúcar glas",
+        "ht": "Donut mou ranpli ak konfitiè gwayav ak sik pidè"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 3.5,
+          "calories": 310,
+          "sugarG": 24
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "tags": [
+        "new",
+        "featured"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/guava-filled-donut.svg",
+        "alt": {
+          "en": "Illustration: Guava-filled donut. Real photo coming.",
+          "es": "Ilustración: Donut relleno de guayaba. Foto real próximamente.",
+          "ht": "Ilistrasyon: Donut ranpli ak gwayav. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "dulce-de-leche-donut",
+      "categoryId": "donuts",
+      "name": {
+        "en": "Dulce de leche donut",
+        "es": "Donut de dulce de leche",
+        "ht": "Donut dulce de leche"
+      },
+      "description": {
+        "en": "Donut filled with dulce de leche and topped with a caramel glaze",
+        "es": "Donut relleno de dulce de leche con glaseado de caramelo",
+        "ht": "Donut ranpli ak dulce de leche ak glasaj karamèl anwo"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 3.5,
+          "calories": 330,
+          "sugarG": 26
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/dulce-de-leche-donut.svg",
+        "alt": {
+          "en": "Illustration: Dulce de leche donut. Real photo coming.",
+          "es": "Ilustración: Donut de dulce de leche. Foto real próximamente.",
+          "ht": "Ilistrasyon: Donut dulce de leche. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "chocolate-donut",
+      "categoryId": "donuts",
+      "name": {
+        "en": "Chocolate donut",
+        "es": "Donut de chocolate",
+        "ht": "Donut chokola"
+      },
+      "description": {
+        "en": "Yeast donut dipped in chocolate glaze",
+        "es": "Donut de levadura bañado en glaseado de chocolate",
+        "ht": "Donut ledven tranpe nan glasaj chokola"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 3.25,
+          "calories": 300,
+          "sugarG": 20
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs",
+        "soybeans"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten",
+        "cocoa"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/chocolate-donut.svg",
+        "alt": {
+          "en": "Illustration: Chocolate donut. Real photo coming.",
+          "es": "Ilustración: Donut de chocolate. Foto real próximamente.",
+          "ht": "Ilistrasyon: Donut chokola. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "flan",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Flan",
+        "es": "Flan",
+        "ht": "Flan"
+      },
+      "description": {
+        "en": "Silky caramel custard, made the Cuban way",
+        "es": "Flan sedoso de caramelo, hecho a la cubana",
+        "ht": "Flan swa ak karamèl, fèt jan Kiben yo fè l"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 4.5,
+          "calories": 300,
+          "sugarG": 38
+        }
+      ],
+      "allergens": [
+        "milk",
+        "eggs"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "tags": [
+        "staff-pick"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/flan.svg",
+        "alt": {
+          "en": "Illustration: Flan. Real photo coming.",
+          "es": "Ilustración: Flan. Foto real próximamente.",
+          "ht": "Ilistrasyon: Flan. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "tres-leches-cup",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Tres leches cup",
+        "es": "Tres leches en vasito",
+        "ht": "Tres leches nan gode"
+      },
+      "description": {
+        "en": "Sponge cake soaked in three milks, topped with whipped cream",
+        "es": "Bizcocho empapado en tres leches con crema batida",
+        "ht": "Gato tranpe nan twa lèt ak krèm bat anwo"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 5.5,
+          "calories": 380,
+          "sugarG": 36
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "tags": [
+        "new"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/tres-leches-cup.svg",
+        "alt": {
+          "en": "Illustration: Tres leches cup. Real photo coming.",
+          "es": "Ilustración: Tres leches en vasito. Foto real próximamente.",
+          "ht": "Ilistrasyon: Tres leches nan gode. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "cuban-sandwich",
+      "categoryId": "sandwiches",
+      "name": {
+        "en": "Cuban sandwich",
+        "es": "Sándwich cubano",
+        "ht": "Sandwich kiben"
+      },
+      "description": {
+        "en": "Roast pork, ham, Swiss, pickles and mustard on pressed Cuban bread",
+        "es": "Cerdo asado, jamón, queso suizo, pepinillos y mostaza en pan cubano a la plancha",
+        "ht": "Kochon boukannen, jambon, fwomaj swis, konkonm sale ak moutad sou pen kiben peze"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 10.95,
+          "calories": 700,
+          "sugarG": 5
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk"
+      ],
+      "mayContain": [
+        "sesame"
+      ],
+      "sensitivities": [
+        "gluten",
+        "mustard"
+      ],
+      "dietary": [],
+      "tags": [
+        "featured"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/cuban-sandwich.svg",
+        "alt": {
+          "en": "Illustration: Cuban sandwich. Real photo coming.",
+          "es": "Ilustración: Sándwich cubano. Foto real próximamente.",
+          "ht": "Ilistrasyon: Sandwich kiben. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "medianoche",
+      "categoryId": "sandwiches",
+      "name": {
+        "en": "Medianoche",
+        "es": "Medianoche",
+        "ht": "Medianoche"
+      },
+      "description": {
+        "en": "The midnight sandwich: Cuban fillings on soft, sweet egg bread",
+        "es": "El sándwich de medianoche: relleno cubano en pan dulce de huevo",
+        "ht": "Sandwich minwi a: ranpli kiben sou pen dous ak ze"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 10.95,
+          "calories": 690,
+          "sugarG": 9
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "sesame"
+      ],
+      "sensitivities": [
+        "gluten",
+        "mustard"
+      ],
+      "dietary": [],
+      "tags": [
+        "new",
+        "featured"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/medianoche.svg",
+        "alt": {
+          "en": "Illustration: Medianoche. Real photo coming.",
+          "es": "Ilustración: Medianoche. Foto real próximamente.",
+          "ht": "Ilistrasyon: Medianoche. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "bikini-sandwich",
+      "categoryId": "sandwiches",
+      "name": {
+        "en": "Bikini sandwich",
+        "es": "Sándwich bikini",
+        "ht": "Sandwich bikini"
+      },
+      "description": {
+        "en": "Spanish-style pressed ham and melted cheese on soft white bread",
+        "es": "Jamón y queso derretido prensados en pan blanco suave, al estilo español",
+        "ht": "Jambon ak fwomaj fondi peze sou pen blan mou, style Espay"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 9,
+          "calories": 520,
+          "sugarG": 3
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk"
+      ],
+      "mayContain": [
+        "sesame"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "photo": {
+        "src": "/images/menu/bikini-sandwich.svg",
+        "alt": {
+          "en": "Illustration: Bikini sandwich. Real photo coming.",
+          "es": "Ilustración: Sándwich bikini. Foto real próximamente.",
+          "ht": "Ilistrasyon: Sandwich bikini. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
     }
   ],
   "dailySpecials": {
@@ -2389,87 +6372,100 @@
       "itemId": "guava-pastelito",
       "note": {
         "en": "A Miami classic to start your Sunday.",
-        "es": "Un clásico de Miami para empezar el domingo."
+        "es": "Un clásico de Miami para empezar el domingo.",
+        "ht": "Yon klasik Miami pou kòmanse dimanch ou."
       }
     },
     "mon": {
       "itemId": "cortadito",
       "note": {
         "en": "Start the week strong with our Cuban cortadito.",
-        "es": "Empiece la semana con fuerza con nuestro cortadito."
+        "es": "Empiece la semana con fuerza con nuestro cortadito.",
+        "ht": "Kòmanse semèn nan ak fòs ak cortadito kiben nou an."
       }
     },
     "tue": {
-      "itemId": "empanada",
+      "itemId": "iced-colada",
       "note": {
-        "en": "Golden empanadas: beef, chicken, or ham & cheese.",
-        "es": "Empanadas doradas: de carne, pollo o jamón y queso."
+        "en": "Tuesday is for sharing: an iced colada and four little cups.",
+        "es": "El martes se comparte: una colada helada y cuatro vasitos.",
+        "ht": "Madi se pou pataje: yon colada glase ak kat ti gode."
       }
     },
     "wed": {
-      "itemId": "lavender-latte",
+      "itemId": "matcha-latte",
       "note": {
-        "en": "Midweek treat: our oat milk lavender latte.",
-        "es": "Un gusto a mitad de semana: latte de lavanda con leche de avena."
+        "en": "Midweek reset: a creamy matcha latte, hot or iced.",
+        "es": "Pausa a mitad de semana: un latte de matcha cremoso, caliente o frío.",
+        "ht": "Yon ti poze nan mitan semèn nan: latte matcha krèmè, cho oswa glase."
       }
     },
     "thu": {
-      "itemId": "avocado-toast",
+      "itemId": "mamey-batido",
       "note": {
-        "en": "Fresh, healthy and made to order.",
-        "es": "Fresco, saludable y hecho al momento."
+        "en": "Thursday treat: a mamey batido, thick and cold.",
+        "es": "El gusto del jueves: un batido de mamey, espeso y frío.",
+        "ht": "Plezi jedi: yon batido mamey, epè e frèt."
       }
     },
     "fri": {
-      "itemId": "frozen-caramel-coffee",
+      "itemId": "miami-iced-latte",
       "note": {
-        "en": "Cool down for the weekend.",
-        "es": "Refrésquese para el fin de semana."
+        "en": "Friday signature: our Miami iced latte, with guava.",
+        "es": "La firma del viernes: nuestro latte helado Miami, con guayaba.",
+        "ht": "Siyati vandredi: latte glase Miami nou an, ak gwayav."
       }
     },
     "sat": {
-      "itemId": "breakfast-burrito",
+      "itemId": "medianoche",
       "note": {
-        "en": "Weekend fuel: our breakfast burrito.",
-        "es": "Energía de fin de semana: nuestro burrito de desayuno."
+        "en": "Open until midnight: the medianoche, a midnight classic.",
+        "es": "Abiertos hasta la medianoche: la medianoche, un clásico nocturno.",
+        "ht": "Louvri jiska minwi: medianoche la, yon klasik nan nwit."
       }
     }
   },
   "weatherPicks": {
     "hot": {
-      "itemId": "frozen-caramel-coffee",
+      "itemId": "mango-smoothie",
       "note": {
-        "en": "Beat the Miami heat with something frozen.",
-        "es": "Combata el calor de Miami con algo frozen."
+        "en": "Beat the Miami heat with something frozen and fruity.",
+        "es": "Combata el calor de Miami con algo frozen y frutal.",
+        "ht": "Bat chalè Miami ak yon bagay ki jele e ki gen gou frwi."
       }
     },
     "warm": {
-      "itemId": "cold-brew",
+      "itemId": "guava-lemonade",
       "note": {
-        "en": "Warm day, cold brew: slow-steeped and smooth.",
-        "es": "Día cálido, café frío: infusionado lento y suave."
+        "en": "Warm day, cold guava lemonade.",
+        "es": "Día cálido, limonada de guayaba bien fría.",
+        "ht": "Jou cho, limonad gwayav byen frèt."
       }
     },
     "mild": {
       "itemId": "cortadito",
       "note": {
         "en": "A perfect day for a cortadito.",
-        "es": "Un día perfecto para un cortadito."
+        "es": "Un día perfecto para un cortadito.",
+        "ht": "Yon jou pafè pou yon cortadito."
       }
     },
     "cool": {
-      "itemId": "cafe-con-leche",
+      "itemId": "cuban-chocolate",
       "note": {
-        "en": "A cool Miami morning calls for café con leche.",
-        "es": "Una mañana fresca en Miami pide café con leche."
+        "en": "A cool Miami morning calls for thick Cuban chocolate.",
+        "es": "Una mañana fresca en Miami pide chocolate cubano espeso.",
+        "ht": "Yon maten frechè Miami mande chokola kiben epè."
       }
     },
     "rain": {
       "itemId": "cuban-toast",
       "note": {
         "en": "Rainy day: Cuban toast for dunking in your café con leche.",
-        "es": "Día de lluvia: tostada cubana para mojar en su café con leche."
+        "es": "Día de lluvia: tostada cubana para mojar en su café con leche.",
+        "ht": "Jou lapli: tòs kiben pou tranpe nan kafe ak lèt ou."
       }
     }
-  }
+  },
+  "htDraft": true
 }

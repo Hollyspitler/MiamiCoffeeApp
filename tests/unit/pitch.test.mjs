@@ -98,8 +98,9 @@ test("weather pick: five kinds of weather, each the owner's pick from existing i
     assert.equal(hasForbiddenClaim(`${p.note.en} ${p.note.es}`), false);
   }
   const hot = { tempF: 90, shortForecast: "Sunny" };
-  assert.equal(weatherPick(menu, hot, { avoid: ["milk"] }), null, "frozen caramel coffee always contains milk");
-  assert.equal(weatherPick(menu, hot, { live: { "frozen-caramel-coffee": { soldOut: true } } }), null);
+  const caramel = { ...menu, weatherPicks: { ...menu.weatherPicks, hot: { itemId: "frozen-caramel-coffee", note: { en: "x", es: "y" } } } };
+  assert.equal(weatherPick(caramel, hot, { avoid: ["milk"] }), null, "frozen caramel coffee always contains milk");
+  assert.equal(weatherPick(menu, hot, { live: { [menu.weatherPicks.hot.itemId]: { soldOut: true } } }), null);
   assert.equal(weatherPick({ ...menu, weatherPicks: undefined }, hot), null);
   assert.equal(weatherPick(menu, null), null);
 });
@@ -123,7 +124,8 @@ test("demo agents: deterministic, and the draft is valid under the real validato
   assert.ok(!item.dietary.some((d) => /free/.test(d)), "a draft never carries a gluten-free, dairy-free or nut-free tag");
   assert.equal(item.nutritionSource.status, "estimated");
   assert.equal(item.allergensReviewed, undefined, "agents never set owner review");
-  assert.equal(a.after.menuVersion, "2026-12-10.4");
+  const [vd, vn] = menu.menuVersion.split(".");
+  assert.equal(a.after.menuVersion, `${vd}.${Number(vn) + 1}`);
   assert.equal(menu.items.length + 1, a.after.items.length);
   assert.ok(a.diff.en.some((d) => d.kind === "add" && /Guava iced latte \$5\.50/.test(d.text)));
   assert.ok(a.diff.es.some((d) => /Latte helado de guayaba/.test(d.text) || /Guava iced latte/.test(d.text)));
@@ -158,7 +160,7 @@ test("demo agents: the coconut example adds a real option with its own sensitivi
   const opt = r.after.modifierGroups.find((g) => g.id === "add-milk").options.find((o) => o.id === "coconut-milk");
   assert.deepEqual(opt.sensitivities, ["coconut"]);
   assert.deepEqual(opt.removesAllergens, ["milk"]);
-  assert.deepEqual(r.review.sharedWith, ["cold-brew"]);
+  assert.deepEqual([...r.review.sharedWith].sort(), menu.items.filter((i) => (i.modifierGroupIds ?? []).includes("add-milk")).map((i) => i.id).sort());
   assert.ok(r.diff.en.some((d) => /modifier options changed/.test(d.text)));
   // For someone avoiding coconut, the swap is flagged on the existing cold brew too.
   assert.ok(allergyCheck(r.after, r.after.items.find((i) => i.id === "cold-brew"), ["coconut"]).avoidOptions.some((o) => o.optionId === "coconut-milk"));

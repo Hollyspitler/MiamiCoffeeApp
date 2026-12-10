@@ -6,7 +6,7 @@
 
 const en = {
   nav: { home: "Home", menu: "Menu", ask: "Ask", visit: "Visit", more: "More" },
-  langLabel: "Language", skipMain: "Skip to content", photoPlaceholder: "Photo placeholder",
+  langLabel: "Language", skipMain: "Skip to content", photoPlaceholder: "Photo placeholder", illustrationLabel: "Illustration · real photo coming",
   // Allergy Safe Mode
   allergyToggle: "I have an allergy", allergyEdit: "Edit", allergyCardLink: "Allergy card",
   modeOn: (a) => `Allergy Safe Mode is on: ${a}`,
@@ -33,17 +33,18 @@ const en = {
   demoLink: "Live demo", demoBanner: "Demo — not the real menu. Changes exist only in this browser tab.", demoReset: "Reset demo",
   allergyPromoTitle: "Have a food allergy?",
   allergyPromo: "Turn on Allergy Safe Mode. The menu hides items with your allergens in the recipe, flags shared-equipment risks and shows which swaps to ask for.",
-  allergyPromoBtn: "Turn on Allergy Safe Mode", storyTitle: "Our story", storyTeaser: "The people and the cafecito behind Miami Coffee Co., in the owner's words.",
+  allergyPromoBtn: "Turn on Allergy Safe Mode", storyTitle: "Our story", storyTeaser: "Three co-founders, one little cup, and a promise to be honest about what is in it. Meet Abdur, Naomi and Holly.",
   storyMore: "Read our story",
   // Open now (Miami time)
   openNow: (t) => `Open now · until ${t}`, closedOpens: (t) => `Closed · opens at ${t}`, closedOpensDay: (d, t) => `Closed · opens ${d} at ${t}`,
   hoursTbd: "Hours to be confirmed", miamiTime: "Miami time",
   days: { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" },
+  daysShort: { mon: "Mon", tue: "Tue", wed: "Wed", thu: "Thu", fri: "Fri", sat: "Sat", sun: "Sun" },
   // Visit
   visitTitle: "Visit us", addressTitle: "Address", addressTbd: "Address coming soon.", hoursTitle: "Days and hours",
   mapTbd: "The map link appears once our address is added.", phoneTitle: "Phone", closed: "Closed", holidaysClosed: "Closed on Thanksgiving, Christmas Eve, Christmas Day and Easter Sunday.",
   // Story
-  storyPageTitle: "Our story", storyTbd: "Our story is coming soon, in the owner's own words.",
+  storyPageTitle: "Our story", storyTbd: "Our story is coming soon.", cofoundersTitle: "The co-founders", cofounderRole: "Co-founder",
   // Catering
   cateringTitle: "Catering", cateringSub: "Colada for the office",
   cateringBody: "A colada is Cuban coffee made to share: one cup of strong, sweet espresso and little cups for everyone. Tell us about your team and we'll reply with options.",
@@ -99,7 +100,7 @@ const en = {
 
 const es = {
   nav: { home: "Inicio", menu: "Menú", ask: "Preguntar", visit: "Visítenos", more: "Más" },
-  langLabel: "Idioma", skipMain: "Saltar al contenido", photoPlaceholder: "Foto de muestra",
+  langLabel: "Idioma", skipMain: "Saltar al contenido", photoPlaceholder: "Foto de muestra", illustrationLabel: "Ilustración · foto real próximamente",
   allergyToggle: "Tengo una alergia", allergyEdit: "Cambiar", allergyCardLink: "Tarjeta de alergia",
   modeOn: (a) => `Modo alergias activado: ${a}`,
   pickerTitle: "¿Qué evita?", pickerNote: "Se guarda solo en este teléfono. Nunca sale de su dispositivo.",
@@ -123,14 +124,15 @@ const es = {
   demoLink: "Demo en vivo", demoBanner: "Demo — no es el menú real. Los cambios solo existen en esta pestaña del navegador.", demoReset: "Restablecer demo",
   allergyPromoTitle: "¿Tiene una alergia alimentaria?",
   allergyPromo: "Active el Modo alergias. El menú oculta los productos con sus alérgenos en la receta, marca el riesgo por equipo compartido y le dice qué cambios pedir.",
-  allergyPromoBtn: "Activar el Modo alergias", storyTitle: "Nuestra historia", storyTeaser: "La gente y el cafecito detrás de Miami Coffee Co., en palabras del dueño.",
+  allergyPromoBtn: "Activar el Modo alergias", storyTitle: "Nuestra historia", storyTeaser: "Tres cofundadores, una tacita y la promesa de ser honestos con lo que lleva. Conozca a Abdur, Naomi y Holly.",
   storyMore: "Leer nuestra historia",
   openNow: (t) => `Abierto ahora · hasta las ${t}`, closedOpens: (t) => `Cerrado · abre a las ${t}`, closedOpensDay: (d, t) => `Cerrado · abre el ${d} a las ${t}`,
   hoursTbd: "Horario por confirmar", miamiTime: "hora de Miami",
   days: { mon: "lunes", tue: "martes", wed: "miércoles", thu: "jueves", fri: "viernes", sat: "sábado", sun: "domingo" },
+  daysShort: { mon: "lun", tue: "mar", wed: "mié", thu: "jue", fri: "vie", sat: "sáb", sun: "dom" },
   visitTitle: "Visítenos", addressTitle: "Dirección", addressTbd: "Dirección muy pronto.", hoursTitle: "Días y horario",
   mapTbd: "El enlace al mapa aparece cuando agreguemos la dirección.", phoneTitle: "Teléfono", closed: "Cerrado", holidaysClosed: "Cerrado el Día de Acción de Gracias, Nochebuena, Navidad y Domingo de Pascua.",
-  storyPageTitle: "Nuestra historia", storyTbd: "Nuestra historia llega pronto, en palabras del dueño.",
+  storyPageTitle: "Nuestra historia", storyTbd: "Nuestra historia llega pronto.", cofoundersTitle: "Los cofundadores", cofounderRole: "Cofundador/a",
   cateringTitle: "Catering", cateringSub: "Colada para la oficina",
   cateringBody: "La colada es café cubano para compartir: un vaso de espresso fuerte y dulce con tacitas para todos. Cuéntenos sobre su equipo y le responderemos con opciones.",
   fName: "Su nombre", fEmail: "Correo electrónico", fPhone: "Teléfono (opcional)", fDate: "Fecha", fPeople: "¿Cuántas personas?", fNotes: "¿Algo más? (alergias, hora de entrega)",
@@ -181,7 +183,7 @@ const es = {
 // DRAFT Kreyòl ayisyen: needs a native speaker's review before launch.
 const ht = {
   nav: { home: "Akèy", menu: "Meni", ask: "Mande", visit: "Vizite", more: "Plis" },
-  langLabel: "Lang", skipMain: "Ale nan kontni an", photoPlaceholder: "Foto egzanp",
+  langLabel: "Lang", skipMain: "Ale nan kontni an", photoPlaceholder: "Foto egzanp", illustrationLabel: "Ilistrasyon · foto reyèl la ap vini",
   allergyToggle: "Mwen gen yon alèji", allergyEdit: "Chanje", allergyCardLink: "Kat alèji",
   modeOn: (a) => `Mòd alèji aktive: ${a}`,
   pickerTitle: "Kisa ou evite?", pickerNote: "Li anrejistre sèlman sou telefòn sa a. Li pa janm kite aparèy ou.",
@@ -205,14 +207,15 @@ const ht = {
   demoLink: "Demo an dirèk", demoBanner: "Demo — se pa vrè meni an. Chanjman yo egziste sèlman nan onglè navigatè sa a.", demoReset: "Reyinisyalize demo a",
   allergyPromoTitle: "Ou gen yon alèji manje?",
   allergyPromo: "Aktive Mòd alèji. Meni an kache atik ki gen alèjèn ou yo nan resèt la, li make risk ekipman pataje, epi li montre ki chanjman pou mande.",
-  allergyPromoBtn: "Aktive Mòd alèji", storyTitle: "Istwa nou", storyTeaser: "Moun yo ak ti kafe ki dèyè Miami Coffee Co., nan pwòp mo mèt la.",
+  allergyPromoBtn: "Aktive Mòd alèji", storyTitle: "Istwa nou", storyTeaser: "Twa kofondatè, yon ti tas ak yon pwomès pou nou onèt sou sa ki ladan l. Rankontre Abdur, Naomi ak Holly.",
   storyMore: "Li istwa nou",
   openNow: (t) => `Louvri kounye a · jiska ${t}`, closedOpens: (t) => `Fèmen · ap louvri a ${t}`, closedOpensDay: (d, t) => `Fèmen · ap louvri ${d} a ${t}`,
   hoursTbd: "Lè yo poko konfime", miamiTime: "lè Miami",
   days: { mon: "lendi", tue: "madi", wed: "mèkredi", thu: "jedi", fri: "vandredi", sat: "samdi", sun: "dimanch" },
+  daysShort: { mon: "len", tue: "mad", wed: "mèk", thu: "jed", fri: "van", sat: "sam", sun: "dim" },
   visitTitle: "Vin vizite nou", addressTitle: "Adrès", addressTbd: "Adrès la ap vini byento.", hoursTitle: "Jou ak lè",
   mapTbd: "Lyen kat la ap parèt lè nou ajoute adrès la.", phoneTitle: "Telefòn", closed: "Fèmen", holidaysClosed: "Fèmen jou Thanksgiving, Lavèy Nwèl, jou Nwèl ak Dimanch Pak.",
-  storyPageTitle: "Istwa nou", storyTbd: "Istwa nou ap vini byento, nan pwòp mo mèt la.",
+  storyPageTitle: "Istwa nou", storyTbd: "Istwa nou ap vini byento.", cofoundersTitle: "Kofondatè yo", cofounderRole: "Kofondatè",
   cateringTitle: "Kateryen", cateringSub: "Kolada pou biwo a",
   cateringBody: "Kolada se kafe kiben pou pataje: yon gode espresso fò e dous ak ti tas pou tout moun. Pale nou de ekip ou a epi n ap reponn ou ak opsyon.",
   fName: "Non ou", fEmail: "Imèl", fPhone: "Telefòn (opsyonèl)", fDate: "Dat", fPeople: "Konbyen moun?", fNotes: "Lòt bagay? (alèji, lè livrezon)",
