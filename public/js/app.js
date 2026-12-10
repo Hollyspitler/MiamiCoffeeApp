@@ -8,7 +8,7 @@ import {
 import { h, add, clear } from "./dom.js";
 
 const state = {
-  lang: pickLang(), menu: null, live: {}, liveStale: false, tab: "menu",
+  lang: pickLang(), menu: null, live: {}, liveStale: false, tab: "home",
   filters: { categoryId: null, diet: [], allergenFree: [], temp: null, caffeine: null, maxCal: null }, query: "",
   installEvent: null, lastFocus: null,
 };
@@ -413,7 +413,9 @@ function showTab(tab, { focus = true } = {}) {
 
 function route() {
   const hash = location.hash.slice(1);
-  if (hash === "home" || hash === "search" || hash === "info") return showTab(hash);
+  // Home is the first page people see; #menu, #drinks and #food (app shortcuts) open the menu.
+  if (hash === "" || hash === "home") return showTab("home", { focus: hash === "home" });
+  if (hash === "search" || hash === "info") return showTab(hash);
   showTab("menu", { focus: false });
   if (!state.menu) return;
   if (hash === "drinks") scrollToCategory(categories().find((c) => c.id !== "food")?.id);

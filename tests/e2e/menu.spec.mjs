@@ -17,7 +17,7 @@ test.afterEach(async () => {
 });
 
 test("browse the menu: prices, calories, allergens", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#menu");
   const card = page.locator("#cat-espresso article.card", { has: page.getByRole("heading", { name: "Cortadito" }) });
   await expect(card).toContainText("$3.75");
   await expect(card).toContainText("Cal");
@@ -28,7 +28,7 @@ test("browse the menu: prices, calories, allergens", async ({ page }) => {
 });
 
 test("item sheet: oat milk changes price, calories and allergens", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#menu");
   await page.locator("#cat-espresso").getByRole("button", { name: "Options & details: Café con leche" }).click();
   const sheet = page.locator("dialog#item-sheet");
   await expect(sheet).toBeVisible();
@@ -45,8 +45,19 @@ test("item sheet: oat milk changes price, calories and allergens", async ({ page
   await expect(sheet).toBeHidden();
 });
 
-test("home tab: About Coffee Co. with culture, fresh food, allergies and hours, in both languages", async ({ page }) => {
+test("home is the first page; the menu is one tap away", async ({ page }) => {
   await page.goto("/");
+  await expect(page.locator("#view-home").getByRole("heading", { level: 2, name: "About Coffee Co." })).toBeVisible();
+  await expect(page.locator("#view-menu")).toBeHidden();
+  await expect(page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Menu" }).click();
+  await expect(page.locator("article.card").first()).toBeVisible();
+  await page.goto("/#food");
+  await expect(page.locator("#view-menu")).toBeVisible();
+});
+
+test("home tab: About Coffee Co. with culture, fresh food, allergies and hours, in both languages", async ({ page }) => {
+  await page.goto("/#menu");
   await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Home" }).click();
   const home = page.locator("#view-home");
   await expect(home.getByRole("heading", { level: 2, name: "About Coffee Co." })).toBeVisible();
@@ -83,7 +94,7 @@ test("filters: chips narrow results and the summary counts them", async ({ page 
 });
 
 test("Spanish: one tap switches text and <html lang>, and it is remembered", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#menu");
   await page.getByRole("button", { name: "Ver en español" }).click();
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await expect(page.locator("#view-menu .tax-line").filter({ hasText: "Los precios no incluyen el impuesto de ventas" })).toBeVisible();
@@ -92,7 +103,7 @@ test("Spanish: one tap switches text and <html lang>, and it is remembered", asy
 });
 
 test("offline: the saved menu loads with offline and availability notices", async ({ page, context }) => {
-  await page.goto("/");
+  await page.goto("/#menu");
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await page.reload(); // now controlled by the service worker
   await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
@@ -111,7 +122,7 @@ test("update: a new version shows the refresh prompt", async ({ page }, info) =>
   const path = new URL("../../public/sw.js", import.meta.url);
   const original = readFileSync(path, "utf8");
   try {
-    await page.goto("/");
+    await page.goto("/#menu");
     await page.evaluate(async () => { await navigator.serviceWorker.ready; });
     await page.reload();
     await expect.poll(() => page.evaluate(() => Boolean(navigator.serviceWorker.controller))).toBe(true);
@@ -137,7 +148,7 @@ for (const view of ["home", "menu", "search", "info"]) {
 }
 
 test("accessibility: the item sheet and Spanish view pass too", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#menu");
   await page.locator("#cat-espresso").getByRole("button", { name: "Options & details: Cortadito" }).click();
   expect((await axe(page).analyze()).violations.map((v) => v.id)).toEqual([]);
   await page.keyboard.press("Escape");
@@ -146,7 +157,7 @@ test("accessibility: the item sheet and Spanish view pass too", async ({ page })
 });
 
 test("accessibility check really runs (an injected violation is caught)", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#menu");
   await page.evaluate(() => { const b = document.createElement("button"); document.querySelector("main").append(b); });
   const { violations } = await axe(page).analyze();
   expect(violations.map((v) => v.id)).toContain("button-name");

@@ -118,7 +118,7 @@ test("today: mark an item sold out and the menu shows it", async ({ page, browse
   await toggle.click();
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   const customer = await browser.newPage();
-  await customer.goto("/");
+  await customer.goto("/#menu");
   await expect(customer.locator("#cat-pastries article.card", { has: customer.getByRole("heading", { name: /guava/i }) })).toContainText("Sold out today");
   await customer.close();
   await toggle.click();
@@ -143,13 +143,13 @@ test("Supabase down: the console says sign-in is unavailable, and the customer m
   await request.post("/__supabase/__down?on=1");
   await logIn(page);
   await expect(page.locator("#signin-msg")).toHaveText("Sign-in is unavailable right now. Try again in a minute.");
-  await page.goto("/");
+  await page.goto("/#menu");
   await expect(page.locator("article.card").first()).toBeVisible();
   await request.post("/__supabase/__down?on=0");
 });
 
 test("nothing from Supabase or the console API is cached by the service worker", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/#menu");
   await page.evaluate(async () => { await navigator.serviceWorker.ready; });
   await logInAdmin(page);
   await page.getByRole("button", { name: /^Proposals/ }).click();

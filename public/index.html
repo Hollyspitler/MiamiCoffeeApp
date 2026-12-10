@@ -24,12 +24,12 @@
   <div id="banners" class="banners" role="status" aria-live="polite"></div>
 
   <main id="main" tabindex="-1">
-    <section id="view-home" class="view" aria-labelledby="home-heading" hidden>
+    <section id="view-home" class="view" aria-labelledby="home-heading">
       <h2 id="home-heading" data-i18n="aboutTitle">About Coffee Co.</h2>
       <div id="home-body"></div>
     </section>
 
-    <section id="view-menu" class="view" aria-labelledby="menu-heading">
+    <section id="view-menu" class="view" aria-labelledby="menu-heading" hidden>
       <h2 id="menu-heading" class="visually-hidden" data-i18n="menu">Menu</h2>
       <nav class="cat-nav" id="cat-nav" aria-label="Categories"></nav>
       <div id="menu-list"><p class="loading" data-i18n="loading">Loading the menu…</p></div>
@@ -57,8 +57,8 @@
   </main>
 
   <nav class="tabbar glass" aria-label="Sections">
-    <a href="#home" data-tab="home" class="tab"><span class="tab-icon" aria-hidden="true">⌂</span><span data-i18n="home">Home</span></a>
-    <a href="#menu" data-tab="menu" class="tab" aria-current="page"><span class="tab-icon" aria-hidden="true">☕</span><span data-i18n="menu">Menu</span></a>
+    <a href="#home" data-tab="home" class="tab" aria-current="page"><span class="tab-icon" aria-hidden="true">⌂</span><span data-i18n="home">Home</span></a>
+    <a href="#menu" data-tab="menu" class="tab"><span class="tab-icon" aria-hidden="true">☕</span><span data-i18n="menu">Menu</span></a>
     <a href="#search" data-tab="search" class="tab"><span class="tab-icon" aria-hidden="true">⌕</span><span data-i18n="search">Search</span></a>
     <a href="#info" data-tab="info" class="tab"><span class="tab-icon" aria-hidden="true">ⓘ</span><span data-i18n="info">Info</span></a>
   </nav>
