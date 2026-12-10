@@ -18,6 +18,10 @@ export const STRINGS = {
     taxLine: "Prices don't include sales tax (7% in Miami-Dade).",
     fda1: "2,000 calories a day is used for general nutrition advice, but calorie needs vary.",
     fda2: "Additional nutrition information available upon request.",
+    dfSection: "Dairy-free", gfSection: "Gluten-free", dfAsMade: "Dairy-free as made", dfSwapTitle: "Can be made dairy-free",
+    swapLine: "Make it dairy-free: choose {opts}",
+    dfNote: "No milk in the recipe. Our kitchen also handles milk, so tell us if you have a milk allergy.",
+    gfNote: "Made without gluten ingredients. We also bake with wheat, so we can't rule out cross-contact. Not for celiac disease without asking us first.",
     allergenNotice: "We handle milk, eggs, wheat, soy, tree nuts, peanuts and sesame in our kitchen. We can't guarantee any item is free of allergens. Please tell us about allergies before you order.",
     dietNote: "Diet filters mean the recipe is made without those ingredients. If you have a severe allergy, please talk to our staff.",
     usda: "Nutrition estimates use USDA FoodData Central (public domain, CC0 1.0).",
@@ -51,6 +55,10 @@ export const STRINGS = {
     taxLine: "Los precios no incluyen el impuesto de ventas (7% en Miami-Dade).",
     fda1: "Se usan 2,000 calorías al día como guía general de nutrición, pero las necesidades calóricas varían.",
     fda2: "Hay más información nutricional disponible a pedido.",
+    dfSection: "Sin lácteos", gfSection: "Sin gluten", dfAsMade: "Sin lácteos tal como se prepara", dfSwapTitle: "Se puede hacer sin lácteos",
+    swapLine: "Sin lácteos: elige {opts}",
+    dfNote: "Sin leche en la receta. En nuestra cocina también usamos leche, así que avísenos si tiene alergia a la leche.",
+    gfNote: "Hecho sin ingredientes con gluten. También horneamos con trigo, así que no podemos descartar el contacto cruzado. Si tiene celiaquía, consúltenos primero.",
     allergenNotice: "En nuestra cocina manejamos leche, huevo, trigo, soya, frutos secos, maní y ajonjolí. No podemos garantizar que ningún producto esté libre de alérgenos. Por favor avísenos de sus alergias antes de ordenar.",
     dietNote: "Los filtros de dieta indican que la receta se prepara sin esos ingredientes. Si tiene una alergia grave, hable con nuestro personal.",
     usda: "Los estimados de nutrición usan USDA FoodData Central (dominio público, CC0 1.0).",
@@ -224,8 +232,28 @@ export function parseQuery(q) {
   return f;
 }
 
-// Food lives in the "food" category; everything else is a drink.
-export const isDrink = (menu, item) => item.categoryId !== "food";
+// A category says whether it holds drinks or food; older menus without "kind" treat only "food" as food.
+export function isDrink(menu, item) {
+  const kind = menu.categories?.find((c) => c.id === item.categoryId)?.kind;
+  return kind ? kind === "drinks" : item.categoryId !== "food";
+}
+
+// Items that are dairy-free (or gluten-free) as made, for the menu's diet sections.
+export const dietItems = (menu, diet) => menu.items.filter((it) => it.dietary?.includes(diet));
+
+// Drinks that become dairy-free with a milk swap: every base allergen is milk, and a required single-choice
+// group offers an option that removes milk. Returns the options' names (e.g. ["Oat milk", "Almond milk"]).
+export function dairyFreeSwaps(menu, item, lang = "en") {
+  if (item.dietary?.includes("dairy-free") || !item.allergens?.length || item.allergens.some((a) => a !== "milk")) return [];
+  const groups = groupsById(menu);
+  for (const gid of item.modifierGroupIds ?? []) {
+    const g = groups.get(gid);
+    if (g?.selection !== "single") continue;
+    const swaps = g.options.filter((o) => o.available !== false && (o.removesAllergens ?? []).includes("milk") && !(o.allergens ?? []).includes("milk"));
+    if (swaps.length) return swaps.map((o) => o.name[lang]);
+  }
+  return [];
+}
 
 // Filters: { categoryId, kind: drinks|food, diet[], allergenFree[], maxCal, temp, caffeine: some|none, text }.
 // "Under N calories" passes if ANY size qualifies, and the result says which sizes.

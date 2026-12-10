@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   formatPrice, calorieLabel, deltaLabel, calorieDelta, containsLine, mayContainLine, optionAllergenNote, buildTotals,
-  buildSummary, itemState, parseQuery, filterItems, fdaRound, shopDay, itemDiff, lineDiff, STRINGS,
+  buildSummary, itemState, parseQuery, filterItems, fdaRound, shopDay, itemDiff, lineDiff, STRINGS, dietItems, dairyFreeSwaps,
 } from "../../public/js/menu-core.js";
 
 const menu = JSON.parse(readFileSync(new URL("../../data/menu.json", import.meta.url), "utf8"));
@@ -105,7 +105,34 @@ test("filters: any size counts, and results say which sizes qualify", () => {
   const r220 = filterItems(menu, parseQuery("dairy-free drinks under 220 calories"), {}, now);
   assert.deepEqual(r220.find((x) => x.item.id === "lavender-latte").sizes.map((s) => s.id), ["12oz"]);
   assert.deepEqual(filterItems(menu, parseQuery("guayaba"), {}, now).map((x) => x.item.id), ["guava-pastelito"]);
-  assert.deepEqual(filterItems(menu, { allergenFree: ["milk", "tree-nuts"] }, {}, now).map((x) => x.item.id), ["cafecito", "lavender-latte", "cold-brew"]);
+  assert.deepEqual(filterItems(menu, { allergenFree: ["milk", "tree-nuts"] }, {}, now).map((x) => x.item.id),
+    ["cafecito", "lavender-latte", "cold-brew", "avocado-toast", "spanish-tortilla", "overnight-oats", "tropical-fruit-cup"]);
+  assert.deepEqual(filterItems(menu, parseQuery("frozen"), {}, now).map((x) => x.item.id), ["frozen-caramel-coffee", "frozen-mocha", "frozen-vanilla-creme"]);
+  assert.ok(filterItems(menu, parseQuery("drinks"), {}, now).every((x) => ["espresso", "cold", "frozen"].includes(x.item.categoryId)));
+  assert.ok(filterItems(menu, parseQuery("food"), {}, now).every((x) => ["pastries", "breakfast", "food"].includes(x.item.categoryId)));
+});
+
+test("diet sections: dairy-free and gluten-free come from tags; milk swaps only when they really remove all dairy", () => {
+  assert.ok(dietItems(menu, "dairy-free").every((i) => !i.allergens.includes("milk")));
+  assert.ok(dietItems(menu, "gluten-free").every((i) => !i.allergens.includes("wheat")));
+  assert.ok(dietItems(menu, "gluten-free").some((i) => i.categoryId === "pastries"), "a gluten-free pastry");
+  assert.ok(dietItems(menu, "dairy-free").some((i) => i.categoryId === "breakfast"), "a dairy-free breakfast");
+  const swaps = menu.items.filter((i) => dairyFreeSwaps(menu, i).length).map((i) => i.id);
+  assert.deepEqual(swaps, ["cortadito", "cafe-con-leche", "frozen-mocha", "frozen-vanilla-creme"]);
+  assert.deepEqual(dairyFreeSwaps(menu, item("frozen-mocha"), "es"), ["Leche de avena", "Leche de almendra"]);
+  assert.deepEqual(dairyFreeSwaps(menu, item("frozen-caramel-coffee")), [], "caramel sauce has cream: no swap claim");
+  assert.deepEqual(dairyFreeSwaps(menu, item("guava-pastelito")), [], "wheat and eggs too: no swap claim");
+});
+
+test("frozen drinks: caramel, mocha and vanilla; oat milk makes the mocha dairy-free", () => {
+  for (const id of ["frozen-caramel-coffee", "frozen-mocha", "frozen-vanilla-creme"]) assert.equal(item(id).categoryId, "frozen");
+  const tot = buildTotals(menu, item("frozen-mocha"), "24oz", { "frozen-milk": ["oat-milk"], "frozen-addins": [] });
+  assert.equal(tot.price, 8);
+  assert.equal(tot.calories, 415);
+  assert.deepEqual(tot.allergens, []);
+  const cream = buildTotals(menu, item("frozen-mocha"), "16oz", { "frozen-milk": ["oat-milk"], "frozen-addins": ["whipped-cream"] });
+  assert.deepEqual(cream.allergens, ["milk"], "whipped cream adds milk back");
+  assert.equal(buildTotals(menu, item("frozen-vanilla-creme"), "16oz", { "frozen-milk": ["whole-milk"], "frozen-addins": ["espresso-shot"] }).caffeineMg, 64);
 });
 
 test("item diff and raw diff for the review card", () => {

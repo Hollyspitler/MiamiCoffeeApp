@@ -112,7 +112,7 @@ main:focus { outline: none; }
 .cat-nav::-webkit-scrollbar { display: none; }
 .cat-nav .pill { flex: 0 0 auto; }
 
-.category { scroll-margin-top: calc(7rem + env(safe-area-inset-top)); }
+.category { scroll-margin-top: calc(8.5rem + env(safe-area-inset-top)); }
 .category-title { font-size: 1.35rem; margin: 1.25rem 0 0.75rem; }
 .cards { display: grid; gap: 1rem; }
 @media (min-width: 40rem) { .cards { grid-template-columns: 1fr 1fr; } }
@@ -226,3 +226,9 @@ main:focus { outline: none; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* Diet sections (dairy-free, gluten-free) */
+.section-note { margin: -0.25rem 0 0.9rem; color: var(--muted, inherit); font-size: 0.95rem; }
+.subsection-title { margin: 1.1rem 0 0.6rem; font-size: 1.05rem; }
+.swap-note { margin: 0.35rem 0 0; font-weight: 600; }
+.cat-nav .pill-diet { border-style: dashed; }

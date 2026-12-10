@@ -3,6 +3,7 @@
 import {
   t, ALLERGENS, DIETS, formatPrice, calorieLabel, priceRange, containsLine, mayContainLine, optionAllergenNote,
   calorieDelta, deltaLabel, defaultSelections, buildTotals, buildSummary, itemState, filterItems, parseQuery, isEstimated,
+  dietItems, dairyFreeSwaps,
 } from "./menu-core.js";
 import { h, add, clear } from "./dom.js";
 
@@ -86,6 +87,26 @@ function renderMenu() {
       h("h2", { id: `cat-h-${c.id}`, class: "category-title" }, c.name[state.lang]),
       h("div", { class: "cards" }, items.map((it) => card(it)))));
   }
+  // Diet sections, built from each item's tags so they always match the menu.
+  const visible = (it) => itemState(it, state.live) !== "hidden";
+  const dietSection = (id, title, note, groups) => {
+    if (!groups.some((g) => g.items.length)) return;
+    nav.append(h("a", { href: `#cat-${id}`, class: "pill pill-diet", onclick: (e) => { e.preventDefault(); scrollToCategory(id); } }, title));
+    list.append(h("section", { class: "category diet-section", id: `cat-${id}`, "aria-labelledby": `cat-h-${id}` },
+      h("h2", { id: `cat-h-${id}`, class: "category-title" }, title),
+      h("p", { class: "section-note" }, note),
+      groups.filter((g) => g.items.length).map((g) => [
+        g.title ? h("h3", { class: "subsection-title" }, g.title) : null,
+        h("div", { class: "cards" }, g.items.map((it) => card(it, null, `${id}${g.key}`, g.swaps?.(it)))),
+      ])));
+  };
+  const swapItems = state.menu.items.filter((it) => visible(it) && dairyFreeSwaps(state.menu, it, state.lang).length);
+  dietSection("dairy-free", s().dfSection, s().dfNote, [
+    { key: "", title: swapItems.length ? s().dfAsMade : null, items: dietItems(state.menu, "dairy-free").filter(visible) },
+    { key: "-swap", title: s().dfSwapTitle, items: swapItems,
+      swaps: (it) => s().swapLine.replace("{opts}", dairyFreeSwaps(state.menu, it, state.lang).join(state.lang === "es" ? " o " : " or ")) },
+  ]);
+  dietSection("gluten-free", s().gfSection, s().gfNote, [{ key: "", title: null, items: dietItems(state.menu, "gluten-free").filter(visible) }]);
 }
 
 function scrollToCategory(id) {
@@ -111,20 +132,21 @@ function sizeLine(it, size) {
   return parts.join(" · ");
 }
 
-function card(it, matchSizes = null) {
+function card(it, matchSizes = null, ctx = matchSizes ? "r" : "m", note = null) {
   const st = itemState(it, state.live);
   const tags = (it.tags ?? []).map((tg) => h("span", { class: `tag tag-${tg}` }, s().tags[tg] ?? tg));
   if (st === "sold-out") tags.unshift(h("span", { class: "tag tag-soldout" }, s().soldOut));
   if (st === "back-soon") tags.unshift(h("span", { class: "tag tag-soldout" }, s().backSoon));
   const may = mayContainLine(it, state.lang);
-  return h("article", { class: `card${st !== "available" ? " is-unavailable" : ""}`, "data-item": it.id, "aria-labelledby": `item-${it.id}-${matchSizes ? "r" : "m"}` },
+  return h("article", { class: `card${st !== "available" ? " is-unavailable" : ""}`, "data-item": it.id, "aria-labelledby": `item-${it.id}-${ctx}` },
     photo(it),
     h("div", { class: "card-body" },
       h("div", { class: "card-head" },
-        h("h3", { id: `item-${it.id}-${matchSizes ? "r" : "m"}`, class: "card-title" }, it.name[state.lang]),
+        h("h3", { id: `item-${it.id}-${ctx}`, class: "card-title" }, it.name[state.lang]),
         h("p", { class: "card-price" }, h("span", { class: "price" }, priceRange(it, state.lang)), " · ", h("span", { class: "cal" }, calorieLabel(it, state.lang)))),
       tags.length ? h("p", { class: "tags" }, tags) : null,
       h("p", { class: "card-desc" }, it.description[state.lang]),
+      note ? h("p", { class: "swap-note" }, note) : null,
       h("ul", { class: "sizes", "aria-label": s().size }, it.sizes.map((sz) => h("li", {}, sizeLine(it, sz)))),
       matchSizes ? h("p", { class: "qualifies" }, `${s().qualifies}: ${matchSizes.map((sz) => `${sz.label[state.lang]}: ${sz.calories} Cal`).join(", ")}`) : null,
       h("p", { class: "allergens" }, containsLine(it.allergens, state.lang)),

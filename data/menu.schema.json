@@ -335,6 +335,13 @@
         "order": {
           "type": "integer",
           "minimum": 0
+        },
+        "kind": {
+          "enum": [
+            "drinks",
+            "food"
+          ],
+          "description": "Whether the category holds drinks or food (search and filters). Defaults to food for id \"food\", drinks otherwise."
         }
       }
     },

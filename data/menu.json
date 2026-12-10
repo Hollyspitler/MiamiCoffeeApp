@@ -1,7 +1,7 @@
 {
   "$schema": "./menu.schema.json",
   "schemaVersion": "1.0.0",
-  "menuVersion": "2026-12-09.1",
+  "menuVersion": "2026-12-09.2",
   "updated": "2026-12-09",
   "currency": "USD",
   "pricesIncludeTax": false,
@@ -16,7 +16,8 @@
         "en": "Espresso & Cuban coffee",
         "es": "Espresso y café cubano"
       },
-      "order": 1
+      "order": 1,
+      "kind": "drinks"
     },
     {
       "id": "cold",
@@ -24,15 +25,44 @@
         "en": "Cold drinks",
         "es": "Bebidas frías"
       },
-      "order": 2
+      "order": 2,
+      "kind": "drinks"
+    },
+    {
+      "id": "frozen",
+      "name": {
+        "en": "Frozen drinks",
+        "es": "Bebidas congeladas"
+      },
+      "order": 3,
+      "kind": "drinks"
+    },
+    {
+      "id": "pastries",
+      "name": {
+        "en": "Pastries",
+        "es": "Pastelería"
+      },
+      "order": 4,
+      "kind": "food"
+    },
+    {
+      "id": "breakfast",
+      "name": {
+        "en": "Breakfast",
+        "es": "Desayuno"
+      },
+      "order": 5,
+      "kind": "food"
     },
     {
       "id": "food",
       "name": {
-        "en": "Food",
-        "es": "Comida"
+        "en": "Savory bites",
+        "es": "Bocaditos salados"
       },
-      "order": 3
+      "order": 6,
+      "kind": "food"
     }
   ],
   "modifierGroups": [
@@ -214,6 +244,141 @@
           "allergens": [
             "milk"
           ]
+        }
+      ]
+    },
+    {
+      "id": "frozen-milk",
+      "name": {
+        "en": "Milk",
+        "es": "Leche"
+      },
+      "selection": "single",
+      "min": 1,
+      "max": 1,
+      "defaultOptionId": "whole-milk",
+      "options": [
+        {
+          "id": "whole-milk",
+          "name": {
+            "en": "Whole milk",
+            "es": "Leche entera"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "oat-milk",
+          "name": {
+            "en": "Oat milk",
+            "es": "Leche de avena"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": 10,
+            "16oz": 10,
+            "24oz": 15
+          },
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-09"
+          }
+        },
+        {
+          "id": "almond-milk",
+          "name": {
+            "en": "Almond milk",
+            "es": "Leche de almendra"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": -40,
+            "16oz": -40,
+            "24oz": -60
+          },
+          "allergens": [
+            "tree-nuts"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-09"
+          }
+        }
+      ]
+    },
+    {
+      "id": "frozen-addins",
+      "name": {
+        "en": "Add-ins",
+        "es": "Adiciones"
+      },
+      "selection": "multiple",
+      "min": 0,
+      "max": 3,
+      "options": [
+        {
+          "id": "espresso-shot",
+          "name": {
+            "en": "Espresso shot",
+            "es": "Shot de espresso"
+          },
+          "priceDelta": 1,
+          "calorieDelta": {
+            "default": 5
+          },
+          "caffeineMgDelta": 64
+        },
+        {
+          "id": "whipped-cream",
+          "name": {
+            "en": "Whipped cream",
+            "es": "Crema batida"
+          },
+          "priceDelta": 0.5,
+          "calorieDelta": {
+            "default": 80
+          },
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "caramel-drizzle",
+          "name": {
+            "en": "Caramel drizzle",
+            "es": "Hilo de caramelo"
+          },
+          "priceDelta": 0.5,
+          "calorieDelta": {
+            "default": 30
+          },
+          "allergens": [
+            "milk"
+          ]
+        },
+        {
+          "id": "chocolate-drizzle",
+          "name": {
+            "en": "Chocolate drizzle",
+            "es": "Hilo de chocolate"
+          },
+          "priceDelta": 0.5,
+          "calorieDelta": {
+            "default": 30
+          }
         }
       ]
     }
@@ -538,7 +703,7 @@
     },
     {
       "id": "guava-pastelito",
-      "categoryId": "food",
+      "categoryId": "pastries",
       "name": {
         "en": "Guava & cheese pastelito",
         "es": "Pastelito de guayaba y queso"
@@ -591,6 +756,772 @@
         "confirmedBy": "Bakery supplier spec sheet (sample)",
         "confirmedAt": "2026-12-09"
       }
+    },
+    {
+      "temperature": [
+        "iced"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [
+        "new"
+      ],
+      "id": "frozen-caramel-coffee",
+      "categoryId": "frozen",
+      "name": {
+        "en": "Frozen caramel coffee",
+        "es": "Café congelado de caramelo"
+      },
+      "description": {
+        "en": "Cold brew blended with milk, caramel sauce and ice. The caramel sauce is made with cream, so this one always contains milk",
+        "es": "Cold brew licuado con leche, salsa de caramelo y hielo. La salsa de caramelo lleva crema, así que siempre contiene leche"
+      },
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.25,
+          "calories": 300,
+          "caffeineMg": 120,
+          "sugarG": 52
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.25,
+          "calories": 420,
+          "caffeineMg": 180,
+          "sugarG": 74
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "dietary": [
+        "vegetarian",
+        "gluten-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "frozen-addins"
+      ]
+    },
+    {
+      "temperature": [
+        "iced"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [
+        "new",
+        "featured"
+      ],
+      "id": "frozen-mocha",
+      "categoryId": "frozen",
+      "name": {
+        "en": "Frozen mocha",
+        "es": "Mocha congelado"
+      },
+      "description": {
+        "en": "Espresso, dark chocolate sauce, milk and ice, blended smooth. Ask for oat milk to make it dairy-free",
+        "es": "Espresso, salsa de chocolate oscuro, leche y hielo, licuado. Pídelo con leche de avena para que sea sin lácteos"
+      },
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.25,
+          "calories": 290,
+          "caffeineMg": 128,
+          "sugarG": 46
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.25,
+          "calories": 400,
+          "caffeineMg": 192,
+          "sugarG": 66
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "dietary": [
+        "vegetarian",
+        "gluten-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "frozen-milk",
+        "frozen-addins"
+      ]
+    },
+    {
+      "temperature": [
+        "iced"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [
+        "new"
+      ],
+      "id": "frozen-vanilla-creme",
+      "categoryId": "frozen",
+      "name": {
+        "en": "Frozen vanilla bean crème",
+        "es": "Crema congelada de vainilla"
+      },
+      "description": {
+        "en": "Vanilla bean syrup, milk and ice, blended. No coffee; add an espresso shot if you like",
+        "es": "Sirope de vainilla, leche y hielo, licuado. Sin café; agrégale un shot de espresso si quieres"
+      },
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 5.75,
+          "calories": 250,
+          "sugarG": 42
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 6.75,
+          "calories": 350,
+          "sugarG": 60
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "dietary": [
+        "vegetarian",
+        "gluten-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "frozen-milk",
+        "frozen-addins"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [],
+      "id": "cheese-pastelito",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Cheese pastelito",
+        "es": "Pastelito de queso"
+      },
+      "description": {
+        "en": "Flaky puff pastry filled with sweet cream cheese",
+        "es": "Hojaldre relleno de queso crema dulce"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 2.5,
+          "calories": 270,
+          "sugarG": 10
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "sesame"
+      ],
+      "dietary": [
+        "vegetarian"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [],
+      "id": "beef-pastelito",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Beef pastelito",
+        "es": "Pastelito de carne"
+      },
+      "description": {
+        "en": "Puff pastry with savory-sweet picadillo (seasoned ground beef)",
+        "es": "Hojaldre con picadillo de res, dulce y salado"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 3.25,
+          "calories": 330,
+          "sugarG": 9
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "sesame"
+      ],
+      "dietary": []
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [],
+      "id": "butter-croissant",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Butter croissant",
+        "es": "Croissant de mantequilla"
+      },
+      "description": {
+        "en": "Golden, all-butter croissant baked every morning",
+        "es": "Croissant dorado de pura mantequilla, horneado cada mañana"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 3.5,
+          "calories": 270,
+          "sugarG": 6
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "sesame"
+      ],
+      "dietary": [
+        "vegetarian"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [],
+      "id": "chocolate-croissant",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Chocolate croissant",
+        "es": "Croissant de chocolate"
+      },
+      "description": {
+        "en": "Butter croissant with two bars of dark chocolate",
+        "es": "Croissant de mantequilla con dos barras de chocolate oscuro"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 3.95,
+          "calories": 330,
+          "sugarG": 14
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs",
+        "soybeans"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "sesame"
+      ],
+      "dietary": [
+        "vegetarian"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [
+        "new"
+      ],
+      "id": "vegan-banana-bread",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Vegan banana bread",
+        "es": "Pan de plátano vegano"
+      },
+      "description": {
+        "en": "Moist banana bread made with oil instead of butter, no eggs",
+        "es": "Pan de plátano húmedo hecho con aceite en vez de mantequilla, sin huevo"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 3.5,
+          "calories": 290,
+          "sugarG": 20
+        }
+      ],
+      "allergens": [
+        "wheat"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "sesame"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "dairy-free"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [
+        "new"
+      ],
+      "id": "almond-orange-muffin",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Almond-orange muffin (gluten-free)",
+        "es": "Muffin de almendra y naranja (sin gluten)"
+      },
+      "description": {
+        "en": "Almond flour, orange zest and olive oil. Made without gluten ingredients and without dairy",
+        "es": "Harina de almendra, ralladura de naranja y aceite de oliva. Hecho sin ingredientes con gluten y sin lácteos"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 3.75,
+          "calories": 340,
+          "sugarG": 18
+        }
+      ],
+      "allergens": [
+        "tree-nuts",
+        "eggs"
+      ],
+      "mayContain": [
+        "wheat",
+        "milk",
+        "sesame"
+      ],
+      "dietary": [
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [
+        "staff-pick"
+      ],
+      "id": "cuban-toast",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Cuban toast",
+        "es": "Tostada cubana"
+      },
+      "description": {
+        "en": "Pressed Cuban bread with butter; perfect for dunking in café con leche",
+        "es": "Pan cubano a la plancha con mantequilla, ideal para mojar en café con leche"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 3.25,
+          "calories": 280,
+          "sugarG": 3
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk"
+      ],
+      "mayContain": [
+        "sesame"
+      ],
+      "dietary": [
+        "vegetarian"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [],
+      "id": "egg-cheese-cuban",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Egg & cheese on Cuban bread",
+        "es": "Huevo y queso en pan cubano"
+      },
+      "description": {
+        "en": "Scrambled eggs and melted Swiss on pressed Cuban bread",
+        "es": "Huevos revueltos y queso suizo derretido en pan cubano a la plancha"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 6.5,
+          "calories": 450,
+          "sugarG": 4
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "sesame"
+      ],
+      "dietary": [
+        "vegetarian"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [],
+      "id": "avocado-toast",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Avocado toast",
+        "es": "Tostada de aguacate"
+      },
+      "description": {
+        "en": "Smashed avocado, lime and chili flakes on toasted sourdough",
+        "es": "Aguacate machacado, limón y hojuelas de chile sobre pan de masa madre tostado"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 8.5,
+          "calories": 380,
+          "sugarG": 3
+        }
+      ],
+      "allergens": [
+        "wheat"
+      ],
+      "mayContain": [
+        "sesame"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "dairy-free",
+        "nut-free"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [],
+      "id": "spanish-tortilla",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Spanish tortilla",
+        "es": "Tortilla española"
+      },
+      "description": {
+        "en": "A thick slice of potato and onion omelet, served warm",
+        "es": "Una porción gruesa de tortilla de papa y cebolla, servida tibia"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 5.5,
+          "calories": 290,
+          "sugarG": 2
+        }
+      ],
+      "allergens": [
+        "eggs"
+      ],
+      "dietary": [
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [],
+      "id": "yogurt-parfait",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Greek yogurt parfait",
+        "es": "Parfait de yogur griego"
+      },
+      "description": {
+        "en": "Greek yogurt, mango, berries and gluten-free almond granola",
+        "es": "Yogur griego, mango, frutos rojos y granola de almendra sin gluten"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 6.25,
+          "calories": 320,
+          "sugarG": 24
+        }
+      ],
+      "allergens": [
+        "milk",
+        "tree-nuts"
+      ],
+      "dietary": [
+        "vegetarian",
+        "gluten-free"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [
+        "new"
+      ],
+      "id": "overnight-oats",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Overnight oats",
+        "es": "Avena remojada"
+      },
+      "description": {
+        "en": "Gluten-free oats soaked in oat milk with chia, banana and cinnamon",
+        "es": "Avena sin gluten remojada en leche de avena con chía, plátano y canela"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 5.75,
+          "calories": 360,
+          "sugarG": 16
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-09"
+      },
+      "tags": [],
+      "id": "tropical-fruit-cup",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Tropical fruit cup",
+        "es": "Vaso de frutas tropicales"
+      },
+      "description": {
+        "en": "Fresh mango, pineapple and papaya with a squeeze of lime",
+        "es": "Mango, piña y papaya frescos con un toque de limón"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 5.25,
+          "calories": 120,
+          "sugarG": 22
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ]
     },
     {
       "id": "ham-croqueta",

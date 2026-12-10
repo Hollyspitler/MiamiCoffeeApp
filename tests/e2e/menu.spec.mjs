@@ -18,18 +18,18 @@ test.afterEach(async () => {
 
 test("browse the menu: prices, calories, allergens", async ({ page }) => {
   await page.goto("/");
-  const card = page.locator("article.card", { has: page.getByRole("heading", { name: "Cortadito" }) });
+  const card = page.locator("#cat-espresso article.card", { has: page.getByRole("heading", { name: "Cortadito" }) });
   await expect(card).toContainText("$3.75");
   await expect(card).toContainText("Cal");
   await expect(card).toContainText("Contains: milk.");
   await expect(page.locator("#view-menu .tax-line")).toHaveText("Prices don't include sales tax (7% in Miami-Dade).");
-  await expect(page.getByRole("heading", { name: "Oat milk lavender latte" })).toBeVisible();
-  await expect(page.locator("article.card", { has: page.getByRole("heading", { name: "Cuban cold brew" }) })).toContainText("60-120 Cal (est.)");
+  await expect(page.locator("#cat-espresso").getByRole("heading", { name: "Oat milk lavender latte" })).toBeVisible();
+  await expect(page.locator("#cat-cold article.card", { has: page.getByRole("heading", { name: "Cuban cold brew" }) })).toContainText("60-120 Cal (est.)");
 });
 
 test("item sheet: oat milk changes price, calories and allergens", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Options & details: Café con leche" }).click();
+  await page.locator("#cat-espresso").getByRole("button", { name: "Options & details: Café con leche" }).click();
   const sheet = page.locator("dialog#item-sheet");
   await expect(sheet).toBeVisible();
   await expect(sheet).not.toContainText("null");
@@ -61,7 +61,7 @@ test("filters: chips narrow results and the summary counts them", async ({ page 
   await page.getByRole("button", { name: /^Vegan$/ }).click();
   await expect(page.locator("#filters-summary")).toContainText("1");
   await expect(page.locator("#results article").first()).toBeVisible();
-  expect(await page.locator("#results article h3").allTextContents()).toEqual(["Cafecito", "Oat milk lavender latte", "Cuban cold brew"]);
+  expect(await page.locator("#results article h3").allTextContents()).toEqual(["Cafecito", "Oat milk lavender latte", "Cuban cold brew", "Vegan banana bread", "Avocado toast", "Overnight oats", "Tropical fruit cup"]);
 });
 
 test("Spanish: one tap switches text and <html lang>, and it is remembered", async ({ page }) => {
@@ -81,7 +81,7 @@ test("offline: the saved menu loads with offline and availability notices", asyn
   await expect(page.locator("article.card").first()).toBeVisible();
   await context.setOffline(true);
   await page.reload();
-  await expect(page.locator("article.card", { has: page.getByRole("heading", { name: "Cortadito" }) })).toBeVisible();
+  await expect(page.locator("#cat-espresso article.card", { has: page.getByRole("heading", { name: "Cortadito" }) })).toBeVisible();
   await expect(page.locator("#banners")).toContainText("You're offline");
   await expect(page.locator("#banners")).toContainText("Availability may be out of date.");
   await context.setOffline(false);
@@ -120,7 +120,7 @@ for (const view of ["menu", "search", "info"]) {
 
 test("accessibility: the item sheet and Spanish view pass too", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: "Options & details: Cortadito" }).click();
+  await page.locator("#cat-espresso").getByRole("button", { name: "Options & details: Cortadito" }).click();
   expect((await axe(page).analyze()).violations.map((v) => v.id)).toEqual([]);
   await page.keyboard.press("Escape");
   await page.getByRole("button", { name: "Ver en español" }).click();
