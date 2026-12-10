@@ -193,3 +193,20 @@ test("console screens pass the accessibility scan", async ({ page }) => {
   await logInAdmin(page);
   await a11y(page);
 });
+
+test("Owner tools (live): Square sync and a supplier label only make proposals; Approve stays in Proposals", async ({ page }) => {
+  await logInAdmin(page);
+  await page.getByRole("button", { name: "Owner tools" }).click();
+  await expect(page.locator("#tool-square")).toBeVisible();
+  await page.getByRole("button", { name: /Sync from Square/ }).click();
+  await expect(page.locator("#tool-square .status")).toContainText("Proposal made");
+  await expect(page.locator("#tool-square")).toContainText("Pistachio Cronut");
+  await page.locator("#label-product").fill("Oat milk");
+  await page.locator("#label-text").fill("Contains: soy. May contain tree nuts.");
+  await page.getByRole("button", { name: "Check this label" }).click();
+  await expect(page.locator("#tool-label .alert")).toContainText("Re-check");
+  await page.getByRole("button", { name: /^Proposals/ }).click();
+  await expect(page.locator("#proposal-list .proposal")).toHaveCount(2);
+  await expect(page.locator("#proposal-list")).toContainText("Square");
+  await a11y(page);
+});

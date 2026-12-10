@@ -186,7 +186,7 @@ WEATHER = re.compile(r"weather|meteo", re.I)
 WEATHER_OK_PATHS = (".claude/agents/growth/specials-planner.md", ".claude/skills/weather-aware-specials/", "knowledge/specials-planner/",
                     "docs/decisions/0012-", "docs/decisions/0013-",
                     # D13 (proposed): Home weather widget, Function and tests
-                    "public/js/menu-core.js", "public/js/app.js", "public/js/site-strings.js", "public/styles.css", "public/js/demo-engine.js", "public/data/menu.json")
+                    "public/js/menu-core.js", "public/js/app.js", "public/js/site-strings.js", "public/styles.css", "public/js/demo-engine.js", "public/js/owner-engine.js", "public/data/menu.json")
 WEATHER_OK_LINE = re.compile(r"specials-planner|weather-aware-specials|\bD12\b|\bD13\b|ADR 0013|api\.weather\.gov|\bNWS\b|Benny", re.I)
 scan = [ROOT / "CLAUDE.md"] + [p for d in (".claude", "knowledge", "docs", "public", "src") for p in (ROOT / d).rglob("*")
         if p.is_file() and "node_modules" not in p.parts and "vendor" not in p.parts and p.suffix in {".md", ".mjs", ".js", ".json", ".html", ".css", ".toml"}]
