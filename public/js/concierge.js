@@ -26,7 +26,7 @@ const S = {
     hi: "Hi! I answer from our menu only. Ask about an item or an allergen, like “Does the cortadito have milk?” or “What can I have without tree nuts?”",
     severe: "Because your allergy is severe, please talk to a staff member before you order. Show them your allergy card. I can tell you what our recipes list, but only staff can check how your food is made today.",
     fallback: "I can only answer questions about our menu, from the menu itself. For anything else, please ask our staff.",
-    recipeHas: (n, a) => `${n}: the recipe contains ${a}.`, recipeNot: (n, a) => `${n}: ${a} ${a.includes(",") ? "are" : "is"} not in the recipe as listed.`,
+    recipeHas: (n, a) => `${n}: the recipe contains ${a}.`, recipeNot: (n, a, many) => `${n}: ${a} ${many ? "are" : "is"} not in the recipe as listed.`,
     noneListed: (n) => `${n}: no major allergens are listed in the recipe.`, recipeList: (n, a) => `${n}: the recipe lists ${a}.`,
     swap: (o, a) => `Choose ${o} to leave out ${a}.`, adds: (o, a) => `${o} adds ${a}.`, may: (a) => `It may contain ${a} from shared equipment. Ask staff before ordering.`,
     reviewed: (d) => `Allergens reviewed ${d} by the owner.`, notReviewed: "The owner hasn't reviewed this item's allergens yet. Please ask staff.",
@@ -67,6 +67,8 @@ const S = {
 };
 export const conciergeStrings = (lang) => S[lang] ?? S.en;
 
+// Item names without claims in brackets, e.g. "Almond-orange muffin (gluten-free)" → "Almond-orange muffin".
+const nameOf = (it, lang) => itemText(it.name, lang).replace(/\s*\([^)]*(?:free|sin |san )[^)]*\)/gi, "").trim();
 const list = (xs, lang, joiner = "and") => {
   const s = conciergeStrings(lang);
   if (xs.length <= 1) return xs.join("");
@@ -82,11 +84,12 @@ export const isSevere = (text) => SEVERE.test(` ${norm(text)} `);
 
 // Best item match: the longest item name (EN or ES) found in the question.
 export function findItem(menu, text) {
-  const q = ` ${norm(text).replace(/[^\p{L}\p{N}]+/gu, " ")} `;
+  const key = (x) => norm(x).replace(/[^\p{L}\p{N}]+/gu, " ").replace(/k/g, "c").trim(); // "kortadito" (Kreyòl) = "cortadito"
+  const q = ` ${key(text)} `;
   let best = null, bestLen = 0;
   for (const it of menu.items) {
     for (const name of [it.name.en, it.name.es]) {
-      const n = norm(name).replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+      const n = key(name);
       if (n.length > bestLen && q.includes(` ${n} `)) { best = it; bestLen = n.length; }
     }
   }
@@ -100,13 +103,13 @@ export function guardReply(reply, lang = "en") {
 }
 
 function itemFacts(menu, it, avoid, lang) {
-  const s = conciergeStrings(lang), name = itemText(it.name, lang), lines = [];
+  const s = conciergeStrings(lang), name = nameOf(it, lang), lines = [];
   const asked = avoid.length ? avoid : null;
   if (asked) {
     const has = it.allergens.filter((a) => asked.includes(a));
     const not = asked.filter((a) => !it.allergens.includes(a));
     if (has.length) lines.push(s.recipeHas(name, allergenWords(has, lang)));
-    if (not.length) lines.push(s.recipeNot(name, allergenWords(not, lang)));
+    if (not.length) lines.push(s.recipeNot(name, allergenWords(not, lang), not.length > 1));
     const chk = allergyCheck(menu, it, asked);
     for (const sw of chk.swaps) {
       const names = swapNames(menu, sw, lang);
@@ -135,7 +138,7 @@ export function answer(menu, question, { lang = "en", avoid = [], site = null, l
   const it = findItem(menu, q);
   if (it) {
     const lines = itemFacts(menu, it, mentioned.length ? mentioned : avoid, lang);
-    if (!mentioned.length && !avoid.length) lines.splice(0, 0, s.price(itemText(it.name, lang), priceRange(it, lang), calorieLabel(it, lang)));
+    if (!mentioned.length && !avoid.length) lines.splice(0, 0, s.price(nameOf(it, lang), priceRange(it, lang), calorieLabel(it, lang)));
     if (itemState(it, live, now) === "sold-out") lines.push(s.soldOut);
     lines.push(s.tell);
     return reply("item", lines.join(" "), { items: [it.id] });
@@ -145,7 +148,7 @@ export function answer(menu, question, { lang = "en", avoid = [], site = null, l
     for (const m of menu.items) {
       if (itemState(m, live, now) === "hidden") continue;
       const chk = allergyCheck(menu, m, mentioned);
-      const name = itemText(m.name, lang);
+      const name = nameOf(m, lang);
       if (chk.status === "ok") ok.push(name);
       else if (chk.status === "swap") swaps.push(s.listSwap(name, list(chk.swaps.flatMap((sw) => swapNames(menu, sw, lang)), lang, "or")));
       else if (chk.status === "ask") ask.push(name);

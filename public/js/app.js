@@ -1,36 +1,72 @@
-// Customer menu app. Renders with DOM APIs and textContent only (never innerHTML), so menu text can't
-// inject markup. Data: /data/menu.json (built from data/menu.json) + /api/availability (sold out today).
+// Customer site: Home, Menu, Ask (concierge), Visit, More (Search, Our story, Catering, Cafecito Club, Allergy card,
+// Info, For café owners). Renders with DOM APIs and textContent only (never innerHTML), so menu text can't inject
+// markup. Data: /data/menu.json, /data/site.json, /data/team.json (built from the repo) + /api/availability (sold out).
+// Allergy Safe Mode is saved only in this browser's localStorage ("allergySafe"); nothing about it is ever sent.
 import {
-  t, ALLERGENS, DIETS, formatPrice, calorieLabel, priceRange, containsLine, mayContainLine, optionAllergenNote,
+  t, LANGS, ALLERGENS, DIETS, formatPrice, calorieLabel, priceRange, containsLine, mayContainLine, optionAllergenNote,
   calorieDelta, deltaLabel, defaultSelections, buildTotals, buildSummary, itemState, filterItems, parseQuery, isEstimated,
-  dietItems, dairyFreeSwaps,
+  dietItems, dairyFreeSwaps, itemText, itemTextLang, allergyCheck, swapNames, groupsById,
 } from "./menu-core.js";
+import { openStatus, formatTime, todaysSpecial, savings, mapsLink, DAYS } from "./site-core.js";
+import { answer as conciergeAnswer } from "./concierge.js";
+import { st, ownersLang } from "./site-strings.js";
 import { h, add, clear } from "./dom.js";
 
+const VIEWS = ["home", "menu", "search", "ask", "visit", "story", "catering", "club", "allergy-card", "owners", "more", "info"];
+const TAB_OF = { home: "home", menu: "menu", search: "menu", ask: "ask", visit: "visit" }; // everything else → "more"
+
 const state = {
-  lang: pickLang(), menu: null, live: {}, liveStale: false, tab: "home",
+  lang: pickLang(), menu: null, site: null, team: [], live: {}, liveStale: false, tab: "home",
   filters: { categoryId: null, diet: [], allergenFree: [], temp: null, caffeine: null, maxCal: null }, query: "",
-  installEvent: null, lastFocus: null,
+  installEvent: null, lastFocus: null, allergy: loadAllergy(), chat: [],
 };
 
 function pickLang() {
+  const fromUrl = new URLSearchParams(location.search).get("lang");
+  if (LANGS.includes(fromUrl)) return fromUrl;
   const saved = localStorage.getItem("lang");
-  if (saved === "en" || saved === "es") return saved;
-  return (navigator.language ?? "en").toLowerCase().startsWith("es") ? "es" : "en";
+  if (LANGS.includes(saved)) return saved;
+  const nav = (navigator.language ?? "en").toLowerCase();
+  return nav.startsWith("es") ? "es" : nav.startsWith("ht") ? "ht" : "en";
 }
+function loadAllergy() {
+  try {
+    const v = JSON.parse(localStorage.getItem("allergySafe") ?? "null");
+    if (v && Array.isArray(v.avoid)) return { on: Boolean(v.on), avoid: v.avoid.filter((a) => ALLERGENS.includes(a)) };
+  } catch { /* corrupted value: start fresh */ }
+  return { on: false, avoid: [] };
+}
+function saveAllergy() { localStorage.setItem("allergySafe", JSON.stringify(state.allergy)); }
+const avoid = () => (state.allergy.on ? state.allergy.avoid : []);
+
 const s = () => t(state.lang);
+const ss = () => st(state.lang);
 const $ = (id) => document.getElementById(id);
+const words = (ids, lang = state.lang) => listJoin(ids.map((a) => t(lang).allergens[a] ?? a), lang);
+function listJoin(xs, lang = state.lang, or = false) {
+  const j = { en: [" and ", " or "], es: [" y ", " o "], ht: [" ak ", " oswa "] }[lang] ?? [" and ", " or "];
+  return xs.length <= 1 ? xs.join("") : `${xs.slice(0, -1).join(", ")}${j[or ? 1 : 0]}${xs.at(-1)}`;
+}
+// Item text with lang="en" when Haitian Creole falls back to English.
+const itxt = (obj) => itemText(obj, state.lang);
+const ilang = (obj) => (itemTextLang(obj, state.lang) !== state.lang ? "en" : null);
 
 // ---------- data ----------
-async function loadMenu() {
-  try {
-    const res = await fetch("/data/menu.json");
-    if (!res.ok) throw new Error(String(res.status));
-    state.menu = await res.json();
-  } catch {
+async function getJson(url) {
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(String(res.status));
+  return res.json();
+}
+async function loadData() {
+  const [menu, site, team] = await Promise.allSettled([getJson("/data/menu.json"), getJson("/data/site.json"), getJson("/data/team.json")]);
+  state.site = site.status === "fulfilled" ? site.value : { hours: {}, menuguard: { plans: [] } };
+  state.team = team.status === "fulfilled" ? team.value : [];
+  if (menu.status !== "fulfilled") {
     clear($("menu-list")).append(h("p", { class: "notice" }, s().menuError));
+    renderPages();
     return;
   }
+  state.menu = menu.value;
   render();
   loadAvailability();
 }
@@ -51,20 +87,22 @@ async function loadAvailability() {
 }
 
 // ---------- rendering ----------
+function lookup(obj, path) { return path.split(".").reduce((o, k) => o?.[k], obj); }
 function render() {
   document.documentElement.lang = state.lang;
-  document.title = `${s().appName} — ${s().menu}`;
+  document.title = `${s().appName} · ${ss().footerTag}`;
   for (const el of document.querySelectorAll("[data-i18n]")) {
     const v = s()[el.dataset.i18n];
     if (typeof v === "string") el.textContent = v;
   }
-  const other = state.lang === "en" ? "es" : "en";
-  const btn = $("lang-btn");
-  btn.textContent = t(state.lang).language;
-  btn.lang = other;
-  btn.setAttribute("aria-label", t(state.lang).languageLabel);
+  for (const el of document.querySelectorAll("[data-s]")) {
+    const v = lookup(ss(), el.dataset.s);
+    if (typeof v === "string") el.textContent = v;
+  }
+  $("lang-select").value = state.lang;
   $("q").placeholder = s().searchPlaceholder;
-  renderHome();
+  renderAllergyStrip();
+  renderPages();
   if (!state.menu) return;
   renderMenu();
   renderFilters();
@@ -72,24 +110,106 @@ function render() {
   renderInfo();
   renderBanners();
 }
+function renderPages() {
+  renderHome(); renderVisit(); renderStory(); renderCatering(); renderClub(); renderCard(); renderOwners(); renderMore(); renderAsk(); renderFooter();
+}
 
 function categories() {
   return [...state.menu.categories].sort((a, b) => a.order - b.order);
 }
 
+// ---------- Allergy Safe Mode ----------
+function renderAllergyStrip() {
+  const sw = $("allergy-switch"), on = state.allergy.on && state.allergy.avoid.length > 0;
+  sw.setAttribute("aria-checked", String(on));
+  $("allergy-switch-label").textContent = ss().allergyToggle;
+  const box = clear($("allergy-summary"));
+  if (on) {
+    add(box,
+      h("span", { class: "allergy-list" }, words(state.allergy.avoid)),
+      h("button", { type: "button", class: "link-btn", onclick: openPicker }, ss().allergyEdit),
+      h("a", { href: "#allergy-card", class: "link-btn" }, ss().allergyCardLink));
+  }
+  document.body.classList.toggle("allergy-on", on);
+}
+
+function openPicker() {
+  const dlg = $("allergy-picker"), form = clear($("picker-form"));
+  const chosen = new Set(state.allergy.avoid);
+  const msg = h("p", { class: "form-msg", role: "status", "aria-live": "polite" });
+  add(form,
+    h("div", { class: "sheet-top" },
+      h("h2", { id: "picker-title" }, ss().pickerTitle),
+      h("button", { type: "button", class: "close", "aria-label": s().close, onclick: () => dlg.close() }, "✕")),
+    h("p", { class: "fine" }, ss().pickerNote),
+    h("fieldset", { class: "allergen-grid" },
+      h("legend", { class: "visually-hidden" }, ss().pickerTitle),
+      ALLERGENS.map((a) => h("label", { class: "allergen-opt" },
+        h("input", { type: "checkbox", value: a, checked: chosen.has(a), onchange: (e) => { if (e.target.checked) chosen.add(a); else chosen.delete(a); } }),
+        h("span", {}, cap(s().allergens[a]))))),
+    msg,
+    h("div", { class: "form-actions" },
+      h("button", { type: "button", class: "btn-primary", onclick: () => {
+        if (!chosen.size) { msg.textContent = ss().pickerNeedOne; return; }
+        state.allergy = { on: true, avoid: ALLERGENS.filter((a) => chosen.has(a)) };
+        saveAllergy(); dlg.close(); render();
+      } }, ss().pickerOn),
+      state.allergy.on ? h("button", { type: "button", class: "btn-secondary", onclick: () => { state.allergy = { ...state.allergy, on: false }; saveAllergy(); dlg.close(); render(); } }, ss().pickerOff) : null));
+  state.lastFocus = document.activeElement;
+  dlg.showModal();
+  dlg.querySelector("input")?.focus();
+}
+const cap = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : x);
+
+// The allergy lines for one item card or sheet (only when Allergy Safe Mode is on).
+function allergyLines(it) {
+  const A = avoid();
+  if (!A.length) return null;
+  const chk = allergyCheck(state.menu, it, A);
+  const groups = groupsById(state.menu);
+  const lines = [];
+  if (chk.status === "ok" || chk.status === "ask" || chk.status === "swap") {
+    const absent = A.filter((a) => !chk.base.includes(a));
+    if (absent.length && !chk.base.length) lines.push(h("p", { class: "al al-ok" }, ss().stOk(words(absent))));
+  }
+  for (const sw of chk.swaps) {
+    const names = swapNames(state.menu, sw, state.lang);
+    const what = chk.base.length ? chk.base : A.filter((a) => (groups.get(sw.groupId)?.options.find((o) => o.id === groups.get(sw.groupId)?.defaultOptionId)?.allergens ?? []).includes(a));
+    if (names.length) lines.push(h("p", { class: "al al-swap" }, ss().stSwap(listJoin(names, state.lang, true), words(what))));
+  }
+  if (chk.avoidOptions.length) {
+    const names = chk.avoidOptions.map((o) => `${itxt(groups.get(o.groupId)?.options.find((x) => x.id === o.optionId)?.name)} (${words(o.allergens)})`);
+    lines.push(h("p", { class: "al al-avoid" }, ss().stAvoid(names.join(", "))));
+  }
+  if (chk.mayContain.length) lines.push(h("p", { class: "al al-ask" }, h("span", { "aria-hidden": "true" }, "⚠ "), ss().stAsk(words(chk.mayContain))));
+  lines.push(h("p", { class: "al al-review" }, it.allergensReviewed ? ss().reviewed(it.allergensReviewed.date) : ss().notReviewed));
+  return h("div", { class: `allergy-box status-${chk.status}` }, lines);
+}
+const hiddenByAllergy = (it) => avoid().length > 0 && allergyCheck(state.menu, it, avoid()).status === "contains";
+
 function renderMenu() {
   if (!state.menu) return;
-  const nav = clear($("cat-nav")), list = clear($("menu-list"));
+  const nav = clear($("cat-nav")), list = clear($("menu-list")), note = clear($("menu-allergy"));
+  const visible = (it) => itemState(it, state.live) !== "hidden" && !hiddenByAllergy(it);
+  if (avoid().length) {
+    const hidden = state.menu.items.filter((it) => itemState(it, state.live) !== "hidden" && hiddenByAllergy(it)).length;
+    add(note, h("div", { class: "allergy-note" },
+      h("p", { class: "allergy-note-title" }, ss().modeOn(words(avoid()))),
+      hidden ? h("p", {}, ss().hiddenCount(hidden, listJoin(avoid().map((a) => s().allergens[a]), state.lang, true))) : null,
+      h("p", { class: "fine" }, ss().tellStaff),
+      h("p", { class: "allergy-note-actions" },
+        h("button", { type: "button", class: "btn-secondary", onclick: openPicker }, ss().allergyEdit),
+        h("a", { href: "#allergy-card", class: "btn-secondary" }, ss().allergyCardLink))));
+  }
   for (const c of categories()) {
-    const items = state.menu.items.filter((it) => it.categoryId === c.id && itemState(it, state.live) !== "hidden");
+    const items = state.menu.items.filter((it) => it.categoryId === c.id && visible(it));
     if (!items.length) continue;
-    nav.append(h("a", { href: `#cat-${c.id}`, class: "pill", onclick: (e) => { e.preventDefault(); scrollToCategory(c.id); } }, c.name[state.lang]));
+    nav.append(h("a", { href: `#cat-${c.id}`, class: "pill", lang: ilang(c.name), onclick: (e) => { e.preventDefault(); scrollToCategory(c.id); } }, itxt(c.name)));
     list.append(h("section", { class: "category", id: `cat-${c.id}`, "aria-labelledby": `cat-h-${c.id}` },
-      h("h2", { id: `cat-h-${c.id}`, class: "category-title" }, c.name[state.lang]),
+      h("h2", { id: `cat-h-${c.id}`, class: "category-title", lang: ilang(c.name) }, itxt(c.name)),
       h("div", { class: "cards" }, items.map((it) => card(it)))));
   }
   // Diet sections, built from each item's tags so they always match the menu.
-  const visible = (it) => itemState(it, state.live) !== "hidden";
   const dietSection = (id, title, note, groups) => {
     if (!groups.some((g) => g.items.length)) return;
     nav.append(h("a", { href: `#cat-${id}`, class: "pill pill-diet", onclick: (e) => { e.preventDefault(); scrollToCategory(id); } }, title));
@@ -105,7 +225,7 @@ function renderMenu() {
   dietSection("dairy-free", s().dfSection, s().dfNote, [
     { key: "", title: swapItems.length ? s().dfAsMade : null, items: dietItems(state.menu, "dairy-free").filter(visible) },
     { key: "-swap", title: s().dfSwapTitle, items: swapItems,
-      swaps: (it) => s().swapLine.replace("{opts}", dairyFreeSwaps(state.menu, it, state.lang).join(state.lang === "es" ? " o " : " or ")) },
+      swaps: (it) => s().swapLine.replace("{opts}", dairyFreeSwaps(state.menu, it, state.lang).join(state.lang === "es" ? " o " : state.lang === "ht" ? " oswa " : " or ")) },
   ]);
   dietSection("gluten-free", s().gfSection, s().gfNote, [{ key: "", title: null, items: dietItems(state.menu, "gluten-free").filter(visible) }]);
 }
@@ -122,38 +242,39 @@ function photo(it, cls = "card-photo") {
   if (!it.photo) return null;
   const file = it.photo.src.replace(/^\/images\/menu\//, "");
   return h("img", {
-    class: cls, src: `/img/menu/${file}`, alt: it.photo.alt[state.lang], width: it.photo.width, height: it.photo.height,
+    class: cls, src: `/img/menu/${file}`, alt: itxt(it.photo.alt), width: it.photo.width, height: it.photo.height,
     loading: "lazy", decoding: "async",
   });
 }
 
 function sizeLine(it, size) {
-  const parts = [size.label[state.lang], formatPrice(size.price, state.lang), `${isEstimated(it) ? "≈ " : ""}${size.calories} Cal`];
+  const parts = [itxt(size.label), formatPrice(size.price, state.lang), `${isEstimated(it) ? "≈ " : ""}${size.calories} Cal`];
   if (size.caffeineMg != null) parts.push(`${size.caffeineMg} ${s().caffeine}`);
   return parts.join(" · ");
 }
 
 function card(it, matchSizes = null, ctx = matchSizes ? "r" : "m", note = null) {
-  const st = itemState(it, state.live);
+  const st0 = itemState(it, state.live);
   const tags = (it.tags ?? []).map((tg) => h("span", { class: `tag tag-${tg}` }, s().tags[tg] ?? tg));
-  if (st === "sold-out") tags.unshift(h("span", { class: "tag tag-soldout" }, s().soldOut));
-  if (st === "back-soon") tags.unshift(h("span", { class: "tag tag-soldout" }, s().backSoon));
+  if (st0 === "sold-out") tags.unshift(h("span", { class: "tag tag-soldout" }, s().soldOut));
+  if (st0 === "back-soon") tags.unshift(h("span", { class: "tag tag-soldout" }, s().backSoon));
   const may = mayContainLine(it, state.lang);
-  return h("article", { class: `card${st !== "available" ? " is-unavailable" : ""}`, "data-item": it.id, "aria-labelledby": `item-${it.id}-${ctx}` },
+  return h("article", { class: `card${st0 !== "available" ? " is-unavailable" : ""}`, "data-item": it.id, "aria-labelledby": `item-${it.id}-${ctx}` },
     photo(it),
     h("div", { class: "card-body" },
       h("div", { class: "card-head" },
-        h("h3", { id: `item-${it.id}-${ctx}`, class: "card-title" }, it.name[state.lang]),
+        h("h3", { id: `item-${it.id}-${ctx}`, class: "card-title", lang: ilang(it.name) }, itxt(it.name)),
         h("p", { class: "card-price" }, h("span", { class: "price" }, priceRange(it, state.lang)), " · ", h("span", { class: "cal" }, calorieLabel(it, state.lang)))),
       tags.length ? h("p", { class: "tags" }, tags) : null,
-      h("p", { class: "card-desc" }, it.description[state.lang]),
+      h("p", { class: "card-desc", lang: ilang(it.description) }, itxt(it.description)),
       note ? h("p", { class: "swap-note" }, note) : null,
       h("ul", { class: "sizes", "aria-label": s().size }, it.sizes.map((sz) => h("li", {}, sizeLine(it, sz)))),
-      matchSizes ? h("p", { class: "qualifies" }, `${s().qualifies}: ${matchSizes.map((sz) => `${sz.label[state.lang]}: ${sz.calories} Cal`).join(", ")}`) : null,
+      matchSizes ? h("p", { class: "qualifies" }, `${s().qualifies}: ${matchSizes.map((sz) => `${itxt(sz.label)}: ${sz.calories} Cal`).join(", ")}`) : null,
       h("p", { class: "allergens" }, containsLine(it.allergens, state.lang)),
       may ? h("p", { class: "allergens may" }, may) : null,
+      allergyLines(it),
       // The accessible name starts with the visible label (WCAG 2.5.3) and adds which item.
-      h("button", { type: "button", class: "btn-secondary", "aria-label": `${s().details}: ${it.name[state.lang]}`, onclick: (e) => openSheet(it, e.currentTarget) },
+      h("button", { type: "button", class: "btn-secondary", "aria-label": `${s().details}: ${itxt(it.name)}`, onclick: (e) => openSheet(it, e.currentTarget) },
         s().details)));
 }
 
@@ -166,22 +287,26 @@ function openSheet(it, opener) {
   const sel = { size: it.sizes[0].id, options: defaultSelections(state.menu, it) };
   const summary = h("p", { class: "build-summary", role: "status", "aria-live": "polite" });
   const buildAllergens = h("p", { class: "allergens" });
+  const buildWarn = h("p", { class: "al al-ask build-warn", role: "status" });
   const update = () => {
     const tot = buildTotals(state.menu, it, sel.size, sel.options);
     summary.textContent = `${s().total}: ${buildSummary(tot, it, state.lang)}`;
     buildAllergens.textContent = containsLine(tot.allergens, state.lang);
+    const bad = tot.allergens.filter((a) => avoid().includes(a));
+    buildWarn.textContent = bad.length ? `⚠ ${ss().buildHas(words(bad))}` : "";
+    buildWarn.hidden = !bad.length;
     showNutrition();
     for (const el of body.querySelectorAll("[data-delta-for]")) {
       const o = groups.get(el.dataset.group)?.options.find((x) => x.id === el.dataset.deltaFor);
       if (o) el.textContent = optionText(it, o, sel.size);
     }
   };
-  const st = itemState(it, state.live);
+  const st0 = itemState(it, state.live);
   const sizeSet = it.sizes.length > 1 ? h("fieldset", { class: "choice" },
     h("legend", {}, s().size),
     h("div", { class: "segmented" }, it.sizes.map((sz, i) => h("label", { class: "seg" },
       h("input", { type: "radio", name: "size", value: sz.id, checked: i === 0, onchange: () => { sel.size = sz.id; update(); } }),
-      h("span", {}, `${sz.label[state.lang]} · ${formatPrice(sz.price, state.lang)}`))))) : null;
+      h("span", {}, `${itxt(sz.label)} · ${formatPrice(sz.price, state.lang)}`))))) : null;
   const optionSets = (it.modifierGroupIds ?? []).map((gid) => {
     const g = groups.get(gid);
     if (!g) return null;
@@ -195,6 +320,7 @@ function openSheet(it, opener) {
     }
     for (const o of g.options.filter((x) => x.available !== false)) {
       const checked = (sel.options[gid] ?? []).includes(o.id);
+      const hits = (o.allergens ?? []).filter((a) => avoid().includes(a));
       inputs.push(h("label", { class: "opt" },
         h("input", {
           type: single ? "radio" : "checkbox", name: `g-${gid}`, value: o.id, checked,
@@ -210,9 +336,11 @@ function openSheet(it, opener) {
             update();
           },
         }),
-        h("span", {}, h("span", { class: "opt-name" }, o.name[state.lang]), " ", h("span", { class: "opt-meta", "data-delta-for": o.id, "data-group": gid }, ""))));
+        h("span", {}, h("span", { class: "opt-name", lang: ilang(o.name) }, itxt(o.name)), " ",
+          h("span", { class: "opt-meta", "data-delta-for": o.id, "data-group": gid }, ""),
+          hits.length ? h("span", { class: "opt-warn" }, ` ⚠ ${ss().optionHas(words(hits))}`) : null)));
     }
-    return h("fieldset", { class: "choice" }, h("legend", {}, `${g.name[state.lang]} `, h("span", { class: "hint" }, `(${hint})`)), inputs);
+    return h("fieldset", { class: "choice" }, h("legend", {}, `${itxt(g.name)} `, h("span", { class: "hint" }, `(${hint})`)), inputs);
   });
   // Nutrition for the selected size (base recipe, before options).
   const nutritionSummary = h("summary", {}), nutritionBody = h("tbody", {});
@@ -221,21 +349,22 @@ function openSheet(it, opener) {
     const sz = it.sizes.find((x) => x.id === sel.size) ?? it.sizes[0];
     const rows = Object.entries(sz.nutrition ?? {}).map(([k, v]) => h("tr", {}, h("th", { scope: "row" }, s().nutrients[k] ?? k), h("td", {}, `${v}${k.endsWith("Mg") ? " mg" : " g"}`)));
     if (sz.sugarG != null) rows.push(h("tr", {}, h("th", { scope: "row" }, s().nutrients.sugarG), h("td", {}, `${sz.sugarG} g`)));
-    nutritionSummary.textContent = `${s().nutritionFacts} — ${sz.label[state.lang]}`;
+    nutritionSummary.textContent = `${s().nutritionFacts} — ${itxt(sz.label)}`;
     clear(nutritionBody).append(...rows);
     nutrition.hidden = !rows.length;
   };
   add(body,
     h("div", { class: "sheet-top" },
-      h("h2", { id: "sheet-title" }, it.name[state.lang]),
+      h("h2", { id: "sheet-title", lang: ilang(it.name) }, itxt(it.name)),
       h("button", { type: "button", class: "close", "aria-label": s().close, onclick: () => dlg.close() }, "✕")),
     photo(it, "sheet-photo"),
-    st !== "available" ? h("p", { class: "tag tag-soldout" }, st === "sold-out" ? s().soldOut : s().backSoon) : null,
-    h("p", {}, it.description[state.lang]),
+    st0 !== "available" ? h("p", { class: "tag tag-soldout" }, st0 === "sold-out" ? s().soldOut : s().backSoon) : null,
+    h("p", { lang: ilang(it.description) }, itxt(it.description)),
     h("p", { class: "cal-line" }, `${priceRange(it, state.lang)} · ${calorieLabel(it, state.lang)}`),
     isEstimated(it) ? h("p", { class: "est-note" }, s().estExplain) : null,
+    allergyLines(it),
     sizeSet, ...optionSets,
-    summary, buildAllergens,
+    summary, buildAllergens, buildWarn,
     mayContainLine(it, state.lang) ? h("p", { class: "allergens may" }, mayContainLine(it, state.lang)) : null,
     nutrition,
     h("p", { class: "fine" }, s().fda2));
@@ -292,7 +421,7 @@ function renderFilters() {
   });
   const calOut = h("output", { for: "max-cal", class: "cal-out" }, f.maxCal == null ? s().anyCal : s().upToCal(f.maxCal));
   add(box,
-    group(s().category, categories().map((c) => chip(c.name[state.lang], f.categoryId === c.id, toggle("categoryId", c.id)))),
+    group(s().category, categories().map((c) => chip(itxt(c.name), f.categoryId === c.id, toggle("categoryId", c.id)))),
     group(s().diet, DIETS.map((d) => chip(s().diets[d], f.diet.includes(d), toggle("diet", d)))),
     group(s().allergenFree, ALLERGENS.map((a) => chip(s().allergens[a], f.allergenFree.includes(a), toggle("allergenFree", a)))),
     group(s().temperature, ["hot", "iced"].map((x) => chip(s()[x], f.temp === x, toggle("temp", x)))),
@@ -316,26 +445,312 @@ function renderResults() {
   if (!state.menu) return;
   const f = currentFilters();
   if (f.maxCal === Infinity) f.maxCal = null;
-  const res = filterItems(state.menu, f, state.live);
+  const res = filterItems(state.menu, f, state.live).filter((r) => !hiddenByAllergy(r.item));
   $("result-count").textContent = res.length ? s().results(res.length) : s().noResults;
   const box = clear($("results"));
   box.append(h("div", { class: "cards" }, res.map((r) => card(r.item, f.maxCal != null ? r.sizes : null))));
 }
 
-// ---------- home: about Coffee Co. ----------
+// ---------- shared page pieces ----------
+function placeholderImg(name, cls = "ph-img") {
+  return h("figure", { class: `ph ${cls}` },
+    h("img", { src: `/images/placeholders/${name}.svg`, alt: "", width: 1200, height: 900, decoding: "async", loading: name === "hero" ? "eager" : "lazy" }),
+    h("figcaption", { class: "ph-label" }, ss().photoPlaceholder));
+}
+function openLabel() {
+  const site = state.site;
+  if (!site?.hours || !Object.keys(site.hours).length) return null;
+  const o = openStatus(site.hours);
+  const L = ss();
+  const text = o.open ? L.openNow(formatTime(o.closesAt, state.lang))
+    : o.opensAt ? (o.opensDay && o.opensDay !== openStatusDay() ? L.closedOpensDay(L.days[o.opensDay], formatTime(o.opensAt, state.lang)) : L.closedOpens(formatTime(o.opensAt, state.lang)))
+    : L.closed;
+  return h("p", { class: `open-label ${o.open ? "is-open" : "is-closed"}`, id: "open-label" },
+    h("span", { class: "dot", "aria-hidden": "true" }), text,
+    site.hoursConfirmed ? null : h("span", { class: "tbd" }, ` · ${L.hoursTbd}`));
+}
+const openStatusDay = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short" }).format(new Date()).toLowerCase().slice(0, 3);
+function hoursText() {
+  const site = state.site, L = ss();
+  if (!site?.hours) return "";
+  const first = site.hours.mon?.[0];
+  const same = first && DAYS.every((d) => JSON.stringify(site.hours[d]) === JSON.stringify(site.hours.mon));
+  if (same) return `${formatTime(first[0], state.lang)} – ${formatTime(first[1], state.lang)}`;
+  return ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map((d) => `${L.days[d]} ${(site.hours[d] ?? []).map(([a, b]) => `${formatTime(a, state.lang)}–${formatTime(b, state.lang)}`).join(", ") || L.closed}`).join("; ");
+}
+
+// Forms compose an email to the café (no server stores customer data). Without an address set, they say so.
+function mailForm({ id, fields, to, subject, submitLabel }) {
+  const L = ss(), msg = h("p", { class: "form-msg", role: "status", "aria-live": "polite" });
+  const form = h("form", { class: "card form-card", id, novalidate: true },
+    fields.map((f) => h("div", { class: "field" },
+      h("label", { for: `${id}-${f.name}` }, f.label),
+      f.type === "textarea"
+        ? h("textarea", { id: `${id}-${f.name}`, name: f.name, rows: 3 })
+        : h("input", { id: `${id}-${f.name}`, name: f.name, type: f.type ?? "text", autocomplete: f.autocomplete ?? "off", inputmode: f.inputmode ?? null, required: f.required ? "" : null, min: f.min ?? null }))),
+    h("button", { type: "submit", class: "btn-primary" }, submitLabel), msg);
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    if (fields.some((f) => f.required && !String(data[f.name] ?? "").trim())) { msg.textContent = L.fRequired; return; }
+    if (!to) { msg.textContent = L.fNotReady; return; }
+    const body = fields.map((f) => `${f.label}: ${String(data[f.name] ?? "").slice(0, 1000)}`).join("\n");
+    location.href = `mailto:${encodeURIComponent(to)}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    msg.textContent = L.fOpened;
+  });
+  return form;
+}
+
+// ---------- Home ----------
 function renderHome() {
-  const box = clear($("home-body"));
-  const block = (icon, title, ...body) => h("section", { class: "home-block" },
-    h("h3", {}, h("span", { class: "home-icon", "aria-hidden": "true" }, icon), title), ...body);
+  const box = clear($("home-body")), L = ss(), site = state.site ?? {};
+  const special = state.menu ? todaysSpecial(state.menu, { live: state.live, avoid: avoid() }) : null;
+  const dirs = site ? mapsLink(site) : null;
   add(box,
-    h("p", { class: "home-intro" }, s().aboutIntro),
-    block("🌴", s().cultureTitle, h("p", {}, s().cultureBody)),
-    block("🥑", s().freshTitle, h("p", {}, s().freshBody)),
-    block("💚", s().allergyTitle, h("p", {}, s().allergyBody), h("p", { class: "fine" }, s().allergyFine)),
-    block("🕕", s().hoursTitle, h("p", { class: "home-hours" }, s().hoursBody)),
-    h("p", { class: "home-actions" },
-      h("a", { href: "#menu", class: "btn-primary" }, s().seeMenu),
-      h("a", { href: "#search", class: "btn-secondary" }, s().findFood)));
+    h("section", { class: "hero" },
+      placeholderImg("hero", "hero-img"),
+      h("div", { class: "hero-copy" },
+        h("p", { class: "kicker" }, L.heroKicker),
+        h("p", { class: "hero-title", role: "heading", "aria-level": "2" }, L.heroTitle),
+        h("p", { class: "promise" }, L.promise),
+        openLabel(),
+        h("div", { class: "hero-actions" },
+          h("a", { href: "#menu", class: "btn-primary btn-lg" }, L.ctaMenu),
+          site.orderUrl ? h("a", { href: site.orderUrl, class: "btn-secondary btn-lg", rel: "noopener" }, L.ctaOrder)
+            : h("span", { class: "btn-secondary btn-lg is-disabled", "aria-disabled": "true" }, L.ctaOrderSoon),
+          h("a", { href: dirs ?? "#visit", class: "btn-secondary btn-lg", rel: dirs ? "noopener" : null }, L.ctaDirections)))),
+    h("section", { class: "home-section", "aria-labelledby": "special-h" },
+      h("h3", { id: "special-h", class: "section-title" }, L.specialTitle),
+      special ? h("article", { class: "special" },
+        placeholderImg("item", "special-img"),
+        h("div", { class: "special-body" },
+          h("p", { class: "special-name", lang: ilang(special.name) }, itxt(special.name)),
+          h("p", { class: "card-desc", lang: ilang(special.description) }, itxt(special.description)),
+          h("p", { class: "card-price" }, `${priceRange(special, state.lang)} · ${calorieLabel(special, state.lang)}`),
+          h("p", { class: "allergens" }, containsLine(special.allergens, state.lang)),
+          h("button", { type: "button", class: "btn-secondary", "aria-label": `${L.specialSee}: ${itxt(special.name)}`, onclick: (e) => openSheet(special, e.currentTarget) }, L.specialSee)))
+        : h("p", {}, L.specialNone)),
+    h("section", { class: "home-section promo-allergy", "aria-labelledby": "allergy-h" },
+      h("h3", { id: "allergy-h", class: "section-title" }, L.allergyPromoTitle),
+      h("p", {}, L.allergyPromo),
+      h("button", { type: "button", class: "btn-primary", onclick: openPicker }, state.allergy.on ? L.allergyEdit : L.allergyPromoBtn)),
+    h("section", { class: "home-section story-teaser", "aria-labelledby": "story-h" },
+      placeholderImg("story", "teaser-img"),
+      h("h3", { id: "story-h", class: "section-title" }, L.storyTitle),
+      h("p", {}, L.storyTeaser),
+      h("a", { href: "#story", class: "btn-secondary" }, L.storyMore)),
+    h("section", { class: "home-section", "aria-labelledby": "club-h" },
+      h("h3", { id: "club-h", class: "section-title" }, L.clubTitle),
+      h("p", {}, L.clubLoyalty),
+      h("a", { href: "#club", class: "btn-secondary" }, L.clubTitle)));
+}
+
+// ---------- Visit ----------
+function renderVisit() {
+  const box = clear($("visit-body")), L = ss(), site = state.site ?? {};
+  const a = site.address, dirs = mapsLink(site);
+  add(box,
+    placeholderImg("storefront"),
+    openLabel(),
+    h("section", { class: "info-block" }, h("h3", {}, L.addressTitle),
+      a ? h("address", {}, [a.street, `${a.city}, ${a.region} ${a.postalCode ?? ""}`.trim()].filter(Boolean).map((l) => h("span", { class: "addr-line" }, l)))
+        : h("p", { class: "tbd-text" }, L.addressTbd),
+      dirs ? h("a", { href: dirs, class: "btn-primary", rel: "noopener" }, L.ctaDirections) : h("p", { class: "fine" }, L.mapTbd)),
+    h("section", { class: "info-block" }, h("h3", {}, L.hoursTitle),
+      h("table", { class: "hours-table" }, h("tbody", {}, ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map((d) => h("tr", {},
+        h("th", { scope: "row" }, cap(L.days[d])),
+        h("td", {}, (site.hours?.[d] ?? []).map(([f, to]) => `${formatTime(f, state.lang)} – ${formatTime(to, state.lang)}`).join(", ") || L.closed))))),
+      h("p", { class: "fine" }, site.hoursConfirmed ? L.miamiTime : `${L.hoursTbd} · ${L.miamiTime}`)),
+    site.phone ? h("section", { class: "info-block" }, h("h3", {}, L.phoneTitle), h("a", { href: `tel:${site.phone.replace(/[^\d+]/g, "")}` }, site.phone)) : null);
+}
+
+// ---------- Story ----------
+function renderStory() {
+  const box = clear($("story-body")), L = ss(), story = state.site?.ownerStory;
+  add(box, placeholderImg("story"),
+    story ? (story[state.lang] ?? story.en ?? "").split(/\n\n+/).map((p) => h("p", { class: "story-p", lang: story[state.lang] ? null : "en" }, p))
+      : h("p", { class: "tbd-text" }, L.storyTbd));
+}
+
+// ---------- Catering ----------
+function renderCatering() {
+  const box = clear($("catering-body")), L = ss();
+  add(box,
+    placeholderImg("catering"),
+    h("p", { class: "kicker" }, L.cateringSub),
+    h("p", { class: "lede" }, L.cateringBody),
+    mailForm({ id: "catering-form", to: state.site?.cateringEmail, subject: "Colada for the office", submitLabel: L.fSend, fields: [
+      { name: "name", label: L.fName, required: true, autocomplete: "name" },
+      { name: "email", label: L.fEmail, type: "email", required: true, autocomplete: "email" },
+      { name: "phone", label: L.fPhone, type: "tel", autocomplete: "tel" },
+      { name: "date", label: L.fDate, type: "date" },
+      { name: "people", label: L.fPeople, type: "number", inputmode: "numeric", min: 1 },
+      { name: "notes", label: L.fNotes, type: "textarea" },
+    ] }));
+}
+
+// ---------- Cafecito Club ----------
+function renderClub() {
+  const box = clear($("club-body")), L = ss();
+  add(box,
+    placeholderImg("club"),
+    h("section", { class: "loyalty card" },
+      h("h3", {}, L.clubLoyaltyTitle),
+      h("ol", { class: "stamps", "aria-hidden": "true" }, Array.from({ length: 10 }, (_, i) => h("li", { class: i === 9 ? "free" : "" }, i === 9 ? "☕" : ""))),
+      h("p", {}, L.clubLoyalty)),
+    h("section", { class: "info-block" }, h("h3", {}, L.clubNewsTitle), h("p", {}, L.clubNews),
+      mailForm({ id: "club-form", to: state.site?.clubEmail, subject: "Cafecito Club newsletter", submitLabel: L.clubJoin, fields: [
+        { name: "name", label: L.fName, autocomplete: "name" },
+        { name: "email", label: L.fEmail, type: "email", required: true, autocomplete: "email" },
+      ] }),
+      h("p", { class: "fine" }, L.clubPrivacy)));
+}
+
+// ---------- Allergy card (all three languages, always) ----------
+function renderCard() {
+  const box = clear($("card-body")), L = ss();
+  const A = state.allergy.avoid;
+  if (!A.length) {
+    add(box, h("p", {}, L.cardNone), h("button", { type: "button", class: "btn-primary", onclick: openPicker }, L.cardChoose));
+    return;
+  }
+  add(box,
+    h("p", { class: "fine" }, L.cardIntro),
+    h("div", { class: "allergy-cards" }, ["en", "es", "ht"].map((lg) => h("article", { class: "allergy-card", lang: lg, "aria-labelledby": `ac-${lg}` },
+      h("p", { class: "allergy-card-lang" }, { en: "English", es: "Español", ht: "Kreyòl" }[lg]),
+      h("h3", { id: `ac-${lg}` }, st(lg).cardHead),
+      h("p", { class: "allergy-card-list" }, A.map((a) => t(lg).allergens[a]).join(" · ")),
+      h("p", {}, st(lg).cardBody(words(A, lg)))))),
+    h("button", { type: "button", class: "btn-secondary", onclick: openPicker }, L.allergyEdit));
+}
+
+// ---------- Ask (concierge) ----------
+function renderAsk() {
+  const box = clear($("ask-body")), L = ss();
+  const log = h("div", { class: "chat-log", id: "chat-log", role: "log", "aria-live": "polite", "aria-label": L.askTitle });
+  const bubble = (m) => h("div", { class: `bubble ${m.from}` },
+    h("p", { class: "bubble-who" }, m.from === "you" ? L.askYou : L.askUs),
+    h("p", { class: "bubble-text" }, m.text),
+    m.showCard ? h("a", { href: "#allergy-card", class: "btn-primary" }, L.askShowCard) : null);
+  for (const m of state.chat) log.append(bubble(m));
+  const input = h("input", { id: "ask-q", name: "q", type: "text", autocomplete: "off", maxlength: 300, placeholder: L.askPlaceholder, enterkeyhint: "send" });
+  const ask = (q) => {
+    if (!q.trim() || !state.menu) return;
+    const r = conciergeAnswer(state.menu, q, { lang: state.lang, avoid: avoid(), live: state.live, site: { hoursText: hoursText() } });
+    state.chat.push({ from: "you", text: q }, { from: "us", text: r.text, showCard: r.showCard, kind: r.kind });
+    state.chat = state.chat.slice(-20);
+    renderAsk();
+    $("ask-q")?.focus();
+  };
+  add(box,
+    h("p", { class: "lede" }, L.askIntro),
+    log,
+    h("form", { class: "ask-form", onsubmit: (e) => { e.preventDefault(); ask(input.value); } },
+      h("label", { for: "ask-q", class: "visually-hidden" }, L.askLabel), input,
+      h("button", { type: "submit", class: "btn-primary" }, L.askSend)),
+    state.chat.length ? null : h("div", { class: "ask-examples" }, h("p", { class: "fine" }, L.askTry),
+      L.askExamples.map((q) => h("button", { type: "button", class: "chip", onclick: () => ask(q) }, q))),
+    h("p", { class: "fine" }, L.askNote));
+  log.scrollTop = log.scrollHeight;
+}
+
+// ---------- For café owners: MenuGuard AI ----------
+function renderOwners() {
+  const lg = ownersLang(state.lang), L = st(lg).owners, box = clear($("owners-body"));
+  $("view-owners").lang = lg !== state.lang ? lg : "";
+  if (!$("view-owners").lang) $("view-owners").removeAttribute("lang");
+  const money = (n) => formatPrice(n, lg).replace(/\.00$/, "");
+  const sources = [
+    ["FARE, Food Allergy Facts and Statistics", "https://www.foodallergy.org/resources/facts-and-statistics"],
+    ["Furlong TJ, DeSimone J, Sicherer SH. Peanut and tree nut allergic reactions in restaurants and other food establishments. J Allergy Clin Immunol. 2001;108(5):867-870", "https://pubmed.ncbi.nlm.nih.gov/11692117/"],
+    ["CDC EHS-Net: Food Allergy Knowledge and Attitudes of Restaurant Managers and Staff", "https://stacks.cdc.gov/view/cdc/44343"],
+  ];
+  const itemsInput = h("input", { id: "calc-items", type: "number", min: 1, max: 500, inputmode: "numeric", value: state.menu?.items.length ?? 30 });
+  const lowInput = h("input", { id: "calc-low", type: "number", min: 0, inputmode: "decimal", value: 25 });
+  const highInput = h("input", { id: "calc-high", type: "number", min: 0, inputmode: "decimal", value: 100 });
+  const out1 = h("p", { class: "calc-out" }), out2 = h("p", { class: "calc-out calc-plan" });
+  const recalc = () => {
+    const r = savings({ items: itemsInput.value, perItemLow: lowInput.value, perItemHigh: highInput.value, monthly: 49 });
+    out1.textContent = L.calcOneTime(r.items, money(r.oneTimeLow), money(r.oneTimeHigh));
+    out2.textContent = L.calcPlan(money(r.monthly), money(r.yearly));
+  };
+  for (const i of [itemsInput, lowInput, highInput]) i.addEventListener("input", recalc);
+  recalc();
+  const plans = state.site?.menuguard?.plans ?? [];
+  const team = state.team.filter((a) => a.name !== "orchestrator" && a.name !== "agent-builder");
+  add(box,
+    h("section", { class: "mg-hero" },
+      h("p", { class: "mg-badge" }, h("span", { class: "mg-shield", "aria-hidden": "true" }, "◆"), L.kicker),
+      h("p", { class: "hero-title", role: "heading", "aria-level": "2" }, L.headline),
+      h("p", { class: "lede" }, L.lede),
+      h("a", { href: "#book-demo", class: "btn-primary btn-lg" }, L.demoTitle)),
+    h("section", { class: "mg-section", "aria-labelledby": "mg-problem" },
+      h("h3", { id: "mg-problem", class: "section-title" }, L.problemTitle),
+      h("div", { class: "stats" },
+        h("figure", { class: "stat" }, h("p", { class: "stat-num" }, "33M+"), h("figcaption", {}, h("p", {}, L.stat1), h("p", { class: "fine" }, h("a", { href: sources[0][1], rel: "noopener" }, L.src1)))),
+        h("figure", { class: "stat" }, h("p", { class: "stat-num" }, "45%"), h("figcaption", {}, h("p", {}, L.stat2), h("p", { class: "fine" }, h("a", { href: sources[1][1], rel: "noopener" }, L.src2)))),
+        h("figure", { class: "stat" }, h("p", { class: "stat-num" }, "$ / item"), h("figcaption", {}, h("p", {}, L.stat3), h("p", { class: "fine" }, L.src3))))),
+    h("section", { class: "mg-section", "aria-labelledby": "mg-how" },
+      h("h3", { id: "mg-how", class: "section-title" }, L.howTitle),
+      h("ol", { class: "steps" }, L.steps.map(([title, body], i) => h("li", { class: "step" }, h("span", { class: "step-n", "aria-hidden": "true" }, String(i + 1)), h("p", { class: "step-title" }, title), h("p", {}, body))))),
+    h("section", { class: "mg-section", "aria-labelledby": "mg-calc" },
+      h("h3", { id: "mg-calc", class: "section-title" }, L.calcTitle),
+      h("div", { class: "card calc" },
+        h("div", { class: "field" }, h("label", { for: "calc-items" }, L.calcItems), itemsInput),
+        h("div", { class: "field-row" },
+          h("div", { class: "field" }, h("label", { for: "calc-low" }, L.calcLow), lowInput),
+          h("div", { class: "field" }, h("label", { for: "calc-high" }, L.calcHigh), highInput)),
+        h("p", { class: "fine" }, L.calcNote),
+        h("div", { class: "calc-results", role: "status", "aria-live": "polite" }, out1, out2),
+        h("p", { class: "fine" }, L.calcFine))),
+    h("section", { class: "mg-section", "aria-labelledby": "mg-team" },
+      h("h3", { id: "mg-team", class: "section-title" }, L.teamTitle),
+      h("p", {}, L.teamNote),
+      h("ul", { class: "team" }, team.map((a) => h("li", { class: "team-member" },
+        h("span", { class: "avatar", "aria-hidden": "true" }, a.displayName.charAt(0)),
+        h("span", {}, h("span", { class: "team-name" }, a.displayName), h("span", { class: "team-role", lang: lg === "en" ? null : "en" }, a.role)))))),
+    h("section", { class: "mg-section", "aria-labelledby": "mg-pricing" },
+      h("h3", { id: "mg-pricing", class: "section-title" }, L.pricingTitle),
+      h("div", { class: "plans" }, plans.map((p) => h("article", { class: `plan${p.id === "cafe-pro" ? " plan-featured" : ""}`, "aria-labelledby": `plan-${p.id}` },
+        h("h4", { id: `plan-${p.id}` }, p.name),
+        h("p", { class: "plan-price" }, p.priceMonthly != null ? [money(p.priceMonthly), h("span", { class: "per" }, L.perMonth)] : L.custom),
+        h("p", {}, L.plans[p.id] ?? "")))),
+      h("p", { class: "fine" }, L.plansNote)),
+    h("section", { class: "mg-section", id: "book-demo", "aria-labelledby": "mg-demo", tabindex: "-1" },
+      h("h3", { id: "mg-demo", class: "section-title" }, L.demoTitle),
+      mailForm({ id: "demo-form", to: state.site?.menuguard?.salesEmail, subject: "MenuGuard AI demo request", submitLabel: L.fBook, fields: [
+        { name: "name", label: st(lg).fName, required: true, autocomplete: "name" },
+        { name: "cafe", label: L.fCafe, required: true, autocomplete: "organization" },
+        { name: "email", label: st(lg).fEmail, type: "email", required: true, autocomplete: "email" },
+        { name: "items", label: L.fItems, type: "number", inputmode: "numeric", min: 1 },
+        { name: "message", label: L.fMessage, type: "textarea" },
+      ] }),
+      h("p", { class: "fine" }, L.honesty)),
+    h("section", { class: "mg-section", "aria-labelledby": "mg-sources" },
+      h("h3", { id: "mg-sources", class: "section-title" }, L.sourcesTitle),
+      h("ol", { class: "sources" }, sources.map(([label, url]) => h("li", {}, h("a", { href: url, rel: "noopener" }, label))))));
+}
+
+// ---------- More ----------
+function renderMore() {
+  const box = clear($("more-body")), L = ss();
+  const link = (href, label, sub) => h("li", {}, h("a", { href, class: "more-link" }, h("span", {}, label), sub ? h("span", { class: "fine" }, sub) : null, h("span", { class: "chev", "aria-hidden": "true" }, "›")));
+  add(box, h("ul", { class: "more-list" },
+    link("#search", L.moreSearch), link("#story", L.storyPageTitle), link("#catering", L.cateringTitle, L.cateringSub),
+    link("#club", L.clubTitle), link("#allergy-card", L.cardTitle), link("#info", L.moreInfo),
+    link("#owners", L.moreOwners, L.poweredBy), link("/console/", L.staffSignIn)));
+}
+
+// ---------- Footer ----------
+function renderFooter() {
+  const box = clear($("site-footer")), L = ss();
+  add(box,
+    h("p", { class: "footer-brand" }, s().appName),
+    h("p", { class: "fine" }, L.footerTag),
+    h("nav", { "aria-label": L.nav.more },
+      h("ul", { class: "footer-links" }, [["#visit", L.visitTitle], ["#story", L.storyPageTitle], ["#catering", L.cateringTitle], ["#club", L.clubTitle], ["#owners", L.moreOwners], ["/console/", L.staffSignIn]]
+        .map(([href, label]) => h("li", {}, h("a", { href }, label))))),
+    h("a", { href: "#owners", class: "mg-pill" }, h("span", { class: "mg-shield", "aria-hidden": "true" }, "◆"), L.poweredBy));
 }
 
 // ---------- info ----------
@@ -401,45 +816,59 @@ async function registerServiceWorker() {
 }
 
 // ---------- tabs ----------
-function showTab(tab, { focus = true } = {}) {
-  state.tab = tab;
-  for (const v of ["home", "menu", "search", "info"]) $(`view-${v}`).hidden = v !== tab;
+function showTab(view, { focus = true } = {}) {
+  state.tab = view;
+  for (const v of VIEWS) $(`view-${v}`).hidden = v !== view;
+  const tab = TAB_OF[view] ?? "more";
   for (const a of document.querySelectorAll(".tab")) {
     if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
-  if (tab === "search") renderResults();
-  if (focus) $(`view-${tab}`).querySelector("h2")?.focus?.();
+  if (view === "search") renderResults();
+  if (focus) $(`view-${view}`).querySelector("h2")?.focus?.();
+  if (focus && view !== "menu") window.scrollTo(0, 0);
 }
 
 function route() {
   const hash = location.hash.slice(1);
   // Home is the first page people see; #menu, #drinks and #food (app shortcuts) open the menu.
   if (hash === "" || hash === "home") return showTab("home", { focus: hash === "home" });
-  if (hash === "search" || hash === "info") return showTab(hash);
+  if (VIEWS.includes(hash) && hash !== "menu") return showTab(hash);
+  if (hash === "book-demo") { showTab("owners", { focus: false }); $("book-demo")?.scrollIntoView(); $("book-demo")?.focus({ preventScroll: true }); return; }
   showTab("menu", { focus: false });
   if (!state.menu) return;
-  if (hash === "drinks") scrollToCategory(categories().find((c) => c.id !== "food")?.id);
-  else if (hash === "food") scrollToCategory("food");
+  if (hash === "drinks") scrollToCategory(categories().find((c) => c.kind === "drinks")?.id);
+  else if (hash === "food") scrollToCategory(categories().find((c) => c.kind === "food")?.id ?? "food");
 }
 
 // ---------- start ----------
-$("lang-btn").addEventListener("click", () => {
-  state.lang = state.lang === "en" ? "es" : "en";
+$("lang-select").addEventListener("change", (e) => {
+  state.lang = LANGS.includes(e.target.value) ? e.target.value : "en";
   localStorage.setItem("lang", state.lang);
   render();
 });
+$("allergy-switch").addEventListener("click", () => {
+  if (state.allergy.on) { state.allergy = { ...state.allergy, on: false }; saveAllergy(); render(); }
+  else if (state.allergy.avoid.length) { state.allergy = { ...state.allergy, on: true }; saveAllergy(); render(); }
+  else openPicker();
+});
 $("q").addEventListener("input", (e) => { state.query = e.target.value; renderResults(); });
 $("search-form").addEventListener("submit", (e) => { e.preventDefault(); $("q").blur(); });
-$("item-sheet").addEventListener("close", () => state.lastFocus?.focus());
-$("item-sheet").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-for (const v of ["home", "menu", "search", "info"]) $(`view-${v}`).querySelector("h2")?.setAttribute("tabindex", "-1");
+for (const id of ["item-sheet", "allergy-picker"]) {
+  $(id).addEventListener("close", () => state.lastFocus?.focus?.());
+  $(id).addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
+}
+for (const v of VIEWS) $(`view-${v}`).querySelector("h2")?.setAttribute("tabindex", "-1");
 window.addEventListener("hashchange", route);
 window.addEventListener("online", () => { renderBanners(); loadAvailability(); });
 window.addEventListener("offline", renderBanners);
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); state.installEvent = e; if (state.menu) renderInfo(); });
-setInterval(() => { if (document.visibilityState === "visible" && navigator.onLine) loadAvailability(); }, 60_000);
+setInterval(() => {
+  if (document.visibilityState !== "visible") return;
+  for (const el of document.querySelectorAll("#open-label")) el.replaceWith(openLabel() ?? "");
+  if (navigator.onLine) loadAvailability();
+}, 60_000);
 
 render();
-await loadMenu();
+await loadData();
 route();
 registerServiceWorker();

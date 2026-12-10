@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Miami Coffee Co. · Specialty coffee with Miami soul</title>
+  <meta name="description" content="Miami Coffee Co.: Cuban coffee and fresh food in Miami. Menu with prices, calories and allergens in English, Spanish and Haitian Creole, plus Allergy Safe Mode.">
+  <meta name="theme-color" content="#3B2416">
+  <meta name="color-scheme" content="light dark">
+  <meta name="apple-mobile-web-app-title" content="Miami Coffee">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Miami Coffee Co.">
+  <meta property="og:description" content="Specialty coffee with Miami soul. Menu, allergens and Allergy Safe Mode in English, Spanish and Haitian Creole.">
+  <link rel="canonical" href="/">
+  <link rel="alternate" hreflang="en" href="/?lang=en">
+  <link rel="alternate" hreflang="es" href="/?lang=es">
+  <link rel="alternate" hreflang="ht" href="/?lang=ht">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/icons/icon-192.png" type="image/png">
+  <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/js/app.js"></script>
+  <!-- seo:jsonld (scripts/build.mjs writes schema.org CafeOrCoffeeShop + Menu here) -->
+</head>
+<body>
+  <a class="skip-link" href="#main" data-s="skipMain">Skip to content</a>
+  <header class="topbar glass">
+    <div class="topbar-row">
+      <a class="brand" href="#home"><span class="brand-mark" aria-hidden="true">M</span><span data-i18n="appName">Miami Coffee Co.</span></a>
+      <label class="lang">
+        <span class="visually-hidden" data-s="langLabel">Language</span>
+        <select id="lang-select">
+          <option value="en" lang="en">English</option>
+          <option value="es" lang="es">Español</option>
+          <option value="ht" lang="ht">Kreyòl</option>
+        </select>
+      </label>
+    </div>
+    <div class="allergy-strip" id="allergy-strip">
+      <button type="button" id="allergy-switch" class="switch" role="switch" aria-checked="false">
+        <span class="switch-track" aria-hidden="true"><span class="switch-thumb"></span></span>
+        <span id="allergy-switch-label" data-s="allergyToggle">I have an allergy</span>
+      </button>
+      <span id="allergy-summary" class="allergy-summary"></span>
+    </div>
+  </header>
+
+  <div id="banners" class="banners" role="status" aria-live="polite"></div>
+
+  <main id="main" tabindex="-1">
+    <section id="view-home" class="view" aria-labelledby="home-heading">
+      <h2 id="home-heading" class="visually-hidden" data-s="nav.home">Home</h2>
+      <div id="home-body"></div>
+    </section>
+
+    <section id="view-menu" class="view" aria-labelledby="menu-heading" hidden>
+      <h2 id="menu-heading" class="page-title" data-i18n="menu">Menu</h2>
+      <div id="menu-allergy"></div>
+      <nav class="cat-nav" id="cat-nav" aria-label="Categories"></nav>
+      <div id="menu-list"><p class="loading" data-i18n="loading">Loading the menu…</p></div>
+      <p class="tax-line" data-i18n="taxLine">Prices don't include sales tax (7% in Miami-Dade).</p>
+    </section>
+
+    <section id="view-search" class="view" aria-labelledby="search-heading" hidden>
+      <h2 id="search-heading" class="page-title" data-i18n="search">Search</h2>
+      <form id="search-form" role="search" class="search-form">
+        <label for="q" class="visually-hidden" data-i18n="searchLabel">Search the menu</label>
+        <input id="q" name="q" type="search" autocomplete="off" enterkeyhint="search">
+      </form>
+      <details class="filters-box">
+        <summary id="filters-summary" data-i18n="filters">Filters</summary>
+        <div id="filters" class="filters"></div>
+      </details>
+      <p id="result-count" class="result-count" role="status" aria-live="polite" aria-atomic="true"></p>
+      <div id="results"></div>
+    </section>
+
+    <section id="view-ask" class="view" aria-labelledby="ask-heading" hidden>
+      <h2 id="ask-heading" class="page-title" data-s="askTitle">Ask us</h2>
+      <div id="ask-body"></div>
+    </section>
+
+    <section id="view-visit" class="view" aria-labelledby="visit-heading" hidden>
+      <h2 id="visit-heading" class="page-title" data-s="visitTitle">Visit us</h2>
+      <div id="visit-body"></div>
+    </section>
+
+    <section id="view-story" class="view" aria-labelledby="story-heading" hidden>
+      <h2 id="story-heading" class="page-title" data-s="storyPageTitle">Our story</h2>
+      <div id="story-body"></div>
+    </section>
+
+    <section id="view-catering" class="view" aria-labelledby="catering-heading" hidden>
+      <h2 id="catering-heading" class="page-title" data-s="cateringTitle">Catering</h2>
+      <div id="catering-body"></div>
+    </section>
+
+    <section id="view-club" class="view" aria-labelledby="club-heading" hidden>
+      <h2 id="club-heading" class="page-title" data-s="clubTitle">Cafecito Club</h2>
+      <div id="club-body"></div>
+    </section>
+
+    <section id="view-allergy-card" class="view" aria-labelledby="card-heading" hidden>
+      <h2 id="card-heading" class="page-title" data-s="cardTitle">My allergy card</h2>
+      <div id="card-body"></div>
+    </section>
+
+    <section id="view-owners" class="view view-owners" aria-labelledby="owners-heading" hidden>
+      <h2 id="owners-heading" class="visually-hidden" data-s="owners.title">For café owners</h2>
+      <div id="owners-body"></div>
+    </section>
+
+    <section id="view-more" class="view" aria-labelledby="more-heading" hidden>
+      <h2 id="more-heading" class="page-title" data-s="moreTitle">More</h2>
+      <div id="more-body"></div>
+    </section>
+
+    <section id="view-info" class="view" aria-labelledby="info-heading" hidden>
+      <h2 id="info-heading" class="page-title" data-i18n="info">Info</h2>
+      <div id="info-body"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" id="site-footer"></footer>
+
+  <nav class="tabbar glass" aria-label="Sections">
+    <a href="#home" data-tab="home" class="tab" aria-current="page"><span class="tab-icon" aria-hidden="true">⌂</span><span data-s="nav.home">Home</span></a>
+    <a href="#menu" data-tab="menu" class="tab"><span class="tab-icon" aria-hidden="true">☕</span><span data-s="nav.menu">Menu</span></a>
+    <a href="#ask" data-tab="ask" class="tab"><span class="tab-icon" aria-hidden="true">✦</span><span data-s="nav.ask">Ask</span></a>
+    <a href="#visit" data-tab="visit" class="tab"><span class="tab-icon" aria-hidden="true">⌖</span><span data-s="nav.visit">Visit</span></a>
+    <a href="#more" data-tab="more" class="tab"><span class="tab-icon" aria-hidden="true">⋯</span><span data-s="nav.more">More</span></a>
+  </nav>
+
+  <dialog id="item-sheet" class="sheet" aria-labelledby="sheet-title">
+    <div class="sheet-inner" id="sheet-body"></div>
+  </dialog>
+
+  <dialog id="allergy-picker" class="sheet" aria-labelledby="picker-title">
+    <form class="sheet-inner" id="picker-form" method="dialog"></form>
+  </dialog>
+
+  <noscript><p class="noscript">This menu needs JavaScript. Please ask our staff for a printed menu. · Este menú necesita JavaScript. Pida un menú impreso al personal.</p></noscript>
+</body>
+</html>
