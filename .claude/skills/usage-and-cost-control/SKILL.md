@@ -11,7 +11,7 @@ The owner is cost-conscious and avoids debt. Every recurring cost must be visibl
 
 | Cost | Control |
 |---|---|
-| Claude API | Monthly spend limit in the Claude Console. Dedicated key. Default model per agent (`haiku`/`sonnet` before `opus`; the 9 live console agents use `opus` by owner decision 2026-12-10, about 2× Sonnet per token, see `docs/agent-brains.md`). `max_tokens` ≈ 1,500. History ≈ 20 turns. Staff-only access. Rate limit on `/api/agents/chat` |
+| Claude API | Monthly spend limit in the Claude Console. Dedicated key. Default model per agent (`haiku`/`sonnet` before `opus`; the 9 live console agents use `sonnet` by owner decision 2026-12-10, about half of Opus per token, see `docs/agent-brains.md`). `max_tokens` ≈ 1,500. History ≈ 20 turns. Staff-only access. Rate limit on `/api/agents/chat` |
 | USDA FDC | Free, 1,000 requests/hour/IP. Cache each `fdcId` in Blobs `fdc`. Bulk re-estimates as one background job, not 40 chats |
 | Netlify Free | Every Approve is a build, so batch menu edits into one proposal. Sold-out toggles use Blobs, not redeploys. Watch function calls and bandwidth. Image CDN caches each transformation |
 | GitHub | Free |

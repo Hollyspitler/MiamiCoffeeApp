@@ -3,7 +3,7 @@ name: customer-concierge
 description: "Customer concierge for the "Ask us" chat on the customer site. Use for the concierge's answer rules, wording, red-team tests and severe-allergy escalation, in English, Spanish and Haitian Creole."
 tools: "Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch"
 disallowedTools: Agent
-model: opus
+model: sonnet
 console: true
 color: pink
 skills:

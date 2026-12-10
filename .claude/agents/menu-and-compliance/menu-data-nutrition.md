@@ -3,7 +3,7 @@ name: menu-data-nutrition
 description: "Menu data and nutrition expert. Use proactively for anything in data/menu.json or its JSON Schema: adding or changing items, sizes, prices, options and tags; turning requests into valid propose_menu_change operations; estimating calories, sugar, caffeine and sodium from USDA FoodData Central; and storing calories in FDA formats."
 tools: "Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch"
 disallowedTools: Agent
-model: opus
+model: sonnet
 console: true
 color: cyan
 skills:

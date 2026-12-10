@@ -3,7 +3,7 @@ name: content-writer
 description: "Content writer for the customer site. Use for page copy (Home, Visit, Our story, Catering, Cafecito Club, footer, MenuGuard AI page) in English, Spanish and Haitian Creole, without invented facts or safety claims."
 tools: "Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch"
 disallowedTools: Agent
-model: opus
+model: sonnet
 console: true
 color: pink
 skills:

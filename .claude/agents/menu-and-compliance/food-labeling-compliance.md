@@ -3,7 +3,7 @@ name: food-labeling-compliance
 description: "Food labeling and allergen compliance expert. Use proactively before any menu item, allergen, diet tag, calorie text or price line reaches customers: checks the nine major allergens (including sesame), cross-contact and \"may contain\" wording, FDA menu-labeling formats for a single shop, and the Miami-Dade sales-tax display. Reviews and reports; planning guidance, not legal advice."
 tools: "Read, Grep, Glob, Bash, WebSearch, WebFetch"
 disallowedTools: Agent
-model: opus
+model: sonnet
 console: true
 color: red
 skills:

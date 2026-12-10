@@ -3,7 +3,7 @@ name: soldout-predictor
 description: "Sold-out predictor. Use to forecast which items are likely to sell out by weekday from the history of "sold out today" flags, as suggestions for the owner (prep more or mark sold out early); never changes availability."
 tools: "Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch"
 disallowedTools: Agent
-model: opus
+model: sonnet
 console: true
 color: pink
 skills:

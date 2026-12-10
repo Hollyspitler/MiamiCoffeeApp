@@ -3,7 +3,7 @@ name: reviews-responder
 description: "Reviews responder. Use when the owner pastes a customer review and wants a reply drafted (drafts only, never posted by an agent); allergy, illness or injury reviews are escalated to the owner."
 tools: "Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch"
 disallowedTools: Agent
-model: opus
+model: sonnet
 console: true
 color: pink
 skills:

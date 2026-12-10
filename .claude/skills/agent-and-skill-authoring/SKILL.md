@@ -14,7 +14,7 @@ Carried over from Experts21, updated to the Claude Code docs (code.claude.com/do
   - `name`, `description` (required). The description says **when to delegate**.
   - `tools` / `disallowedTools`, `model` (`sonnet`, `opus`, `haiku`, `fable`, full ID or `inherit`), `color`.
   - `skills`: a YAML list. The **full** content of each listed skill is preloaded at startup. It controls preloading, not access.
-  - `console: true` (our own field; Claude Code ignores it, `scripts/build.mjs` reads it): the agent is a **live Agent Console agent**. Exactly 9 have it, all `model: opus` (owner decision 2026-12-10, checked by the validator). Leave it out for developer agents; any value other than `true`/`false` fails the build.
+  - `console: true` (our own field; Claude Code ignores it, `scripts/build.mjs` reads it): the agent is a **live Agent Console agent**. Exactly 9 have it, all `model: sonnet` (owner decision 2026-12-10, checked by the validator). Leave it out for developer agents; any value other than `true`/`false` fails the build.
 - The body is the system prompt. The subagent gets CLAUDE.md and its delegation message, **not** the parent conversation.
 
 ## Team rules (checked by `scripts/validate_team.py`)

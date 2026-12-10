@@ -153,9 +153,9 @@ test("agent list never includes prompt bodies", async () => {
   const res = await agentsList(request("/api/agents", { token: admin }));
   const text = await res.text();
   const { agents } = JSON.parse(text);
-  // Exactly the 9 live console agents (console: true), all on Opus. Developer agents stay in Claude Code.
+  // Exactly the 9 live console agents (console: true), all on Sonnet. Developer agents stay in Claude Code.
   assert.deepEqual(agents.map((a) => a.name).sort(), LIVE_AGENTS);
-  assert.ok(agents.every((a) => a.model === "opus"));
+  assert.ok(agents.every((a) => a.model === "sonnet"));
   assert.ok(agents.every((a) => a.name && a.displayName && !("body" in a) && !("system" in a)));
   assert.doesNotMatch(text, /## Your personality/);
   assert.equal((await agentsList(request("/api/agents"))).status, 401);

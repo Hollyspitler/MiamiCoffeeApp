@@ -2,7 +2,7 @@
 name: orchestrator
 description: "Project lead and orchestrator for the Miami Coffee Shop Menu team. Use proactively for any request that spans more than one expert, any @team or multi-@agent message, any first-name request (\"ask Rafa\"), and any handoff between experts: plans the work, runs independent experts in parallel, relays handoffs, reconciles conflicts and returns one answer or one menu change for the owner to approve."
 tools: "Agent(agent-builder, software-architect, netlify-engineer, security-engineer, frontend-engineer, pwa-mobile-engineer, agent-console-engineer, menu-data-nutrition, food-labeling-compliance, ui-designer-apple-liquid-glass, ux-designer-apple-hig, qa-engineer, coffee-business-advisor, supabase-auth-engineer, customer-concierge, specials-planner, content-writer, local-seo, reviews-responder, soldout-predictor), Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch"
-model: opus
+model: sonnet
 console: true
 color: blue
 memory: project
