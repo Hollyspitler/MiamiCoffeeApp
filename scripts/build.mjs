@@ -17,6 +17,9 @@ import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import { validateMenu } from "../netlify/functions/_lib/menu-validate.mjs";
 import { buildSync } from "esbuild";
+import Ajv2020 from "ajv/dist/2020.js";
+import addFormats from "ajv-formats";
+import standaloneCode from "ajv/dist/standalone/index.js";
 
 const root = new URL("..", import.meta.url).pathname;
 const p = (...a) => join(root, ...a);
@@ -151,6 +154,25 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
     `export const SUPABASE_URL = ${JSON.stringify(sbUrl)};\nexport const SUPABASE_PUBLISHABLE_KEY = ${JSON.stringify(sbKey)};\n`);
   console.log(`auth  supabase-js bundled; console config ${sbUrl ? `for ${new URL(sbUrl).host}` : "not set (console shows setup message)"}`);
 
+  // 4b. The Live demo page validates its drafts in the browser with THE SAME validator as the build and Approve:
+  // the menu schema compiled to standalone code (Ajv's own generator, so no eval: the CSP stays strict) plus
+  // menu-rules.mjs and operations-core.mjs, bundled into public/js/demo-engine.js. Generated, never committed.
+  const schemaForDemo = JSON.parse(readFileSync(p("data/menu.schema.json"), "utf8"));
+  const ajvDemo = new Ajv2020({ allErrors: true, strict: true, strictRequired: false, code: { source: true } });
+  addFormats(ajvDemo);
+  writeFileSync(p("netlify/functions/_generated/menu-schema-validator.cjs"), standaloneCode(ajvDemo, ajvDemo.compile(schemaForDemo)));
+  buildSync({
+    stdin: {
+      contents: 'import validateSchema from "./netlify/functions/_generated/menu-schema-validator.cjs";\n' +
+        'import { makeValidateMenu } from "./netlify/functions/_lib/menu-rules.mjs";\n' +
+        'export const validateMenu = makeValidateMenu(validateSchema);\n' +
+        'export { applyOperations, bumpVersion } from "./netlify/functions/_lib/operations-core.mjs";',
+      resolveDir: root, loader: "js",
+    },
+    bundle: true, format: "esm", platform: "browser", target: "es2022", minify: true, outfile: p("public/js/demo-engine.js"), logLevel: "error",
+  });
+  console.log(`demo  validator + operations bundled for the browser (${Math.round(statSync(p("public/js/demo-engine.js")).size / 1024)} KB)`);
+
   // 6. Site details, public team list, index.html with JSON-LD.
   let site;
   try { site = JSON.parse(readFileSync(p("data/site.json"), "utf8")); } catch (e) { fail(`data/site.json is not valid JSON (${e.message})`); }
@@ -169,7 +191,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   console.log(`site  ${todo.length ? `placeholders to fill (docs/placeholders.md): ${todo.join(", ")}` : "all details set"}`);
 
   // 5. Service worker. The shell list is every file in public/ except data, menu photos, console and sw.js itself.
-  const SHELL_SKIP = [/^data\//, /^images\/menu\//, /^console\//, /^vendor\//, /^sw\.js$/, /^404\.html$/, /^_headers$/, /\.map$/, /(^|\/)\./];
+  const SHELL_SKIP = [/^js\/demo-engine\.js$/, /^data\//, /^images\/menu\//, /^console\//, /^vendor\//, /^sw\.js$/, /^404\.html$/, /^_headers$/, /\.map$/, /(^|\/)\./];
   const files = (function list(dir) {
     return readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? list(join(dir, f)) : [join(dir, f)]));
   })(p("public")).map((f) => relative(p("public"), f)).filter((f) => !SHELL_SKIP.some((r) => r.test(f))).sort();

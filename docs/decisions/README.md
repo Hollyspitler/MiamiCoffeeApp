@@ -17,3 +17,4 @@ One decision per file, numbered in order and never renumbered. Owner decisions D
 | [0011](0011-step-up-at-approve-mfa.md) | D11 | Step-up at Approve: TOTP MFA (`aal2`) | **proposed** (owner to confirm) |
 
 Template and rules: `.claude/skills/architecture-records/SKILL.md`.
+| [0013](0013-live-weather-on-home-and-live-demo-page.md) | D13 | Live Miami weather on Home (NWS) and a sandboxed Live demo page | **proposed** |

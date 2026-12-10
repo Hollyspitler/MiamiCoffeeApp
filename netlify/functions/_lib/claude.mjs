@@ -38,11 +38,12 @@ export function menuSummary(menu) {
   const lines = menu.items.map((it) => {
     const sizes = it.sizes.map((s) => `${s.id} $${s.price.toFixed(2)} ${s.calories} Cal${s.caffeineMg != null ? ` ${s.caffeineMg} mg caffeine` : ""}`).join(", ");
     return `- ${it.id} [${cats.get(it.categoryId) ?? it.categoryId}] ${it.name.en} / ${it.name.es}: ${sizes}; allergens: ${it.allergens.join(", ") || "none"}` +
-      `${it.mayContain?.length ? `; may contain: ${it.mayContain.join(", ")}` : ""}; diet: ${it.dietary.join(", ") || "none"}` +
+      `${it.mayContain?.length ? `; may contain: ${it.mayContain.join(", ")}` : ""}` +
+      `${it.sensitivities?.length ? `; other ingredients: ${it.sensitivities.join(", ")}` : ""}${it.mayContainSensitivities?.length ? `; may also contain: ${it.mayContainSensitivities.join(", ")}` : ""}; diet: ${it.dietary.join(", ") || "none"}` +
       `${it.modifierGroupIds?.length ? `; options: ${it.modifierGroupIds.join(", ")}` : ""}; status: ${it.availability.status}; nutrition: ${it.nutritionSource.status}`;
   });
   const groups = menu.modifierGroups.map((g) => `- ${g.id} (${g.selection}, min ${g.min}, max ${g.max}): ` +
-    g.options.map((o) => `${o.id} +$${o.priceDelta.toFixed(2)}${o.allergens?.length ? ` adds ${o.allergens.join("/")}` : ""}`).join(", "));
+    g.options.map((o) => `${o.id} +$${o.priceDelta.toFixed(2)}${[...(o.allergens ?? []), ...(o.sensitivities ?? [])].length ? ` adds ${[...(o.allergens ?? []), ...(o.sensitivities ?? [])].join("/")}` : ""}${o.mayContainSensitivities?.length ? ` may contain ${o.mayContainSensitivities.join("/")}` : ""}`).join(", "));
   return `Menu version ${menu.menuVersion} (prices in USD before tax).\nItems:\n${lines.join("\n")}\nModifier groups:\n${groups.join("\n")}`;
 }
 
@@ -55,6 +56,9 @@ You are answering a staff member of Miami Coffee Co. in the shop's Agent Console
   set_nutrition, add_modifier_option, add_image). Follow data/menu.schema.json exactly: every customer string needs "en" and "es";
   prices are USD numbers in whole cents, before tax; calories are FDA-rounded (nearest 5 up to 50, nearest 10 above);
   allergens use the nine ids (milk, eggs, fish, crustacean-shellfish, tree-nuts, peanuts, wheat, soybeans, sesame);
+  the optional second group "other ingredients and sensitivities" (sensitivities / mayContainSensitivities on items and options, removesSensitivities
+  on options) uses: gluten, coconut, corn, sulfites, mustard, celery, lupin, cocoa, cinnamon, caffeine, alcohol, gelatin, honey, banana, avocado, strawberry.
+  Tag them from the recipe, use "may contain" when unsure, and never set allergensReviewed (only the owner does);
   nutritionSource is "estimated" unless staff give a confirmed source (then confirmedBy and confirmedAt).
 - The console can only change content: data/menu.json and photos in public/images/menu/. Code, styles, config, the schema,
   agents and docs can't be changed here. For those, say: "Code changes go through Claude Code with review."

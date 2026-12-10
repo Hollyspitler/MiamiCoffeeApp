@@ -58,3 +58,7 @@ npm run test:e2e
 Playwright on an emulated iPhone and Pixel: browsing, the item sheet, search, Spanish, offline, the update prompt, the console flows (sign-up with email confirmation, log in/out, forgot/reset, Continue with Google, no access for regular users, propose and approve), and axe accessibility scans (WCAG 2.2 AA). If Playwright's own browser isn't installed, point it at one you have: `PW_CHROMIUM=/path/to/chromium npm run test:e2e`.
 
 Supabase setup, env vars and the first admin: `docs/setup.md`. The database migration: `supabase/migrations/0001_profiles.sql`.
+
+## Live demo and weather (for presentations)
+
+`#demo` (More, the footer and the MenuGuard page link to it) runs the MenuGuard flow end to end with scripted agents, no keys, no cost and no commit; see `docs/demo.md` for the presenter script. `GET /api/weather` feeds the Home weather widget (free NWS API, optional `NWS_USER_AGENT`); locally it uses a fake NWS, and `POST /__weather?temp=64&forecast=Light%20Rain` or `?fail=1` changes it. Screenshots: `PW_CHROMIUM=... node scripts/pitch-screenshots.mjs` writes `demo-screenshots/21-*.png` to `36-*.png`.

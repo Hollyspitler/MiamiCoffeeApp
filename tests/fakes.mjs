@@ -89,6 +89,19 @@ export function fakeFdc() {
   return f;
 }
 
+// ---------- National Weather Service (api.weather.gov): scripted /points and forecastHourly ----------
+// mode: "ok" (default) | "fail" (every call 500) | "slow-grid" ... Change f.reading to change the weather.
+export function fakeWeather(reading = { temperature: 88, temperatureUnit: "F", shortForecast: "Mostly Sunny", isDaytime: true, startTime: "2026-12-10T14:00:00-05:00" }) {
+  const f = { calls: [], reading, fail: false };
+  f.fetch = async (url, init = {}) => {
+    f.calls.push({ url: String(url), userAgent: init.headers?.["User-Agent"] ?? null });
+    if (f.fail) return new Response("{}", { status: 500 });
+    if (String(url).includes("/points/")) return new Response(JSON.stringify({ properties: { forecastHourly: "https://api.weather.gov/gridpoints/MFL/110,50/forecast/hourly" } }), { headers: { "Content-Type": "application/geo+json" } });
+    return new Response(JSON.stringify({ properties: { periods: [f.reading] } }), { headers: { "Content-Type": "application/geo+json" } });
+  };
+  return f;
+}
+
 // ---------- Claude: scripted replies that exercise text streaming and the propose tool ----------
 const t = (en, es) => ({ en, es });
 export const GUAVA_LATTE = {

@@ -14,7 +14,8 @@ import { setGitHubFetch } from "../netlify/functions/_lib/github.mjs";
 import { setClaudeClientFactory } from "../netlify/functions/_lib/claude.mjs";
 import { setFdcFetch } from "../netlify/functions/_lib/fdc.mjs";
 import { setAuthFetch } from "../netlify/functions/_lib/auth.mjs";
-import { fakeGitHub, fakeClaude, fakeFdc, fakeSupabase } from "../tests/fakes.mjs";
+import { setWeatherFetch, resetWeatherCache } from "../netlify/functions/weather.mjs";
+import { fakeGitHub, fakeClaude, fakeFdc, fakeSupabase, fakeWeather } from "../tests/fakes.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const PORT = Number(process.env.PORT ?? 4173);
@@ -40,7 +41,12 @@ function resetFakes() {
   setGitHubFetch(fakeGitHub().fetch);
   setClaudeClientFactory(() => fakeClaude({ delayMs: 15 }).client);
   setFdcFetch(fakeFdc().fetch);
+  // Weather: a fake NWS (88 F, mostly sunny) so the Home widget works offline from api.weather.gov.
+  weather = fakeWeather();
+  setWeatherFetch(weather.fetch);
+  resetWeatherCache();
 }
+let weather;
 resetFakes();
 
 // Routes from each Function's config.path (":id" segments supported).
@@ -73,6 +79,14 @@ createServer(async (req, res) => {
   if (url.pathname === "/__mail") {
     const m = sb.lastMail(url.searchParams.get("to") ?? "", url.searchParams.get("kind"));
     res.writeHead(m ? 200 : 404, { "Content-Type": "application/json" }).end(JSON.stringify(m ?? {}));
+    return;
+  }
+  // Local only: /__weather?temp=62&forecast=Light%20Rain  or  /__weather?fail=1  changes the fake NWS reading.
+  if (url.pathname === "/__weather" && req.method === "POST") {
+    if (url.searchParams.get("fail") !== null) weather.fail = url.searchParams.get("fail") === "1";
+    if (url.searchParams.get("temp")) weather.reading = { ...weather.reading, temperature: Number(url.searchParams.get("temp")), shortForecast: url.searchParams.get("forecast") ?? "Sunny" };
+    resetWeatherCache();
+    res.writeHead(204).end();
     return;
   }
   if (url.pathname === "/__role" && req.method === "POST") { sb.setRole(url.searchParams.get("email"), url.searchParams.get("role")); res.writeHead(204).end(); return; }

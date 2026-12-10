@@ -56,6 +56,12 @@ The full schema is in [`samples/menu.schema.json`](samples/menu.schema.json) (JS
 
 **An item's dietary tags describe its default build.** The validator warns when an option breaks a tag (a "nut-free" cold brew that offers almond milk). The UI must show the option's own allergens next to it, e.g. "Almond milk +$0.75 · contains tree nuts".
 
+### Second allergy group: other ingredients and sensitivities (added 2026-12-10)
+
+Beyond the nine FDA major allergens, the menu can tag 16 more things a coffee-shop customer may avoid: `gluten`, `coconut`, `corn`, `sulfites`, `mustard`, `celery`, `lupin`, `cocoa`, `cinnamon`, `caffeine`, `alcohol`, `gelatin`, `honey`, `banana`, `avocado`, `strawberry` (schema `$defs.sensitivity`). Optional fields: `sensitivities` and `mayContainSensitivities` on an item; `sensitivities`, `mayContainSensitivities` and `removesSensitivities` on a modifier option. `wheat` stays a major allergen and wheat items also list `gluten`. A `gluten-free` tag can't carry `gluten` in either list. These tags are drafted from recipes and are **not owner-reviewed** until `allergensReviewed` is set. Sources and wording rules: `knowledge/food-labeling-compliance/docs/other-ingredients-and-sensitivities.md`.
+
+`weatherPicks` (optional, top level, D13 proposed): the owner's pick per kind of Miami weather (`hot`, `warm`, `mild`, `cool`, `rain`), each `{ itemId, note }` pointing at an existing item.
+
 ## Nutrition estimates from USDA FoodData Central
 
 Source: FDC API guide, https://fdc.nal.usda.gov/api-guide (checked 2026-12-09)

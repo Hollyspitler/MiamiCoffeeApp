@@ -231,6 +231,7 @@ A redeploy per sold-out pastry is too slow and burns build minutes, so availabil
 | Function | Path | Notes |
 |---|---|---|
 | availability | `GET/POST /api/availability` | GET public. POST needs `super_admin` |
+| weather (D13, proposed) | `GET /api/weather` | Public, read-only. Calls `api.weather.gov` for one fixed Miami point, 10-minute cache, stale up to 3 h, 503 on failure (the Home widget then hides). No key, no cost |
 | me | `GET /api/me` | Any signed-in user. Returns `{ userId, email, role, aal }` so the console picks the screen (console or "no access"). Replaces `/api/staff/me` |
 | agents-list | `GET /api/agents` | `super_admin`. Name, model, personality |
 | agents-chat | `POST /api/agents/chat` | `super_admin`. Streams. **≤ 60 s**. **Rate-limited** |

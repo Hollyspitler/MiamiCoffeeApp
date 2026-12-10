@@ -6,20 +6,20 @@ import {
   t, LANGS, ALLERGENS, SENSITIVITIES, AVOIDABLE, itemHas, otherContainsLine, otherMayLine, DIETS, formatPrice, calorieLabel, priceRange, containsLine, mayContainLine, optionAllergenNote,
   calorieDelta, deltaLabel, defaultSelections, buildTotals, buildSummary, itemState, filterItems, parseQuery, isEstimated,
   dietItems, dairyFreeSwaps, itemText, itemTextLang, allergyCheck, swapNames, groupsById,
-  todaysSpecial as ownerSpecial,
+  todaysSpecial as ownerSpecial, weatherPick,
 } from "./menu-core.js";
 import { openStatus, formatTime, todaysSpecial, savings, mapsLink, DAYS } from "./site-core.js";
 import { answer as conciergeAnswer } from "./concierge.js";
 import { st, ownersLang } from "./site-strings.js";
 import { h, add, clear } from "./dom.js";
 
-const VIEWS = ["home", "menu", "search", "ask", "visit", "story", "catering", "club", "allergy-card", "owners", "more", "info"];
+const VIEWS = ["home", "menu", "search", "ask", "visit", "story", "catering", "club", "allergy-card", "owners", "demo", "more", "info"];
 const TAB_OF = { home: "home", menu: "menu", search: "menu", ask: "ask", visit: "visit" }; // everything else → "more"
 
 const state = {
   lang: pickLang(), menu: null, site: null, team: [], live: {}, liveStale: false, special: null, tab: "home",
   filters: { categoryId: null, diet: [], allergenFree: [], temp: null, caffeine: null, maxCal: null }, query: "",
-  installEvent: null, lastFocus: null, allergy: loadAllergy(), chat: [],
+  installEvent: null, lastFocus: null, allergy: loadAllergy(), chat: [], weather: null, baseMenu: null,
 };
 
 function pickLang() {
@@ -67,7 +67,8 @@ async function loadData() {
     renderPages();
     return;
   }
-  state.menu = menu.value;
+  state.baseMenu = menu.value;
+  state.menu = sandboxMenu() ?? menu.value;
   render();
   loadAvailability();
 }
@@ -105,6 +106,7 @@ function render() {
   $("lang-select").value = state.lang;
   $("q").placeholder = s().searchPlaceholder;
   renderAllergyStrip();
+  renderBanners();
   if (!state.site) return; // first paint: wait for the data, so pages appear once, complete (no layout shift)
   renderPages();
   if (!state.menu) return;
@@ -115,6 +117,7 @@ function render() {
   renderBanners();
 }
 function renderPages() {
+  if (state.tab === "demo") renderDemoView(); // loaded only when the demo page is open
   renderHome(); renderVisit(); renderStory(); renderCatering(); renderClub(); renderCard(); renderOwners(); renderMore(); renderAsk(); renderFooter();
 }
 
@@ -522,6 +525,68 @@ function mailForm({ id, fields, to, subject, submitLabel }) {
   return form;
 }
 
+// ---------- Live demo sandbox ----------
+// The #demo page can "approve" a scripted proposal. That only swaps state.menu for a changed copy kept in this tab's
+// sessionStorage; /data/menu.json, the service-worker cache, GitHub and every server are untouched. A banner says so
+// on every page, and Reset puts the real menu back.
+const SANDBOX_KEY = "mccDemoMenu";
+function sandboxMenu() {
+  try {
+    const m = JSON.parse(sessionStorage.getItem(SANDBOX_KEY) ?? "null");
+    if (m && Array.isArray(m.items) && Array.isArray(m.modifierGroups) && Array.isArray(m.categories) && typeof m.menuVersion === "string") return m;
+  } catch { /* unreadable: use the real menu */ }
+  return null;
+}
+const sandboxOn = () => state.menu != null && state.menu !== state.baseMenu;
+function setSandbox(menu) {
+  try { sessionStorage.setItem(SANDBOX_KEY, JSON.stringify(menu)); } catch { /* storage full or blocked: the demo still works in memory */ }
+  state.menu = menu;
+  render();
+}
+function resetSandbox() {
+  try { sessionStorage.removeItem(SANDBOX_KEY); } catch { /* nothing to remove */ }
+  state.menu = state.baseMenu;
+  render();
+}
+async function renderDemoView() {
+  if (!state.menu) return;
+  try {
+    const m = await import("./demo.js");
+    m.renderDemo({ lang: () => state.lang, menu: () => state.menu, avoid, setSandbox, reset: resetSandbox, openPicker });
+  } catch { clear($("demo-body")).append(h("p", { class: "notice" }, "The demo could not load. Reload the page.")); }
+}
+
+// ---------- Home: live Miami weather and the owner's pick for it ----------
+// /api/weather is a Netlify Function in front of api.weather.gov. Any failure (offline, NWS down, no pick) leaves
+// state.weather empty and the widget is simply not drawn.
+async function loadWeather() {
+  try {
+    if (!navigator.onLine) throw new Error("offline");
+    const res = await fetch("/api/weather", { signal: AbortSignal.timeout(5000) });
+    if (!res.ok) throw new Error(String(res.status));
+    const w = await res.json();
+    state.weather = Number.isFinite(w?.tempF) ? w : null;
+  } catch { state.weather = null; }
+  if (state.tab === "home") renderHome();
+}
+function weatherSection() {
+  const w = state.weather;
+  if (!w || !state.menu) return null;
+  const L = ss();
+  const pick = weatherPick(state.menu, w, { live: state.live, avoid: avoid() });
+  return h("section", { class: "home-section weather", id: "weather", "aria-labelledby": "weather-h" },
+    h("h3", { id: "weather-h", class: "section-title" }, L.weatherTitle),
+    h("p", { class: "weather-now" }, h("strong", { class: "weather-temp" }, `${w.tempF}°F`), w.shortForecast ? h("span", { lang: "en" }, ` · ${w.shortForecast}`) : null),
+    pick ? h("div", { class: "weather-pick" },
+      h("p", { class: "fine" }, L.weatherPickLead),
+      h("p", { class: "special-name", lang: ilang(pick.item.name) }, itxt(pick.item.name)),
+      pick.note ? h("p", { class: "card-desc", lang: pick.note[state.lang] ? null : "en" }, pick.note[state.lang] ?? pick.note.en) : null,
+      h("p", { class: "card-price" }, `${priceRange(pick.item, state.lang)} · ${calorieLabel(pick.item, state.lang)}`),
+      h("p", { class: "allergens" }, containsLine(pick.item.allergens, state.lang)),
+      h("button", { type: "button", class: "btn-secondary", "aria-label": `${L.specialSee}: ${itxt(pick.item.name)}`, onclick: (e) => openSheet(pick.item, e.currentTarget) }, L.specialSee)) : null,
+    h("p", { class: "fine" }, L.weatherSource));
+}
+
 // ---------- Home ----------
 function renderHome() {
   const box = clear($("home-body")), L = ss(), site = state.site ?? {};
@@ -545,6 +610,7 @@ function renderHome() {
           site.orderUrl ? h("a", { href: site.orderUrl, class: "btn-secondary btn-lg", rel: "noopener" }, L.ctaOrder)
             : h("span", { class: "btn-secondary btn-lg is-disabled" }, L.ctaOrderSoon),
           h("a", { href: dirs ?? "#visit", class: "btn-secondary btn-lg", rel: dirs ? "noopener" : null }, L.ctaDirections)))),
+    weatherSection(),
     h("section", { class: "home-section", "aria-labelledby": "special-h" },
       h("h3", { id: "special-h", class: "section-title" }, L.specialTitle),
       special ? h("article", { class: "special" },
@@ -713,7 +779,9 @@ function renderOwners() {
       h("p", { class: "mg-badge" }, h("span", { class: "mg-shield", "aria-hidden": "true" }, "◆"), L.kicker),
       h("h3", { class: "hero-title" }, L.headline),
       h("p", { class: "lede" }, L.lede),
-      h("a", { href: "#book-demo", class: "btn-primary btn-lg" }, L.demoTitle)),
+      h("div", { class: "hero-actions" },
+        h("a", { href: "#demo", class: "btn-primary btn-lg" }, ss().demoLink),
+        h("a", { href: "#book-demo", class: "btn-secondary btn-lg" }, L.demoTitle))),
     h("section", { class: "mg-section", "aria-labelledby": "mg-problem" },
       h("h3", { id: "mg-problem", class: "section-title" }, L.problemTitle),
       h("div", { class: "stats" },
@@ -768,7 +836,7 @@ function renderMore() {
   add(box, h("ul", { class: "more-list" },
     link("#search", L.moreSearch), link("#story", L.storyPageTitle), link("#catering", L.cateringTitle, L.cateringSub),
     link("#club", L.clubTitle), link("#allergy-card", L.cardTitle), link("#info", L.moreInfo),
-    link("#owners", L.moreOwners, L.poweredBy), link("/console/", L.staffSignIn)));
+    link("#owners", L.moreOwners, L.poweredBy), link("#demo", L.demoLink), link("/console/", L.staffSignIn)));
 }
 
 // ---------- Footer ----------
@@ -778,7 +846,7 @@ function renderFooter() {
     h("p", { class: "footer-brand" }, s().appName),
     h("p", { class: "fine" }, L.footerTag),
     h("nav", { "aria-label": L.nav.more },
-      h("ul", { class: "footer-links" }, [["#visit", L.visitTitle], ["#story", L.storyPageTitle], ["#catering", L.cateringTitle], ["#club", L.clubTitle], ["#owners", L.moreOwners], ["/console/", L.staffSignIn]]
+      h("ul", { class: "footer-links" }, [["#visit", L.visitTitle], ["#story", L.storyPageTitle], ["#catering", L.cateringTitle], ["#club", L.clubTitle], ["#owners", L.moreOwners], ["#demo", L.demoLink], ["/console/", L.staffSignIn]]
         .map(([href, label]) => h("li", {}, h("a", { href }, label))))),
     h("a", { href: "#owners", class: "mg-pill" }, h("span", { class: "mg-shield", "aria-hidden": "true" }, "◆"), L.poweredBy));
 }
@@ -803,6 +871,7 @@ function renderBanners() {
   const box = clear($("banners"));
   if (!navigator.onLine) box.append(h("p", { class: "banner" }, s().offline));
   if (state.liveStale) box.append(h("p", { class: "banner" }, s().availabilityStale));
+  if (sandboxOn()) box.append(h("p", { class: "banner banner-demo", id: "demo-banner" }, `◆ ${ss().demoBanner} `, h("button", { type: "button", class: "link-btn", onclick: resetSandbox }, ss().demoReset)));
   if (banners.update) box.append(h("button", { type: "button", class: "banner banner-action", onclick: applyUpdate }, s().updated));
   if (isIos() && !isStandalone() && !localStorage.getItem("iosHintDismissed")) {
     box.append(h("p", { class: "banner banner-hint" }, s().installIos, " ",
@@ -854,6 +923,7 @@ function showTab(view, { focus = true } = {}) {
     if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
   if (view === "search") renderResults();
+  if (view === "demo") renderDemoView();
   if (focus) $(`view-${view}`).querySelector("h2")?.focus?.();
   if (focus && view !== "menu") window.scrollTo(0, 0);
 }
@@ -901,4 +971,5 @@ setInterval(() => {
 render();
 await loadData();
 route();
+loadWeather(); // not awaited: the page never waits for the weather
 registerServiceWorker();

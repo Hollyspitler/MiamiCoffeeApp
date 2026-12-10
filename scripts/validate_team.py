@@ -178,11 +178,16 @@ if listed != set(want) - {"orchestrator"}:
 # D4: the customer weather "drink pick" is gone for good: banned everywhere, including the customer site code.
 # D12 (proposed, docs/decisions/0012-*): weather is allowed ONLY for specials-planner, which turns a forecast into
 # owner-approved proposals. Its own files may mention weather; elsewhere a line may only if it names it.
+# D13 (proposed 2026-12-10, docs/decisions/0013-*): the owner asked for live Miami weather on the Home page (NWS, no key).
+# That reverses D4's removal and D12's "never in the customer site", so it is allowed ONLY in the files listed below
+# (the Function, the pure pick logic, the Home widget and its strings/styles/tests) until the owner confirms D13.
 DRINK_PICK = re.compile(r"drink[ -]?pick|pickDrink", re.I)
 WEATHER = re.compile(r"weather|meteo", re.I)
 WEATHER_OK_PATHS = (".claude/agents/growth/specials-planner.md", ".claude/skills/weather-aware-specials/", "knowledge/specials-planner/",
-                    "docs/decisions/0012-")
-WEATHER_OK_LINE = re.compile(r"specials-planner|weather-aware-specials|\bD12\b|Benny", re.I)
+                    "docs/decisions/0012-", "docs/decisions/0013-",
+                    # D13 (proposed): Home weather widget, Function and tests
+                    "public/js/menu-core.js", "public/js/app.js", "public/js/site-strings.js", "public/styles.css", "public/js/demo-engine.js", "public/data/menu.json")
+WEATHER_OK_LINE = re.compile(r"specials-planner|weather-aware-specials|\bD12\b|\bD13\b|ADR 0013|api\.weather\.gov|\bNWS\b|Benny", re.I)
 scan = [ROOT / "CLAUDE.md"] + [p for d in (".claude", "knowledge", "docs", "public", "src") for p in (ROOT / d).rglob("*")
         if p.is_file() and "node_modules" not in p.parts and "vendor" not in p.parts and p.suffix in {".md", ".mjs", ".js", ".json", ".html", ".css", ".toml"}]
 for p in scan:
@@ -204,4 +209,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"OK: {len(agents)} agents ({len(persona_names)} named, {len(LIVE_AGENTS)} live in the console on sonnet), {len(skills)} skills, roster, agent-brains, personalities, models and knowledge folders in sync, weather only in specials-planner (D12)")
+print(f"OK: {len(agents)} agents ({len(persona_names)} named, {len(LIVE_AGENTS)} live in the console on sonnet), {len(skills)} skills, roster, agent-brains, personalities, models and knowledge folders in sync, weather only in specials-planner (D12) and the Home widget files (D13, proposed)")

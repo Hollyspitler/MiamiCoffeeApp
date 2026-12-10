@@ -45,6 +45,7 @@ Set the secrets as **secret** where Netlify offers it, with the scope **Function
 | `SUPABASE_URL` | The Project URL, `https://<project-ref>.supabase.co` | Step 2. Public value; also needed by the build |
 | `SUPABASE_PUBLISHABLE_KEY` | The publishable key, `sb_publishable_…` | Step 2. Public value; also needed by the build |
 | `PROPOSAL_SIGNING_SECRET` | 64 random hex characters (signs proposals so they can't be changed before Approve) | `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Until it is set, the old `SESSION_SECRET` is used |
+| `NWS_USER_AGENT` | Optional, **not a secret**. How the live-weather Function (D13, proposed) identifies itself to the National Weather Service, e.g. `MiamiCoffeeCo-menu/1.0 (contact: you@yourdomain)`. NWS asks API clients to include contact information. Without it a generic one is sent | Use an address you read. Don't use a personal one if the repo is public: it is only set in Netlify |
 | `CLAUDE_MODEL` | Optional. Used only for agents whose model isn't haiku, sonnet, opus or fable | Leave unset unless you have a reason |
 
 Then **Deploys → Trigger deploy** so the Functions pick up the values.

@@ -47,3 +47,14 @@ Placeholders are original drawings in `public/images/placeholders/`. Replace eac
 | "45% … had told the restaurant about their allergy in advance" | Published, attributed to the original study (Furlong et al., J Allergy Clin Immunol 2001, https://pubmed.ncbi.nlm.nih.gov/11692117/) as cited by the CDC EHS-Net study (https://stacks.cdc.gov/view/cdc/44343). Data are from 2001; the wording is the study's, not "even after warning staff" |
 | "$25–$100 per item, per an FDA estimate" | **Not published.** Search found this range only in a CSPI fact sheet attributing it to FDA; the FDA final-rule documents found give different per-item estimates. The calculator uses your own quotes (prefilled $25 and $100 as editable examples, labelled as such). Send us the FDA page if you have it |
 | Customers, testimonials, results | None shown, by design |
+
+## Added for the pitch (2026-12-10, branch `claude/relaxed-archimedes-whd17q`)
+
+| Placeholder | What to do |
+|---|---|
+| **Other ingredients and sensitivities: owner review** | Every item and option has second-group tags (gluten, coconut, corn, sulfites, mustard, celery, lupin, cocoa, cinnamon, caffeine, alcohol, gelatin, honey, banana, avocado, strawberry) guessed from the recipes by Rafa and checked by Hollyspitler's rules. They are NOT owner-reviewed: customers see "Allergens not yet reviewed by the owner. Ask staff." Check each with the kitchen (especially corn in syrups, gluten in oat milk, honey and strawberry in the parfait), then approve `update_item` with `allergensReviewed` (it covers both groups) |
+| **Tags corrected, owner to confirm** | The almond-orange muffin lost its "(gluten-free)" name and tag (it may contain wheat). Cortadito, café con leche, cold brew, frozen mocha and frozen vanilla crème lost "nut-free" (they offer almond milk). Overnight oats lost "gluten-free" (oat milk) and its "Gluten-free oats" wording. Still tagged dairy-free: the muffin (may contain milk). Still tagged gluten-free with an oat-milk option that may contain gluten: cortadito, café con leche, cold brew and the frozen drinks (the option says so) |
+| **Weather picks (D13, proposed)** | `weatherPicks` in `data/menu.json` are placeholder picks (hot: frozen caramel coffee, warm: cold brew, mild: cortadito, cool: café con leche, rain: Cuban toast). Choose your own |
+| **NWS contact** | Set `NWS_USER_AGENT` in Netlify (docs/setup.md) to an address you read. Until then a generic User-Agent is sent |
+| **Kreyòl** | The second-group words, the picker note, the allergy-card sentences and the Live demo strings are drafts for a native speaker. The Live demo page shows English in Kreyòl |
+
