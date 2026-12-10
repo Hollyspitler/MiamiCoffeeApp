@@ -1,11 +1,11 @@
 // GET  /api/availability → { date, items: { itemId: { soldOut, by, at } } } for today's shop date.
-// POST /api/availability (staff) body { itemId, soldOut } → toggles "sold out today".
+// POST /api/availability (super_admin) body { itemId, soldOut } → toggles "sold out today".
 // Blobs store "availability", one key per item per day (<date>/<itemId>), so two staff toggling
 // different items can't overwrite each other. Flags reset at midnight America/New_York.
 import menu from "../../data/menu.json" with { type: "json" };
 import { store } from "./_lib/stores.mjs";
 import { json, error, methodNotAllowed, readJson, handle } from "./_lib/http.mjs";
-import { requireSession } from "./_lib/session.mjs";
+import { requireSuperAdmin } from "./_lib/auth.mjs";
 import { shopDay } from "../../public/js/menu-core.js";
 
 const ITEM_IDS = new Set(menu.items.map((i) => i.id));
@@ -25,15 +25,15 @@ async function today() {
 export default handle("availability", async (req) => {
   if (req.method === "GET") return json(await today(), { cache: "public, max-age=30" });
   if (req.method !== "POST") return methodNotAllowed("GET, POST");
-  const { session, setCookie } = requireSession(req);
+  const user = await requireSuperAdmin(req);
   const body = await readJson(req, 4096);
   if (!ITEM_IDS.has(body.itemId)) return error(400, "unknown item");
   if (typeof body.soldOut !== "boolean") return error(400, "soldOut must be true or false");
   const key = `${shopDay()}/${body.itemId}`;
-  if (body.soldOut) await store("availability").setJSON(key, { soldOut: true, by: session.name, at: new Date().toISOString() });
+  if (body.soldOut) await store("availability").setJSON(key, { soldOut: true, by: "staff", at: new Date().toISOString() });
   else await store("availability").delete(key);
-  console.log(`[availability] ${body.itemId} soldOut=${body.soldOut} role=${session.role}`);
-  return json(await today(), { headers: { "Set-Cookie": setCookie } });
+  console.log(`[availability] ${body.itemId} soldOut=${body.soldOut} user=${user.userId}`);
+  return json(await today());
 });
 
 export const config = { path: "/api/availability", method: ["GET", "POST"] };

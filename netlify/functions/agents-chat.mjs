@@ -1,10 +1,10 @@
-// POST /api/agents/chat (staff) body { agent, message, history: [{ role, text }], uploadIds?: [] }
+// POST /api/agents/chat (super_admin) body { agent, message, history: [{ role, text }], uploadIds?: [] }
 // Streams Server-Sent Events: text {text} · proposal {proposal view} · error {message} · done {}.
 // Stops itself at ~55 s (Netlify's streaming limit is 60 s). Rate-limited per IP.
 import menuAtDeploy from "../../data/menu.json" with { type: "json" };
 import Anthropic from "@anthropic-ai/sdk";
 import { error, methodNotAllowed, readJson, handle, requireEnv, SECURITY_HEADERS } from "./_lib/http.mjs";
-import { requireSession } from "./_lib/session.mjs";
+import { requireSuperAdmin, signingSecret } from "./_lib/auth.mjs";
 import { findAgent, systemPrompt, runAgent, cleanHistory } from "./_lib/claude.mjs";
 import { currentMenu } from "./_lib/github.mjs";
 import { buildProposal } from "./_lib/proposal.mjs";
@@ -28,8 +28,9 @@ export async function userContent(message, uploadIds = []) {
 
 export default handle("agents-chat", async (req) => {
   if (req.method !== "POST") return methodNotAllowed("POST");
-  const { session, setCookie } = requireSession(req);
-  const { SESSION_SECRET } = requireEnv("SESSION_SECRET", "ANTHROPIC_API_KEY");
+  const user = await requireSuperAdmin(req);
+  requireEnv("ANTHROPIC_API_KEY");
+  const secret = signingSecret();
   const body = await readJson(req, 512 * 1024);
   const agent = findAgent(body.agent);
   if (!agent) return error(400, "unknown agent");
@@ -63,8 +64,8 @@ export default handle("agents-chat", async (req) => {
           onTool: async (input) => {
             if (!base.sha) return { ok: false, content: `Proposals can't be made yet: ${githubError ?? "GitHub isn't set up"}. Tell staff to ask the owner to finish the console setup.` };
             const built = await buildProposal(input, {
-              base: base.menu, baseText: base.text, baseSha: base.sha, agent: agent.name, requestedBy: session.name,
-              getUpload: getUploadMeta, secret: SESSION_SECRET,
+              base: base.menu, baseText: base.text, baseSha: base.sha, agent: agent.name, requestedBy: user.userId,
+              getUpload: getUploadMeta, secret,
             });
             if (built.error) return { ok: false, content: built.error };
             await saveProposal(built);
@@ -92,7 +93,7 @@ export default handle("agents-chat", async (req) => {
     cancel() { ac.abort(new Error("client left")); },
   });
   return new Response(stream, {
-    headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", "Set-Cookie": setCookie, ...SECURITY_HEADERS },
+    headers: { "Content-Type": "text/event-stream; charset=utf-8", "Cache-Control": "no-store", ...SECURITY_HEADERS },
   });
 });
 

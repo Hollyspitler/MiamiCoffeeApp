@@ -10,7 +10,7 @@ const PHOTO_MAX = 80;
 function strategyFor(url, method, origin) {
   const u = new URL(url, origin);
   if (method !== "GET" || u.origin !== origin) return "passthrough";
-  if (/^\/(api\/(staff|agents|nutrition)|console)(\/|$)/.test(u.pathname)) return "network-only";
+  if (/^\/(api\/(me|agents|nutrition)|console|vendor)(\/|$)/.test(u.pathname)) return "network-only";
   if (u.pathname === "/api/availability") return "network-first";
   if (u.pathname.startsWith("/api/")) return "network-only";
   if (u.pathname === "/data/menu.json") return "stale-while-revalidate";

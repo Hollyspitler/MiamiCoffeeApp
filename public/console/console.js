@@ -1,18 +1,32 @@
-// Agent Console (staff). Everything here talks only to our own /api/* (CSP connect-src 'self').
+// Agent Console (super_admin only, D8–D10). Talks to our own /api/* with the Supabase access token as a
+// Bearer header, and to the Supabase project for sign-in (CSP connect-src). Every Function checks the token
+// and the role again; hiding screens here is only for convenience.
 // Agent replies and menu text are rendered with textContent, never as HTML.
 import { h, clear } from "/js/dom.js";
 import { readSSE } from "/console/sse.js";
+import { supabase, configured, accessToken, authMessage, urlError, consoleUrl, resetUrl } from "/console/auth.js";
 
 const $ = (id) => document.getElementById(id);
-const state = { me: null, agents: [], menu: null, history: {}, uploads: [], proposals: [], busy: false };
+const state = { me: null, agents: [], menu: null, history: {}, uploads: [], proposals: [], busy: false, entered: false };
 
-async function api(path, { method = "GET", body, headers = {} } = {}) {
+async function api(path, { method = "GET", body, headers = {} } = {}, retried = false) {
+  const token = await accessToken();
+  if (!token) { showScreen("signin", "Please log in."); throw new Error("signed out"); }
   const res = await fetch(path, {
     method, credentials: "same-origin",
-    headers: body && !(body instanceof Blob) ? { "Content-Type": "application/json", ...headers } : headers,
+    headers: { Authorization: `Bearer ${token}`, ...(body && !(body instanceof Blob) ? { "Content-Type": "application/json" } : {}), ...headers },
     body: body && !(body instanceof Blob) ? JSON.stringify(body) : body,
   });
-  if (res.status === 401) { showSignIn("Your session ended. Please sign in again."); throw new Error("signed out"); }
+  if (res.status === 401 && !retried) {
+    // The token may have expired a moment ago: refresh once, then retry.
+    const { error } = await supabase.auth.refreshSession();
+    if (!error) return api(path, { method, body, headers }, true);
+  }
+  if (res.status === 401) { showScreen("signin", "Your session ended. Please log in again."); throw new Error("signed out"); }
+  if (res.status === 403) {
+    const code = await res.clone().json().then((j) => j.code).catch(() => null);
+    if (code === "not_super_admin") { showNoAccess(); throw new Error("no access"); }
+  }
   return res;
 }
 async function errorText(res) {
@@ -20,46 +34,104 @@ async function errorText(res) {
   try { return (await res.json()).error ?? `Error ${res.status}`; } catch { return `Error ${res.status}`; }
 }
 
-// ---------- sign-in ----------
-function showSignIn(msg = "") {
-  state.me = null;
-  $("signin").hidden = false; $("app").hidden = true; $("signout").hidden = true;
-  $("who").textContent = "";
-  $("signin-msg").textContent = msg;
+// ---------- sign-in screens ----------
+const SCREENS = ["signin", "signup", "forgot", "noaccess", "notready"];
+function showScreen(name, msg = "") {
+  state.me = null; state.entered = false;
+  $("app").hidden = true; $("signout").hidden = name !== "noaccess";
+  if (name !== "noaccess") $("who").textContent = "";
+  for (const s of SCREENS) $(s).hidden = s !== name;
+  $("auth-msg").textContent = msg;
+  for (const id of ["signin-msg", "signup-msg", "forgot-msg"]) $(id).textContent = "";
+  $(`${name}-h`)?.setAttribute("tabindex", "-1");
+  if (msg || name !== "signin") $(`${name}-h`)?.focus();
 }
+function showNoAccess(email = state.me?.email) {
+  showScreen("noaccess");
+  $("noaccess-email").textContent = email ?? "this account";
+  $("who").textContent = email ?? "";
+}
+for (const b of document.querySelectorAll("[data-show]")) b.addEventListener("click", () => showScreen(b.dataset.show));
 
 async function start() {
-  const res = await fetch("/api/staff/me", { credentials: "same-origin" });
-  if (!res.ok) return showSignIn();
+  if (!configured) return showScreen("notready");
+  const err = urlError();
+  const q = new URLSearchParams(location.search);
+  // Sign-up confirmation link: /console/?token_hash=…&type=email (the template in docs/setup.md).
+  if (q.get("token_hash") && q.get("type") === "email") {
+    const { error } = await supabase.auth.verifyOtp({ token_hash: q.get("token_hash"), type: "email" });
+    history.replaceState(null, "", location.pathname);
+    if (error) return showScreen("signin", authMessage(error));
+  }
+  if (err) { history.replaceState(null, "", location.pathname); return showScreen("signin", err); }
+  // A Google return (?code=…) is exchanged by supabase-js itself (detectSessionInUrl + PKCE).
+  const { data } = await supabase.auth.getSession();
+  if (q.has("code")) history.replaceState(null, "", location.pathname);
+  if (!data.session) return showScreen("signin");
+  await checkRole();
+}
+
+async function checkRole() {
+  let res;
+  try { res = await api("/api/me"); } catch { return; }
+  if (!res.ok) return showScreen("signin", await errorText(res));
   state.me = await res.json();
+  if (state.me.role !== "super_admin") return showNoAccess(state.me.email);
   await enter();
 }
+
+supabase?.auth.onAuthStateChange((event) => {
+  if (event === "SIGNED_OUT") showScreen("signin", "Logged out.");
+});
 
 $("signin-form").addEventListener("submit", async (e) => {
   e.preventDefault();
   $("signin-msg").textContent = "Checking…";
-  const res = await fetch("/api/staff/login", {
-    method: "POST", credentials: "same-origin", headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ name: $("si-name").value, password: $("si-pass").value }),
-  });
+  const { error } = await supabase.auth.signInWithPassword({ email: $("si-email").value.trim(), password: $("si-pass").value });
   $("si-pass").value = "";
-  if (!res.ok) { $("signin-msg").textContent = await errorText(res); return; }
-  state.me = await res.json();
+  if (error) { $("signin-msg").textContent = authMessage(error); return; }
   $("signin-msg").textContent = "";
-  await enter();
+  await checkRole();
+});
+
+$("google-btn").addEventListener("click", async () => {
+  $("auth-msg").textContent = "Opening Google…";
+  const { error } = await supabase.auth.signInWithOAuth({ provider: "google", options: { redirectTo: consoleUrl() } });
+  if (error) $("auth-msg").textContent = authMessage(error);
+});
+
+$("signup-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("signup-msg").textContent = "Creating your account…";
+  const email = $("su-email").value.trim();
+  const { error } = await supabase.auth.signUp({ email, password: $("su-pass").value, options: { emailRedirectTo: consoleUrl() } });
+  $("su-pass").value = "";
+  if (error) { $("signup-msg").textContent = authMessage(error); return; }
+  // Same message whether or not the address already had an account (no account enumeration).
+  $("signup-msg").textContent = `Check your email: we sent a link to ${email} to confirm your account.`;
+});
+
+$("forgot-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  $("forgot-msg").textContent = "Sending…";
+  const { error } = await supabase.auth.resetPasswordForEmail($("fg-email").value.trim(), { redirectTo: resetUrl() });
+  if (error && error.status >= 500) { $("forgot-msg").textContent = authMessage(error); return; }
+  $("forgot-msg").textContent = "If that email has an account, a reset link is on its way. It works once.";
 });
 
 $("signout").addEventListener("click", async () => {
-  await fetch("/api/staff/logout", { method: "POST", credentials: "same-origin" });
-  showSignIn("Signed out.");
+  await supabase.auth.signOut({ scope: "local" });
+  showScreen("signin", "Logged out.");
 });
 
 async function enter() {
-  $("signin").hidden = true; $("app").hidden = false; $("signout").hidden = false;
-  $("who").textContent = `${state.me.name} · ${state.me.role === "owner" ? "Owner" : "Staff"}`;
-  $("approve-note").textContent = state.me.role === "owner"
-    ? "Approving asks for your passphrase again, then commits the change to main and Netlify redeploys the menu."
-    : "Only the owner can approve. Proposals stay here, waiting for the owner, for 30 minutes.";
+  if (state.entered) return;
+  state.entered = true;
+  for (const s of SCREENS) $(s).hidden = true;
+  $("auth-msg").textContent = "";
+  $("app").hidden = false; $("signout").hidden = false;
+  $("who").textContent = `${state.me.email ?? "Signed in"} · Admin`;
+  $("approve-note").textContent = "Approving commits the change to main, and Netlify redeploys the menu in a minute or two.";
   const [agentsRes, menuRes] = await Promise.all([api("/api/agents"), fetch("/data/menu.json")]);
   if (agentsRes.ok) state.agents = (await agentsRes.json()).agents;
   if (menuRes.ok) state.menu = await menuRes.json();
@@ -187,13 +259,13 @@ function statusText(p) {
   if (p.status === "approved") return `Approved and committed (${p.commitSha?.slice(0, 7)}). The menu redeploys in a minute or two.`;
   if (p.status === "stale") return "The menu changed since this proposal. Ask the agent again.";
   if (p.expired) return "Expired (30 minutes). Ask the agent again.";
-  return "Waiting for owner approval.";
+  return "Waiting for approval.";
 }
 
 function proposalCard(p) {
   const card = h("article", { class: `proposal status-${p.expired && p.status === "pending" ? "expired" : p.status}`, "data-proposal": p.id },
     h("h3", {}, p.summary),
-    h("p", { class: "fine" }, `By ${p.agent} for ${p.requestedBy} · menu version ${p.menuVersion} · ${new Date(p.created).toLocaleTimeString()}`),
+    h("p", { class: "fine" }, `By ${p.agent} · menu version ${p.menuVersion} · ${new Date(p.created).toLocaleTimeString()}`),
     h("ul", { class: "item-diff", "aria-label": "Changes" }, (p.review?.items ?? []).map((l) => h("li", { class: `diff-${l.kind}` }, l.text))),
     h("p", { class: "valid" }, "✓ Passes the menu schema and checks"),
     p.review?.warnings?.length ? h("details", {}, h("summary", {}, `Validator notes (${p.review.warnings.length})`), h("ul", {}, p.review.warnings.map((w) => h("li", {}, w)))) : null,
@@ -201,7 +273,7 @@ function proposalCard(p) {
     h("details", { class: "raw" }, h("summary", {}, "Raw JSON diff"), h("pre", {}, p.review?.raw ?? "")),
     h("p", { class: "fine" }, `Files: ${p.files.join(", ")}`),
     h("p", { class: "status", role: "status" }, statusText(p)));
-  if (p.status === "pending" && !p.expired && state.me?.role === "owner") card.append(approveForm(p, card));
+  if (p.status === "pending" && !p.expired && state.me?.role === "super_admin") card.append(approveForm(p, card));
   return card;
 }
 
@@ -213,9 +285,8 @@ function photoPreview(ph) {
 
 let formSeq = 0;
 function approveForm(p, card) {
-  const id = `pp-${++formSeq}`; // the same proposal can be shown in Chat and in Proposals
+  formSeq++; // the same proposal can be shown in Chat and in Proposals
   const msg = h("p", { class: "msg", role: "alert" });
-  const pass = h("input", { id, type: "password", autocomplete: "current-password", required: true });
   const btn = h("button", { type: "submit", class: "btn-primary" }, "Approve and publish");
   return h("form", {
     class: "approve stack",
@@ -223,15 +294,14 @@ function approveForm(p, card) {
       e.preventDefault();
       btn.disabled = true; msg.textContent = "Committing…";
       try {
-        const res = await api("/api/agents/approve", { method: "POST", body: { id: p.id, passphrase: pass.value } });
-        pass.value = "";
+        const res = await api("/api/agents/approve", { method: "POST", body: { id: p.id } });
         if (!res.ok) { msg.textContent = await errorText(res); btn.disabled = false; if (res.status === 409) loadProposals(); return; }
         const { proposal } = await res.json();
         card.replaceWith(proposalCard(proposal));
         loadProposals();
       } catch { msg.textContent = "The connection dropped. Check Proposals before trying again."; btn.disabled = false; }
     },
-  }, h("label", { for: id }, "Owner passphrase"), pass, btn, msg);
+  }, h("p", { class: "fine" }, "This publishes the change to the live menu."), btn, msg);
 }
 $("refresh-proposals").addEventListener("click", loadProposals);
 
@@ -296,7 +366,7 @@ $("nutrition-form").addEventListener("submit", async (e) => {
   const res = await api("/api/nutrition/estimate", { method: "POST", body: { itemId: $("n-item").value, includeCaffeine: $("n-caffeine").checked, sizes } });
   if (!res.ok) { $("n-msg").textContent = await errorText(res); return; }
   const r = await res.json();
-  $("n-msg").textContent = "Estimate ready. It is a proposal: the owner approves it before customers see it.";
+  $("n-msg").textContent = "Estimate ready. It is a proposal: approve it in Proposals before customers see it.";
   clear($("n-result")).append(
     h("table", { class: "estimate" }, h("thead", {}, h("tr", {}, ...["Size", "Exact kcal", "Calories (FDA-rounded)", "Sugar g"].map((x) => h("th", { scope: "col" }, x)))),
       h("tbody", {}, r.estimate.map((s) => h("tr", {}, h("td", {}, s.sizeId), h("td", {}, String(s.kcalExact)), h("td", {}, String(s.calories)), h("td", {}, String(s.sugarG)))))),
@@ -323,8 +393,8 @@ async function pollJob(id, row, started) {
   const job = res?.ok ? await res.json() : null;
   const status = row.querySelector(".status");
   if (job) status.textContent = `${job.status}: ${job.progress ?? ""}`;
-  if (job?.status === "queued" && Date.now() - started > 60_000) { status.textContent = "The job didn't start. Sign in again and retry."; return; }
-  if (job?.status === "done" || job?.status === "error") {
+  if (job?.status === "queued" && Date.now() - started > 60_000) { status.textContent = "The job didn't start. Log in again and retry."; return; }
+  if (job?.status === "done" || job?.status === "error" || job?.status === "unauthorized") {
     if (job.error) row.append(h("p", { class: "msg error" }, job.error));
     if (job.result?.text) row.append(h("p", { class: "bubble-text" }, job.result.text));
     if (job.proposals?.length) { row.append(h("p", {}, `${job.proposals.length} proposal(s) are waiting in Proposals.`)); loadProposals(); }

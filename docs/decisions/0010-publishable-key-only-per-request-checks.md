@@ -44,3 +44,7 @@ The role is read from the table on every request, never trusted from JWT claims,
 ## Links
 
 docs/README.md (D10) · docs/03-architecture.md (Per-request check, Environment variables) · docs/build-plan.md phases 0 and 2
+
+## Implementation note (2026-12-10)
+
+Built as decided. The phase 2 spike chose option (a): `supabase-js` `auth.getClaims()` plus a plain `fetch` to `/rest/v1/profiles` with the publishable key and the user's token (`netlify/functions/_lib/auth.mjs`). The build (`scripts/build.mjs`) refuses an `sb_secret_` or `service_role` key and a CSP `connect-src` that doesn't name `SUPABASE_URL`. `PROPOSAL_SIGNING_SECRET` falls back to `SESSION_SECRET` until the owner renames it in Netlify.

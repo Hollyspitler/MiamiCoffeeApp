@@ -1,10 +1,10 @@
 # Miami Coffee Shop Menu
 
-The installable, bilingual (English/Spanish) digital menu for Miami Coffee Co., plus the **Agent Console**, where staff chat with the AI expert team and the owner approves menu changes. It runs on Netlify: static files plus Netlify Functions, with no other server.
+The installable, bilingual (English/Spanish) digital menu for Miami Coffee Co., plus the **Agent Console**, where admins chat with the AI expert team and approve menu changes. It runs on Netlify: static files plus Netlify Functions, with no other server.
 
 - **Customers** open the menu on their phone, install it to the home screen, and use it offline. Every item shows its price, calories (FDA formats, "(est.)" until confirmed), allergens in words, sizes and options. Search understands plain language in both languages ("dairy-free drinks under 200 calories", "bebidas sin lácteos menos de 200 calorías").
-- **Staff** sign in at `/console/` to chat with the agents, attach photos, mark items sold out for today, estimate nutrition from USDA FoodData Central, and run long jobs.
-- **The owner** approves proposals with the owner passphrase. Approve commits `data/menu.json` (and any menu photo) to `main`, and Netlify redeploys. The console can't change code, config or anything outside the menu file and menu photos.
+- **Anyone** can register at `/console/` (email and password, or Continue with Google) through Supabase Auth, but only a **`super_admin`** (set by the owner in SQL) gets in: to chat with the agents, attach photos, mark items sold out for today, estimate nutrition from USDA FoodData Central, and run long jobs.
+- **A `super_admin`** approves proposals. Every console Function checks the Supabase access token and the role on every request. Approve commits `data/menu.json` (and any menu photo) to `main`, and Netlify redeploys. The console can't change code, config or anything outside the menu file and menu photos.
 
 **Going live:** follow [`docs/setup.md`](docs/setup.md). The starter menu's items, prices and nutrition are placeholders; confirm them before opening.
 
@@ -15,9 +15,9 @@ The installable, bilingual (English/Spanish) digital menu for Miami Coffee Co., 
 | `data/menu.json`, `data/menu.schema.json` | The menu (single source of truth) and its JSON Schema |
 | `public/` | The customer app (`index.html`, `js/app.js`, `js/menu-core.js`, `styles.css`, manifest, icons) and the console (`public/console/`) |
 | `src/sw.js` | Service worker source; the build writes `public/sw.js` with a versioned cache name |
-| `netlify/functions/` | Functions: staff sign-in, availability, agent list and chat (streaming), proposals and approve, photo uploads, nutrition estimate, background jobs |
-| `netlify/functions/_lib/` | Shared server code: sessions, passwords, validation, operations, signed proposals, GitHub, Claude, USDA, Blobs |
-| `scripts/` | `build.mjs`, `serve.mjs` (local server), `hash-secret.mjs`, `validate-menu.mjs`, `make-icons.mjs`, `validate_team.py` |
+| `netlify/functions/` | Functions: `/api/me`, availability, agent list and chat (streaming), proposals and approve, photo uploads, nutrition estimate, background jobs |
+| `netlify/functions/_lib/` | Shared server code: `auth.mjs` (Supabase token and role check), validation, operations, signed proposals, GitHub, Claude, USDA, Blobs |
+| `scripts/` | `build.mjs` (also bundles supabase-js and writes the console config), `serve.mjs` (local server), `validate-menu.mjs`, `make-icons.mjs`, `validate_team.py` |
 | `tests/unit/`, `tests/e2e/` | Node unit tests and Playwright end-to-end tests; `tests/fakes.mjs` fakes GitHub, Claude and USDA |
 | `docs/` | Design docs 01–05, the team roster, and setup |
 | `.claude/`, `knowledge/` | The AI expert team (see `CLAUDE.md`) |
@@ -38,22 +38,18 @@ Validates the menu (the build fails on errors), copies it to `public/data/`, bun
 npm run serve
 ```
 
-Runs the app at http://localhost:4173 with the real Function code but **fake** GitHub, Claude and USDA and in-memory storage, so nothing leaves your computer. Local sign-in only: staff password `local-staff-password`, owner passphrase `local owner passphrase`. These work only on the local server; production uses the hashes in Netlify.
+Runs the app at http://localhost:4173 with the real Function code but **fake** GitHub, Claude, USDA and Supabase and in-memory storage, so nothing leaves your computer. Local accounts: `owner@local.test` (super_admin) and `staff@local.test` (user), password `local-password-1`. Sign-up and reset emails are printed in the terminal. These exist only on the local server.
 
 ```bash
 npm test
 ```
 
-Builds, then runs the unit tests: menu display rules, search, validation, the content-only allowlist, signed and expiring proposals, sessions, and every Function against the fakes.
+Builds, then runs the unit tests: menu display rules, search, validation, the content-only allowlist, signed and expiring proposals, the Supabase token and role check (401/403/503 on every console Function), and every Function against the fakes.
 
 ```bash
 npm run test:e2e
 ```
 
-Playwright on an emulated iPhone and Pixel: browsing, the item sheet, search, Spanish, offline, the update prompt, the console flow (staff propose, owner approves), and axe accessibility scans (WCAG 2.2 AA). If Playwright's own browser isn't installed, point it at one you have: `PW_CHROMIUM=/path/to/chromium npm run test:e2e`.
+Playwright on an emulated iPhone and Pixel: browsing, the item sheet, search, Spanish, offline, the update prompt, the console flows (sign-up with email confirmation, log in/out, forgot/reset, Continue with Google, no access for regular users, propose and approve), and axe accessibility scans (WCAG 2.2 AA). If Playwright's own browser isn't installed, point it at one you have: `PW_CHROMIUM=/path/to/chromium npm run test:e2e`.
 
-```bash
-npm run hash
-```
-
-Makes the `scrypt$…` hash for the staff password or owner passphrase (see `docs/setup.md`).
+Supabase setup, env vars and the first admin: `docs/setup.md`. The database migration: `supabase/migrations/0001_profiles.sql`.

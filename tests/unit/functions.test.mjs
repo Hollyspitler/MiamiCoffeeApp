@@ -1,12 +1,12 @@
-// Functions end to end with in-memory Blobs and fake GitHub, Claude and USDA. No network.
+// Functions end to end with in-memory Blobs and fake GitHub, Claude, USDA and Supabase. No network.
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
-import { setup, request, login, sse, cookieOf, STAFF_PASSWORD, OWNER_PASSPHRASE } from "../helpers.mjs";
+import { generateKeyPairSync } from "node:crypto";
+import { setup, request, sse } from "../helpers.mjs";
 import { TINY_JPEG } from "../fakes.mjs";
 import { updateProposal, getProposal } from "../../netlify/functions/_lib/proposals-store.mjs";
-import staffAuth from "../../netlify/functions/staff-auth.mjs";
-import staffSession from "../../netlify/functions/staff-session.mjs";
+import me from "../../netlify/functions/me.mjs";
 import availability from "../../netlify/functions/availability.mjs";
 import agentsList from "../../netlify/functions/agents-list.mjs";
 import chat from "../../netlify/functions/agents-chat.mjs";
@@ -17,63 +17,119 @@ import nutrition from "../../netlify/functions/nutrition-estimate.mjs";
 import { runJob } from "../../netlify/functions/agents-jobs.mjs";
 import jobStatus from "../../netlify/functions/agents-job-status.mjs";
 
-let env, staff, owner;
+let env, admin, user;
 beforeEach(async () => {
   env = await setup();
-  staff = (await login(staffAuth, STAFF_PASSWORD, "Ana")).cookie;
-  owner = (await login(staffAuth, OWNER_PASSPHRASE, "Marta")).cookie;
+  admin = env.admin; // super_admin's access token
+  user = env.user;   // a registered customer (role 'user')
 });
 
 async function propose(message = "Add an iced guava latte") {
-  const res = await chat(request("/api/agents/chat", { method: "POST", cookie: staff, body: { agent: "menu-data-nutrition", message, history: [] } }));
+  const res = await chat(request("/api/agents/chat", { method: "POST", token: admin, body: { agent: "menu-data-nutrition", message, history: [] } }));
   assert.equal(res.status, 200);
   const events = await sse(res);
   return { events, proposal: events.find((e) => e.event === "proposal")?.data };
 }
-const approveReq = (id, passphrase = OWNER_PASSPHRASE, cookie = owner) =>
-  approve(request("/api/agents/approve", { method: "POST", cookie, body: { id, passphrase } }));
+const approveReq = (id, token = admin) => approve(request("/api/agents/approve", { method: "POST", token, body: { id } }));
 const writes = () => env.gh.calls.filter((c) => !c.startsWith("GET"));
 
-test("login: staff and owner roles, wrong password, cross-origin refused", async () => {
-  const s = await login(staffAuth, STAFF_PASSWORD);
-  assert.equal((await s.res.json()).role, "staff");
-  const o = await login(staffAuth, OWNER_PASSPHRASE);
-  assert.equal((await o.res.json()).role, "owner");
-  const bad = await login(staffAuth, "nope nope nope");
-  assert.equal(bad.res.status, 401);
-  assert.equal((await bad.res.json()).error, "That password didn't work.");
-  const x = await staffAuth(request("/api/staff/login", { method: "POST", origin: "https://evil.test", body: { name: "a", password: STAFF_PASSWORD } }));
+// Every console endpoint, as [handler, request options]. Used for the 401/403/503 matrix.
+const CONSOLE = () => [
+  [agentsList, "/api/agents", {}],
+  [proposals, "/api/agents/proposals", {}],
+  [jobStatus, `/api/agents/jobs/${randomUUID()}`, {}],
+  [uploads, `/api/agents/uploads/${randomUUID()}`, {}],
+  [chat, "/api/agents/chat", { method: "POST", body: { agent: "menu-data-nutrition", message: "hi", history: [] } }],
+  [approve, "/api/agents/approve", { method: "POST", body: { id: randomUUID() } }],
+  [availability, "/api/availability", { method: "POST", body: { itemId: "cortadito", soldOut: true } }],
+  [nutrition, "/api/nutrition/estimate", { method: "POST", body: { itemId: "cortadito", sizes: [] } }],
+];
+const call = ([fn, path, opts], token, extra = {}) => fn(request(path, { ...opts, token, ...extra }));
+
+test("auth matrix: no token 401, regular user 403, super_admin allowed, on every console endpoint", async () => {
+  for (const ep of CONSOLE()) {
+    const none = await call(ep);
+    assert.equal(none.status, 401, ep[1]);
+    assert.equal(none.headers.get("www-authenticate"), "Bearer");
+    assert.equal((await none.json()).code, "auth_required");
+    const u = await call(ep, user);
+    assert.equal(u.status, 403, ep[1]);
+    assert.equal((await u.json()).code, "not_super_admin");
+    const a = await call(ep, admin);
+    assert.ok(![401, 403, 503].includes(a.status), `${ep[1]} → ${a.status}`);
+  }
+  assert.equal((await availability(request("/api/availability"))).status, 200, "the public menu needs no token");
+});
+
+test("auth: expired, foreign-signed, wrong-issuer, anonymous and malformed tokens are all 401", async () => {
+  const other = generateKeyPairSync("ec", { namedCurve: "P-256" }).privateKey;
+  const bad = [
+    env.sb.token(env.owner, { expiresIn: -60 }),
+    env.sb.token(env.owner, { key: other }),
+    env.sb.token(env.owner, { iss: "https://evil.supabase.co/auth/v1" }),
+    env.sb.token(env.owner, { extra: { is_anonymous: true } }),
+    env.sb.token(env.owner, { extra: { aud: "anon" } }),
+    "not.a.jwt",
+  ];
+  for (const t of bad) {
+    const res = await agentsList(request("/api/agents", { token: t }));
+    assert.equal(res.status, 401, t.slice(0, 20));
+  }
+});
+
+test("auth: role comes from profiles, so a demotion applies on the very next request", async () => {
+  assert.equal((await agentsList(request("/api/agents", { token: admin }))).status, 200);
+  env.sb.setRole("owner@menu.test", "user");
+  assert.equal((await agentsList(request("/api/agents", { token: admin }))).status, 403);
+});
+
+test("auth: cross-origin POST refused before the token is even read; Supabase down fails closed (503)", async () => {
+  const x = await chat(request("/api/agents/chat", { method: "POST", token: admin, origin: "https://evil.test", body: {} }));
   assert.equal(x.status, 403);
-  const me = await staffSession(request("/api/staff/me", { cookie: staff }));
-  assert.deepEqual(await me.json(), { role: "staff", name: "Ana (staff)" });
-  assert.equal((await staffSession(request("/api/staff/me"))).status, 401);
-});
-
-test("missing env vars give 503 naming only the variable", async () => {
-  delete process.env.SESSION_SECRET;
-  const res = await staffAuth(request("/api/staff/login", { method: "POST", body: { name: "a", password: "b" } }));
+  assert.equal((await x.json()).code, "cross_origin");
+  env.sb.down = true;
+  const res = await agentsList(request("/api/agents", { token: admin }));
   assert.equal(res.status, 503);
-  const text = await res.text();
-  assert.match(text, /SESSION_SECRET/);
-  assert.doesNotMatch(text, /scrypt\$/);
+  assert.equal((await res.json()).code, "auth_unavailable");
 });
 
-test("availability: public GET, staff POST needs same origin and a session", async () => {
+test("GET /api/me: any signed-in user learns their own role; the token never appears in logs", async () => {
+  const lines = [], log = console.log;
+  console.log = (...a) => lines.push(a.join(" "));
+  try {
+    assert.deepEqual(await (await me(request("/api/me", { token: user }))).json(),
+      { userId: env.customer.id, email: "customer@menu.test", role: "user", aal: "aal1" });
+    assert.equal((await (await me(request("/api/me", { token: admin }))).json()).role, "super_admin");
+    assert.equal((await me(request("/api/me"))).status, 401);
+    await agentsList(request("/api/agents", { token: user }));
+  } finally { console.log = log; }
+  assert.ok(lines.length > 0);
+  assert.ok(lines.every((l) => !l.includes(user) && !l.includes(admin)), "no token in logs");
+});
+
+test("missing Supabase env vars give 503 naming only the variable", async () => {
+  delete process.env.SUPABASE_PUBLISHABLE_KEY;
+  const res = await agentsList(request("/api/agents", { token: admin }));
+  assert.equal(res.status, 503);
+  assert.match(await res.text(), /SUPABASE_PUBLISHABLE_KEY/);
+});
+
+test("availability: public GET, POST needs same origin and a super_admin token", async () => {
   assert.deepEqual((await (await availability(request("/api/availability"))).json()).items, {});
   assert.equal((await availability(request("/api/availability", { method: "POST", body: { itemId: "cortadito", soldOut: true } }))).status, 401);
-  assert.equal((await availability(request("/api/availability", { method: "POST", cookie: staff, origin: null, body: { itemId: "cortadito", soldOut: true } }))).status, 403);
-  assert.equal((await availability(request("/api/availability", { method: "POST", cookie: staff, origin: "https://evil.test", body: { itemId: "cortadito", soldOut: true } }))).status, 403);
-  assert.equal((await availability(request("/api/availability", { method: "POST", cookie: staff, body: { itemId: "ghost", soldOut: true } }))).status, 400);
-  const ok = await availability(request("/api/availability", { method: "POST", cookie: staff, body: { itemId: "cortadito", soldOut: true } }));
+  assert.equal((await availability(request("/api/availability", { method: "POST", token: admin, origin: null, body: { itemId: "cortadito", soldOut: true } }))).status, 403);
+  assert.equal((await availability(request("/api/availability", { method: "POST", token: admin, origin: "https://evil.test", body: { itemId: "cortadito", soldOut: true } }))).status, 403);
+  assert.equal((await availability(request("/api/availability", { method: "POST", token: admin, body: { itemId: "ghost", soldOut: true } }))).status, 400);
+  const ok = await availability(request("/api/availability", { method: "POST", token: admin, body: { itemId: "cortadito", soldOut: true } }));
   assert.equal((await ok.json()).items.cortadito.soldOut, true);
   const pub = await availability(request("/api/availability"));
-  assert.equal((await pub.json()).items.cortadito.by, "Ana (staff)");
-  await availability(request("/api/availability", { method: "POST", cookie: staff, body: { itemId: "cortadito", soldOut: false } }));
+  assert.equal((await pub.json()).items.cortadito.by, "staff", "no names or emails in the public feed");
+  await availability(request("/api/availability", { method: "POST", token: admin, body: { itemId: "cortadito", soldOut: false } }));
   assert.deepEqual((await (await availability(request("/api/availability"))).json()).items, {});
 });
 
 test("agent list never includes prompt bodies", async () => {
-  const res = await agentsList(request("/api/agents", { cookie: staff }));
+  const res = await agentsList(request("/api/agents", { token: admin }));
   const text = await res.text();
   const { agents } = JSON.parse(text);
   assert.equal(agents.length, 15);
@@ -101,22 +157,16 @@ test("chat: an invalid change is sent back to the agent, not proposed", async ()
   assert.match(events.filter((e) => e.event === "text").map((e) => e.data.text).join(""), /marked vegan but contains milk/);
 });
 
-test("staff can see proposals but cannot approve", async () => {
+test("a regular user can't list or approve proposals; nothing reaches GitHub", async () => {
   const { proposal } = await propose();
-  const list = await (await proposals(request("/api/agents/proposals", { cookie: staff }))).json();
-  assert.equal(list.canApprove, false);
+  assert.equal((await proposals(request("/api/agents/proposals", { token: user }))).status, 403);
+  const list = await (await proposals(request("/api/agents/proposals", { token: admin }))).json();
+  assert.equal(list.canApprove, true);
   assert.equal(list.proposals[0].id, proposal.id);
-  const res = await approveReq(proposal.id, OWNER_PASSPHRASE, staff);
-  assert.equal(res.status, 403);
-  assert.equal(env.gh.commits.length, 0);
-});
-
-test("wrong passphrase: refused with zero GitHub calls", async () => {
-  const { proposal } = await propose();
   env.gh.calls.length = 0;
-  const res = await approveReq(proposal.id, "wrong passphrase words");
-  assert.equal(res.status, 403);
+  assert.equal((await approveReq(proposal.id, user)).status, 403);
   assert.equal(env.gh.calls.length, 0);
+  assert.equal(env.gh.commits.length, 0);
 });
 
 test("approve commits the menu with the audit trailers", async () => {
@@ -128,7 +178,8 @@ test("approve commits the menu with the audit trailers", async () => {
   const c = env.gh.commits.at(-1);
   assert.deepEqual(c.paths, ["data/menu.json"]);
   assert.match(c.message, /^menu: add iced guava latte/);
-  assert.match(c.message, /Proposed-by-agent: menu-data-nutrition\nRequested-by: Ana \(staff\)\nApproved-by: owner via Agent Console\nProposal-id: /);
+  assert.match(c.message, new RegExp(`Proposed-by-agent: menu-data-nutrition\nRequested-by: ${env.owner.id}\nApproved-by: owner via Agent Console\nProposal-id: `));
+  assert.doesNotMatch(c.message, /@/, "no email addresses in public commit messages");
   assert.ok(JSON.parse(env.gh.file("data/menu.json")).items.some((i) => i.id === "iced-guava-latte"));
   assert.equal((await approveReq(proposal.id)).status, 409, "can't approve twice");
 });
@@ -163,16 +214,16 @@ test("main moved since the proposal → 409, marked stale, nothing written", asy
 });
 
 test("photo: upload (sniffed), add_image proposal, approve commits the image too", async () => {
-  const bad = await uploads(request("/api/agents/uploads", { method: "POST", cookie: staff, body: new TextEncoder().encode("<svg/>") }));
+  const bad = await uploads(request("/api/agents/uploads", { method: "POST", token: admin, body: new TextEncoder().encode("<svg/>") }));
   assert.equal(bad.status, 400);
-  const up = await uploads(request("/api/agents/uploads", { method: "POST", cookie: staff, body: new Uint8Array(TINY_JPEG), headers: { "x-image-width": "1", "x-image-height": "1" } }));
+  const up = await uploads(request("/api/agents/uploads", { method: "POST", token: admin, body: new Uint8Array(TINY_JPEG), headers: { "x-image-width": "1", "x-image-height": "1" } }));
   assert.equal(up.status, 200);
   const { upload } = await up.json();
   assert.equal(upload.type, "image/jpeg");
-  const preview = await uploads(request(`/api/agents/uploads/${upload.id}`, { cookie: staff }));
+  const preview = await uploads(request(`/api/agents/uploads/${upload.id}`, { token: admin }));
   assert.equal(preview.headers.get("content-type"), "image/jpeg");
 
-  const res = await chat(request("/api/agents/chat", { method: "POST", cookie: staff, body: { agent: "menu-data-nutrition", message: "Add this photo to cold brew", history: [], uploadIds: [upload.id] } }));
+  const res = await chat(request("/api/agents/chat", { method: "POST", token: admin, body: { agent: "menu-data-nutrition", message: "Add this photo to cold brew", history: [], uploadIds: [upload.id] } }));
   const events = await sse(res);
   const proposal = events.find((e) => e.event === "proposal")?.data;
   assert.ok(proposal, JSON.stringify(events));
@@ -184,35 +235,33 @@ test("photo: upload (sniffed), add_image proposal, approve commits the image too
 
 test("nutrition estimate: USDA lookup becomes an estimated set_nutrition proposal", async () => {
   const body = { itemId: "cortadito", sizes: [{ sizeId: "4oz", ingredients: [{ fdcId: 171890, grams: 36 }, { fdcId: 171265, grams: 60 }, { fdcId: 169655, grams: 8 }] }] };
-  const res = await nutrition(request("/api/nutrition/estimate", { method: "POST", cookie: staff, body }));
+  const res = await nutrition(request("/api/nutrition/estimate", { method: "POST", token: admin, body }));
   assert.equal(res.status, 200, await res.clone().text());
   const r = await res.json();
   assert.equal(r.estimate[0].calories, 70);
   assert.equal(r.proposal.agent, "menu-data-nutrition");
   assert.ok(r.proposal.review.items.some((l) => /Cortadito/.test(l.text)));
   const calls = env.fdc.calls;
-  await nutrition(request("/api/nutrition/estimate", { method: "POST", cookie: staff, body }));
+  await nutrition(request("/api/nutrition/estimate", { method: "POST", token: admin, body }));
   assert.equal(env.fdc.calls, calls, "second lookup is served from the Blobs cache");
   assert.equal(writes().length, 0);
 });
 
 test("jobs: run once, status readable, a retry of a finished job does nothing", async () => {
   const id = randomUUID();
-  const mk = () => request("/api/agents/jobs", { method: "POST", cookie: staff, body: { id, agent: "menu-data-nutrition", task: "Add an iced guava latte" } });
-  const q = await (await jobStatus(request(`/api/agents/jobs/${id}`, { cookie: staff }))).json();
+  const mk = () => request("/api/agents/jobs", { method: "POST", token: admin, body: { id, agent: "menu-data-nutrition", task: "Add an iced guava latte" } });
+  const q = await (await jobStatus(request(`/api/agents/jobs/${id}`, { token: admin }))).json();
   assert.equal(q.status, "queued");
   await runJob(mk());
-  const done = await (await jobStatus(request(`/api/agents/jobs/${id}`, { cookie: staff }))).json();
+  const done = await (await jobStatus(request(`/api/agents/jobs/${id}`, { token: admin }))).json();
   assert.equal(done.status, "done");
   assert.equal(done.proposals.length, 1);
   const n = env.claude.requests.length;
   await runJob(mk());
   assert.equal(env.claude.requests.length, n, "not run twice");
-  await runJob(request("/api/agents/jobs", { method: "POST", body: { id: randomUUID(), agent: "menu-data-nutrition", task: "x" } }));
-  assert.equal(env.claude.requests.length, n, "no session → no run");
-});
-
-test("session cookie from login is the __Host- cookie", async () => {
-  const { res } = await login(staffAuth, STAFF_PASSWORD);
-  assert.match(cookieOf(res), /^__Host-mcc_session=/);
+  const anon = randomUUID();
+  await runJob(request("/api/agents/jobs", { method: "POST", body: { id: anon, agent: "menu-data-nutrition", task: "x" } }));
+  await runJob(request("/api/agents/jobs", { method: "POST", token: user, body: { id: randomUUID(), agent: "menu-data-nutrition", task: "x" } }));
+  assert.equal(env.claude.requests.length, n, "no token or not super_admin → no run");
+  assert.equal((await (await jobStatus(request(`/api/agents/jobs/${anon}`, { token: admin }))).json()).status, "unauthorized");
 });

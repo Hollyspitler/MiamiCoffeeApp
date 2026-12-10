@@ -1,6 +1,16 @@
 # Build plan: Supabase Auth for the Agent Console (D8–D11)
 
-**Status:** plan only. The owner said "don't build yet" (2026-12-09). Nothing here is implemented.
+**Status (2026-12-10): built.** Phases 1–3 and 5–6 are implemented and tested; phase 7 is in progress (Supabase dashboard settings and the first `super_admin` are owner steps in `docs/setup.md`). Phase 4 (D11, TOTP at Approve) waits for the owner's decision.
+
+| Phase | Result |
+|---|---|
+| 0 | Project `MiamiCoffeeApp` created by the owner. Dashboard settings (URL config, email templates, SMTP, Google, ES256 keys) are owner steps in `docs/setup.md` §2 |
+| 1 | `supabase/migrations/0001_profiles.sql` applied to the project; every acceptance check run on the real database inside a rolled-back transaction (trigger → `user`, own row only, role/insert/delete refused, anon refused, SQL editor can promote). Supabase security advisor: no findings |
+| 2 | `_lib/auth.mjs` (`requireUser`, `requireSuperAdmin`), `/api/me`; every console Function switched; old session/password code deleted. Spike result: option (a), `getClaims()` + a plain fetch to `/rest/v1/profiles`. `PROPOSAL_SIGNING_SECRET` with a `SESSION_SECRET` fallback for the cut-over |
+| 3 | Log in, sign up + confirm, forgot/reset (`/console/reset/`), Continue with Google (PKCE), no access, log out |
+| 4 | Not started (D11 proposed). Approve requires `super_admin` only for now; the passphrase step-up is gone |
+| 5 | CSP `connect-src` names the project; build fails on a secret-looking key or a CSP mismatch; service worker never caches `/api/me`, `/vendor/`, console or Supabase |
+| 6 | 49 unit tests (incl. the 401/403/503 matrix on every console Function), 47 e2e (both phones) against a fake Supabase in `tests/fakes.mjs` |
 **Decisions:** D8–D11 in [README.md](README.md) and [decisions/0008–0011](decisions/). **Design:** [03-architecture.md](03-architecture.md) § "Supabase Auth for the Agent Console".
 **Lead builder:** `supabase-auth-engineer`, with `netlify-engineer`, `agent-console-engineer`, `frontend-engineer`, `pwa-mobile-engineer`, `qa-engineer` and `security-engineer` as named per phase. `software-architect` checks each phase against ADRs 0008–0011 before merge.
 

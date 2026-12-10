@@ -1,8 +1,10 @@
 // Local server for development and the e2e tests: serves public/ with the same headers as
 // netlify.toml and runs the real Function handlers, with in-memory Blobs and FAKE GitHub, Claude and
-// USDA (tests/fakes.mjs). Nothing leaves this machine. For real services use `netlify dev`.
+// USDA and a FAKE Supabase project at /__supabase (tests/fakes.mjs). Nothing leaves this machine.
+// For real services use `netlify dev`.
 // Run: npm run build && npm run serve   → http://localhost:4173
-// Local-only sign-in: staff password "local-staff-password", owner passphrase "local owner passphrase".
+// Local accounts (fake Supabase): owner@local.test (super_admin) and staff@local.test (user), both with
+// password "local-password-1". Sign-up and reset emails are printed to this terminal instead of sent.
 import { createServer } from "node:http";
 import { readFileSync, existsSync, statSync, readdirSync } from "node:fs";
 import { extname, join, normalize } from "node:path";
@@ -11,22 +13,29 @@ import { useMemoryStores } from "../netlify/functions/_lib/stores.mjs";
 import { setGitHubFetch } from "../netlify/functions/_lib/github.mjs";
 import { setClaudeClientFactory } from "../netlify/functions/_lib/claude.mjs";
 import { setFdcFetch } from "../netlify/functions/_lib/fdc.mjs";
-import { hashSecret } from "../netlify/functions/_lib/passwords.mjs";
-import { fakeGitHub, fakeClaude, fakeFdc } from "../tests/fakes.mjs";
+import { setAuthFetch } from "../netlify/functions/_lib/auth.mjs";
+import { fakeGitHub, fakeClaude, fakeFdc, fakeSupabase } from "../tests/fakes.mjs";
 
 const root = new URL("..", import.meta.url).pathname;
 const PORT = Number(process.env.PORT ?? 4173);
 
-// Local, throwaway values only (never real secrets). Lower scrypt cost keeps startup fast.
-process.env.SESSION_SECRET = randomBytes(32).toString("hex");
-process.env.STAFF_PASSWORD_HASH = await hashSecret("local-staff-password", { n: 2 ** 14 });
-process.env.OWNER_PASSPHRASE_HASH = await hashSecret("local owner passphrase", { n: 2 ** 14 });
+// Local, throwaway values only (never real secrets).
+const SITE = `http://localhost:${PORT}`;
+process.env.SUPABASE_URL = `${SITE}/__supabase`;
+process.env.SUPABASE_PUBLISHABLE_KEY = "sb_publishable_local_fake_not_a_real_key";
+process.env.PROPOSAL_SIGNING_SECRET = randomBytes(32).toString("hex");
 process.env.ANTHROPIC_API_KEY = "local-fake";
 process.env.GITHUB_TOKEN = "local-fake";
 process.env.GITHUB_REPO = "local/fake";
 process.env.USDA_FDC_API_KEY = "local-fake";
 // Fresh fakes; POST /__reset (this local server only) starts over so e2e runs don't affect each other.
+// GET /__mail?to=… returns the last email link the fake Supabase "sent" (e2e and local dev only).
+let sb;
 function resetFakes() {
+  sb = fakeSupabase({ url: process.env.SUPABASE_URL, siteUrl: SITE, publishableKey: process.env.SUPABASE_PUBLISHABLE_KEY });
+  sb.addUser("owner@local.test", { password: "local-password-1", role: "super_admin" });
+  sb.addUser("staff@local.test", { password: "local-password-1" });
+  setAuthFetch(sb.fetch);
   useMemoryStores();
   setGitHubFetch(fakeGitHub().fetch);
   setClaudeClientFactory(() => fakeClaude({ delayMs: 15 }).client);
@@ -56,6 +65,30 @@ const TYPES = { ".html": "text/html; charset=utf-8", ".js": "text/javascript; ch
 createServer(async (req, res) => {
   const url = new URL(req.url, `http://localhost:${PORT}`);
   if (url.pathname === "/__reset" && req.method === "POST") { resetFakes(); res.writeHead(204).end(); return; }
+  if (url.pathname === "/console/config.js") {
+    res.writeHead(200, { "Content-Type": "text/javascript; charset=utf-8", "Cache-Control": "no-store" })
+      .end(`export const SUPABASE_URL = ${JSON.stringify(process.env.SUPABASE_URL)};\nexport const SUPABASE_PUBLISHABLE_KEY = ${JSON.stringify(process.env.SUPABASE_PUBLISHABLE_KEY)};\n`);
+    return;
+  }
+  if (url.pathname === "/__mail") {
+    const m = sb.lastMail(url.searchParams.get("to") ?? "", url.searchParams.get("kind"));
+    res.writeHead(m ? 200 : 404, { "Content-Type": "application/json" }).end(JSON.stringify(m ?? {}));
+    return;
+  }
+  if (url.pathname === "/__role" && req.method === "POST") { sb.setRole(url.searchParams.get("email"), url.searchParams.get("role")); res.writeHead(204).end(); return; }
+  if (url.pathname === "/__supabase/__down" && req.method === "POST") { sb.down = url.searchParams.get("on") === "1"; res.writeHead(204).end(); return; }
+  if (url.pathname.startsWith("/__supabase/")) {
+    const chunks = [];
+    for await (const c of req) chunks.push(c);
+    const body = ["GET", "HEAD"].includes(req.method) ? undefined : Buffer.concat(chunks);
+    const response = await sb.fetch(new Request(url, { method: req.method, headers: req.headers, body }));
+    const m = /\/(recover|signup)$/.test(url.pathname) ? sb.mail.at(-1) : null;
+    if (m) console.log(`[fake-supabase] email to ${m.to}: ${m.link}`);
+    const headers = {};
+    response.headers.forEach((v, k) => { headers[k] = v; });
+    res.writeHead(response.status, headers).end(Buffer.from(await response.arrayBuffer()));
+    return;
+  }
   try {
     const fn = url.pathname.startsWith("/api/") && functions.find((f) => f.re.test(url.pathname));
     if (fn) {
@@ -84,4 +117,4 @@ createServer(async (req, res) => {
     console.error(`[serve] ${req.method} ${url.pathname} failed: ${e?.message}`);
     if (!res.headersSent) res.writeHead(500).end("error"); else res.end();
   }
-}).listen(PORT, () => console.log(`Local menu + console (fake GitHub/Claude/USDA): http://localhost:${PORT}`));
+}).listen(PORT, () => console.log(`Local menu + console (fake GitHub/Claude/USDA/Supabase): http://localhost:${PORT}`));

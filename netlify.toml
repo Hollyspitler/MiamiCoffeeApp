@@ -1,5 +1,6 @@
 # Netlify config. This file is committed and the repo is public: NO secrets here, ever.
-# Secrets live only in Netlify environment variables (see docs/setup.md).
+# Secrets live only in Netlify environment variables (see docs/setup.md). The Supabase project URL in
+# the CSP below is public (it is in the browser anyway); the build checks it matches SUPABASE_URL.
 
 [build]
   command = "node scripts/build.mjs"   # validates data/menu.json (fails the deploy if invalid), builds agents list and sw.js
@@ -21,7 +22,7 @@
 [[headers]]
   for = "/*"
   [headers.values]
-    Content-Security-Policy = "default-src 'self'; img-src 'self' data: blob:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
+    Content-Security-Policy = "default-src 'self'; img-src 'self' data: blob:; connect-src 'self' https://adrfncnxvgmpklkomcvc.supabase.co; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'"
     X-Content-Type-Options = "nosniff"
     Referrer-Policy = "strict-origin-when-cross-origin"
     Permissions-Policy = "camera=(), microphone=(), geolocation=(), payment=()"

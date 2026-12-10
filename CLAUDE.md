@@ -15,8 +15,8 @@ This repo builds **Miami Coffee Shop Menu**, the installable digital menu (PWA) 
 | `docs/agent-brains.md` | Each agent's model (opus or sonnet), why, and its personality (name, voice, working style). The validator checks it against the agent files |
 | `knowledge/README.md` | Index of the knowledge folders. `cd knowledge && npm install && npm run examples` runs every worked example (34/34 Node examples passed on 2026-12-09; the Playwright suite passed earlier that day) |
 | `scripts/validate_team.py` | Checks that roster, agents, skills, personalities and knowledge folders agree. Run it after any team change |
-| `README.md` | The app's code layout and commands: `npm run build`, `npm run serve` (local server with fake GitHub, Claude and USDA; local-only staff password `local-staff-password`, owner passphrase `local owner passphrase`), `npm test`, `npm run test:e2e` |
-| `docs/setup.md` | Owner's go-live steps: Netlify env vars, hashes, token scope, spend limit, rollback |
+| `README.md` | The app's code layout and commands: `npm run build`, `npm run serve` (local server with fake GitHub, Claude, USDA and Supabase; local accounts `owner@local.test` super_admin and `staff@local.test` user, password `local-password-1`), `npm test`, `npm run test:e2e` |
+| `docs/setup.md` | Owner's go-live steps: Supabase dashboard settings, Netlify env vars, first super_admin, token scope, spend limit, rollback |
 
 **Code:** `data/menu.json` + schema, `public/` (customer app and `public/console/`), `src/sw.js`, `netlify/functions/` (+ `_lib/`), `scripts/`, `tests/unit/` and `tests/e2e/`. After any code change run `npm test` and `npm run test:e2e`. The starter menu's items, prices and nutrition are placeholders the owner must confirm.
 

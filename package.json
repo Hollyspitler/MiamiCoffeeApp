@@ -9,7 +9,6 @@
   "scripts": {
     "build": "node scripts/build.mjs",
     "validate": "node scripts/validate-menu.mjs",
-    "hash": "node scripts/hash-secret.mjs",
     "icons": "node scripts/make-icons.mjs",
     "serve": "node scripts/serve.mjs",
     "test": "node scripts/build.mjs && node --test \"tests/unit/*.test.mjs\"",
@@ -19,11 +18,13 @@
   "dependencies": {
     "@anthropic-ai/sdk": "^1.19.0",
     "@netlify/blobs": "^11.1.12",
+    "@supabase/supabase-js": "2.120.0",
     "ajv": "^8.17.1",
     "ajv-formats": "^3.0.1"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
-    "@playwright/test": "^1.65.2"
+    "@playwright/test": "^1.65.2",
+    "esbuild": "0.28.2"
   }
 }

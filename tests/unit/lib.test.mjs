@@ -1,17 +1,15 @@
-// Server libraries: validator, operations, proposals, sessions, passwords, SSE parser, service worker routes, build.
+// Server libraries: validator, operations, proposals, SSE parser, service worker routes, build.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { validateMenu } from "../../netlify/functions/_lib/menu-validate.mjs";
 import { applyOperations, checkToolInput, bumpVersion } from "../../netlify/functions/_lib/operations.mjs";
 import { checkPath, checkFiles, sign, verify, buildProposal, commitMessage, canonical } from "../../netlify/functions/_lib/proposal.mjs";
-import { newSession, readSession, ABSOLUTE_MS, IDLE_MS } from "../../netlify/functions/_lib/session.mjs";
-import { hashSecret, verifySecret } from "../../netlify/functions/_lib/passwords.mjs";
 import { sniffImage } from "../../netlify/functions/_lib/uploads.mjs";
 import { estimateServing } from "../../netlify/functions/_lib/fdc.mjs";
 import { modelId, cleanHistory, systemPrompt, findAgent } from "../../netlify/functions/_lib/claude.mjs";
 import { createSSEParser } from "../../public/console/sse.js";
-import { parseAgent } from "../../scripts/build.mjs";
+import { parseAgent, checkSupabaseConfig } from "../../scripts/build.mjs";
 import { GUAVA_LATTE, FDC_FOODS, TINY_JPEG } from "../fakes.mjs";
 
 const menuText = readFileSync(new URL("../../data/menu.json", import.meta.url), "utf8");
@@ -114,31 +112,6 @@ test("an invalid change never becomes a proposal", async () => {
   assert.equal(built.proposal, undefined);
 });
 
-test("sessions: signed, 12 h absolute, 1 h idle, tamper-proof", () => {
-  const t0 = Date.now();
-  const { setCookie } = newSession("staff", "Ana (staff)", SECRET, t0);
-  assert.match(setCookie, /^__Host-mcc_session=.+; Secure; HttpOnly; SameSite=Strict; Path=\//);
-  const cookie = setCookie.split(";")[0];
-  assert.equal(readSession(cookie, SECRET, t0 + 1000).session.role, "staff");
-  assert.equal(readSession(cookie, SECRET, t0 + IDLE_MS + 1).ok, false);
-  assert.equal(readSession(cookie, SECRET, t0 + ABSOLUTE_MS + 1).ok, false);
-  assert.equal(readSession(cookie, "z".repeat(64), t0).ok, false);
-  const [k, v] = cookie.split("=");
-  const [payload, mac] = v.split(".");
-  const forged = Buffer.from(JSON.stringify({ ...JSON.parse(Buffer.from(payload, "base64url")), role: "owner" })).toString("base64url");
-  assert.equal(readSession(`${k}=${forged}.${mac}`, SECRET, t0).ok, false);
-  assert.equal(readSession(undefined, SECRET).ok, false);
-});
-
-test("passwords: scrypt, right one passes, wrong one and junk fail", async () => {
-  const h = await hashSecret("correct horse battery", { n: 2 ** 12 });
-  assert.match(h, /^scrypt\$/);
-  assert.equal(await verifySecret("correct horse battery", h), true);
-  assert.equal(await verifySecret("correct horse batterY", h), false);
-  assert.equal(await verifySecret("x", "not-a-hash"), false);
-  assert.equal(await verifySecret("x", undefined), false);
-});
-
 test("image sniffing trusts bytes, not names", () => {
   assert.equal(sniffImage(TINY_JPEG), "image/jpeg");
   assert.equal(sniffImage(Buffer.from("<svg xmlns='http://www.w3.org/2000/svg'/>")), null);
@@ -183,10 +156,11 @@ test("service worker routes: menu SWR, availability network-first, staff never c
   const s = (p, method = "GET") => strategyFor(p, method, "https://menu.test");
   assert.equal(s("/data/menu.json"), "stale-while-revalidate");
   assert.equal(s("/api/availability"), "network-first");
-  for (const p of ["/api/staff/me", "/api/agents/chat", "/api/nutrition/estimate", "/console/", "/console/console.js"]) assert.equal(s(p), "network-only", p);
+  for (const p of ["/api/me", "/api/agents/chat", "/vendor/supabase-js.js", "/console/reset/", "/api/nutrition/estimate", "/console/", "/console/console.js"]) assert.equal(s(p), "network-only", p);
   assert.equal(s("/img/menu/cold-brew.jpg"), "photo-cache-first");
   assert.equal(s("/api/availability", "POST"), "passthrough");
   assert.equal(s("https://other.test/x"), "passthrough");
+  assert.equal(s("https://abc.supabase.co/auth/v1/token"), "passthrough", "Supabase is never cached");
   assert.equal(s("/styles.css"), "cache-first");
 });
 
@@ -196,4 +170,16 @@ test("build: agent personality is parsed and required", () => {
   assert.equal(a.name, "menu-editor");
   assert.equal(a.displayName, "Lucía");
   assert.throws(() => parseAgent(md.replace(/## Your personality[\s\S]*/, ""), "x.md"), /personality/i);
+});
+
+test("build: the console only ever gets a publishable key, and the CSP must name the project", () => {
+  const toml = `Content-Security-Policy = "default-src 'self'; connect-src 'self' https://abc.supabase.co; frame-ancestors 'none'"`;
+  const url = "https://abc.supabase.co";
+  assert.doesNotThrow(() => checkSupabaseConfig(url, "sb_publishable_xyz", toml));
+  assert.doesNotThrow(() => checkSupabaseConfig(null, null, toml), "not configured yet is allowed");
+  const svc = `x.${Buffer.from(JSON.stringify({ role: "service_role" })).toString("base64url")}.y`;
+  for (const key of ["sb_secret_xyz", svc]) assert.throws(() => checkSupabaseConfig(url, key, toml), /SECRET/);
+  assert.throws(() => checkSupabaseConfig("https://other.supabase.co", "sb_publishable_xyz", toml), /connect-src/);
+  assert.throws(() => checkSupabaseConfig(url, null, toml), /both/);
+  assert.doesNotThrow(() => checkSupabaseConfig("http://localhost:4173/__supabase", "sb_publishable_local", toml));
 });

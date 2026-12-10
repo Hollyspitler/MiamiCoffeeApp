@@ -155,3 +155,144 @@ export function fakeClaude({ onRequest = () => {}, delayMs = 0 } = {}) {
 
 // A tiny real JPEG (1×1) for upload tests.
 export const TINY_JPEG = Buffer.from("/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=", "base64");
+
+// ---------- Supabase: Auth (JWKS, password, sign-up, verify, recover, Google PKCE), PostgREST profiles ----------
+// A stand-in for one Supabase project, with ES256 tokens signed by a key made at startup. It follows the
+// rules of the real one that the app relies on: email confirmation, profiles RLS (own row only), role
+// 'user' for every new account. Used by the unit tests (as a fetch) and by scripts/serve.mjs (as routes).
+import { generateKeyPairSync, sign as signData, randomUUID } from "node:crypto";
+
+const SB_KEYS = generateKeyPairSync("ec", { namedCurve: "P-256" }); // one per process (supabase-js caches the JWKS)
+export const FAKE_PUBLISHABLE_KEY = "sb_publishable_local_fake_not_a_real_key";
+
+export function fakeSupabase({ url = "https://fake-project.supabase.co", siteUrl = "http://localhost:4173", publishableKey = FAKE_PUBLISHABLE_KEY } = {}) {
+  const base = url.replace(/\/$/, "");
+  const path0 = new URL(base).pathname.replace(/\/$/, "");
+  const sb = {
+    url: base, publishableKey, siteUrl, down: false, googleEmail: "google.owner@example.test",
+    users: new Map(), // id → { id, email, password, confirmed, role, provider }
+    mail: [],         // { to, kind, link }
+    codes: new Map(), refresh: new Map(), otps: new Map(), calls: [],
+  };
+  const b64 = (o) => Buffer.from(JSON.stringify(o)).toString("base64url");
+  const sha256b64 = (s) => createHash("sha256").update(s).digest("base64url");
+  const byEmail = (email) => [...sb.users.values()].find((u) => u.email === String(email ?? "").toLowerCase());
+  const userView = (u) => ({ id: u.id, aud: "authenticated", role: "authenticated", email: u.email,
+    email_confirmed_at: u.confirmed ? "2026-12-10T00:00:00Z" : null, app_metadata: { provider: u.provider, providers: [u.provider] },
+    user_metadata: {}, identities: [], created_at: "2026-12-10T00:00:00Z", updated_at: "2026-12-10T00:00:00Z", is_anonymous: false });
+
+  sb.token = (u, { aal = "aal1", expiresIn = 3600, iss = `${base}/auth/v1`, key = SB_KEYS.privateKey, extra = {} } = {}) => {
+    const now = Math.floor(Date.now() / 1000);
+    const h = b64({ alg: "ES256", kid: "fake-key-1", typ: "JWT" });
+    const p = b64({ iss, sub: u.id, aud: "authenticated", role: "authenticated", email: u.email, aal, amr: [{ method: "password", timestamp: now }],
+      session_id: randomUUID(), is_anonymous: false, iat: now, exp: now + expiresIn, app_metadata: { provider: u.provider }, user_metadata: {}, ...extra });
+    return `${h}.${p}.${signData("sha256", Buffer.from(`${h}.${p}`), { key, dsaEncoding: "ieee-p1363" }).toString("base64url")}`;
+  };
+  // Test helpers: make a confirmed account directly, and change a role the way the SQL editor would.
+  sb.addUser = (email, { password = "correct horse battery", role = "user", confirmed = true, provider = "email" } = {}) => {
+    const u = { id: randomUUID(), email: email.toLowerCase(), password, confirmed, role, provider };
+    sb.users.set(u.id, u);
+    return u;
+  };
+  sb.setRole = (email, role) => { byEmail(email).role = role; };
+  sb.lastMail = (to, kind) => [...sb.mail].reverse().find((m) => m.to === to.toLowerCase() && (!kind || m.kind === kind));
+  const session = (u) => {
+    const rt = randomBytes(16).toString("hex");
+    sb.refresh.set(rt, u.id);
+    return { access_token: sb.token(u), token_type: "bearer", expires_in: 3600, expires_at: Math.floor(Date.now() / 1000) + 3600, refresh_token: rt, user: userView(u) };
+  };
+  const otp = (u, kind) => { const t = randomBytes(16).toString("hex"); sb.otps.set(t, { id: u.id, kind }); return t; };
+  const subOf = (auth) => {
+    try { return JSON.parse(Buffer.from((auth ?? "").replace(/^Bearer /, "").split(".")[1], "base64url")).sub; } catch { return null; }
+  };
+
+  sb.fetch = async (input, init = {}) => {
+    const req = input instanceof Request ? input : new Request(input, init);
+    const u = new URL(req.url), method = req.method, h = req.headers;
+    const p = u.pathname.slice(path0.length);
+    sb.calls.push(`${method} ${p}`);
+    const j = (v, status = 200, headers = {}) => new Response(JSON.stringify(v), { status, headers: { "content-type": "application/json", ...headers } });
+    const err = (status, code, msg) => j({ code: status, error_code: code, msg }, status);
+    if (sb.down) return j({ message: "upstream error" }, 503);
+    if (p === "/auth/v1/.well-known/jwks.json") return j({ keys: [{ ...SB_KEYS.publicKey.export({ format: "jwk" }), kid: "fake-key-1", alg: "ES256", use: "sig", key_ops: ["verify"] }] });
+    if (p === "/auth/v1/authorize" && method === "GET") {
+      // Google stand-in: sign the configured Google account in and return to redirect_to with a PKCE code.
+      if (u.searchParams.get("provider") !== "google") return err(400, "validation_failed", "Unsupported provider");
+      let user = byEmail(sb.googleEmail);
+      if (!user) user = sb.addUser(sb.googleEmail, { password: null, provider: "google" });
+      const code = randomUUID();
+      sb.codes.set(code, { id: user.id, challenge: u.searchParams.get("code_challenge"), method: (u.searchParams.get("code_challenge_method") ?? "").toLowerCase() });
+      const back = new URL(u.searchParams.get("redirect_to") || sb.siteUrl);
+      back.searchParams.set("code", code);
+      return new Response(null, { status: 302, headers: { location: back.href } });
+    }
+    if (h.get("apikey") !== sb.publishableKey) return j({ message: "Invalid API key" }, 401);
+    const body = ["GET", "HEAD"].includes(method) ? {} : await req.json().catch(() => ({}));
+
+    if (p === "/auth/v1/signup" && method === "POST") {
+      const email = String(body.email ?? "").toLowerCase();
+      if (!/^[^@\s]+@[^@\s]+$/.test(email)) return err(400, "validation_failed", "Unable to validate email address: invalid format");
+      if (String(body.password ?? "").length < 8) return err(422, "weak_password", "Password should be at least 8 characters.");
+      let user = byEmail(email);
+      if (!user) user = sb.addUser(email, { password: body.password, confirmed: false });
+      // Real Supabase answers the same for an existing address (no account enumeration).
+      if (!user.confirmed) sb.mail.push({ to: email, kind: "confirm", link: `${sb.siteUrl}/console/?token_hash=${otp(user, "email")}&type=email` });
+      return j({ ...userView(user), identities: [] });
+    }
+    if (p === "/auth/v1/verify" && method === "POST") {
+      const o = sb.otps.get(body.token_hash);
+      if (!o || (body.type === "recovery") !== (o.kind === "recovery")) return err(403, "otp_expired", "Email link is invalid or has expired");
+      sb.otps.delete(body.token_hash);
+      const user = sb.users.get(o.id);
+      user.confirmed = true;
+      return j(session(user));
+    }
+    if (p === "/auth/v1/recover" && method === "POST") {
+      const user = byEmail(body.email);
+      if (user) sb.mail.push({ to: user.email, kind: "recovery", link: `${sb.siteUrl}/console/reset/?token_hash=${otp(user, "recovery")}&type=recovery` });
+      return j({});
+    }
+    if (p === "/auth/v1/token" && method === "POST") {
+      const grant = u.searchParams.get("grant_type");
+      if (grant === "password") {
+        const user = byEmail(body.email);
+        if (!user || user.password == null || user.password !== body.password) return err(400, "invalid_credentials", "Invalid login credentials");
+        if (!user.confirmed) return err(400, "email_not_confirmed", "Email not confirmed");
+        return j(session(user));
+      }
+      if (grant === "refresh_token") {
+        const id = sb.refresh.get(body.refresh_token);
+        if (!id) return err(400, "refresh_token_not_found", "Invalid Refresh Token: Refresh Token Not Found");
+        sb.refresh.delete(body.refresh_token);
+        return j(session(sb.users.get(id)));
+      }
+      if (grant === "pkce") {
+        const c = sb.codes.get(body.auth_code);
+        if (!c || c.method !== "s256" || sha256b64(String(body.code_verifier ?? "")) !== c.challenge) return err(400, "bad_code_verifier", "code challenge does not match previously saved code verifier");
+        sb.codes.delete(body.auth_code);
+        return j(session(sb.users.get(c.id)));
+      }
+      return err(400, "validation_failed", "unsupported grant_type");
+    }
+    const caller = sb.users.get(subOf(h.get("authorization")));
+    if (p === "/auth/v1/user") {
+      if (!caller) return err(401, "bad_jwt", "invalid JWT");
+      if (method === "PUT") {
+        if (body.password != null) {
+          if (String(body.password).length < 8) return err(422, "weak_password", "Password should be at least 8 characters.");
+          caller.password = body.password;
+        }
+      }
+      return j(userView(caller));
+    }
+    if (p === "/auth/v1/logout" && method === "POST") return new Response(null, { status: 204 });
+    if (p === "/rest/v1/profiles" && method === "GET") {
+      // RLS stand-in: only the caller's own row, and only for a token this project signed.
+      if (!caller) return j([]);
+      const want = u.searchParams.get("id")?.replace(/^eq\./, "");
+      return j(want === caller.id ? [{ role: caller.role }] : []);
+    }
+    return j({ message: `fake Supabase: no route ${method} ${p}` }, 404);
+  };
+  return sb;
+}

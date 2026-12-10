@@ -1,9 +1,9 @@
-// POST /api/nutrition/estimate (staff)
+// POST /api/nutrition/estimate (super_admin)
 // body { itemId, includeCaffeine?, sizes: [{ sizeId, ingredients: [{ fdcId, grams }] }] }
 // → a set_nutrition proposal with nutritionSource.status "estimated" and the fdcIds, plus the
 //   per-size math. Never writes the menu: the owner still approves it like any other proposal.
-import { json, error, methodNotAllowed, readJson, handle, requireEnv } from "./_lib/http.mjs";
-import { requireSession } from "./_lib/session.mjs";
+import { json, error, methodNotAllowed, readJson, handle } from "./_lib/http.mjs";
+import { requireSuperAdmin, signingSecret } from "./_lib/auth.mjs";
 import { getFoods, estimateServing } from "./_lib/fdc.mjs";
 import { currentMenu } from "./_lib/github.mjs";
 import { buildProposal } from "./_lib/proposal.mjs";
@@ -12,8 +12,8 @@ import { shopDay } from "../../public/js/menu-core.js";
 
 export default handle("nutrition-estimate", async (req) => {
   if (req.method !== "POST") return methodNotAllowed("POST");
-  const { session, setCookie } = requireSession(req);
-  const { SESSION_SECRET } = requireEnv("SESSION_SECRET");
+  const user = await requireSuperAdmin(req);
+  const secret = signingSecret();
   const body = await readJson(req, 32 * 1024);
   const sizes = Array.isArray(body.sizes) ? body.sizes : [];
   if (!sizes.length || sizes.length > 6) return error(400, "Give 1 to 6 sizes, each with ingredients.");
@@ -40,7 +40,7 @@ export default handle("nutrition-estimate", async (req) => {
     }],
   };
   const built = await buildProposal(input, {
-    base: base.menu, baseText: base.text, baseSha: base.sha, agent: "menu-data-nutrition", requestedBy: session.name, secret: SESSION_SECRET,
+    base: base.menu, baseText: base.text, baseSha: base.sha, agent: "menu-data-nutrition", requestedBy: user.userId, secret,
   });
   if (built.error) return error(400, built.error);
   await saveProposal(built);
@@ -48,7 +48,10 @@ export default handle("nutrition-estimate", async (req) => {
   return json({
     estimate: perSize, foods: ids.map((id) => ({ fdcId: id, description: foods.get(id).description, dataType: foods.get(id).dataType })),
     proposal: proposalView({ ...built, status: "pending" }),
-  }, { headers: { "Set-Cookie": setCookie } });
+  });
 });
 
-export const config = { path: "/api/nutrition/estimate" };
+export const config = {
+  path: "/api/nutrition/estimate",
+  rateLimit: { windowLimit: 10, windowSize: 60, aggregateBy: ["ip", "domain"] },
+};

@@ -13,13 +13,15 @@ export function json(body, { status = 200, cache = "no-store", headers = {} } = 
   });
 }
 
-export const error = (status, message, extra = {}) => json({ error: message, ...extra }, { status });
+export const error = (status, message, extra = {}) =>
+  json({ error: message, ...extra }, { status, headers: status === 401 ? { "WWW-Authenticate": "Bearer" } : {} });
 
 export function methodNotAllowed(allow) {
   return json({ error: "method not allowed" }, { status: 405, headers: { Allow: allow } });
 }
 
-// Every POST must come from our own origin. SameSite=Strict is defence in depth, not the whole defence.
+// Every POST must come from our own origin (the console sends its token in a header, not a cookie,
+// so this is defence in depth).
 export function sameOrigin(req) {
   if (req.method === "GET" || req.method === "HEAD") return true;
   const origin = req.headers.get("origin");
@@ -37,9 +39,10 @@ export async function readJson(req, maxBytes = 256 * 1024) {
 }
 
 export class HttpError extends Error {
-  constructor(status, message) {
+  constructor(status, message, code) {
     super(message);
     this.status = status;
+    this.code = code;
   }
 }
 
@@ -49,7 +52,7 @@ export function handle(name, fn) {
     try {
       return await fn(req, context);
     } catch (e) {
-      if (e instanceof HttpError) return error(e.status, e.message);
+      if (e instanceof HttpError) return error(e.status, e.message, e.code ? { code: e.code } : {});
       console.error(`[${name}] failed: ${e?.name ?? "Error"}${e?.status ? ` status=${e.status}` : ""}`);
       return error(500, "Something went wrong. Try again in a minute.");
     }

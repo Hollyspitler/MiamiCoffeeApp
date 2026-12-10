@@ -1,9 +1,8 @@
-// POST /api/agents/approve body { id, passphrase }. Owner only, with the passphrase re-entered (step-up).
-// Order matters: nothing touches GitHub until the passphrase, signature, expiry, validation and
+// POST /api/agents/approve body { id }. super_admin only (D9/D10); a TOTP step-up (aal2) comes with D11.
+// Order matters: nothing touches GitHub until the role, signature, expiry, validation and
 // allowlist checks all pass. Then: main still at baseSha? → blobs → tree → commit → move main (no force).
-import { json, error, methodNotAllowed, readJson, handle, requireEnv } from "./_lib/http.mjs";
-import { requireSession } from "./_lib/session.mjs";
-import { verifySecret } from "./_lib/passwords.mjs";
+import { json, methodNotAllowed, readJson, handle } from "./_lib/http.mjs";
+import { requireSuperAdmin, signingSecret } from "./_lib/auth.mjs";
 import { verify, checkFiles, commitMessage } from "./_lib/proposal.mjs";
 import { validateMenu } from "./_lib/menu-validate.mjs";
 import { getProposal, updateProposal, proposalView } from "./_lib/proposals-store.mjs";
@@ -13,20 +12,15 @@ import { createHash } from "node:crypto";
 
 export default handle("agents-approve", async (req) => {
   if (req.method !== "POST") return methodNotAllowed("POST");
-  const { session, setCookie } = requireSession(req, { role: "owner" });
-  const { SESSION_SECRET, OWNER_PASSPHRASE_HASH } = requireEnv("SESSION_SECRET", "OWNER_PASSPHRASE_HASH");
+  const user = await requireSuperAdmin(req);
+  const secret = signingSecret();
   const body = await readJson(req, 4096);
-  const headers = { "Set-Cookie": setCookie };
-
-  if (!(await verifySecret(String(body.passphrase ?? ""), OWNER_PASSPHRASE_HASH))) {
-    console.log("[agents-approve] passphrase rejected");
-    return json({ error: "That passphrase didn't work." }, { status: 403, headers });
-  }
+  const headers = {};
   const rec = await getProposal(body.id);
   if (!rec) return json({ error: "Proposal not found." }, { status: 404, headers });
   if (rec.status !== "pending") return json({ error: `This proposal is already ${rec.status}.` }, { status: 409, headers });
   const p = rec.proposal;
-  const why = verify(p, rec.sig, SESSION_SECRET);
+  const why = verify(p, rec.sig, secret);
   if (why) {
     console.log(`[agents-approve] proposal=${p.id} rejected: ${why}`);
     return json({ error: why === "expired" ? "This proposal expired (30 minutes). Ask the agent again." : "This proposal was changed after it was made. Ask the agent again." }, { status: 409, headers });
@@ -62,7 +56,7 @@ export default handle("agents-approve", async (req) => {
     if (e.status === 409) await updateProposal(p.id, { status: "stale" });
     throw e;
   }
-  const next = await updateProposal(p.id, { status: "approved", commitSha, approvedAt: Date.now(), approvedBy: session.name });
+  const next = await updateProposal(p.id, { status: "approved", commitSha, approvedAt: Date.now(), approvedBy: user.userId });
   console.log(`[agents-approve] proposal=${p.id} agent=${p.agent} files=${files.map((f) => f.path).join(",")} commit=${commitSha}`);
   return json({ ok: true, commitSha, proposal: proposalView(next) }, { headers });
 });
