@@ -332,7 +332,7 @@ function renderHome() {
     block("🌴", s().cultureTitle, h("p", {}, s().cultureBody)),
     block("🥑", s().freshTitle, h("p", {}, s().freshBody)),
     block("💚", s().allergyTitle, h("p", {}, s().allergyBody), h("p", { class: "fine" }, s().allergyFine)),
-    block("🕕", s().hoursTitle, h("p", { class: "home-hours" }, s().hoursBody)),
+    block("🕕", s().hoursTitle, h("p", {}, s().hoursDays), h("p", { class: "home-hours" }, s().hoursBody), h("p", { class: "fine" }, s().hoursClosed)),
     h("p", { class: "home-actions" },
       h("a", { href: "#menu", class: "btn-primary" }, s().seeMenu),
       h("a", { href: "#search", class: "btn-secondary" }, s().findFood)));

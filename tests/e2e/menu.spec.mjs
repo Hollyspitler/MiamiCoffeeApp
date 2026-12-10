@@ -65,6 +65,8 @@ test("home tab: About Coffee Co. with culture, fresh food, allergies and hours, 
     await expect(home.getByRole("heading", { level: 3, name: h })).toBeVisible();
   }
   await expect(home).toContainText("6:00 a.m. – 3:00 p.m.");
+  await expect(home).toContainText("Open every day");
+  await expect(home).toContainText("Closed on Thanksgiving, Christmas Eve, Christmas Day and Easter Sunday.");
   await page.getByRole("button", { name: "Ver en español" }).click();
   await expect(home.getByRole("heading", { level: 2, name: "Sobre Coffee Co." })).toBeVisible();
   await expect(home.getByRole("heading", { level: 3, name: "Horario" })).toBeVisible();
