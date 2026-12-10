@@ -109,7 +109,13 @@ createServer(async (req, res) => {
     let rel = url.pathname.startsWith("/img/menu/") ? url.pathname.replace("/img/menu/", "/images/menu/") : url.pathname;
     if (rel.endsWith("/")) rel += "index.html";
     const file = normalize(join(root, "public", rel));
-    if (!file.startsWith(join(root, "public")) || !existsSync(file) || !statSync(file).isFile()) return res.writeHead(404).end("Not found");
+    if (!file.startsWith(join(root, "public")) || !existsSync(file) || !statSync(file).isFile()) {
+      // Like Netlify: unknown paths get public/404.html with status 404 and the site headers.
+      const notFound = join(root, "public", "404.html");
+      const headers = { "Content-Type": "text/html; charset=utf-8" };
+      for (const r of headerRules) if (r.re.test(url.pathname)) Object.assign(headers, r.values);
+      return res.writeHead(404, headers).end(existsSync(notFound) ? readFileSync(notFound) : "Not found");
+    }
     const headers = { "Content-Type": TYPES[extname(file)] ?? "application/octet-stream" };
     for (const r of headerRules) if (r.re.test(url.pathname)) Object.assign(headers, r.values);
     res.writeHead(200, headers).end(readFileSync(file));

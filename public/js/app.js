@@ -6,6 +6,7 @@ import {
   t, LANGS, ALLERGENS, DIETS, formatPrice, calorieLabel, priceRange, containsLine, mayContainLine, optionAllergenNote,
   calorieDelta, deltaLabel, defaultSelections, buildTotals, buildSummary, itemState, filterItems, parseQuery, isEstimated,
   dietItems, dairyFreeSwaps, itemText, itemTextLang, allergyCheck, swapNames, groupsById,
+  todaysSpecial as ownerSpecial,
 } from "./menu-core.js";
 import { openStatus, formatTime, todaysSpecial, savings, mapsLink, DAYS } from "./site-core.js";
 import { answer as conciergeAnswer } from "./concierge.js";
@@ -16,7 +17,7 @@ const VIEWS = ["home", "menu", "search", "ask", "visit", "story", "catering", "c
 const TAB_OF = { home: "home", menu: "menu", search: "menu", ask: "ask", visit: "visit" }; // everything else → "more"
 
 const state = {
-  lang: pickLang(), menu: null, site: null, team: [], live: {}, liveStale: false, tab: "home",
+  lang: pickLang(), menu: null, site: null, team: [], live: {}, liveStale: false, special: null, tab: "home",
   filters: { categoryId: null, diet: [], allergenFree: [], temp: null, caffeine: null, maxCal: null }, query: "",
   installEvent: null, lastFocus: null, allergy: loadAllergy(), chat: [],
 };
@@ -77,12 +78,14 @@ async function loadAvailability() {
     if (!res.ok) throw new Error(String(res.status));
     const body = await res.json();
     state.live = body.items ?? {};
+    state.special = body.special ?? null;
     state.liveStale = res.headers.get("X-From-Cache") === "1";
   } catch {
     state.liveStale = true;
   }
   renderBanners();
   renderMenu();
+  renderHome();
   if (state.tab === "search") renderResults();
 }
 
@@ -505,7 +508,12 @@ function mailForm({ id, fields, to, subject, submitLabel }) {
 // ---------- Home ----------
 function renderHome() {
   const box = clear($("home-body")), L = ss(), site = state.site ?? {};
-  const special = state.menu ? todaysSpecial(state.menu, { live: state.live, avoid: avoid() }) : null;
+  // The owner's pick (today's override from /api/availability, else the weekly pick in menu.json) wins, unless it
+  // contains an allergen the customer avoids; then a featured item without it is shown instead.
+  const owner = state.menu ? ownerSpecial(state.menu, state.special, state.live) : null;
+  const ownerOk = owner && allergyCheck(state.menu, owner.item, avoid()).status !== "contains";
+  const special = ownerOk ? owner.item : state.menu ? todaysSpecial(state.menu, { live: state.live, avoid: avoid() }) : null;
+  const note = ownerOk && owner.note ? owner.note : null;
   const dirs = site ? mapsLink(site) : null;
   add(box,
     h("section", { class: "hero" },
@@ -526,7 +534,8 @@ function renderHome() {
         placeholderImg("item", "special-img"),
         h("div", { class: "special-body" },
           h("p", { class: "special-name", lang: ilang(special.name) }, itxt(special.name)),
-          h("p", { class: "card-desc", lang: ilang(special.description) }, itxt(special.description)),
+          note ? h("p", { class: "card-desc", lang: note[state.lang] ? null : "en" }, note[state.lang] ?? note.en)
+            : h("p", { class: "card-desc", lang: ilang(special.description) }, itxt(special.description)),
           h("p", { class: "card-price" }, `${priceRange(special, state.lang)} · ${calorieLabel(special, state.lang)}`),
           h("p", { class: "allergens" }, containsLine(special.allergens, state.lang)),
           h("button", { type: "button", class: "btn-secondary", "aria-label": `${L.specialSee}: ${itxt(special.name)}`, onclick: (e) => openSheet(special, e.currentTarget) }, L.specialSee)))
@@ -561,6 +570,7 @@ function renderVisit() {
       h("table", { class: "hours-table" }, h("tbody", {}, ["mon", "tue", "wed", "thu", "fri", "sat", "sun"].map((d) => h("tr", {},
         h("th", { scope: "row" }, cap(L.days[d])),
         h("td", {}, (site.hours?.[d] ?? []).map(([f, to]) => `${formatTime(f, state.lang)} – ${formatTime(to, state.lang)}`).join(", ") || L.closed))))),
+      h("p", { class: "fine" }, L.holidaysClosed),
       h("p", { class: "fine" }, site.hoursConfirmed ? L.miamiTime : `${L.hoursTbd} · ${L.miamiTime}`)),
     site.phone ? h("section", { class: "info-block" }, h("h3", {}, L.phoneTitle), h("a", { href: `tel:${site.phone.replace(/[^\d+]/g, "")}` }, site.phone)) : null);
 }

@@ -69,6 +69,34 @@
       "items": {
         "$ref": "#/$defs/item"
       }
+    },
+    "dailySpecials": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Today's special on the Home page, one item per weekday (Miami time). Staff can override today's pick in the console. Shown at the item's normal price.",
+      "properties": {
+        "sun": {
+          "$ref": "#/$defs/special"
+        },
+        "mon": {
+          "$ref": "#/$defs/special"
+        },
+        "tue": {
+          "$ref": "#/$defs/special"
+        },
+        "wed": {
+          "$ref": "#/$defs/special"
+        },
+        "thu": {
+          "$ref": "#/$defs/special"
+        },
+        "fri": {
+          "$ref": "#/$defs/special"
+        },
+        "sat": {
+          "$ref": "#/$defs/special"
+        }
+      }
     }
   },
   "$defs": {
@@ -781,6 +809,21 @@
           }
         }
       ]
+    },
+    "special": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "itemId"
+      ],
+      "properties": {
+        "itemId": {
+          "$ref": "#/$defs/id"
+        },
+        "note": {
+          "$ref": "#/$defs/text"
+        }
+      }
     }
   }
 }

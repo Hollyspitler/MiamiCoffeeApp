@@ -37,7 +37,7 @@ const en = {
   days: { mon: "Monday", tue: "Tuesday", wed: "Wednesday", thu: "Thursday", fri: "Friday", sat: "Saturday", sun: "Sunday" },
   // Visit
   visitTitle: "Visit us", addressTitle: "Address", addressTbd: "Address coming soon.", hoursTitle: "Days and hours",
-  mapTbd: "The map link appears once our address is added.", phoneTitle: "Phone", closed: "Closed",
+  mapTbd: "The map link appears once our address is added.", phoneTitle: "Phone", closed: "Closed", holidaysClosed: "Closed on Thanksgiving, Christmas Eve, Christmas Day and Easter Sunday.",
   // Story
   storyPageTitle: "Our story", storyTbd: "Our story is coming soon, in the owner's own words.",
   // Catering
@@ -121,7 +121,7 @@ const es = {
   hoursTbd: "Horario por confirmar", miamiTime: "hora de Miami",
   days: { mon: "lunes", tue: "martes", wed: "miércoles", thu: "jueves", fri: "viernes", sat: "sábado", sun: "domingo" },
   visitTitle: "Visítenos", addressTitle: "Dirección", addressTbd: "Dirección muy pronto.", hoursTitle: "Días y horario",
-  mapTbd: "El enlace al mapa aparece cuando agreguemos la dirección.", phoneTitle: "Teléfono", closed: "Cerrado",
+  mapTbd: "El enlace al mapa aparece cuando agreguemos la dirección.", phoneTitle: "Teléfono", closed: "Cerrado", holidaysClosed: "Cerrado el Día de Acción de Gracias, Nochebuena, Navidad y Domingo de Pascua.",
   storyPageTitle: "Nuestra historia", storyTbd: "Nuestra historia llega pronto, en palabras del dueño.",
   cateringTitle: "Catering", cateringSub: "Colada para la oficina",
   cateringBody: "La colada es café cubano para compartir: un vaso de espresso fuerte y dulce con tacitas para todos. Cuéntenos sobre su equipo y le responderemos con opciones.",
@@ -199,7 +199,7 @@ const ht = {
   hoursTbd: "Lè yo poko konfime", miamiTime: "lè Miami",
   days: { mon: "lendi", tue: "madi", wed: "mèkredi", thu: "jedi", fri: "vandredi", sat: "samdi", sun: "dimanch" },
   visitTitle: "Vin vizite nou", addressTitle: "Adrès", addressTbd: "Adrès la ap vini byento.", hoursTitle: "Jou ak lè",
-  mapTbd: "Lyen kat la ap parèt lè nou ajoute adrès la.", phoneTitle: "Telefòn", closed: "Fèmen",
+  mapTbd: "Lyen kat la ap parèt lè nou ajoute adrès la.", phoneTitle: "Telefòn", closed: "Fèmen", holidaysClosed: "Fèmen jou Thanksgiving, Lavèy Nwèl, jou Nwèl ak Dimanch Pak.",
   storyPageTitle: "Istwa nou", storyTbd: "Istwa nou ap vini byento, nan pwòp mo mèt la.",
   cateringTitle: "Kateryen", cateringSub: "Kolada pou biwo a",
   cateringBody: "Kolada se kafe kiben pou pataje: yon gode espresso fò e dous ak ti tas pou tout moun. Pale nou de ekip ou a epi n ap reponn ou ak opsyon.",

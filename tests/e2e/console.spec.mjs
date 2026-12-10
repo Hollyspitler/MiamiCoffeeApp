@@ -111,6 +111,26 @@ test("super_admin: asking for a code change gets a plain no, and no proposal", a
   await expect(page.locator("#chat-log .proposal")).toHaveCount(0);
 });
 
+test("today: set today's special and customers see it on Home; clearing goes back to the weekly pick", async ({ page, browser }) => {
+  await logInAdmin(page);
+  await page.getByRole("button", { name: "Today" }).click();
+  await page.getByLabel("Special item").selectOption("cafecito");
+  await page.getByLabel("Note in English (optional)").fill("Two for one before 8 a.m.");
+  await page.getByLabel("Note in Spanish (optional)").fill("Dos por uno antes de las 8 a.m.");
+  await page.getByRole("button", { name: "Set today's special" }).click();
+  await expect(page.locator("#special-msg")).toContainText("Today's special is set");
+  await expect(page.locator("#special-current")).toContainText("Today: Cafecito (your pick).");
+  const customer = await browser.newPage();
+  await customer.goto("/");
+  await expect(customer.locator("#view-home article.special")).toContainText("Two for one before 8 a.m.");
+  await expect(customer.locator("#view-home article.special .special-name")).toHaveText("Cafecito");
+  await page.getByRole("button", { name: "Use the weekly special" }).click();
+  await expect(page.locator("#special-msg")).toHaveText("Back to the weekly special.");
+  await customer.reload();
+  await expect(customer.locator("#view-home article.special")).not.toContainText("Two for one");
+  await customer.close();
+});
+
 test("today: mark an item sold out and the menu shows it", async ({ page, browser }) => {
   await logInAdmin(page);
   await page.getByRole("button", { name: "Today" }).click();

@@ -19,7 +19,7 @@ export const STRINGS = {
     allergyTitle: "Allergy friendly, easy to order",
     allergyBody: "Allergies or dietary needs? We make ordering easy. Our menu has dairy-free and gluten-free sections, filters for vegan, vegetarian and nut-free, and every allergen listed on every item. Tell us what you need and we'll do everything we can to make it work for you.",
     allergyFine: "We share one kitchen, so please tell us about allergies before you order.",
-    hoursTitle: "Hours", hoursBody: "6:00 a.m. – 3:00 p.m.", seeMenu: "See the menu", findFood: "Find food for my diet",
+    specialTitle: "Today's special", specialSee: "See it", hoursTitle: "Hours", hoursDays: "Open every day", hoursBody: "6:00 a.m. – 3:00 p.m.", hoursClosed: "Closed on Thanksgiving, Christmas Eve, Christmas Day and Easter Sunday.", seeMenu: "See the menu", findFood: "Find food for my diet",
     contains: "Contains", mayContain: "May contain", noAllergens: "No major allergens in the recipe.",
     adds: "adds", removes: "removes", notDiet: { vegetarian: "not vegetarian", vegan: "not vegan" }, soldOut: "Sold out today", backSoon: "Back soon",
     est: "est.", estExplain: "Estimated from USDA FoodData Central and recipe data. Staff are confirming it.",
@@ -66,7 +66,7 @@ export const STRINGS = {
     allergyTitle: "Amigable con las alergias, fácil de ordenar",
     allergyBody: "¿Alergias o necesidades de dieta? Le facilitamos el pedido. Nuestro menú tiene secciones sin lácteos y sin gluten, filtros vegano, vegetariano y sin nueces, y todos los alérgenos indicados en cada producto. Díganos lo que necesita y haremos todo lo posible para complacerle.",
     allergyFine: "Compartimos una sola cocina, así que avísenos de sus alergias antes de ordenar.",
-    hoursTitle: "Horario", hoursBody: "6:00 a.m. – 3:00 p.m.", seeMenu: "Ver el menú", findFood: "Buscar según mi dieta",
+    specialTitle: "Especial de hoy", specialSee: "Ver", hoursTitle: "Horario", hoursDays: "Abierto todos los días", hoursBody: "6:00 a.m. – 3:00 p.m.", hoursClosed: "Cerrado el Día de Acción de Gracias, Nochebuena, Navidad y Domingo de Pascua.", seeMenu: "Ver el menú", findFood: "Buscar según mi dieta",
     contains: "Contiene", mayContain: "Puede contener", noAllergens: "Sin alérgenos principales en la receta.",
     adds: "agrega", removes: "quita", notDiet: { vegetarian: "no es vegetariano", vegan: "no es vegano" }, soldOut: "Agotado hoy", backSoon: "Vuelve pronto",
     est: "est.", estExplain: "Estimado con datos de USDA FoodData Central y de la receta. El personal lo está confirmando.",
@@ -114,7 +114,7 @@ export const STRINGS = {
     allergyTitle: "Alèji: fasil pou kòmande",
     allergyBody: "Ou gen alèji oswa yon rejim espesyal? Meni nou gen seksyon san lèt ak san gluten, filt, epi chak atik montre alèjèn li yo. Di nou sa ou bezwen.",
     allergyFine: "Nou pataje yon sèl kizin, kidonk tanpri di nou si ou gen alèji anvan ou kòmande.",
-    hoursTitle: "Lè nou louvri", hoursBody: "6:00 a.m. – 3:00 p.m.", seeMenu: "Gade meni an", findFood: "Jwenn manje pou rejim mwen",
+    specialTitle: "Espesyal jodi a", specialSee: "Gade l", hoursTitle: "Lè nou louvri", hoursDays: "Louvri chak jou", hoursBody: "6:00 a.m. – 3:00 p.m.", hoursClosed: "Fèmen jou Thanksgiving, Lavèy Nwèl, jou Nwèl ak Dimanch Pak.", seeMenu: "Gade meni an", findFood: "Jwenn manje pou rejim mwen",
     contains: "Genyen", mayContain: "Ka genyen", noAllergens: "Pa gen gwo alèjèn nan resèt la.",
     adds: "ajoute", removes: "retire", notDiet: { vegetarian: "pa vejetaryen", vegan: "pa vegan" }, soldOut: "Fini pou jodi a", backSoon: "Ap tounen talè",
     est: "estim.", estExplain: "Estimasyon ki soti nan USDA FoodData Central ak resèt la. Anplwaye yo ap konfime l.",
@@ -268,6 +268,16 @@ export function shopDay(now = new Date()) {
   return new Intl.DateTimeFormat("en-CA", { timeZone: SHOP_TZ, year: "numeric", month: "2-digit", day: "2-digit" }).format(now);
 }
 const weekday = (now) => new Intl.DateTimeFormat("en-US", { timeZone: SHOP_TZ, weekday: "short" }).format(now).toLowerCase().slice(0, 3);
+
+// Today's special: the staff override for today (from /api/availability) wins over the weekly pick in
+// menu.json. Returns { item, note } or null; a special that is sold out or not on today isn't shown.
+export const weekdayKey = (now = new Date()) => weekday(now);
+export function todaysSpecial(menu, override = null, live = {}, now = new Date()) {
+  const pick = override?.itemId ? override : menu?.dailySpecials?.[weekday(now)];
+  const item = pick && menu.items.find((it) => it.id === pick.itemId);
+  if (!item || itemState(item, live, now) !== "available") return null;
+  return { item, note: pick.note ?? null };
+}
 
 // "available" | "sold-out" | "back-soon" | "hidden". Live sold-out (Blobs) wins over the JSON default.
 export function itemState(item, live = {}, now = new Date()) {

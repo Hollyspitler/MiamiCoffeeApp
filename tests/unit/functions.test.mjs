@@ -129,6 +129,23 @@ test("availability: public GET, POST needs same origin and a super_admin token",
   assert.deepEqual((await (await availability(request("/api/availability"))).json()).items, {});
 });
 
+test("availability: today's special can be set and cleared only by a super_admin; notes are trimmed", async () => {
+  const post = (body, opts = {}) => availability(request("/api/availability", { method: "POST", token: admin, body, ...opts }));
+  assert.equal((await (await availability(request("/api/availability"))).json()).special, null);
+  assert.equal((await availability(request("/api/availability", { method: "POST", body: { special: { itemId: "empanada" } } }))).status, 401);
+  assert.equal((await post({ special: { itemId: "empanada" } }, { token: user })).status, 403);
+  assert.equal((await post({ special: { itemId: "ghost" } })).status, 400);
+  assert.equal((await post({ special: "empanada" })).status, 400);
+  const res = await post({ special: { itemId: "empanada", note: { en: `  Fresh   today ${"x".repeat(300)}`, es: "" } } });
+  assert.equal(res.status, 200);
+  const pub = await (await availability(request("/api/availability"))).json();
+  assert.equal(pub.special.itemId, "empanada");
+  assert.ok(pub.special.note.en.startsWith("Fresh today x") && pub.special.note.en.length === 140);
+  assert.equal(pub.special.note.es, pub.special.note.en, "a missing Spanish note falls back to English");
+  assert.equal((await post({ special: null })).status, 200);
+  assert.equal((await (await availability(request("/api/availability"))).json()).special, null);
+});
+
 test("agent list never includes prompt bodies", async () => {
   const res = await agentsList(request("/api/agents", { token: admin }));
   const text = await res.text();

@@ -308,11 +308,48 @@ $("refresh-proposals").addEventListener("click", loadProposals);
 // ---------- sold out today ----------
 async function loadToday() {
   const res = await fetch("/api/availability", { cache: "no-store" }).catch(() => null);
-  state.live = res?.ok ? (await res.json()).items : {};
+  const body = res?.ok ? await res.json() : {};
+  state.live = body.items ?? {};
+  state.special = body.special ?? null;
   renderToday();
 }
+
+// ---------- today's special ----------
+const WEEKDAY = () => new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short" }).format(new Date()).toLowerCase().slice(0, 3);
+function renderSpecial() {
+  if (!state.menu) return;
+  const name = (id) => state.menu.items.find((it) => it.id === id)?.name.en ?? id;
+  const weekly = state.menu.dailySpecials?.[WEEKDAY()];
+  $("special-current").textContent = state.special
+    ? `Today: ${name(state.special.itemId)} (your pick).${weekly ? ` Weekly special: ${name(weekly.itemId)}.` : ""}`
+    : weekly ? `Today: ${name(weekly.itemId)} (the weekly special).` : "No special today.";
+  // Fill the list once, and only move the selection when the owner isn't in the middle of choosing.
+  const sel = $("special-item");
+  if (!sel.options.length) for (const it of state.menu.items) sel.append(h("option", { value: it.id }, it.name.en));
+  if (!state.specialEditing) sel.value = state.special?.itemId ?? weekly?.itemId ?? sel.value;
+}
+for (const id of ["special-item", "special-note-en", "special-note-es"]) $(id).addEventListener("input", () => { state.specialEditing = true; });
+async function saveSpecial(special) {
+  $("special-msg").textContent = "Saving…";
+  const res = await api("/api/availability", { method: "POST", body: { special } });
+  if (!res.ok) { $("special-msg").textContent = await errorText(res); return; }
+  const body = await res.json();
+  state.live = body.items; state.special = body.special;
+  $("special-msg").textContent = special ? "Today's special is set. Customers see it within about a minute." : "Back to the weekly special.";
+  $("special-note-en").value = ""; $("special-note-es").value = "";
+  state.specialEditing = false;
+  renderToday();
+}
+$("special-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const en = $("special-note-en").value.trim(), es = $("special-note-es").value.trim();
+  saveSpecial({ itemId: $("special-item").value, ...(en || es ? { note: { en: en || es, es: es || en } } : {}) });
+});
+$("special-clear").addEventListener("click", () => saveSpecial(null));
+
 function renderToday() {
   if (!state.menu) return;
+  renderSpecial();
   const list = clear($("today-list"));
   for (const it of state.menu.items) {
     const out = Boolean(state.live?.[it.id]?.soldOut);
@@ -324,7 +361,8 @@ function renderToday() {
           $("today-msg").textContent = "Saving…";
           const res = await api("/api/availability", { method: "POST", body: { itemId: it.id, soldOut: !out } });
           if (!res.ok) { $("today-msg").textContent = await errorText(res); return; }
-          state.live = (await res.json()).items;
+          const body = await res.json();
+          state.live = body.items; state.special = body.special;
           $("today-msg").textContent = `${it.name.en} is ${!out ? "sold out today" : "available again"}.`;
           renderToday();
         },

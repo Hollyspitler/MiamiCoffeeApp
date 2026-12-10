@@ -2,6 +2,7 @@
 import { test, expect } from "@playwright/test";
 import AxeBuilder from "@axe-core/playwright";
 import { readFileSync, writeFileSync } from "node:fs";
+import { itemState } from "../../public/js/menu-core.js";
 
 const AXE_TAGS = ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"];
 const axe = (page) => new AxeBuilder({ page }).withTags(AXE_TAGS);
@@ -56,6 +57,28 @@ test("home is the first page; the menu is one tap away", async ({ page }) => {
   await expect(page.locator("#view-menu")).toBeVisible();
 });
 
+test("home: today's special shows the owner's weekly pick from menu.json with its note, and opens its details", async ({ page }) => {
+  const menu = JSON.parse(readFileSync(new URL("../../data/menu.json", import.meta.url), "utf8"));
+  const day = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short" }).format(new Date()).toLowerCase().slice(0, 3);
+  const sp = menu.dailySpecials[day];
+  const item = menu.items.find((it) => it.id === sp.itemId);
+  test.skip(itemState(item) !== "available", "today's weekly pick isn't available today");
+  await page.goto("/");
+  const special = page.locator("#view-home article.special");
+  await expect(special.locator(".special-name")).toHaveText(item.name.en);
+  await expect(special).toContainText(sp.note.en);
+  await special.getByRole("button", { name: `See details: ${item.name.en}` }).click();
+  await expect(page.locator("#item-sheet")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByLabel("Language").selectOption("es");
+  await expect(special).toContainText(sp.note.es);
+});
+
+test("visit: holiday closures listed", async ({ page }) => {
+  await page.goto("/#visit");
+  await expect(page.locator("#view-visit")).toContainText("Closed on Thanksgiving, Christmas Eve, Christmas Day and Easter Sunday.");
+});
+
 test("home: promise, Menu / Order ahead / Directions, open-now label, today's special and story teaser, in three languages", async ({ page }) => {
   await page.goto("/#menu");
   await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Home" }).click();
@@ -75,6 +98,18 @@ test("home: promise, Menu / Order ahead / Directions, open-now label, today's sp
   await home.getByRole("link", { name: "Gade meni an" }).click();
   await expect(page.locator("#view-menu")).toBeVisible();
   await expect(page.locator("#view-home")).toBeHidden();
+});
+
+test("unknown pages show a friendly bilingual 404 that links back to the menu", async ({ page }) => {
+  const res = await page.goto("/no-such-page");
+  expect(res.status()).toBe(404);
+  expect(res.headers()["x-frame-options"]).toBe("DENY");
+  await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+  await page.getByRole("link", { name: /Back to the menu/ }).click();
+  await expect(page.locator("#view-home")).toBeVisible();
+  const { violations } = await axe(page).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  test.info().errors_.length = 0; // the browser logs the 404 status itself; that is the point of this test
 });
 
 test("search: plain language in English and Spanish", async ({ page }) => {

@@ -1,7 +1,7 @@
 {
   "$schema": "./menu.schema.json",
   "schemaVersion": "1.0.0",
-  "menuVersion": "2026-12-10.1",
+  "menuVersion": "2026-12-10.2",
   "updated": "2026-12-10",
   "currency": "USD",
   "pricesIncludeTax": false,
@@ -2257,5 +2257,56 @@
         "empanada-filling"
       ]
     }
-  ]
+  ],
+  "dailySpecials": {
+    "sun": {
+      "itemId": "guava-pastelito",
+      "note": {
+        "en": "A Miami classic to start your Sunday.",
+        "es": "Un clásico de Miami para empezar el domingo."
+      }
+    },
+    "mon": {
+      "itemId": "cortadito",
+      "note": {
+        "en": "Start the week strong with our Cuban cortadito.",
+        "es": "Empiece la semana con fuerza con nuestro cortadito."
+      }
+    },
+    "tue": {
+      "itemId": "empanada",
+      "note": {
+        "en": "Golden empanadas: beef, chicken, or ham & cheese.",
+        "es": "Empanadas doradas: de carne, pollo o jamón y queso."
+      }
+    },
+    "wed": {
+      "itemId": "lavender-latte",
+      "note": {
+        "en": "Midweek treat: our oat milk lavender latte.",
+        "es": "Un gusto a mitad de semana: latte de lavanda con leche de avena."
+      }
+    },
+    "thu": {
+      "itemId": "avocado-toast",
+      "note": {
+        "en": "Fresh, healthy and made to order.",
+        "es": "Fresco, saludable y hecho al momento."
+      }
+    },
+    "fri": {
+      "itemId": "frozen-caramel-coffee",
+      "note": {
+        "en": "Cool down for the weekend.",
+        "es": "Refrésquese para el fin de semana."
+      }
+    },
+    "sat": {
+      "itemId": "breakfast-burrito",
+      "note": {
+        "en": "Weekend fuel: our breakfast burrito.",
+        "es": "Energía de fin de semana: nuestro burrito de desayuno."
+      }
+    }
+  }
 }
