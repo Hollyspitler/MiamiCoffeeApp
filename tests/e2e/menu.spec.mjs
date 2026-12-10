@@ -45,6 +45,23 @@ test("item sheet: oat milk changes price, calories and allergens", async ({ page
   await expect(sheet).toBeHidden();
 });
 
+test("home tab: About Coffee Co. with culture, fresh food, allergies and hours, in both languages", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Home" }).click();
+  const home = page.locator("#view-home");
+  await expect(home.getByRole("heading", { level: 2, name: "About Coffee Co." })).toBeVisible();
+  for (const h of ["Full of Miami culture", "Fresh, healthy ingredients", "Allergy friendly, easy to order", "Hours"]) {
+    await expect(home.getByRole("heading", { level: 3, name: h })).toBeVisible();
+  }
+  await expect(home).toContainText("6:00 a.m. – 3:00 p.m.");
+  await page.getByRole("button", { name: "Ver en español" }).click();
+  await expect(home.getByRole("heading", { level: 2, name: "Sobre Coffee Co." })).toBeVisible();
+  await expect(home.getByRole("heading", { level: 3, name: "Horario" })).toBeVisible();
+  await home.getByRole("link", { name: "Ver el menú" }).click();
+  await expect(page.locator("#view-menu")).toBeVisible();
+  await expect(page.locator("#view-home")).toBeHidden();
+});
+
 test("search: plain language in English and Spanish", async ({ page }) => {
   await page.goto("/#search");
   await page.fill("#q", "dairy-free drinks under 200 calories");
@@ -109,7 +126,7 @@ test("update: a new version shows the refresh prompt", async ({ page }, info) =>
   }
 });
 
-for (const view of ["menu", "search", "info"]) {
+for (const view of ["home", "menu", "search", "info"]) {
   test(`accessibility: ${view} has no WCAG A/AA violations`, async ({ page }) => {
     await page.goto(`/#${view}`);
     await expect(page.locator(`#view-${view}`)).toBeVisible();

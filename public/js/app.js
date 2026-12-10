@@ -64,6 +64,7 @@ function render() {
   btn.lang = other;
   btn.setAttribute("aria-label", t(state.lang).languageLabel);
   $("q").placeholder = s().searchPlaceholder;
+  renderHome();
   if (!state.menu) return;
   renderMenu();
   renderFilters();
@@ -321,6 +322,22 @@ function renderResults() {
   box.append(h("div", { class: "cards" }, res.map((r) => card(r.item, f.maxCal != null ? r.sizes : null))));
 }
 
+// ---------- home: about Coffee Co. ----------
+function renderHome() {
+  const box = clear($("home-body"));
+  const block = (icon, title, ...body) => h("section", { class: "home-block" },
+    h("h3", {}, h("span", { class: "home-icon", "aria-hidden": "true" }, icon), title), ...body);
+  add(box,
+    h("p", { class: "home-intro" }, s().aboutIntro),
+    block("🌴", s().cultureTitle, h("p", {}, s().cultureBody)),
+    block("🥑", s().freshTitle, h("p", {}, s().freshBody)),
+    block("💚", s().allergyTitle, h("p", {}, s().allergyBody), h("p", { class: "fine" }, s().allergyFine)),
+    block("🕕", s().hoursTitle, h("p", { class: "home-hours" }, s().hoursBody)),
+    h("p", { class: "home-actions" },
+      h("a", { href: "#menu", class: "btn-primary" }, s().seeMenu),
+      h("a", { href: "#search", class: "btn-secondary" }, s().findFood)));
+}
+
 // ---------- info ----------
 function renderInfo() {
   const box = clear($("info-body"));
@@ -386,7 +403,7 @@ async function registerServiceWorker() {
 // ---------- tabs ----------
 function showTab(tab, { focus = true } = {}) {
   state.tab = tab;
-  for (const v of ["menu", "search", "info"]) $(`view-${v}`).hidden = v !== tab;
+  for (const v of ["home", "menu", "search", "info"]) $(`view-${v}`).hidden = v !== tab;
   for (const a of document.querySelectorAll(".tab")) {
     if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
   }
@@ -396,7 +413,7 @@ function showTab(tab, { focus = true } = {}) {
 
 function route() {
   const hash = location.hash.slice(1);
-  if (hash === "search" || hash === "info") return showTab(hash);
+  if (hash === "home" || hash === "search" || hash === "info") return showTab(hash);
   showTab("menu", { focus: false });
   if (!state.menu) return;
   if (hash === "drinks") scrollToCategory(categories().find((c) => c.id !== "food")?.id);
@@ -413,7 +430,7 @@ $("q").addEventListener("input", (e) => { state.query = e.target.value; renderRe
 $("search-form").addEventListener("submit", (e) => { e.preventDefault(); $("q").blur(); });
 $("item-sheet").addEventListener("close", () => state.lastFocus?.focus());
 $("item-sheet").addEventListener("click", (e) => { if (e.target === e.currentTarget) e.currentTarget.close(); });
-for (const v of ["menu", "search", "info"]) $(`view-${v}`).querySelector("h2")?.setAttribute("tabindex", "-1");
+for (const v of ["home", "menu", "search", "info"]) $(`view-${v}`).querySelector("h2")?.setAttribute("tabindex", "-1");
 window.addEventListener("hashchange", route);
 window.addEventListener("online", () => { renderBanners(); loadAvailability(); });
 window.addEventListener("offline", renderBanners);
