@@ -24,7 +24,7 @@ Plus the `[[headers]]` blocks from doc 03 (CSP, nosniff, referrer, `no-cache` fo
 1. Validate `data/menu.json` against `data/menu.schema.json` + semantic checks. **Any error fails the deploy.**
 2. Copy it to `public/data/menu.json`.
 3. Write `menuVersion` + commit SHA into `public/sw.js` as the cache name.
-4. Generate the console agent list from `.claude/agents/**`: name, display name, role, model, personality. Never prompt bodies.
+4. Generate the console agent list from `.claude/agents/**`, `console: true` agents only: name, display name, role, model, personality. Never prompt bodies in `public/`.
 5. Never print `process.env` (Free plan: every variable reaches the build).
 
 ## Environment variables (D2: Free plan)

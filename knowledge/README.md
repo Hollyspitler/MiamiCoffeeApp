@@ -22,7 +22,7 @@ Network note: this session couldn't reach Playwright's browser CDN, so the Playw
 
 | Agent | Name | Reference notes | Worked examples |
 |---|---|---|---|
-| [`orchestrator`](orchestrator/) | Marisol | 2 | 3 |
+| [`orchestrator`](orchestrator/) | Naomi | 2 | 3 |
 | [`agent-builder`](agent-builder/) | Theo | 2 | 2 |
 | [`software-architect`](software-architect/) | Inés | 2 | 2 |
 | [`netlify-engineer`](netlify-engineer/) | Dario | 2 | 3 |
@@ -31,7 +31,7 @@ Network note: this session couldn't reach Playwright's browser CDN, so the Playw
 | [`pwa-mobile-engineer`](pwa-mobile-engineer/) | Kai | 3 | 3 |
 | [`agent-console-engineer`](agent-console-engineer/) | Nadia | 3 | 3 |
 | [`menu-data-nutrition`](menu-data-nutrition/) | Rafa | 3 | 3 |
-| [`food-labeling-compliance`](food-labeling-compliance/) | Celeste | 3 | 3 |
+| [`food-labeling-compliance`](food-labeling-compliance/) | Hollyspitler | 3 | 3 |
 | [`ui-designer-apple-liquid-glass`](ui-designer-apple-liquid-glass/) | Sable | 2 | 3 |
 | [`ux-designer-apple-hig`](ux-designer-apple-hig/) | Wren | 2 | 4 |
 | [`qa-engineer`](qa-engineer/) | Omar | 2 | 2 |

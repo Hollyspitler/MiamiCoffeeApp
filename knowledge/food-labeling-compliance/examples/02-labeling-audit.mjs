@@ -1,4 +1,4 @@
-// Example 2: Celeste's pre-approval audit of a menu. Flags, by severity:
+// Example 2: Hollyspitler's pre-approval audit of a menu. Flags, by severity:
 //  High   – a diet tag that a DEFAULT option breaks, or an allergen id outside the nine
 //  Medium – a diet tag that an optional add-on breaks (must be labelled on the option)
 //  Medium – prices shown as tax-included, or missing tax line inputs

@@ -3,7 +3,8 @@ name: local-seo
 description: "Local SEO specialist. Use for page titles, meta descriptions, hreflang and schema.org JSON-LD (CafeOrCoffeeShop, Menu, MenuItem, Offer, opening hours) generated at build time from data/site.json and data/menu.json."
 tools: "Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch"
 disallowedTools: Agent
-model: sonnet
+model: opus
+console: true
 color: pink
 skills:
   - project-docs

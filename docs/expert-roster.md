@@ -6,13 +6,13 @@ The team that designs, builds, tests and runs **Miami Coffee Shop Menu**, the in
 
 ## 1. Roster
 
-Every agent has a first name and a personality (D7), shown in the Agent Console. Staff and the owner can ask for an agent by name ("ask Rafa").
+Every agent has a first name and a personality (D7). The 9 live console agents (`console: true`, below) are shown in the Agent Console. Staff and the owner can ask for an agent by name ("ask Rafa").
 
 ### Lead and meta (`lead-and-meta`)
 
 | # | Agent ID | Name | Role | Model | Job |
 |---|---|---|---|---|---|
-| 1 | `orchestrator` | **Marisol** | Project Lead and Orchestrator | opus | Turns each request into a plan, runs independent experts in parallel, relays their handoffs, settles conflicts and hands the owner one answer or one change to approve. |
+| 1 | `orchestrator` | **Naomi** | Project Lead and Orchestrator | opus | Turns each request into a plan, runs independent experts in parallel, relays their handoffs, settles conflicts and hands the owner one answer or one change to approve. |
 | 2 | `agent-builder` | **Theo** | Agent and Skill Builder (meta agent) | sonnet | Creates, reviews and improves the agents, skills and knowledge folders, and keeps this roster, CLAUDE.md, the validator and the Agent Console list in sync. |
 
 ### Architecture and platform (`architecture-and-platform`)
@@ -36,8 +36,8 @@ Every agent has a first name and a personality (D7), shown in the Agent Console.
 
 | # | Agent ID | Name | Role | Model | Job |
 |---|---|---|---|---|---|
-| 10 | `menu-data-nutrition` | **Rafa** | Menu Data and Nutrition Expert (new) | sonnet | Owns data/menu.json and its JSON Schema, estimates nutrition from USDA FoodData Central, stores calories in FDA formats, and turns menu requests into valid, small operations. |
-| 11 | `food-labeling-compliance` | **Celeste** | Food Labeling and Allergen Compliance Expert (new) | opus | Reviews allergens (nine, including sesame), cross-contact wording, diet tags, FDA menu-labeling formats for a single shop, and the Miami-Dade sales-tax line before anything reaches customers. |
+| 10 | `menu-data-nutrition` | **Rafa** | Menu Data and Nutrition Expert (new) | opus | Owns data/menu.json and its JSON Schema, estimates nutrition from USDA FoodData Central, stores calories in FDA formats, and turns menu requests into valid, small operations. |
+| 11 | `food-labeling-compliance` | **Hollyspitler** | Food Labeling and Allergen Compliance Expert (new) | opus | Reviews allergens (nine, including sesame), cross-contact wording, diet tags, FDA menu-labeling formats for a single shop, and the Miami-Dade sales-tax line before anything reaches customers. |
 
 ### Design (`design`)
 
@@ -62,14 +62,16 @@ Every agent has a first name and a personality (D7), shown in the Agent Console.
 
 | # | Agent ID | Name | Role | Model | Job |
 |---|---|---|---|---|---|
-| 16 | `customer-concierge` | **Paloma** | Customer Concierge (new) | sonnet | Owns the customer "Ask us" chat: answers only from approved menu data, never says "safe" or "allergen-free", sends severe allergies to staff with the allergy card. |
-| 17 | `specials-planner` | **Benny** | Specials Planner (new) | sonnet | Suggests specials from the Miami forecast and the season; every suggestion is an owner-approved proposal, never a live change. |
-| 18 | `content-writer` | **Joaquín** | Content Writer (new) | sonnet | Writes the site's page copy in English, Spanish and Haitian Creole; never invents the owner's story, customers or results. |
-| 19 | `local-seo` | **Priya** | Local SEO Specialist (new) | sonnet | Owns titles, meta, hreflang and schema.org CafeOrCoffeeShop + Menu JSON-LD, built from confirmed data only. |
-| 20 | `reviews-responder` | **Mateo** | Reviews Responder (new) | haiku | Drafts replies to customer reviews for the owner to post; never posts, and escalates allergy or illness complaints. |
-| 21 | `soldout-predictor` | **Odette** | Sold-out Predictor (new) | sonnet | Predicts likely sell-outs from the sold-out history, as suggestions for the owner; never changes availability. |
+| 16 | `customer-concierge` | **Abdur** | Customer Concierge (new) | opus | Owns the customer "Ask us" chat: answers only from approved menu data, never says "safe" or "allergen-free", sends severe allergies to staff with the allergy card. |
+| 17 | `specials-planner` | **Benny** | Specials Planner (new) | opus | Suggests specials from the Miami forecast and the season; every suggestion is an owner-approved proposal, never a live change. |
+| 18 | `content-writer` | **Joaquín** | Content Writer (new) | opus | Writes the site's page copy in English, Spanish and Haitian Creole; never invents the owner's story, customers or results. |
+| 19 | `local-seo` | **Priya** | Local SEO Specialist (new) | opus | Owns titles, meta, hreflang and schema.org CafeOrCoffeeShop + Menu JSON-LD, built from confirmed data only. |
+| 20 | `reviews-responder` | **Mateo** | Reviews Responder (new) | opus | Drafts replies to customer reviews for the owner to post; never posts, and escalates allergy or illness complaints. |
+| 21 | `soldout-predictor` | **Odette** | Sold-out Predictor (new) | opus | Predicts likely sell-outs from the sold-out history, as suggestions for the owner; never changes availability. |
 
 Personalities (Voice and Working style) live in each agent's `## Your personality` section; the build reads them for the console.
+
+**Live Agent Console agents (owner decision 2026-12-10).** Exactly 9 agents have `console: true` in their frontmatter and run on **opus**: `orchestrator` (Naomi), `menu-data-nutrition` (Rafa), `food-labeling-compliance` (Hollyspitler), `customer-concierge` (Abdur), `specials-planner` (Benny), `content-writer` (Joaquín), `local-seo` (Priya), `reviews-responder` (Mateo) and `soldout-predictor` (Odette). Only these are built into the console Functions and `public/data/team.json` (the MenuGuard page's agent team), and the agents Functions refuse any other name server-side. The other 12 are developer agents: they work in Claude Code only. The public website concierge ("Ask us") stays on-device and rule-based; it is not a live AI call. `scripts/validate_team.py` checks the 9.
 
 ## 2. Skills and who uses them
 
@@ -175,7 +177,7 @@ Each skill is a folder in `.claude/skills/<skill>/SKILL.md`, preloaded into agen
 
 | Agent | Name | Skills (`skills:` field) |
 |---|---|---|
-| `orchestrator` | Marisol | `project-docs`, `decision-memo`, `team-orchestration`, `agent-and-skill-authoring`, `release-checklist`, `usage-and-cost-control`, `proposal-review` |
+| `orchestrator` | Naomi | `project-docs`, `decision-memo`, `team-orchestration`, `agent-and-skill-authoring`, `release-checklist`, `usage-and-cost-control`, `proposal-review` |
 | `agent-builder` | Theo | `project-docs`, `official-docs-check`, `agent-and-skill-authoring`, `claude-messages-api`, `llm-threat-modeling` |
 | `software-architect` | Inés | `project-docs`, `official-docs-check`, `decision-memo`, `architecture-records`, `netlify-functions`, `netlify-config-and-deploys`, `netlify-blobs-availability`, `menu-schema-and-validation`, `proposal-review`, `llm-threat-modeling` |
 | `netlify-engineer` | Dario | `project-docs`, `official-docs-check`, `decision-memo`, `release-checklist`, `architecture-records`, `netlify-functions`, `netlify-config-and-deploys`, `netlify-blobs-availability`, `usage-and-cost-control`, `service-worker-caching`, `usda-fooddata-central`, `github-commit-api`, `secrets-and-sessions` |
@@ -185,12 +187,12 @@ Each skill is a folder in `.claude/skills/<skill>/SKILL.md`, preloaded into agen
 | `agent-console-engineer` | Nadia | `project-docs`, `official-docs-check`, `agent-and-skill-authoring`, `architecture-records`, `netlify-functions`, `netlify-blobs-availability`, `usage-and-cost-control`, `vanilla-web-frontend`, `streaming-ui`, `menu-schema-and-validation`, `claude-messages-api`, `github-commit-api`, `proposal-review`, `llm-threat-modeling`, `secrets-and-sessions`, `supabase-auth-flows`, `supabase-token-verification`, `accessibility-wcag22`, `test-automation` |
 | `supabase-auth-engineer` | Tomás | `project-docs`, `official-docs-check`, `architecture-records`, `supabase-auth-flows`, `supabase-rls-and-roles`, `supabase-token-verification`, `secrets-and-sessions`, `netlify-functions`, `vanilla-web-frontend`, `llm-threat-modeling`, `test-automation` |
 | `menu-data-nutrition` | Rafa | `project-docs`, `official-docs-check`, `netlify-functions`, `usage-and-cost-control`, `menu-schema-and-validation`, `usda-fooddata-central`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `menu-search-and-filters`, `proposal-review`, `test-automation`, `menu-content`, `seasonal-menu-planning` |
-| `food-labeling-compliance` | Celeste | `project-docs`, `official-docs-check`, `decision-memo`, `menu-schema-and-validation`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `accessibility-wcag22`, `bilingual-localization`, `customer-concierge-guardrails` |
+| `food-labeling-compliance` | Hollyspitler | `project-docs`, `official-docs-check`, `decision-memo`, `menu-schema-and-validation`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `accessibility-wcag22`, `bilingual-localization`, `customer-concierge-guardrails` |
 | `ui-designer-apple-liquid-glass` | Sable | `project-docs`, `official-docs-check`, `vanilla-web-frontend`, `pwa-install`, `apple-liquid-glass-visual`, `apple-hig-ux`, `design-tokens`, `accessibility-wcag22`, `brand-messaging` |
 | `ux-designer-apple-hig` | Wren | `project-docs`, `official-docs-check`, `pwa-install`, `streaming-ui`, `menu-search-and-filters`, `fda-calorie-format`, `allergen-and-cross-contact`, `apple-hig-ux`, `supabase-auth-flows`, `design-tokens`, `accessibility-wcag22`, `real-device-testing`, `brand-messaging`, `customer-segmentation`, `bilingual-localization` |
 | `qa-engineer` | Omar | `project-docs`, `official-docs-check`, `release-checklist`, `pwa-install`, `service-worker-caching`, `netlify-blobs-availability`, `menu-search-and-filters`, `menu-schema-and-validation`, `usda-fooddata-central`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `accessibility-wcag22`, `test-automation`, `supabase-token-verification`, `real-device-testing`, `menu-content`, `customer-concierge-guardrails` |
 | `coffee-business-advisor` | Lucía | `project-docs`, `decision-memo`, `menu-schema-and-validation`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `menu-content`, `brand-messaging`, `customer-segmentation`, `bilingual-localization`, `seasonal-menu-planning` |
-| `customer-concierge` | Paloma | `project-docs`, `customer-concierge-guardrails`, `allergen-and-cross-contact`, `bilingual-localization`, `menu-search-and-filters`, `llm-threat-modeling`, `test-automation` |
+| `customer-concierge` | Abdur | `project-docs`, `customer-concierge-guardrails`, `allergen-and-cross-contact`, `bilingual-localization`, `menu-search-and-filters`, `llm-threat-modeling`, `test-automation` |
 | `specials-planner` | Benny | `project-docs`, `official-docs-check`, `weather-aware-specials`, `seasonal-menu-planning`, `menu-content`, `proposal-review`, `usage-and-cost-control` |
 | `content-writer` | Joaquín | `project-docs`, `web-copywriting`, `brand-messaging`, `bilingual-localization`, `allergen-and-cross-contact`, `customer-segmentation` |
 | `local-seo` | Priya | `project-docs`, `official-docs-check`, `local-seo-schema`, `menu-schema-and-validation`, `bilingual-localization` |

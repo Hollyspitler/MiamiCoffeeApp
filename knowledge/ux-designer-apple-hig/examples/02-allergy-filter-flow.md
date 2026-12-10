@@ -11,7 +11,7 @@ Persona (from `customer-segmentation`, "Customers with allergies"): **Daniela, 3
 | 3 | Results update in place; "**1 item**" is announced | Polite live region (`role="status"`), no focus jump |
 | 4 | Card: "Cuban cold brew · 12 oz $5.50 · 16 oz $6.00 · 24 oz $6.50 · 60-120 Cal (est.)" + "No major allergens in the recipe." | Allergens in words, not just an icon or colour. FDA range format for 3 sizes |
 | 5 | Taps the card → **item sheet**: options show "Whole milk: adds milk", "Guava cold foam: adds milk" | Progressive disclosure. Option allergens shown where she chooses them |
-| 6 | Sheet ends with the shop notice: "Shared equipment means we can't guarantee any item is free of allergens. Please tell us about allergies when you order." | Honest, plain wording (Celeste reviews it) |
+| 6 | Sheet ends with the shop notice: "Shared equipment means we can't guarantee any item is free of allergens. Please tell us about allergies when you order." | Honest, plain wording (Hollyspitler reviews it) |
 | 7 | Cold brew sold out today? Card says "**Sold out today**" and stays in the list | Text state, item still findable |
 | 8 | Offline on the Metrorail? Last saved menu shows with "Availability may be out of date" | Honest state, nothing hidden |
 | 9 | Switches to **Español**: chips, cards and notice change, `<html lang="es">` | WCAG 3.1.1. Same layout, no extra step |

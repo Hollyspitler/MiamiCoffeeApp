@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check that docs/expert-roster.md, docs/agent-brains.md, .claude/agents, .claude/skills and knowledge/ agree,
-that every agent has a valid personality (D7) and model, that no customer weather "drink pick" exists (D4), and that
+that every agent has a valid personality (D7) and model, that exactly the 9 live console agents have
+`console: true` and model opus, that no customer weather "drink pick" exists (D4), and that
 weather appears only in specials-planner's scope (D12, proposed).
 
 Run from the repo root:  python3 scripts/validate_team.py
@@ -150,6 +151,25 @@ for aid, fm in agents.items():
     elif roster_models.get(aid) != fm.get("model"):
         errors.append(f"{aid}: model '{fm.get('model')}' differs from the roster ('{roster_models.get(aid)}')")
 
+# Live Agent Console agents (owner decision 2026-12-10): exactly these 9 have `console: true` and run on Opus.
+# Every other agent is a developer agent in Claude Code: no `console: true`, never listed or runnable in the console.
+LIVE_AGENTS = {"orchestrator", "menu-data-nutrition", "food-labeling-compliance", "customer-concierge", "specials-planner",
+               "content-writer", "local-seo", "reviews-responder", "soldout-predictor"}
+for aid, fm in agents.items():
+    flag = fm.get("console")
+    if flag not in (None, "true", "false"):
+        errors.append(f"{aid}: console must be true or false (got '{flag}')")
+    if aid in LIVE_AGENTS:
+        if flag != "true":
+            errors.append(f"{aid}: live console agent needs 'console: true'")
+        if fm.get("model") != "opus":
+            errors.append(f"{aid}: live console agent must use model opus (got '{fm.get('model')}')")
+    elif flag == "true":
+        errors.append(f"{aid}: developer agent must not have 'console: true' (only the 9 live agents do)")
+missing_live = LIVE_AGENTS - set(agents)
+if missing_live:
+    errors.append(f"live console agents missing on disk: {sorted(missing_live)}")
+
 orch = agents.get("orchestrator", {}).get("tools", "")
 listed = set(re.findall(r"[a-z0-9-]+", (re.search(r"Agent\(([^)]*)\)", orch) or [None, ""])[1]))
 if listed != set(want) - {"orchestrator"}:
@@ -184,4 +204,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"OK: {len(agents)} agents ({len(persona_names)} named), {len(skills)} skills, roster, agent-brains, personalities, models and knowledge folders in sync, weather only in specials-planner (D12)")
+print(f"OK: {len(agents)} agents ({len(persona_names)} named, {len(LIVE_AGENTS)} live in the console on opus), {len(skills)} skills, roster, agent-brains, personalities, models and knowledge folders in sync, weather only in specials-planner (D12)")

@@ -7,4 +7,4 @@ Sources:
 ## House rules
 - No testimonials, customer logos, "trusted by" lines or results until they are real and the owner has the proof.
 - Every statistic carries a source link and the year of the data (MenuGuard page).
-- Allergy copy is plain and promise-free; Celeste reviews it.
+- Allergy copy is plain and promise-free; Hollyspitler reviews it.

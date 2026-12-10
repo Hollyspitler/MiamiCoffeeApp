@@ -14,6 +14,7 @@ Carried over from Experts21, updated to the Claude Code docs (code.claude.com/do
   - `name`, `description` (required). The description says **when to delegate**.
   - `tools` / `disallowedTools`, `model` (`sonnet`, `opus`, `haiku`, `fable`, full ID or `inherit`), `color`.
   - `skills`: a YAML list. The **full** content of each listed skill is preloaded at startup. It controls preloading, not access.
+  - `console: true` (our own field; Claude Code ignores it, `scripts/build.mjs` reads it): the agent is a **live Agent Console agent**. Exactly 9 have it, all `model: opus` (owner decision 2026-12-10, checked by the validator). Leave it out for developer agents; any value other than `true`/`false` fails the build.
 - The body is the system prompt. The subagent gets CLAUDE.md and its delegation message, **not** the parent conversation.
 
 ## Team rules (checked by `scripts/validate_team.py`)
@@ -23,7 +24,7 @@ Carried over from Experts21, updated to the Claude Code docs (code.claude.com/do
 - Every agent has `## Your personality` with **exactly three lines** (D7), parsed by the console build:
   ```markdown
   ## Your personality
-  - **Name:** Marisol
+  - **Name:** Naomi
   - **Voice:** Warm, quick, a little playful
   - **Working style:** Leads with the answer, then the details
   ```
@@ -43,7 +44,7 @@ Carried over from Experts21, updated to the Claude Code docs (code.claude.com/do
 2. Create or edit the skill, agent and knowledge files to match. Update `orchestrator.md`'s `Agent(...)` list and team list.
 3. Run `python3 scripts/validate_team.py` and fix every error.
 4. Update `CLAUDE.md` if the team list or routing changed.
-5. The console lists agents from `.claude/agents/` at build time, so a push to `main` updates it.
+5. The console lists only `console: true` agents from `.claude/agents/` at build time (also `public/data/team.json`), so a push to `main` updates it. Adding or removing a live console agent is an owner decision: update the validator's `LIVE_AGENTS` and `tests/unit/functions.test.mjs` with it.
 
 ## Review checklist
 

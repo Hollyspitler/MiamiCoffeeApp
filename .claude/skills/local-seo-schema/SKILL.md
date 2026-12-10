@@ -7,7 +7,7 @@ description: "Local SEO and structured data. Use for page titles, meta descripti
 
 - JSON-LD is written into `public/index.html` by `buildJsonLd()` in `scripts/build.mjs` (template `src/index.html`, marker `seo:jsonld`).
 - Types: `CafeOrCoffeeShop` → `hasMenu` `Menu` → `hasMenuSection` `MenuSection` → `hasMenuItem` `MenuItem` with `offers` `Offer` (`price`, `priceCurrency: "USD"`).
-- Publish **only confirmed facts**: no address, phone or `openingHoursSpecification` until `data/site.json` has them (`hoursConfirmed: true`); nutrition only when `nutritionSource.status` is `confirmed`; **no `suitableForDiet`** (diet claims are Celeste's call).
+- Publish **only confirmed facts**: no address, phone or `openingHoursSpecification` until `data/site.json` has them (`hoursConfirmed: true`); nutrition only when `nutritionSource.status` is `confirmed`; **no `suitableForDiet`** (diet claims are Hollyspitler's call).
 - Escape `<` as `\u003c` so menu text can't close the script tag (unit-tested).
 - Title ≤ ~60 characters, description ≤ ~155, one `<h1>`-level brand, `hreflang` for en/es/ht.
 - Validate with Google's Rich Results Test and the Schema.org validator after deploy (needs network; not run in CI).

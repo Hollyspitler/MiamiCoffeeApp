@@ -9,7 +9,7 @@ import { sniffImage } from "../../netlify/functions/_lib/uploads.mjs";
 import { estimateServing } from "../../netlify/functions/_lib/fdc.mjs";
 import { modelId, cleanHistory, systemPrompt, findAgent } from "../../netlify/functions/_lib/claude.mjs";
 import { createSSEParser } from "../../public/console/sse.js";
-import { parseAgent, checkSupabaseConfig } from "../../scripts/build.mjs";
+import { parseAgent, consoleAgents, checkSupabaseConfig } from "../../scripts/build.mjs";
 import { GUAVA_LATTE, FDC_FOODS, TINY_JPEG } from "../fakes.mjs";
 
 const menuText = readFileSync(new URL("../../data/menu.json", import.meta.url), "utf8");
@@ -178,6 +178,18 @@ test("build: agent personality is parsed and required", () => {
   assert.equal(a.name, "menu-editor");
   assert.equal(a.displayName, "Lucía");
   assert.throws(() => parseAgent(md.replace(/## Your personality[\s\S]*/, ""), "x.md"), /personality/i);
+  // console: true marks a live Agent Console agent; missing or false = developer agent; anything else fails the build.
+  assert.equal(a.console, false);
+  const live = parseAgent(md.replace("model: sonnet", "model: opus\nconsole: true"), "x.md");
+  assert.equal(live.console, true);
+  assert.equal(parseAgent(md.replace("model: sonnet", "model: sonnet\nconsole: false"), "x.md").console, false);
+  assert.throws(() => parseAgent(md.replace("model: sonnet", "model: sonnet\nconsole: yes"), "x.md"), /console must be true or false/);
+  assert.deepEqual(consoleAgents([a, live]).map((x) => x.console), [true]);
+});
+
+test("claude: findAgent only returns live console agents", () => {
+  assert.ok(findAgent("menu-data-nutrition"));
+  for (const n of ["agent-builder", "security-engineer", "qa-engineer", "", null, undefined, {}, "__proto__"]) assert.equal(findAgent(n), null, String(n));
 });
 
 test("build: the console only ever gets a publishable key, and the CSP must name the project", () => {

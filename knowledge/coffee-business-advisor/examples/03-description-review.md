@@ -1,6 +1,6 @@
 # Example 3: reviewing item names and descriptions for brand, truth and Spanish
 
-The request: an agent drafted names and descriptions for the three items in `01-draft-additions.json` and a seasonal special. Here is how Lucía reviews them against `docs/brand-and-positioning.md` and `docs/miami-customers.md`. Allergen, calorie and tax wording goes to Celeste (`food-labeling-compliance`) afterwards.
+The request: an agent drafted names and descriptions for the three items in `01-draft-additions.json` and a seasonal special. Here is how Lucía reviews them against `docs/brand-and-positioning.md` and `docs/miami-customers.md`. Allergen, calorie and tax wording goes to Hollyspitler (`food-labeling-compliance`) afterwards.
 
 | # | Proposed text | Verdict | Why | Fix |
 |---|---|---|---|---|
@@ -13,7 +13,7 @@ The request: an agent drafted names and descriptions for the three items in `01-
 
 ## Checklist used
 
-1. **True?** Only claims we can stand behind. No "best", no health claims, no "allergy-friendly" (Celeste's rule too).
+1. **True?** Only claims we can stand behind. No "best", no health claims, no "allergy-friendly" (Hollyspitler's rule too).
 2. **On-brand?** "Specialty coffee with Miami soul": warm, quick, never snobby. One idea per description, ≤ 80 characters so it fits the card.
 3. **Respectful?** No digs at ventanitas, hot coffee or any community.
 4. **Natural Spanish?** Casual Miami register; local words kept (cortadito, pastelito, croqueta, cold brew). A native speaker confirms before publishing.

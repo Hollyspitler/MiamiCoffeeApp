@@ -60,7 +60,7 @@ Full records (context, options, consequences): [decisions/](decisions/): D1–D1
 
 ## The team
 
-`docs/expert-roster.md` is the source of truth: an orchestrator (Marisol), a meta agent (Theo) and the experts, including **Rafa** (`menu-data-nutrition`: `menu.json`, JSON Schema, USDA FoodData Central, FDA calorie formats) and **Celeste** (`food-labeling-compliance`: nine allergens, cross-contact wording, FDA menu labeling for a single shop, the Miami-Dade tax line), and the new **`supabase-auth-engineer`** (Supabase Auth setup, the `profiles` table and RLS, the `requireSuperAdmin` check in Functions, the console sign-in screens; D8–D11). Each agent has a knowledge folder in `knowledge/<agent-id>/`. `python3 scripts/validate_team.py` checks that everything agrees.
+`docs/expert-roster.md` is the source of truth: an orchestrator (Naomi), a meta agent (Theo) and the experts, including **Rafa** (`menu-data-nutrition`: `menu.json`, JSON Schema, USDA FoodData Central, FDA calorie formats) and **Hollyspitler** (`food-labeling-compliance`: nine allergens, cross-contact wording, FDA menu labeling for a single shop, the Miami-Dade tax line), and the new **`supabase-auth-engineer`** (Supabase Auth setup, the `profiles` table and RLS, the `requireSuperAdmin` check in Functions, the console sign-in screens; D8–D11). Each agent has a knowledge folder in `knowledge/<agent-id>/`. `python3 scripts/validate_team.py` checks that everything agrees.
 
 ## Key facts
 

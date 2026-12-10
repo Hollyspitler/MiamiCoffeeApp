@@ -18,6 +18,9 @@ import nutrition from "../../netlify/functions/nutrition-estimate.mjs";
 import { runJob } from "../../netlify/functions/agents-jobs.mjs";
 import jobStatus from "../../netlify/functions/agents-job-status.mjs";
 
+const LIVE_AGENTS = ["content-writer", "customer-concierge", "food-labeling-compliance", "local-seo", "menu-data-nutrition",
+  "orchestrator", "reviews-responder", "soldout-predictor", "specials-planner"];
+
 let env, admin, user;
 beforeEach(async () => {
   env = await setup();
@@ -150,14 +153,27 @@ test("agent list never includes prompt bodies", async () => {
   const res = await agentsList(request("/api/agents", { token: admin }));
   const text = await res.text();
   const { agents } = JSON.parse(text);
-  assert.equal(agents.length, 21);
+  // Exactly the 9 live console agents (console: true), all on Opus. Developer agents stay in Claude Code.
+  assert.deepEqual(agents.map((a) => a.name).sort(), LIVE_AGENTS);
+  assert.ok(agents.every((a) => a.model === "opus"));
   assert.ok(agents.every((a) => a.name && a.displayName && !("body" in a) && !("system" in a)));
   assert.doesNotMatch(text, /## Your personality/);
   assert.equal((await agentsList(request("/api/agents"))).status, 401);
   // The public team list on the MenuGuard page (public/data/team.json) has names and roles only.
   const team = JSON.parse(readFileSync(new URL("../../public/data/team.json", import.meta.url), "utf8"));
-  assert.equal(team.length, 21);
+  assert.deepEqual(team.map((a) => a.name).sort(), LIVE_AGENTS);
   assert.ok(team.every((a) => Object.keys(a).sort().join() === "displayName,name,role"));
+});
+
+test("chat refuses developer agents server-side, after the token and role checks", async () => {
+  for (const agent of ["agent-builder", "security-engineer", "software-architect", "qa-engineer", "coffee-business-advisor", "nope", ""]) {
+    const res = await chat(request("/api/agents/chat", { method: "POST", token: admin, body: { agent, message: "hi", history: [] } }));
+    assert.equal(res.status, 400, agent);
+    assert.match(await res.text(), /unknown agent/);
+  }
+  // The token and super_admin checks still come first: no token → 401, a plain user → 403, whatever the agent.
+  assert.equal((await chat(request("/api/agents/chat", { method: "POST", body: { agent: "security-engineer", message: "hi", history: [] } }))).status, 401);
+  assert.equal((await chat(request("/api/agents/chat", { method: "POST", token: user, body: { agent: "security-engineer", message: "hi", history: [] } }))).status, 403);
 });
 
 test("chat streams text and a proposal; system prompt says menu text is data", async () => {

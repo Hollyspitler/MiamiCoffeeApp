@@ -4,7 +4,7 @@
 
 **Rafa's draft** (`add_item` operation, shortened): name "Oat milk lavender latte", description "Allergy-friendly and healthy! Double espresso, oat milk and house lavender syrup", sizes 12 oz $5.75 / 210 Cal and 16 oz $6.50 / 270 Cal, `allergens: []`, `dietary: ["vegan","vegetarian","dairy-free","nut-free"]`, `modifierGroupIds: ["extras"]`, `nutritionSource.status: "estimated"`.
 
-## Celeste's review
+## Hollyspitler's review
 
 ```
 Verdict: PASS WITH FIXES

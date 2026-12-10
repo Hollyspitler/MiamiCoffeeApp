@@ -688,7 +688,7 @@ function renderOwners() {
   for (const i of [itemsInput, lowInput, highInput]) i.addEventListener("input", recalc);
   recalc();
   const plans = state.site?.menuguard?.plans ?? [];
-  const team = state.team.filter((a) => a.name !== "orchestrator" && a.name !== "agent-builder");
+  const team = state.team; // the live Agent Console agents only (team.json is built from console: true agents)
   add(box,
     h("section", { class: "mg-hero" },
       h("p", { class: "mg-badge" }, h("span", { class: "mg-shield", "aria-hidden": "true" }, "◆"), L.kicker),

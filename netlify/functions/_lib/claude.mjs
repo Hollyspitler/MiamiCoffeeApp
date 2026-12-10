@@ -16,8 +16,12 @@ const FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-sonnet-5-5", "claude
 let clientFactory = () => new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 1 });
 export const setClaudeClientFactory = (f) => { clientFactory = f; };
 
-export const findAgent = (name) => agents.find((a) => a.name === name) ?? null;
-export const publicAgents = () => agents.map(({ name, displayName, role, model, personality }) => ({ name, displayName, role, model, personality }));
+// Only live console agents (`console: true` in .claude/agents, docs/04 §4.1) can be listed or run here. The build
+// already leaves developer agents out of _generated/agents.mjs; this check refuses them again if one ever slips in,
+// so agents-chat and agents-jobs answer "unknown agent" for any non-console name.
+const liveAgents = agents.filter((a) => a.console === true);
+export const findAgent = (name) => (typeof name === "string" && liveAgents.find((a) => a.name === name)) || null;
+export const publicAgents = () => liveAgents.map(({ name, displayName, role, model, personality }) => ({ name, displayName, role, model, personality }));
 
 export const PROPOSE_TOOL = {
   name: "propose_menu_change",

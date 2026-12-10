@@ -203,7 +203,7 @@ All error bodies keep the existing `{ error }` field, so old clients still show 
    1. Validate `data/menu.json` against `data/menu.schema.json` with Ajv, plus the semantic checks (unique ids, references, FDA calorie rounding). **Any error fails the build, and the live site stays on the last good deploy.**
    2. Copy it to `public/data/menu.json`.
    3. Write `menuVersion` + commit SHA into `public/sw.js` as the cache name (doc 02).
-   4. Generate the agent list for the console from `.claude/agents/**` (name, model, personality, never prompts).
+   4. Generate the agent list for the console from `.claude/agents/**`, live console agents (`console: true`) only (name, model, personality, never prompts in `public/`).
 4. **Deploy:** atomic. Old and new versions never mix. Roll back with "Publish deploy" on the previous build.
 5. **Customers' phones:** stale-while-revalidate shows the new menu on the next open, and the new service worker offers "Menu updated — tap to refresh".
 

@@ -3,7 +3,8 @@ name: specials-planner
 description: "Specials planner. Use to suggest daily or weekly specials from the Miami weather forecast (Open-Meteo or the National Weather Service) and the season; every suggestion becomes an owner-approved menu proposal."
 tools: "Read, Grep, Glob, Write, Edit, Bash, WebSearch, WebFetch"
 disallowedTools: Agent
-model: sonnet
+model: opus
+console: true
 color: pink
 skills:
   - project-docs

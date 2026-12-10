@@ -156,7 +156,10 @@ test("MenuGuard AI page: footer badge, sourced stats, calculator, team, pricing,
   await page.getByLabel("Menu items", { exact: true }).fill("40");
   await expect(v.locator(".calc-results")).toContainText("Analysing 40 items: $1,000 to $4,000");
   await expect(v.locator(".calc-results")).toContainText("MenuGuard Café: $49 a month ($588 a year)");
-  for (const n of ["Rafa", "Celeste", "Paloma", "Benny"]) await expect(v.locator(".team-name", { hasText: n })).toBeVisible();
+  // Only the 9 live Agent Console agents (console: true); developer agents stay in Claude Code.
+  await expect(v.locator(".team-member")).toHaveCount(9);
+  for (const n of ["Naomi", "Rafa", "Hollyspitler", "Abdur", "Benny", "Joaquín", "Priya", "Mateo", "Odette"]) await expect(v.locator(".team-name", { hasText: n })).toBeVisible();
+  for (const n of ["Theo", "Vera", "Omar", "Lucía"]) await expect(v.locator(".team-name", { hasText: n })).toHaveCount(0);
   await expect(v.locator(".plan")).toHaveCount(3);
   await expect(v.locator(".plan").nth(0)).toContainText("$49/month");
   await expect(v.locator(".plan").nth(1)).toContainText("$99/month");

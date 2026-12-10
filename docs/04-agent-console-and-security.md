@@ -2,20 +2,22 @@
 
 The Agent Console (`/console`) is a signed-in page inside the deployed PWA. Only a **`super_admin`** can use it (D9). It:
 
-1. **Lists every agent** in `.claude/agents/` with its **name, model and personality**.
-2. Lets a **super_admin chat with any agent**. The Claude API is called only from a Netlify Function, with the key in an environment variable.
+1. **Lists the 9 live console agents** (`console: true` in `.claude/agents/`, see 4.1) with their **name, model and personality**. The other 12 agents are developer agents that work only in Claude Code.
+2. Lets a **super_admin chat with any live console agent**. The Claude API is called only from a Netlify Function, with the key in an environment variable.
 3. Lets an agent **propose changes**, e.g. "add an oat milk lavender latte at $5.75, 210 calories". The console shows the change as a **diff**, checks it against the **menu JSON Schema**, and **commits to GitHub only after a super_admin clicks Approve**. The commit triggers a Netlify redeploy.
 
 Decisions that shape it: **D1** Approve commits straight to `main` · **D3** fine-grained PAT · **D5** content only (no code through the console) · **D7** every agent has a personality · **D8** Supabase Auth (email + password and Continue with Google) replaces D6 · **D9** roles in `public.profiles.role`, only `super_admin` uses the console · **D10** only the Supabase project URL and publishable key, no secret key anywhere · **D11 (proposed)** MFA step-up at Approve. D6 (shared staff password, owner passphrase) is **superseded by D8–D10**.
 
 ## 4.1 Listing agents (name, model, personality)
 
-- At build time `scripts/build.mjs` reads `.claude/agents/**/*.md` and outputs `{ name, displayName, role, model, personality }` for each agent into the Functions bundle. **Prompt bodies are never sent to the browser.**
+- At build time `scripts/build.mjs` reads `.claude/agents/**/*.md` and outputs `{ name, displayName, role, model, console, personality, body }` for each **live console agent** into the Functions bundle (`netlify/functions/_generated/agents.mjs`) and `{ name, displayName, role }` into `public/data/team.json`. **Prompt bodies are never sent to the browser.**
+- **Live console agents (owner decision 2026-12-10).** Only agents with `console: true` in their frontmatter are built: `orchestrator` (Naomi), `menu-data-nutrition` (Rafa), `food-labeling-compliance` (Hollyspitler), `customer-concierge` (Abdur), `specials-planner` (Benny), `content-writer` (Joaquín), `local-seo` (Priya), `reviews-responder` (Mateo), `soldout-predictor` (Odette), all on `model: opus`. Missing or `console: false` = developer agent (Claude Code only); any other value fails the build. `console` is our own field: Claude Code ignores unknown frontmatter fields, so it changes nothing there, and only `scripts/build.mjs` and `scripts/validate_team.py` read it.
+- **Enforced on the server, not just hidden in the UI.** Developer agents' prompts are never in the Functions bundle, and `findAgent()` in `netlify/functions/_lib/claude.mjs` only returns `console: true` agents, so `/api/agents/chat` and `/api/agents/jobs` answer "unknown agent" (400 / refused) for any other name. This runs **after** the unchanged per-request token and `super_admin` check (4.4): no token → 401, a `user` → 403, whatever agent is named. Tests: `tests/unit/functions.test.mjs` ("chat refuses developer agents server-side") and `tests/unit/lib.test.mjs`.
 - **Personality is a fixed section in each agent's body** (not a custom frontmatter field, since Claude Code silently ignores unknown fields and our lint flags them):
 
   ```markdown
   ## Your personality
-  - **Name:** Marisol
+  - **Name:** Naomi
   - **Voice:** Warm, quick, a little playful
   - **Working style:** Leads with the answer, then the numbers
   ```
