@@ -14,7 +14,7 @@ npm run examples     # all Node examples
 npm run examples:e2e # plus the Playwright phone-viewport suite (needs a browser: `npx playwright install`, or Chrome)
 ```
 
-Last run 2026-12-09, after the Supabase Auth changes (D8–D10): **34/34 Node examples passed**. The Playwright suite (14 tests on iPhone 13 and Pixel 7 viewports) passed earlier the same day and was not rerun.
+Last run 2026-12-10, after the console-agent filter (`console: true`) and the agent renames: **40/40 examples passed**.
 
 Network note: this session couldn't reach Playwright's browser CDN, so the Playwright suite runs on the installed Google Chrome (`channel: "chrome"`) with iPhone 13 and Pixel 7 viewports rather than WebKit. USDA FoodData Central examples use responses in FDC's documented shape (no key, no network).
 

@@ -13,7 +13,7 @@ This repo builds **Miami Coffee Shop Menu**, the installable digital menu (PWA) 
 | `.claude/skills/<skill-id>/SKILL.md` | The 46 project skills, preloaded into agents through each agent's `skills:` field |
 | `knowledge/<agent-id>/` | Each agent's own reference notes (`docs/`, with source links) and worked examples (`examples/`). Agents read their whole folder before answering |
 | `docs/agent-brains.md` | Each agent's model (opus or sonnet), why, and its personality (name, voice, working style). The validator checks it against the agent files |
-| `knowledge/README.md` | Index of the knowledge folders. `cd knowledge && npm install && npm run examples` runs every worked example (34/34 Node examples passed on 2026-12-09; the Playwright suite passed earlier that day) |
+| `knowledge/README.md` | Index of the knowledge folders. `cd knowledge && npm install && npm run examples` runs every worked example (40/40 examples passed on 2026-12-10) |
 | `scripts/validate_team.py` | Checks that roster, agents, skills, personalities and knowledge folders agree. Run it after any team change |
 | `README.md` | The app's code layout and commands: `npm run build`, `npm run serve` (local server with fake GitHub, Claude, USDA and Supabase; local accounts `owner@local.test` super_admin and `staff@local.test` user, password `local-password-1`), `npm test`, `npm run test:e2e` |
 | `docs/setup.md` | Owner's go-live steps: Supabase dashboard settings, Netlify env vars, first super_admin, token scope, spend limit, rollback |

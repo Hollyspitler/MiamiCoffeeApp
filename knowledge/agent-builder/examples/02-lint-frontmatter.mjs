@@ -8,6 +8,9 @@ import { join } from "node:path";
 
 const AGENT_FIELDS = new Set(["name", "description", "tools", "disallowedTools", "model", "permissionMode", "maxTurns", "skills",
   "mcpServers", "hooks", "memory", "background", "isolation", "effort", "color", "initialPrompt", "omitClaudeMd", "autoCompactWindow", "experimental"]);
+// Our own agent fields: Claude Code ignores them, our build reads them. `console: true` = live Agent Console agent
+// (scripts/build.mjs, owner decision 2026-12-10); only true or false is allowed.
+const PROJECT_AGENT_FIELDS = new Set(["console"]);
 const SKILL_FIELDS = new Set(["name", "description", "when_to_use", "argument-hint", "arguments", "disable-model-invocation", "user-invocable",
   "allowed-tools", "disallowed-tools", "model", "effort", "context", "agent", "background", "hooks", "paths", "shell", "license", "compatibility", "metadata"]);
 const MODELS = /^(sonnet|opus|haiku|fable|inherit|claude-[a-z0-9-]+)$/;
@@ -24,7 +27,8 @@ export function frontmatter(text) {
 export function lintAgent(text, skillsOnDisk) {
   const fm = frontmatter(text); if (!fm) return ["frontmatter must start on line 1"];
   const p = [];
-  for (const k of fm.keys) if (!AGENT_FIELDS.has(k)) p.push(`unknown agent field "${k}" (silently ignored)`);
+  for (const k of fm.keys) if (!AGENT_FIELDS.has(k) && !PROJECT_AGENT_FIELDS.has(k)) p.push(`unknown agent field "${k}" (silently ignored)`);
+  if (fm.keys.includes("console") && !/^(true|false)$/.test(fm.get("console"))) p.push(`console must be true or false (got "${fm.get("console")}")`);
   if (!fm.get("name")) p.push("missing name"); if (fm.get("name").includes(":")) p.push("name can't contain ':'");
   if (!fm.get("description")) p.push("missing description");
   if (fm.get("model") && !MODELS.test(fm.get("model"))) p.push(`bad model "${fm.get("model")}"`);
@@ -74,8 +78,8 @@ if (existsSync(join(root, ".claude/agents"))) {
 }
 
 // 2) Show what it catches on a broken file
-const broken = `---\nname: menu:helper\ndescription: helps\ndisallowed-tools: Agent\nModel: sonnet\nmodel: gpt-5\nskills:\n  - project-docs\n  - not-a-skill\n---\n## Your personality\n- **Name:** Pat\n- **Voice:** Chill\n`;
+const broken = `---\nname: menu:helper\ndescription: helps\ndisallowed-tools: Agent\nModel: sonnet\nmodel: gpt-5\nconsole: yes\nskills:\n  - project-docs\n  - not-a-skill\n---\n## Your personality\n- **Name:** Pat\n- **Voice:** Chill\n`;
 const found = lintAgent(broken, new Map([["project-docs", { noPreload: false }]]));
 console.log(found.map((x) => " - " + x).join("\n"));
-assert.equal(found.length, 6);
-console.log("OK: real team is clean; typos like disallowed-tools/Model, bad model, ':' in name, missing skills and an incomplete personality are caught");
+assert.equal(found.length, 7);
+console.log("OK: real team is clean; typos like disallowed-tools/Model, bad model, console: yes, ':' in name, missing skills and an incomplete personality are caught");
