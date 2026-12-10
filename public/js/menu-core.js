@@ -9,7 +9,7 @@ export const DIETS = ["vegan", "vegetarian", "gluten-free", "dairy-free", "nut-f
 
 export const STRINGS = {
   en: {
-    appName: "Miami Coffee Co.", menu: "Menu", search: "Search", info: "Info", language: "Español", languageLabel: "Ver en español",
+    appName: "Miami Coffee Co.", menu: "Menu", search: "Search", info: "Info", language: "Language", languageLabel: "Language",
     home: "Home", aboutTitle: "About Coffee Co.",
     aboutIntro: "Delicious coffee, drinks and food, made fresh every day with Miami soul.",
     cultureTitle: "Full of Miami culture",
@@ -56,7 +56,7 @@ export const STRINGS = {
       sodiumMg: "Sodium", totalCarbohydrateG: "Total carbohydrate", fiberG: "Fiber", sugarG: "Total sugars", proteinG: "Protein" },
   },
   es: {
-    appName: "Miami Coffee Co.", menu: "Menú", search: "Buscar", info: "Info", language: "English", languageLabel: "View in English",
+    appName: "Miami Coffee Co.", menu: "Menú", search: "Buscar", info: "Info", language: "Idioma", languageLabel: "Idioma",
     home: "Inicio", aboutTitle: "Sobre Coffee Co.",
     aboutIntro: "Café, bebidas y comida deliciosos, preparados frescos cada día con alma de Miami.",
     cultureTitle: "Llenos de cultura miamense",
@@ -102,10 +102,62 @@ export const STRINGS = {
     nutrients: { totalFatG: "Grasa total", saturatedFatG: "Grasa saturada", transFatG: "Grasa trans", cholesterolMg: "Colesterol",
       sodiumMg: "Sodio", totalCarbohydrateG: "Carbohidratos totales", fiberG: "Fibra", sugarG: "Azúcares totales", proteinG: "Proteína" },
   },
+  // Haitian Creole (Kreyòl ayisyen). DRAFT: machine-assisted, must be reviewed by a native speaker before launch.
+  ht: {
+    appName: "Miami Coffee Co.", menu: "Meni", search: "Chèche", info: "Enfòmasyon", language: "Lang", languageLabel: "Chwazi lang",
+    home: "Akèy", aboutTitle: "Sou Coffee Co.",
+    aboutIntro: "Bon kafe, bwason ak manje, nou fè yo fre chak jou ak nanm Miami.",
+    cultureTitle: "Plen kilti Miami",
+    cultureBody: "Miami se yon vil ki gen anpil kilti, e meni nou selebre yo: depi yon ti kafe fò ak yon kortadito rive nan anpanad ak gou twopikal. Tout moun byenveni isit la, an angle, an panyòl oswa an kreyòl.",
+    freshTitle: "Engredyan fre",
+    freshBody: "Nou kwit ak engredyan fre, e nou montre kalori, sik ak kafeyin pou chak atik, pou ou ka chwazi sa ki bon pou ou.",
+    allergyTitle: "Alèji: fasil pou kòmande",
+    allergyBody: "Ou gen alèji oswa yon rejim espesyal? Meni nou gen seksyon san lèt ak san gluten, filt, epi chak atik montre alèjèn li yo. Di nou sa ou bezwen.",
+    allergyFine: "Nou pataje yon sèl kizin, kidonk tanpri di nou si ou gen alèji anvan ou kòmande.",
+    hoursTitle: "Lè nou louvri", hoursBody: "6:00 a.m. – 3:00 p.m.", seeMenu: "Gade meni an", findFood: "Jwenn manje pou rejim mwen",
+    contains: "Genyen", mayContain: "Ka genyen", noAllergens: "Pa gen gwo alèjèn nan resèt la.",
+    adds: "ajoute", removes: "retire", notDiet: { vegetarian: "pa vejetaryen", vegan: "pa vegan" }, soldOut: "Fini pou jodi a", backSoon: "Ap tounen talè",
+    est: "estim.", estExplain: "Estimasyon ki soti nan USDA FoodData Central ak resèt la. Anplwaye yo ap konfime l.",
+    caffeine: "mg kafeyin", caffeineLong: "miligram kafeyin", calories: "kalori", size: "Gwosè", options: "Opsyon",
+    optional: "Opsyonèl", chooseOne: "Chwazi 1", upTo: "Chwazi jiska {n}", close: "Fèmen", total: "Kòmand ou",
+    taxLine: "Pri yo pa gen taks sou lavant (7% nan Miami-Dade).",
+    fda1: "Yo itilize 2,000 kalori pa jou kòm konsèy jeneral sou nitrisyon, men bezwen kalori chak moun diferan.",
+    fda2: "Gen plis enfòmasyon sou nitrisyon si ou mande.",
+    dfSection: "San lèt", gfSection: "San gluten", dfAsMade: "San lèt jan nou fè l", dfSwapTitle: "Nou ka fè l san lèt",
+    swapLine: "Pou l san lèt: chwazi {opts}",
+    dfNote: "Pa gen lèt nan resèt la. Nou sèvi ak lèt nan kizin nan tou, kidonk di nou si ou fè alèji ak lèt.",
+    gfNote: "Fèt san engredyan ki gen gluten. Nou kwit ak ble tou, kidonk nou pa ka eskli kontak kwaze. Si ou gen maladi seliyak, mande nou anvan.",
+    allergenNotice: "Nan kizin nou, nou manyen lèt, ze, ble, soya, nwa, pistach ak wowoli. Nou pa ka garanti okenn atik pa genyen yo. Tanpri di nou si ou gen alèji anvan ou kòmande.",
+    dietNote: "Filt rejim yo vle di resèt la fèt san engredyan sa yo. Si ou gen yon alèji grav, tanpri pale ak anplwaye nou.",
+    usda: "Estimasyon nitrisyon yo sèvi ak USDA FoodData Central (domèn piblik, CC0 1.0).",
+    searchPlaceholder: "Eseye “bwason san lèt anba 200 kalori”", searchLabel: "Chèche nan meni an",
+    results: (n) => (n === 1 ? "1 atik" : `${n} atik`), noResults: "Pa gen atik ki koresponn. Retire yon filt.",
+    clearFilters: "Retire filt yo", filters: "Filt", category: "Kategori", diet: "Rejim", allergenFree: "San",
+    maxCal: "Kalori", anyCal: "Nenpòt kantite", upToCal: (n) => `Jiska ${n} kalori (nenpòt gwosè)`,
+    caffeineFilter: "Kafeyin", withCaffeine: "Ak kafeyin", noCaffeine: "San kafeyin", hot: "Cho", iced: "Glase", frozen: "Frozen",
+    qualifies: "Gwosè ki koresponn", staffLink: "Koneksyon anplwaye", offline: "Ou pa konekte. N ap montre meni ki anrejistre a.",
+    availabilityStale: "Disponiblite a ka pa ajou.", updated: "Meni an chanje — peze pou rafrechi",
+    installIos: "Enstale: peze Pataje, apre sa Ajoute sou ekran Akèy.", installBtn: "Enstale app la", dismiss: "Fèmen",
+    nutritionFacts: "Nitrisyon (pa pòsyon)", sugar: "g sik", photoOf: "Foto",
+    skip: "Ale nan kontni an", loading: "N ap chaje meni an…", menuError: "Meni an pa t ka chaje. Tcheke koneksyon ou epi eseye ankò.",
+    details: "Opsyon ak detay", none: "Okenn", temperature: "Cho oswa glase", pricesTitle: "Pri", nutritionTitle: "Nitrisyon",
+    allergensTitle: "Alèjèn", installTitle: "Mete meni sa a sou telefòn ou", sourcesTitle: "Sous", menuVersion: "Vèsyon meni an",
+    installOther: "Louvri meni navigatè a epi chwazi Enstale app oswa Ajoute sou ekran akèy.",
+    tags: { featured: "An vedèt", new: "Nouvo", seasonal: "Sezon", "staff-pick": "Chwa ekip la" },
+    diets: { vegan: "Vegan", vegetarian: "Vejetaryen", "gluten-free": "San gluten", "dairy-free": "San lèt", "nut-free": "San nwa" },
+    allergens: { milk: "lèt", eggs: "ze", fish: "pwason", "crustacean-shellfish": "kristase (fwi de mè)", "tree-nuts": "nwa (pye bwa)",
+      peanuts: "pistach", wheat: "ble", soybeans: "soya", sesame: "wowoli" },
+    nutrients: { totalFatG: "Grès total", saturatedFatG: "Grès satire", transFatG: "Grès trans", cholesterolMg: "Kolestewòl",
+      sodiumMg: "Sodyòm", totalCarbohydrateG: "Idrat kabòn total", fiberG: "Fib", sugarG: "Sik total", proteinG: "Pwoteyin" },
+  },
 };
 
+export const LANGS = ["en", "es", "ht"];
 export const t = (lang) => STRINGS[lang] ?? STRINGS.en;
-const locale = (lang) => (lang === "es" ? "es-US" : "en-US");
+// Item text: Haitian Creole falls back to English until the menu has "ht" names (the UI marks lang="en").
+export const itemText = (obj, lang) => obj?.[lang] ?? obj?.en ?? "";
+export const itemTextLang = (obj, lang) => (obj?.[lang] != null ? lang : "en");
+const locale = (lang) => (lang === "es" ? "es-US" : "en-US"); // Haitian Creole uses US number formats
 
 // ---------- numbers ----------
 export function formatPrice(n, lang = "en") {
@@ -302,6 +354,69 @@ export function filterItems(menu, f = {}, live = {}, now = new Date()) {
   }
   return out;
 }
+
+// ---------- Allergy Safe Mode ----------
+// What one item means for a customer avoiding `avoid` (allergen ids). Facts only, never a promise:
+// the UI never says "safe" or "allergen-free" (food-labeling-compliance). Every option is checked.
+//   status "contains": a selected allergen is in the recipe and no listed option removes it → hidden
+//   status "ask":      the recipe leaves them out but the item MAY contain one (shared equipment) → shown, "ask staff"
+//   status "swap":     the recipe or its default option has one, and a listed option leaves it out → shown with the swap
+//   status "ok":       none of them in the recipe or the default options as listed → shown
+// swaps: [{ groupId, optionIds, optionNames(lang→[]) }] choices the customer must make
+// avoidOptions: [{ groupId, optionId, allergens }] options that ADD one of the allergens (almond milk = tree nuts)
+export function allergyCheck(menu, item, avoid = []) {
+  const A = new Set(avoid);
+  const groups = groupsById(menu);
+  const inA = (list) => (list ?? []).filter((a) => A.has(a));
+  const base = inA(item.allergens);
+  const mayContain = inA(item.mayContain);
+  const avoidOptions = [], swaps = [];
+  const singles = [];
+  for (const gid of item.modifierGroupIds ?? []) {
+    const g = groups.get(gid);
+    if (!g) continue;
+    for (const o of g.options) if (o.available !== false && inA(o.allergens).length) avoidOptions.push({ groupId: gid, optionId: o.id, allergens: inA(o.allergens) });
+    if (g.selection === "single") singles.push(g);
+  }
+  if (!A.size) return { status: "ok", base: [], mayContain: [], swaps: [], avoidOptions: [] };
+  // Choices needed per single-choice group: remove base allergens (once, by one group) and replace a default that adds one.
+  let remaining = new Set(base);
+  const need = new Map(); // gid → predicate list
+  if (remaining.size) {
+    const g = singles.find((g) => g.options.some((o) => o.available !== false && [...remaining].every((a) => (o.removesAllergens ?? []).includes(a)) && !inA(o.allergens).length));
+    if (!g) return { status: "contains", base, mayContain, swaps: [], avoidOptions };
+    need.set(g.id, (o) => [...remaining].every((a) => (o.removesAllergens ?? []).includes(a)));
+    remaining = new Set();
+  }
+  for (const g of singles) {
+    const def = g.options.find((o) => o.id === g.defaultOptionId);
+    if (def && inA(def.allergens).length && !need.has(g.id)) need.set(g.id, () => true);
+  }
+  for (const [gid, pred] of need) {
+    const g = groups.get(gid);
+    const ok = g.options.filter((o) => o.available !== false && !inA(o.allergens).length && pred(o));
+    const noneOk = g.min === 0 && !base.length; // "None" is only a fix for a default, never for the recipe
+    if (!ok.length && !noneOk) return { status: "contains", base, mayContain, swaps: [], avoidOptions };
+    swaps.push({ groupId: gid, optionIds: ok.map((o) => o.id), none: noneOk && !ok.length });
+  }
+  const status = mayContain.length ? "ask" : swaps.length ? "swap" : "ok";
+  return { status, base, mayContain, swaps, avoidOptions };
+}
+
+// Names of the options in a swap, in the customer's language.
+export function swapNames(menu, swap, lang = "en") {
+  const g = groupsById(menu).get(swap.groupId);
+  return swap.optionIds.map((id) => itemText(g?.options.find((o) => o.id === id)?.name, lang));
+}
+
+// Words a customer-facing reply must never contain (concierge, Allergy Safe Mode copy). Tested in tests/unit.
+export const FORBIDDEN_CLAIMS = [
+  /\bsafe(?:ly|ty)?\b/i, /\bunsafe\b/i, /allergen[\s-]*free/i, /free\s+(?:of|from)\s+(?:all\s+)?allergens?/i,
+  /\b(?:nut|peanut|milk|dairy|gluten|egg|soy|wheat|sesame|fish|shellfish|lactose)[\s-]*free\b/i, /\bguarantee/i,
+  /\bsegur[oa]s?\b/i, /\bsin\s+al[eé]rgenos\b/i, /libre\s+de\s+al[eé]rgenos/i, /\bgarantiz/i,
+  /\bsan\s+danje\b/i, /\bsekirite\b/i, /\bsan\s+al[eè]j[eè]n\b/i, /\bgaranti\b/i,
+];
+export const hasForbiddenClaim = (text) => FORBIDDEN_CLAIMS.some((re) => re.test(String(text).normalize("NFC")));
 
 // ---------- item-level diff (console review) ----------
 export function itemDiff(before, after, lang = "en") {

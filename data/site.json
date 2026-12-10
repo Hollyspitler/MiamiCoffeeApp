@@ -1,0 +1,30 @@
+{
+  "$comment": "Shop details for the customer site. Values set to null are PLACEHOLDERS the owner must fill (see docs/placeholders.md). Edited in Claude Code with review, not by the Agent Console (D5).",
+  "name": "Miami Coffee Co.",
+  "timezone": "America/New_York",
+  "orderUrl": null,
+  "address": null,
+  "phone": null,
+  "mapUrl": null,
+  "hoursConfirmed": false,
+  "hours": {
+    "mon": [["06:00", "15:00"]],
+    "tue": [["06:00", "15:00"]],
+    "wed": [["06:00", "15:00"]],
+    "thu": [["06:00", "15:00"]],
+    "fri": [["06:00", "15:00"]],
+    "sat": [["06:00", "15:00"]],
+    "sun": [["06:00", "15:00"]]
+  },
+  "ownerStory": null,
+  "cateringEmail": null,
+  "clubEmail": null,
+  "menuguard": {
+    "salesEmail": null,
+    "plans": [
+      { "id": "cafe", "name": "Café", "priceMonthly": 49 },
+      { "id": "cafe-pro", "name": "Café Pro", "priceMonthly": 99 },
+      { "id": "group", "name": "Group", "priceMonthly": null }
+    ]
+  }
+}
