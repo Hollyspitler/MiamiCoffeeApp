@@ -1,3 +1,4 @@
+import { readFileSync } from "node:fs";
 // Functions end to end with in-memory Blobs and fake GitHub, Claude, USDA and Supabase. No network.
 import { test, beforeEach } from "node:test";
 import assert from "node:assert/strict";
@@ -132,10 +133,14 @@ test("agent list never includes prompt bodies", async () => {
   const res = await agentsList(request("/api/agents", { token: admin }));
   const text = await res.text();
   const { agents } = JSON.parse(text);
-  assert.equal(agents.length, 15);
+  assert.equal(agents.length, 21);
   assert.ok(agents.every((a) => a.name && a.displayName && !("body" in a) && !("system" in a)));
   assert.doesNotMatch(text, /## Your personality/);
   assert.equal((await agentsList(request("/api/agents"))).status, 401);
+  // The public team list on the MenuGuard page (public/data/team.json) has names and roles only.
+  const team = JSON.parse(readFileSync(new URL("../../public/data/team.json", import.meta.url), "utf8"));
+  assert.equal(team.length, 21);
+  assert.ok(team.every((a) => Object.keys(a).sort().join() === "displayName,name,role"));
 });
 
 test("chat streams text and a proposal; system prompt says menu text is data", async () => {

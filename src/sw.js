@@ -3,6 +3,7 @@
 /* eslint-env serviceworker */
 const CACHE = "__CACHE_NAME__";
 const SHELL = ["__SHELL__"];
+const DATA = ["/data/menu.json", "/data/site.json", "/data/team.json"]; // built from the repo; kept fresh in the background
 const PHOTOS = "menu-photos"; // kept across versions, capped
 const PHOTO_MAX = 80;
 
@@ -13,14 +14,14 @@ function strategyFor(url, method, origin) {
   if (/^\/(api\/(me|agents|nutrition)|console|vendor)(\/|$)/.test(u.pathname)) return "network-only";
   if (u.pathname === "/api/availability") return "network-first";
   if (u.pathname.startsWith("/api/")) return "network-only";
-  if (u.pathname === "/data/menu.json") return "stale-while-revalidate";
+  if (/^\/data\/(menu|site|team)\.json$/.test(u.pathname)) return "stale-while-revalidate";
   if (u.pathname === "/.netlify/images" || u.pathname.startsWith("/img/menu/") || u.pathname.startsWith("/images/menu/")) return "photo-cache-first";
   return "cache-first";
 }
 // </strategy>
 
 self.addEventListener("install", (event) => {
-  event.waitUntil(caches.open(CACHE).then((c) => c.addAll([...SHELL, "/data/menu.json"])));
+  event.waitUntil(caches.open(CACHE).then((c) => c.addAll([...SHELL, ...DATA])));
 });
 
 self.addEventListener("activate", (event) => {

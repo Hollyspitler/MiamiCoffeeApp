@@ -2,7 +2,7 @@
 
 The team that designs, builds, tests and runs **Miami Coffee Shop Menu**, the installable digital menu (PWA) for Miami Coffee Co. on Netlify: a static site plus Netlify Functions, `data/menu.json` validated by a JSON Schema as the single source of truth, USDA FoodData Central for nutrition estimates, Netlify Blobs for "sold out today", and an Agent Console where only signed-in `super_admin` users (Supabase Auth: email + password or Continue with Google) chat with the agents and approve commits to `main` (D1–D11 in [README.md](README.md); D6 is superseded by D8–D10, D11 is proposed).
 
-**15 agents** (1 orchestrator, 1 meta agent, 13 experts) and **40 shared skills**. This file is the source of truth: `scripts/validate_team.py` checks that `.claude/agents`, `.claude/skills` and `knowledge/` match it.
+**21 agents** (1 orchestrator, 1 meta agent, 19 experts) and **46 shared skills**. This file is the source of truth: `scripts/validate_team.py` checks that `.claude/agents`, `.claude/skills` and `knowledge/` match it.
 
 ## 1. Roster
 
@@ -58,6 +58,17 @@ Every agent has a first name and a personality (D7), shown in the Agent Console.
 |---|---|---|---|---|---|
 | 15 | `coffee-business-advisor` | **Lucía** | Coffee-Shop Business Advisor (carried over) | sonnet | Brings the Experts21 menu, pricing, brand and Miami customer knowledge into the app and keeps items, prices, descriptions and seasonal specials true to the business. |
 
+### Customer and growth (`growth`, MenuGuard AI, D12 proposed)
+
+| # | Agent ID | Name | Role | Model | Job |
+|---|---|---|---|---|---|
+| 16 | `customer-concierge` | **Paloma** | Customer Concierge (new) | sonnet | Owns the customer "Ask us" chat: answers only from approved menu data, never says "safe" or "allergen-free", sends severe allergies to staff with the allergy card. |
+| 17 | `specials-planner` | **Benny** | Specials Planner (new) | sonnet | Suggests specials from the Miami forecast and the season; every suggestion is an owner-approved proposal, never a live change. |
+| 18 | `content-writer` | **Joaquín** | Content Writer (new) | sonnet | Writes the site's page copy in English, Spanish and Haitian Creole; never invents the owner's story, customers or results. |
+| 19 | `local-seo` | **Priya** | Local SEO Specialist (new) | sonnet | Owns titles, meta, hreflang and schema.org CafeOrCoffeeShop + Menu JSON-LD, built from confirmed data only. |
+| 20 | `reviews-responder` | **Mateo** | Reviews Responder (new) | haiku | Drafts replies to customer reviews for the owner to post; never posts, and escalates allergy or illness complaints. |
+| 21 | `soldout-predictor` | **Odette** | Sold-out Predictor (new) | sonnet | Predicts likely sell-outs from the sold-out history, as suggestions for the owner; never changes availability. |
+
 Personalities (Voice and Working style) live in each agent's `## Your personality` section; the build reads them for the console.
 
 ## 2. Skills and who uses them
@@ -68,8 +79,8 @@ Each skill is a folder in `.claude/skills/<skill>/SKILL.md`, preloaded into agen
 
 | # | Skill | What it does | Used by |
 |---|---|---|---|
-| 1 | `project-docs` | **Project docs.** Find, read and cite `docs/` (D1–D11, 01–05, decisions, build plan, samples, this roster) before answering. | all agents (15) |
-| 2 | `official-docs-check` | **Official docs check.** Check Netlify, Claude, GitHub, Supabase, Google Identity, MDN, USDA, FDA/eCFR, Florida DOR, Apple, W3C docs before relying on a fact that can go stale. Adapted from Experts21 `web-verification`. | `agent-builder`, `software-architect`, `netlify-engineer`, `security-engineer`, `pwa-mobile-engineer`, `agent-console-engineer`, `menu-data-nutrition`, `food-labeling-compliance`, `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig`, `qa-engineer`, `supabase-auth-engineer` (12) |
+| 1 | `project-docs` | **Project docs.** Find, read and cite `docs/` (D1–D11, 01–05, decisions, build plan, samples, this roster) before answering. | all agents (21) |
+| 2 | `official-docs-check` | **Official docs check.** Check Netlify, Claude, GitHub, Supabase, Google Identity, MDN, USDA, FDA/eCFR, Florida DOR, Apple, W3C docs before relying on a fact that can go stale. Adapted from Experts21 `web-verification`. | `agent-builder`, `software-architect`, `netlify-engineer`, `security-engineer`, `pwa-mobile-engineer`, `agent-console-engineer`, `menu-data-nutrition`, `food-labeling-compliance`, `ui-designer-apple-liquid-glass`, `ux-designer-apple-hig`, `qa-engineer`, `supabase-auth-engineer`, `specials-planner`, `local-seo` (14) |
 | 3 | `decision-memo` | **Decision memo.** One-page memo with options, evidence, cost and risk, ending in a recommendation for the owner. Carried over from Experts21. | `orchestrator`, `software-architect`, `netlify-engineer`, `security-engineer`, `food-labeling-compliance`, `coffee-business-advisor` (6) |
 
 ### Team and agents
@@ -149,6 +160,17 @@ Each skill is a folder in `.claude/skills/<skill>/SKILL.md`, preloaded into agen
 | 39 | `bilingual-localization` | **Bilingual localization.** Natural Miami English and Spanish, exact allergen words, `lang` set right. Carried over from Experts21. | `frontend-engineer`, `food-labeling-compliance`, `ux-designer-apple-hig`, `coffee-business-advisor` (4) |
 | 40 | `seasonal-menu-planning` | **Seasonal menu planning.** Seasonal and limited-time items with `availability.seasonal` windows and tags, planned around Miami's calendar. Adapted from Experts21. | `menu-data-nutrition`, `coffee-business-advisor` (2) |
 
+### Customer and growth (MenuGuard AI)
+
+| # | Skill | What it does | Used by |
+|---|---|---|---|
+| 41 | `customer-concierge-guardrails` | **Customer concierge guardrails.** Customer concierge guardrails. | `customer-concierge`, `food-labeling-compliance`, `qa-engineer` (3) |
+| 42 | `weather-aware-specials` | **Weather aware specials.** Weather-aware specials. | `specials-planner` (1) |
+| 43 | `web-copywriting` | **Web copywriting.** Web copywriting for the customer site. | `content-writer` (1) |
+| 44 | `local-seo-schema` | **Local seo schema.** Local SEO and structured data. | `local-seo` (1) |
+| 45 | `review-response-drafting` | **Review response drafting.** Review response drafting. | `reviews-responder` (1) |
+| 46 | `sold-out-forecasting` | **Sold out forecasting.** Sold-out forecasting. | `soldout-predictor` (1) |
+
 ## 3. Skills by agent
 
 | Agent | Name | Skills (`skills:` field) |
@@ -163,11 +185,17 @@ Each skill is a folder in `.claude/skills/<skill>/SKILL.md`, preloaded into agen
 | `agent-console-engineer` | Nadia | `project-docs`, `official-docs-check`, `agent-and-skill-authoring`, `architecture-records`, `netlify-functions`, `netlify-blobs-availability`, `usage-and-cost-control`, `vanilla-web-frontend`, `streaming-ui`, `menu-schema-and-validation`, `claude-messages-api`, `github-commit-api`, `proposal-review`, `llm-threat-modeling`, `secrets-and-sessions`, `supabase-auth-flows`, `supabase-token-verification`, `accessibility-wcag22`, `test-automation` |
 | `supabase-auth-engineer` | Tomás | `project-docs`, `official-docs-check`, `architecture-records`, `supabase-auth-flows`, `supabase-rls-and-roles`, `supabase-token-verification`, `secrets-and-sessions`, `netlify-functions`, `vanilla-web-frontend`, `llm-threat-modeling`, `test-automation` |
 | `menu-data-nutrition` | Rafa | `project-docs`, `official-docs-check`, `netlify-functions`, `usage-and-cost-control`, `menu-schema-and-validation`, `usda-fooddata-central`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `menu-search-and-filters`, `proposal-review`, `test-automation`, `menu-content`, `seasonal-menu-planning` |
-| `food-labeling-compliance` | Celeste | `project-docs`, `official-docs-check`, `decision-memo`, `menu-schema-and-validation`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `accessibility-wcag22`, `bilingual-localization` |
+| `food-labeling-compliance` | Celeste | `project-docs`, `official-docs-check`, `decision-memo`, `menu-schema-and-validation`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `accessibility-wcag22`, `bilingual-localization`, `customer-concierge-guardrails` |
 | `ui-designer-apple-liquid-glass` | Sable | `project-docs`, `official-docs-check`, `vanilla-web-frontend`, `pwa-install`, `apple-liquid-glass-visual`, `apple-hig-ux`, `design-tokens`, `accessibility-wcag22`, `brand-messaging` |
 | `ux-designer-apple-hig` | Wren | `project-docs`, `official-docs-check`, `pwa-install`, `streaming-ui`, `menu-search-and-filters`, `fda-calorie-format`, `allergen-and-cross-contact`, `apple-hig-ux`, `supabase-auth-flows`, `design-tokens`, `accessibility-wcag22`, `real-device-testing`, `brand-messaging`, `customer-segmentation`, `bilingual-localization` |
-| `qa-engineer` | Omar | `project-docs`, `official-docs-check`, `release-checklist`, `pwa-install`, `service-worker-caching`, `netlify-blobs-availability`, `menu-search-and-filters`, `menu-schema-and-validation`, `usda-fooddata-central`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `accessibility-wcag22`, `test-automation`, `supabase-token-verification`, `real-device-testing`, `menu-content` |
+| `qa-engineer` | Omar | `project-docs`, `official-docs-check`, `release-checklist`, `pwa-install`, `service-worker-caching`, `netlify-blobs-availability`, `menu-search-and-filters`, `menu-schema-and-validation`, `usda-fooddata-central`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `accessibility-wcag22`, `test-automation`, `supabase-token-verification`, `real-device-testing`, `menu-content`, `customer-concierge-guardrails` |
 | `coffee-business-advisor` | Lucía | `project-docs`, `decision-memo`, `menu-schema-and-validation`, `fda-calorie-format`, `allergen-and-cross-contact`, `price-and-tax-display`, `proposal-review`, `menu-content`, `brand-messaging`, `customer-segmentation`, `bilingual-localization`, `seasonal-menu-planning` |
+| `customer-concierge` | Paloma | `project-docs`, `customer-concierge-guardrails`, `allergen-and-cross-contact`, `bilingual-localization`, `menu-search-and-filters`, `llm-threat-modeling`, `test-automation` |
+| `specials-planner` | Benny | `project-docs`, `official-docs-check`, `weather-aware-specials`, `seasonal-menu-planning`, `menu-content`, `proposal-review`, `usage-and-cost-control` |
+| `content-writer` | Joaquín | `project-docs`, `web-copywriting`, `brand-messaging`, `bilingual-localization`, `allergen-and-cross-contact`, `customer-segmentation` |
+| `local-seo` | Priya | `project-docs`, `official-docs-check`, `local-seo-schema`, `menu-schema-and-validation`, `bilingual-localization` |
+| `reviews-responder` | Mateo | `project-docs`, `review-response-drafting`, `brand-messaging`, `bilingual-localization`, `allergen-and-cross-contact` |
+| `soldout-predictor` | Odette | `project-docs`, `sold-out-forecasting`, `netlify-blobs-availability`, `usage-and-cost-control`, `test-automation` |
 
 ## 4. Who does what
 
@@ -195,6 +223,12 @@ Each skill is a folder in `.claude/skills/<skill>/SKILL.md`, preloaded into agen
 | Deploy, env vars, rollback | `netlify-engineer` | `security-engineer`, `qa-engineer` |
 | Reviewing a console proposal before the owner clicks Approve | `orchestrator` | `food-labeling-compliance`, `menu-data-nutrition`, `security-engineer`, `qa-engineer`, `coffee-business-advisor` |
 | Improving the agents over time | `agent-builder` | `orchestrator` |
+| Customer "Ask us" chat (rules, red-team tests) | `customer-concierge` | `food-labeling-compliance`, `security-engineer`, `qa-engineer` |
+| Weather- and season-based specials (proposals) | `specials-planner` | `coffee-business-advisor`, `menu-data-nutrition`, `food-labeling-compliance` |
+| Site page copy (EN/ES/HT), MenuGuard AI page | `content-writer` | `coffee-business-advisor`, `food-labeling-compliance`, `ux-designer-apple-hig` |
+| Titles, meta, schema.org JSON-LD | `local-seo` | `frontend-engineer`, `netlify-engineer` |
+| Review reply drafts | `reviews-responder` | `coffee-business-advisor`, `food-labeling-compliance` (allergy complaints) |
+| Sold-out forecasts (suggestions) | `soldout-predictor` | `netlify-engineer`, `security-engineer` (history storage) |
 
 ## 5. Notes
 

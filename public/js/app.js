@@ -102,6 +102,7 @@ function render() {
   $("lang-select").value = state.lang;
   $("q").placeholder = s().searchPlaceholder;
   renderAllergyStrip();
+  if (!state.site) return; // first paint: wait for the data, so pages appear once, complete (no layout shift)
   renderPages();
   if (!state.menu) return;
   renderMenu();
@@ -465,7 +466,7 @@ function openLabel() {
   const text = o.open ? L.openNow(formatTime(o.closesAt, state.lang))
     : o.opensAt ? (o.opensDay && o.opensDay !== openStatusDay() ? L.closedOpensDay(L.days[o.opensDay], formatTime(o.opensAt, state.lang)) : L.closedOpens(formatTime(o.opensAt, state.lang)))
     : L.closed;
-  return h("p", { class: `open-label ${o.open ? "is-open" : "is-closed"}`, id: "open-label" },
+  return h("p", { class: `open-label ${o.open ? "is-open" : "is-closed"}` },
     h("span", { class: "dot", "aria-hidden": "true" }), text,
     site.hoursConfirmed ? null : h("span", { class: "tbd" }, ` · ${L.hoursTbd}`));
 }
@@ -511,13 +512,13 @@ function renderHome() {
       placeholderImg("hero", "hero-img"),
       h("div", { class: "hero-copy" },
         h("p", { class: "kicker" }, L.heroKicker),
-        h("p", { class: "hero-title", role: "heading", "aria-level": "2" }, L.heroTitle),
+        h("h3", { class: "hero-title" }, L.heroTitle),
         h("p", { class: "promise" }, L.promise),
         openLabel(),
         h("div", { class: "hero-actions" },
           h("a", { href: "#menu", class: "btn-primary btn-lg" }, L.ctaMenu),
           site.orderUrl ? h("a", { href: site.orderUrl, class: "btn-secondary btn-lg", rel: "noopener" }, L.ctaOrder)
-            : h("span", { class: "btn-secondary btn-lg is-disabled", "aria-disabled": "true" }, L.ctaOrderSoon),
+            : h("span", { class: "btn-secondary btn-lg is-disabled" }, L.ctaOrderSoon),
           h("a", { href: dirs ?? "#visit", class: "btn-secondary btn-lg", rel: dirs ? "noopener" : null }, L.ctaDirections)))),
     h("section", { class: "home-section", "aria-labelledby": "special-h" },
       h("h3", { id: "special-h", class: "section-title" }, L.specialTitle),
@@ -627,10 +628,10 @@ function renderCard() {
 // ---------- Ask (concierge) ----------
 function renderAsk() {
   const box = clear($("ask-body")), L = ss();
-  const log = h("div", { class: "chat-log", id: "chat-log", role: "log", "aria-live": "polite", "aria-label": L.askTitle });
-  const bubble = (m) => h("div", { class: `bubble ${m.from}` },
-    h("p", { class: "bubble-who" }, m.from === "you" ? L.askYou : L.askUs),
-    h("p", { class: "bubble-text" }, m.text),
+  const log = h("div", { class: "ask-log", id: "ask-log", role: "log", "aria-live": "polite", "aria-label": L.askTitle });
+  const bubble = (m) => h("div", { class: `ask-bubble ${m.from}` },
+    h("p", { class: "ask-who" }, m.from === "you" ? L.askYou : L.askUs),
+    h("p", { class: "ask-text" }, m.text),
     m.showCard ? h("a", { href: "#allergy-card", class: "btn-primary" }, L.askShowCard) : null);
   for (const m of state.chat) log.append(bubble(m));
   const input = h("input", { id: "ask-q", name: "q", type: "text", autocomplete: "off", maxlength: 300, placeholder: L.askPlaceholder, enterkeyhint: "send" });
@@ -681,7 +682,7 @@ function renderOwners() {
   add(box,
     h("section", { class: "mg-hero" },
       h("p", { class: "mg-badge" }, h("span", { class: "mg-shield", "aria-hidden": "true" }, "◆"), L.kicker),
-      h("p", { class: "hero-title", role: "heading", "aria-level": "2" }, L.headline),
+      h("h3", { class: "hero-title" }, L.headline),
       h("p", { class: "lede" }, L.lede),
       h("a", { href: "#book-demo", class: "btn-primary btn-lg" }, L.demoTitle)),
     h("section", { class: "mg-section", "aria-labelledby": "mg-problem" },
@@ -864,7 +865,7 @@ window.addEventListener("offline", renderBanners);
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); state.installEvent = e; if (state.menu) renderInfo(); });
 setInterval(() => {
   if (document.visibilityState !== "visible") return;
-  for (const el of document.querySelectorAll("#open-label")) el.replaceWith(openLabel() ?? "");
+  for (const el of document.querySelectorAll(".open-label")) el.replaceWith(openLabel() ?? "");
   if (navigator.onLine) loadAvailability();
 }, 60_000);
 

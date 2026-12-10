@@ -5,6 +5,7 @@ playwright-report/
 # Build outputs (scripts/build.mjs)
 public/data/
 public/sw.js
+public/index.html
 public/vendor/
 public/console/config.js
 netlify/functions/_generated/

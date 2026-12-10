@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check that docs/expert-roster.md, docs/agent-brains.md, .claude/agents, .claude/skills and knowledge/ agree,
-that every agent has a valid personality (D7) and model, and that no weather feature is left anywhere (D4).
+that every agent has a valid personality (D7) and model, that no customer weather "drink pick" exists (D4), and that
+weather appears only in specials-planner's scope (D12, proposed).
 
 Run from the repo root:  python3 scripts/validate_team.py
 Exits 1 and lists every problem if anything is out of sync.
@@ -154,14 +155,23 @@ listed = set(re.findall(r"[a-z0-9-]+", (re.search(r"Agent\(([^)]*)\)", orch) or 
 if listed != set(want) - {"orchestrator"}:
     errors.append(f"orchestrator Agent(...) list differs from the roster: {sorted(listed ^ (set(want) - {'orchestrator'}))}")
 
-# D4: the weather "drink pick" is gone for good. No trace in the team, knowledge, docs or CLAUDE.md.
-WEATHER = re.compile(r"weather|meteo|drink[ -]?pick|pickDrink", re.I)
-scan = [ROOT / "CLAUDE.md"] + [p for d in (".claude", "knowledge", "docs") for p in (ROOT / d).rglob("*")
-        if p.is_file() and "node_modules" not in p.parts and p.suffix in {".md", ".mjs", ".js", ".json", ".html", ".css", ".toml"}]
+# D4: the customer weather "drink pick" is gone for good: banned everywhere, including the customer site code.
+# D12 (proposed, docs/decisions/0012-*): weather is allowed ONLY for specials-planner, which turns a forecast into
+# owner-approved proposals. Its own files may mention weather; elsewhere a line may only if it names it.
+DRINK_PICK = re.compile(r"drink[ -]?pick|pickDrink", re.I)
+WEATHER = re.compile(r"weather|meteo", re.I)
+WEATHER_OK_PATHS = (".claude/agents/growth/specials-planner.md", ".claude/skills/weather-aware-specials/", "knowledge/specials-planner/",
+                    "docs/decisions/0012-")
+WEATHER_OK_LINE = re.compile(r"specials-planner|weather-aware-specials|\bD12\b|Benny", re.I)
+scan = [ROOT / "CLAUDE.md"] + [p for d in (".claude", "knowledge", "docs", "public", "src") for p in (ROOT / d).rglob("*")
+        if p.is_file() and "node_modules" not in p.parts and "vendor" not in p.parts and p.suffix in {".md", ".mjs", ".js", ".json", ".html", ".css", ".toml"}]
 for p in scan:
+    rel = str(p.relative_to(ROOT))
     for n, line in enumerate(p.read_text(encoding="utf-8", errors="ignore").splitlines(), 1):
-        if WEATHER.search(line):
-            errors.append(f"{p.relative_to(ROOT)}:{n}: weather mention (removed in D4): {line.strip()[:80]}")
+        if DRINK_PICK.search(line):
+            errors.append(f"{rel}:{n}: weather drink pick (removed in D4): {line.strip()[:80]}")
+        elif WEATHER.search(line) and not rel.startswith(WEATHER_OK_PATHS) and not WEATHER_OK_LINE.search(line):
+            errors.append(f"{rel}:{n}: weather mention outside specials-planner (D4, D12): {line.strip()[:80]}")
 
 if set(agents) != set(want):
     errors.append(f"agents on disk vs roster differ: {sorted(set(agents) ^ set(want))}")
@@ -174,4 +184,4 @@ if errors:
     for e in errors:
         print(" -", e)
     sys.exit(1)
-print(f"OK: {len(agents)} agents ({len(persona_names)} named), {len(skills)} skills, roster, agent-brains, personalities, models and knowledge folders in sync, no weather")
+print(f"OK: {len(agents)} agents ({len(persona_names)} named), {len(skills)} skills, roster, agent-brains, personalities, models and knowledge folders in sync, weather only in specials-planner (D12)")

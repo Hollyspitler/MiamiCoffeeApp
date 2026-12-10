@@ -1,5 +1,5 @@
 {
-  "name": "Miami Coffee Co. Menu",
+  "name": "Miami Coffee Co.",
   "short_name": "Coffee Menu",
   "id": "/",
   "start_url": "/?source=pwa",
@@ -8,7 +8,7 @@
   "background_color": "#FFF8F0",
   "theme_color": "#3B2416",
   "lang": "en",
-  "description": "Menu, prices, calories and allergens in English and Spanish.",
+  "description": "Miami Coffee Co.: menu, prices, calories and allergens in English, Spanish and Haitian Creole, with Allergy Safe Mode.",
   "icons": [
     { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
     { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },

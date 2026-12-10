@@ -523,6 +523,16 @@
           },
           "uniqueItems": true
         },
+        "allergensReviewed": {
+          "description": "Set only when a super_admin (the owner) has checked this item's allergens with the kitchen; shown as 'Allergens reviewed <date> by the owner'. Agents must not propose it unless the owner asked.",
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["date", "by"],
+          "properties": {
+            "date": { "type": "string", "format": "date" },
+            "by": { "const": "owner" }
+          }
+        },
         "mayContain": {
           "description": "Shared-equipment cross-contact risk shown as a separate 'may contain' line. Voluntary; must be truthful.",
           "type": "array",

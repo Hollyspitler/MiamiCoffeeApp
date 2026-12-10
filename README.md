@@ -1,8 +1,11 @@
 # Miami Coffee Shop Menu
 
-The installable, bilingual (English/Spanish) digital menu for Miami Coffee Co., plus the **Agent Console**, where admins chat with the AI expert team and approve menu changes. It runs on Netlify: static files plus Netlify Functions, with no other server.
+The installable website and digital menu for Miami Coffee Co. (English, Spanish and Haitian Creole), the showcase for **MenuGuard AI**, plus the **Agent Console**, where admins chat with the AI expert team and approve menu changes. It runs on Netlify: static files plus Netlify Functions, with no other server.
 
 - **Customers** open the menu on their phone, install it to the home screen, and use it offline. Every item shows its price, calories (FDA formats, "(est.)" until confirmed), allergens in words, sizes and options. Search understands plain language in both languages ("dairy-free drinks under 200 calories", "bebidas sin lácteos menos de 200 calorías").
+- **Pages:** Home (hero, open-now label in Miami time, today's special), Menu, Ask (an on-device concierge that answers only from the menu and never says "safe"), Visit us, Our story, Catering ("Colada for the office"), Cafecito Club, and "For café owners: Powered by MenuGuard AI" (sourced stats, savings calculator, pricing, demo form). Proposed as D12 ([ADR 0012](docs/decisions/0012-brand-site-menuguard-and-growth-agents.md)).
+- **Allergy Safe Mode:** "I have an allergy" on every page; the customer picks from the nine major allergens, saved only on their phone. The menu hides items with those allergens in the recipe, keeps "may contain" items with an "ask staff" warning, checks every option and swap (almond milk = tree nuts), and offers an allergy card in three languages.
+- **Placeholders** (order link, address, hours, owner story, photos, allergen review dates…) are listed in [`docs/placeholders.md`](docs/placeholders.md).
 - **Anyone** can register at `/console/` (email and password, or Continue with Google) through Supabase Auth, but only a **`super_admin`** (set by the owner in SQL) gets in: to chat with the agents, attach photos, mark items sold out for today, estimate nutrition from USDA FoodData Central, and run long jobs.
 - **A `super_admin`** approves proposals. Every console Function checks the Supabase access token and the role on every request. Approve commits `data/menu.json` (and any menu photo) to `main`, and Netlify redeploys. The console can't change code, config or anything outside the menu file and menu photos.
 
@@ -13,7 +16,9 @@ The installable, bilingual (English/Spanish) digital menu for Miami Coffee Co., 
 | Path | What it is |
 |---|---|
 | `data/menu.json`, `data/menu.schema.json` | The menu (single source of truth) and its JSON Schema |
-| `public/` | The customer app (`index.html`, `js/app.js`, `js/menu-core.js`, `styles.css`, manifest, icons) and the console (`public/console/`) |
+| `data/site.json` | Shop details: order link, address, hours, emails, MenuGuard plans (`null` = placeholder) |
+| `src/index.html` | Page template; the build writes `public/index.html` with schema.org JSON-LD |
+| `public/` | The customer site (`js/app.js`, `js/menu-core.js` incl. Allergy Safe Mode, `js/concierge.js`, `js/site-core.js`, `js/site-strings.js`, `styles.css`, `images/placeholders/`, manifest, icons) and the console (`public/console/`) |
 | `src/sw.js` | Service worker source; the build writes `public/sw.js` with a versioned cache name |
 | `netlify/functions/` | Functions: `/api/me`, availability, agent list and chat (streaming), proposals and approve, photo uploads, nutrition estimate, background jobs |
 | `netlify/functions/_lib/` | Shared server code: `auth.mjs` (Supabase token and role check), validation, operations, signed proposals, GitHub, Claude, USDA, Blobs |

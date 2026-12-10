@@ -47,7 +47,7 @@ test("item sheet: oat milk changes price, calories and allergens", async ({ page
 
 test("home is the first page; the menu is one tap away", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator("#view-home").getByRole("heading", { level: 2, name: "About Coffee Co." })).toBeVisible();
+  await expect(page.locator("#view-home").getByRole("heading", { level: 3, name: "Coffee with Miami soul." })).toBeVisible();
   await expect(page.locator("#view-menu")).toBeHidden();
   await expect(page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Home" })).toHaveAttribute("aria-current", "page");
   await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Menu" }).click();
@@ -56,19 +56,23 @@ test("home is the first page; the menu is one tap away", async ({ page }) => {
   await expect(page.locator("#view-menu")).toBeVisible();
 });
 
-test("home tab: About Coffee Co. with culture, fresh food, allergies and hours, in both languages", async ({ page }) => {
+test("home: promise, Menu / Order ahead / Directions, open-now label, today's special and story teaser, in three languages", async ({ page }) => {
   await page.goto("/#menu");
   await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Home" }).click();
   const home = page.locator("#view-home");
-  await expect(home.getByRole("heading", { level: 2, name: "About Coffee Co." })).toBeVisible();
-  for (const h of ["Full of Miami culture", "Fresh, healthy ingredients", "Allergy friendly, easy to order", "Hours"]) {
-    await expect(home.getByRole("heading", { level: 3, name: h })).toBeVisible();
-  }
-  await expect(home).toContainText("6:00 a.m. – 3:00 p.m.");
-  await page.getByRole("button", { name: "Ver en español" }).click();
-  await expect(home.getByRole("heading", { level: 2, name: "Sobre Coffee Co." })).toBeVisible();
-  await expect(home.getByRole("heading", { level: 3, name: "Horario" })).toBeVisible();
-  await home.getByRole("link", { name: "Ver el menú" }).click();
+  await expect(home).toContainText("Strong cafecito, fresh food");
+  await expect(home.getByRole("link", { name: "See the menu" })).toBeVisible();
+  await expect(home).toContainText("Order ahead · coming soon"); // [ORDER LINK] placeholder
+  await expect(home.getByRole("link", { name: "Directions" })).toHaveAttribute("href", "#visit"); // [ADDRESS] placeholder
+  await expect(home.locator(".open-label")).toContainText(/Open now · until 3:00 p\.m\.|Closed · opens/);
+  await expect(home.getByRole("heading", { level: 3, name: "Today's special" })).toBeVisible();
+  await expect(home.getByRole("heading", { level: 3, name: "Our story" })).toBeVisible();
+  await page.getByLabel("Language").selectOption("es");
+  await expect(home.getByRole("heading", { level: 3, name: "Café con alma de Miami." })).toBeVisible();
+  await page.getByLabel("Idioma").selectOption("ht");
+  await expect(page.locator("html")).toHaveAttribute("lang", "ht");
+  await expect(home.getByRole("heading", { level: 3, name: "Kafe ak nanm Miami." })).toBeVisible();
+  await home.getByRole("link", { name: "Gade meni an" }).click();
   await expect(page.locator("#view-menu")).toBeVisible();
   await expect(page.locator("#view-home")).toBeHidden();
 });
@@ -93,9 +97,9 @@ test("filters: chips narrow results and the summary counts them", async ({ page 
   expect(await page.locator("#results article h3").allTextContents()).toEqual(["Cafecito", "Oat milk lavender latte", "Cuban cold brew", "Vegan banana bread", "Avocado toast", "Overnight oats", "Tropical fruit cup", "Green tea", "Black tea", "Mango tea", "Bubbly refresher", "Hash browns"]);
 });
 
-test("Spanish: one tap switches text and <html lang>, and it is remembered", async ({ page }) => {
+test("Spanish: the language picker switches text and <html lang>, and it is remembered", async ({ page }) => {
   await page.goto("/#menu");
-  await page.getByRole("button", { name: "Ver en español" }).click();
+  await page.getByLabel("Language").selectOption("es");
   await expect(page.locator("html")).toHaveAttribute("lang", "es");
   await expect(page.locator("#view-menu .tax-line").filter({ hasText: "Los precios no incluyen el impuesto de ventas" })).toBeVisible();
   await page.reload();
@@ -137,7 +141,7 @@ test("update: a new version shows the refresh prompt", async ({ page }, info) =>
   }
 });
 
-for (const view of ["home", "menu", "search", "info"]) {
+for (const view of ["home", "menu", "search", "info", "ask", "visit", "story", "catering", "club", "allergy-card", "owners", "more"]) {
   test(`accessibility: ${view} has no WCAG A/AA violations`, async ({ page }) => {
     await page.goto(`/#${view}`);
     await expect(page.locator(`#view-${view}`)).toBeVisible();
@@ -152,7 +156,7 @@ test("accessibility: the item sheet and Spanish view pass too", async ({ page })
   await page.locator("#cat-espresso").getByRole("button", { name: "Options & details: Cortadito" }).click();
   expect((await axe(page).analyze()).violations.map((v) => v.id)).toEqual([]);
   await page.keyboard.press("Escape");
-  await page.getByRole("button", { name: "Ver en español" }).click();
+  await page.getByLabel("Language").selectOption("es");
   expect((await axe(page).analyze()).violations.map((v) => v.id)).toEqual([]);
 });
 

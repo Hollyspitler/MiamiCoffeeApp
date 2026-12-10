@@ -1,6 +1,7 @@
 {
   "$comment": "Shop details for the customer site. Values set to null are PLACEHOLDERS the owner must fill (see docs/placeholders.md). Edited in Claude Code with review, not by the Agent Console (D5).",
   "name": "Miami Coffee Co.",
+  "url": "https://miami-best-coffee-shop.netlify.app",
   "timezone": "America/New_York",
   "orderUrl": null,
   "address": null,

@@ -8,9 +8,9 @@ This repo builds **Miami Coffee Shop Menu**, the installable digital menu (PWA) 
 |---|---|
 | `docs/README.md` | Index, **owner decisions D1–D11**, open questions |
 | `docs/01`–`05` | Menu data model (+ `docs/samples/` schema, sample menu and tests) · installability and offline · architecture · Agent Console and security · testing and accessibility |
-| `docs/expert-roster.md` | **Source of truth** for the team: 15 agents with names and personalities, 40 skills, who uses which, who does what |
-| `.claude/agents/<group>/<agent-id>.md` | The 15 project subagents |
-| `.claude/skills/<skill-id>/SKILL.md` | The 40 project skills, preloaded into agents through each agent's `skills:` field |
+| `docs/expert-roster.md` | **Source of truth** for the team: 21 agents with names and personalities, 46 skills, who uses which, who does what |
+| `.claude/agents/<group>/<agent-id>.md` | The 21 project subagents |
+| `.claude/skills/<skill-id>/SKILL.md` | The 46 project skills, preloaded into agents through each agent's `skills:` field |
 | `knowledge/<agent-id>/` | Each agent's own reference notes (`docs/`, with source links) and worked examples (`examples/`). Agents read their whole folder before answering |
 | `docs/agent-brains.md` | Each agent's model (opus or sonnet), why, and its personality (name, voice, working style). The validator checks it against the agent files |
 | `knowledge/README.md` | Index of the knowledge folders. `cd knowledge && npm install && npm run examples` runs every worked example (34/34 Node examples passed on 2026-12-09; the Playwright suite passed earlier that day) |
@@ -18,9 +18,9 @@ This repo builds **Miami Coffee Shop Menu**, the installable digital menu (PWA) 
 | `README.md` | The app's code layout and commands: `npm run build`, `npm run serve` (local server with fake GitHub, Claude, USDA and Supabase; local accounts `owner@local.test` super_admin and `staff@local.test` user, password `local-password-1`), `npm test`, `npm run test:e2e` |
 | `docs/setup.md` | Owner's go-live steps: Supabase dashboard settings, Netlify env vars, first super_admin, token scope, spend limit, rollback |
 
-**Code:** `data/menu.json` + schema, `public/` (customer app and `public/console/`), `src/sw.js`, `netlify/functions/` (+ `_lib/`), `scripts/`, `tests/unit/` and `tests/e2e/`. After any code change run `npm test` and `npm run test:e2e`. The starter menu's items, prices and nutrition are placeholders the owner must confirm.
+**Code:** `data/menu.json` + schema, `data/site.json` (shop details; `null` = owner placeholder, see `docs/placeholders.md`), `public/` (customer site and `public/console/`), `src/index.html` (the build writes `public/index.html` with schema.org JSON-LD), `src/sw.js`, `netlify/functions/` (+ `_lib/`), `scripts/`, `tests/unit/` and `tests/e2e/`. After any code change run `npm test` and `npm run test:e2e`. The starter menu's items, prices and nutrition are placeholders the owner must confirm.
 
-**Owner decisions:** **D1** Approve commits straight to `main` (which redeploys production). **D2** Netlify Free plan. **D3** fine-grained GitHub personal access token (this repo only, Contents read/write). **D4** menu app only. **D5** the console edits content only (`data/menu.json` through validated operations, `public/images/menu/`). **D6** ~~shared staff password + owner passphrase~~, superseded by D8–D10. **D7** every agent has a name and personality. **D8** Supabase Auth: email + password and Continue with Google, browser → Supabase directly. **D9** roles in `public.profiles` (`user` by default, `super_admin` set only by the owner in SQL), protected by grants, RLS and a guard trigger. **D10** publishable key only (never a Supabase secret or `service_role` key); every console Function verifies the access token and reads the role per request. **D11** (proposed) TOTP step-up to `aal2` at Approve. Don't reopen them without a decision memo.
+**Owner decisions:** **D1** Approve commits straight to `main` (which redeploys production). **D2** Netlify Free plan. **D3** fine-grained GitHub personal access token (this repo only, Contents read/write). **D4** menu app only. **D5** the console edits content only (`data/menu.json` through validated operations, `public/images/menu/`). **D6** ~~shared staff password + owner passphrase~~, superseded by D8–D10. **D7** every agent has a name and personality. **D8** Supabase Auth: email + password and Continue with Google, browser → Supabase directly. **D9** roles in `public.profiles` (`user` by default, `super_admin` set only by the owner in SQL), protected by grants, RLS and a guard trigger. **D10** publishable key only (never a Supabase secret or `service_role` key); every console Function verifies the access token and reads the role per request. **D11** (proposed) TOTP step-up to `aal2` at Approve. **D12** (proposed 2026-12-10, ADR 0012) widens D4 to the café website + Allergy Safe Mode + on-device concierge + the MenuGuard AI page + six growth agents; weather only for `specials-planner`. Don't reopen them without a decision memo.
 
 ## The team
 
@@ -31,8 +31,9 @@ This repo builds **Miami Coffee Shop Menu**, the installable digital menu (PWA) 
 - **Design** (`design`): `ui-designer-apple-liquid-glass` (**Sable**), `ux-designer-apple-hig` (**Wren**)
 - **Quality** (`quality`): `qa-engineer` (**Omar**)
 - **Business** (`business`): `coffee-business-advisor` (**Lucía**)
+- **Customer and growth** (`growth`, MenuGuard AI, D12 proposed): `customer-concierge` (**Paloma**), `specials-planner` (**Benny**), `content-writer` (**Joaquín**), `local-seo` (**Priya**), `reviews-responder` (**Mateo**), `soldout-predictor` (**Odette**)
 
-Every agent has a model (`docs/agent-brains.md`), a first name and a personality (a `## Your personality` section with Name, Voice and Working style), shown in the Agent Console. The owner and `super_admin`s can ask for an agent by name: "ask Theo" = `@agent-builder`, "ask Inés" = `@software-architect`, "ask Dario" = `@netlify-engineer`, "ask Vera" = `@security-engineer`, "ask Leo" = `@frontend-engineer`, "ask Kai" = `@pwa-mobile-engineer`, "ask Nadia" = `@agent-console-engineer`, "ask Tomás" = `@supabase-auth-engineer`, "ask Rafa" = `@menu-data-nutrition`, "ask Celeste" = `@food-labeling-compliance`, "ask Sable" = `@ui-designer-apple-liquid-glass`, "ask Wren" = `@ux-designer-apple-hig`, "ask Omar" = `@qa-engineer`, "ask Lucía" = `@coffee-business-advisor`.
+Every agent has a model (`docs/agent-brains.md`), a first name and a personality (a `## Your personality` section with Name, Voice and Working style), shown in the Agent Console. The owner and `super_admin`s can ask for an agent by name: "ask Theo" = `@agent-builder`, "ask Inés" = `@software-architect`, "ask Dario" = `@netlify-engineer`, "ask Vera" = `@security-engineer`, "ask Leo" = `@frontend-engineer`, "ask Kai" = `@pwa-mobile-engineer`, "ask Nadia" = `@agent-console-engineer`, "ask Tomás" = `@supabase-auth-engineer`, "ask Rafa" = `@menu-data-nutrition`, "ask Celeste" = `@food-labeling-compliance`, "ask Sable" = `@ui-designer-apple-liquid-glass`, "ask Wren" = `@ux-designer-apple-hig`, "ask Omar" = `@qa-engineer`, "ask Lucía" = `@coffee-business-advisor`, "ask Paloma" = `@customer-concierge`, "ask Benny" = `@specials-planner`, "ask Joaquín" = `@content-writer`, "ask Priya" = `@local-seo`, "ask Mateo" = `@reviews-responder`, "ask Odette" = `@soldout-predictor`.
 
 ## How the team works
 
@@ -43,7 +44,7 @@ Every agent has a model (`docs/agent-brains.md`), a first name and a personality
 
 ## How to route requests (instructions for Claude in this repo)
 
-- **A request that spans more than one area, any `@team` message, or any handoff** → delegate to `orchestrator` and pass the user's message through unchanged. For a whole session led by the orchestrator, start Claude Code with `claude --agent orchestrator`. Its `Agent(...)` list limits it to these 14 experts.
+- **A request that spans more than one area, any `@team` message, or any handoff** → delegate to `orchestrator` and pass the user's message through unchanged. For a whole session led by the orchestrator, start Claude Code with `claude --agent orchestrator`. Its `Agent(...)` list limits it to these 20 experts.
 - **Starts with one `@agent-id`** (or `@agent-<id>`, or an agent's first name such as "ask Rafa") → delegate straight to that expert and return its answer unchanged. If its Handoff names another agent, pass the handoff to `orchestrator`. Don't call the next expert yourself.
 - **Two or three `@agent-id`s or names** → hand the message to `orchestrator` (Panel mode).
 - **Add, change, review or retire an agent or skill** → `agent-builder` (Theo), then run `python3 scripts/validate_team.py`.
@@ -56,6 +57,7 @@ Every agent has a model (`docs/agent-brains.md`), a first name and a personality
 - Authorization comes only from `public.profiles.role`, read per request under RLS, never from `user_metadata` or the browser. The SQL lives in `knowledge/supabase-auth-engineer/examples/profiles.sql` and the Function gate in `knowledge/supabase-auth-engineer/examples/lib/require-super-admin.mjs`.
 - The Agent Console can only change `data/menu.json` (through schema-validated operations) and `public/images/menu/` (D5). No code, config, schema, docs or `.claude/` files. Code changes happen here in Claude Code with review.
 - `data/menu.json` must validate against its JSON Schema at proposal, at Approve and in the build. Nutrition from USDA stays `"estimated"` until a `super_admin` confirms it.
+- Customer-facing text never says "safe", "allergen-free" or "X-free" about food, and never promises anything about allergens (`FORBIDDEN_CLAIMS` in `public/js/menu-core.js`, tested). Never invent the owner's story, customers, testimonials or results.
 - Show allergens (all nine, including sesame) in words, calories in FDA formats, and prices before tax with the Miami-Dade 7% line. Allergen, labeling and tax answers are planning guidance: confirm with the kitchen, a Florida CPA or attorney, or the FDA.
 - Check facts that can go stale (limits, model IDs, prices, API fields, rules) against the official docs and the agent's knowledge folder, not memory.
 - Write commit messages that say what changed and why.
