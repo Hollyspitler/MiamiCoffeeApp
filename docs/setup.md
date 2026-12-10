@@ -45,6 +45,11 @@ Set the secrets as **secret** where Netlify offers it, with the scope **Function
 | `SUPABASE_URL` | The Project URL, `https://<project-ref>.supabase.co` | Step 2. Public value; also needed by the build |
 | `SUPABASE_PUBLISHABLE_KEY` | The publishable key, `sb_publishable_…` | Step 2. Public value; also needed by the build |
 | `PROPOSAL_SIGNING_SECRET` | 64 random hex characters (signs proposals so they can't be changed before Approve) | `node -e "console.log(require('crypto').randomBytes(32).toString('hex'))"`. Until it is set, the old `SESSION_SECRET` is used |
+| `POLL_PRESENTER_CODE` | Optional, a short code **you choose** (a secret in practice: it resets the class poll). Without it only a signed-in `super_admin` can reset | Class demo (docs/demo.md, ADR 0017) |
+| `SQUARE_ACCESS_TOKEN` | Optional **secret**. A Square **sandbox** access token (read scope: items). Without it `/api/square/sync` answers "not configured" | Square Developer Dashboard (sandbox). ADR 0014 |
+| `SQUARE_ENV` | Optional. `production` switches to `connect.squareup.com`; default is the sandbox host | Only after you decide to use a real Square account |
+| `SQUARE_VERSION` | Optional. Overrides the pinned Square API version (unverified default, ADR 0014) | Square API docs |
+| `INSIGHTS_ENABLED` | Optional. `1` turns on anonymous opt-in counts (OFF by default; the privacy note changes when it is on, ADR 0016) | Your decision |
 | `NWS_USER_AGENT` | Optional, **not a secret**. How the live-weather Function (D13, proposed) identifies itself to the National Weather Service, e.g. `MiamiCoffeeCo-menu/1.0 (contact: you@yourdomain)`. NWS asks API clients to include contact information. Without it a generic one is sent | Use an address you read. Don't use a personal one if the repo is public: it is only set in Netlify |
 | `CLAUDE_MODEL` | Optional. Used only for agents whose model isn't haiku, sonnet, opus or fable | Leave unset unless you have a reason |
 

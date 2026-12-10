@@ -86,6 +86,7 @@
         <button type="button" class="pill" data-panel="proposals">Proposals <span id="pending-count" class="count"></span></button>
         <button type="button" class="pill" data-panel="today">Today</button>
         <button type="button" class="pill" data-panel="nutrition">Nutrition</button>
+        <button type="button" class="pill" data-panel="tools">Owner tools</button>
         <button type="button" class="pill" data-panel="jobs">Jobs</button>
         <button type="button" class="pill" data-panel="agents">Agents</button>
       </nav>
@@ -152,6 +153,11 @@
           <p id="n-msg" class="msg" role="status"></p>
         </form>
         <div id="n-result"></div>
+      </section>
+
+      <section id="panel-tools" class="panel" aria-labelledby="tools-h" hidden>
+        <h2 id="tools-h">Owner tools</h2>
+        <div id="tools-root"></div>
       </section>
 
       <section id="panel-jobs" class="panel" aria-labelledby="jobs-h" hidden>

@@ -519,3 +519,55 @@ address { font-style: normal; display: grid; margin-bottom: 0.75rem; font-size: 
 .topbar a:not(.brand), .topbar .link-btn { color: var(--panel-accent); }
 .topbar .btn-secondary { background: var(--panel-field); color: var(--on-panel); border-color: var(--on-panel); }
 .topbar .fine, .topbar .who { color: var(--on-panel); }
+
+/* ---------- Class demo, ticket, staff, health score, tents, owner tools ---------- */
+.view-extra textarea, #extra-body textarea, #tools-body textarea, #tools-root textarea, #tools-body select, #tools-root select, #tools-body input[type=text], #tools-root input[type=text], #extra-body input[type=password] {
+  width: 100%; font: inherit; color: var(--text); background: var(--surface); border: 2px solid var(--ui-edge); border-radius: 0.75rem; padding: 0.6rem 0.75rem; min-height: var(--tap); box-sizing: border-box;
+}
+#extra-body .row, #tools-body .row { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+#extra-body .stack, #tools-body .stack, #tools-root .stack { display: grid; gap: 0.35rem; margin: 0.6rem 0; font-weight: 600; }
+.ticket-card, .score-card, .vote, .print-card, #tools-body .tool, #tools-root .tool { background: var(--surface); border: 2px solid var(--ui-edge); border-radius: var(--radius); padding: 1rem 1.1rem; margin: 0.9rem 0; box-shadow: var(--shadow); }
+.ticket-code { font-size: 1.1rem; margin: 0.25rem 0; }
+.ticket-code strong { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 2.4rem; letter-spacing: 0.2em; color: var(--accent); }
+.ticket-lang { border-top: 1px dashed var(--ui-edge); padding-top: 0.5rem; margin-top: 0.5rem; }
+.qr-box { display: flex; justify-content: center; padding: 0.5rem; }
+.qr { background: #fff; border-radius: 0.5rem; max-width: 100%; height: auto; }
+.qr-big .qr { width: min(70vw, 360px); height: auto; }
+.checklist { list-style: none; padding: 0; margin: 0 0 1rem; }
+.check { display: flex; gap: 0.6rem; align-items: flex-start; min-height: var(--tap); padding: 0.4rem 0; }
+.check input { width: 1.4rem; height: 1.4rem; margin-top: 0.2rem; accent-color: var(--accent); flex: none; }
+.quiz fieldset { border: 2px solid var(--ui-edge); border-radius: 1rem; margin: 0.8rem 0; padding: 0.6rem 0.9rem; }
+.quiz legend { font-weight: 700; padding: 0 0.3rem; }
+.quiz-score { font-size: 1.3rem; }
+.score-num strong { font-size: 3.5rem; color: var(--accent); line-height: 1; }
+.score-parts, .tips, .stats-list, .poll-bars, .vote-options, .class-steps { list-style: none; padding: 0; margin: 0.5rem 0; }
+.tips { list-style: disc; padding-left: 1.2rem; }
+.score-parts progress, .poll-bars progress { display: block; width: 100%; height: 1rem; accent-color: var(--accent); }
+.poll-bars li, .vote-options li { display: grid; grid-template-columns: 1fr auto; gap: 0.25rem 0.75rem; align-items: center; margin: 0.6rem 0; }
+.poll-bars progress { grid-column: 1 / -1; }
+.poll-bars .poll-name { font-size: 1.15rem; font-weight: 700; }
+.vote-options li { grid-template-columns: 64px 1fr auto; }
+.vote-options img { border-radius: 0.75rem; background: var(--accent-soft); }
+.class-steps li { margin: 0.5rem 0; }
+.present-grid { display: grid; gap: 1.5rem; }
+.present-url strong { font-size: 1.6rem; word-break: break-all; }
+@media (min-width: 900px) { .present-grid { grid-template-columns: 1fr 1fr; align-items: start; } .poll-bars .poll-name, .poll-bars .poll-count { font-size: 1.6rem; } .poll-bars progress { height: 1.6rem; } }
+.tent-grid { display: flex; flex-wrap: wrap; gap: 1.2rem; justify-content: center; align-items: flex-start; }
+.tent-grid figure { margin: 0; text-align: center; max-width: 220px; }
+.print-card { break-inside: avoid; }
+.alert { background: var(--warn-bg); color: var(--warn-text); border: 2px solid var(--warn-text); border-radius: 1rem; padding: 0.7rem 1rem; margin: 0.6rem 0; }
+.sample-photo { max-width: 100%; height: auto; border-radius: 1rem; border: 2px solid var(--ui-edge); }
+.audit-table { width: 100%; border-collapse: collapse; font-size: 0.95rem; }
+.audit-table th, .audit-table td { border: 1px solid var(--ui-edge); padding: 0.4rem 0.5rem; text-align: left; vertical-align: top; }
+.item-diff { padding-left: 1.2rem; }
+#tools-body progress { accent-color: var(--accent); }
+@media print {
+  .topbar, .tabbar, #site-footer, #banners, .no-print, .skip-link, details.present-reset, .console-tabs { display: none !important; }
+  body { background: #fff !important; color: #000 !important; }
+  .view[hidden] { display: none !important; }
+  .view { padding: 0 !important; }
+  .ticket-card, .print-card, .tool { box-shadow: none !important; border: 2px solid #000 !important; background: #fff !important; color: #000 !important; }
+  .ticket-code strong { color: #000; }
+  .fine, .view a { color: #000 !important; }
+}
+html { scroll-padding-top: 9rem; scroll-padding-bottom: 6rem; } /* sticky top bar and tab bar never cover a focused or scrolled-to control */

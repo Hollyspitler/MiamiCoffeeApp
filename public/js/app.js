@@ -11,9 +11,10 @@ import {
 import { openStatus, formatTime, todaysSpecial, savings, mapsLink, DAYS, hoursGroups } from "./site-core.js";
 import { answer as conciergeAnswer } from "./concierge.js";
 import { st, ownersLang } from "./site-strings.js";
+import { xs } from "./extras-strings.js";
 import { h, add, clear } from "./dom.js";
 
-const VIEWS = ["home", "menu", "search", "ask", "visit", "story", "catering", "club", "allergy-card", "owners", "demo", "more", "info"];
+const VIEWS = ["home", "menu", "search", "ask", "visit", "story", "catering", "club", "allergy-card", "owners", "demo", "extra", "tools", "more", "info"];
 const TAB_OF = { home: "home", menu: "menu", search: "menu", ask: "ask", visit: "visit" }; // everything else → "more"
 
 const state = {
@@ -796,6 +797,7 @@ function renderOwners() {
       h("p", { class: "lede" }, L.lede),
       h("div", { class: "hero-actions" },
         h("a", { href: "#demo", class: "btn-primary btn-lg" }, ss().demoLink),
+        h("a", { href: "#health", class: "btn-secondary btn-lg" }, xs(state.lang).healthLink),
         h("a", { href: "#book-demo", class: "btn-secondary btn-lg" }, L.demoTitle))),
     h("section", { class: "mg-section", "aria-labelledby": "mg-problem" },
       h("h3", { id: "mg-problem", class: "section-title" }, L.problemTitle),
@@ -851,7 +853,8 @@ function renderMore() {
   add(box, h("ul", { class: "more-list" },
     link("#search", L.moreSearch), link("#story", L.storyPageTitle), link("#catering", L.cateringTitle, L.cateringSub),
     link("#club", L.clubTitle), link("#allergy-card", L.cardTitle), link("#info", L.moreInfo),
-    link("#owners", L.moreOwners, L.poweredBy), link("#demo", L.demoLink), link("/console/", L.staffSignIn)));
+    link("#owners", L.moreOwners, L.poweredBy), link("#demo", L.demoLink),
+    link("#class", xs(state.lang).navClass), link("#ticket", xs(state.lang).navTicket), link("#staff", xs(state.lang).navStaff), link("#health", xs(state.lang).navHealth), link("#tent", xs(state.lang).navTent), link("#tools", xs(state.lang).navTools), link("/console/", L.staffSignIn)));
 }
 
 // ---------- Footer ----------
@@ -951,12 +954,31 @@ function showTab(view, { focus = true } = {}) {
   }
   if (view === "search") renderResults();
   if (view === "demo") renderDemoView();
+  if (view !== "extra") import("./extras.js").then((m) => m.stopExtras()).catch(() => {});
+  if (view === "tools") renderToolsView();
   if (focus) $(`view-${view}`).querySelector("h2")?.focus?.();
   if (focus && view !== "menu") window.scrollTo(0, 0);
 }
 
+const EXTRA = ["class", "present", "ticket", "staff", "health", "tent"];
+async function renderExtraView(name, arg) {
+  try {
+    const m = await import("./extras.js");
+    await m.renderExtra(name, { lang: state.lang, menu: () => state.menu, site: state.site, origin: location.origin, saved: () => state.allergy.avoid, openPicker }, arg);
+  } catch { clear($("extra-body")).append(h("p", { class: "notice" }, "This page could not load. Reload and try again.")); }
+}
+async function renderToolsView() {
+  if (!state.menu) return;
+  try {
+    const m = await import("./owner-tools.js");
+    await m.mountOwnerTools($("tools-body"), { mode: "demo", menu: () => state.menu, baseMenu: () => state.baseMenu, setSandbox, reset: resetSandbox });
+  } catch { clear($("tools-body")).append(h("p", { class: "notice" }, "The owner tools demo could not load. Reload the page.")); }
+}
 function route() {
   const hash = location.hash.slice(1);
+  const [head, arg] = hash.split("/");
+  if (head === "allergy") { showTab("home", { focus: false }); history.replaceState(null, "", "#home"); openPicker(); return; }
+  if (EXTRA.includes(head)) { showTab("extra", { focus: false }); renderExtraView(head, arg); return; }
   // Home is the first page people see; #menu, #drinks and #food (app shortcuts) open the menu.
   if (hash === "" || hash === "home") return showTab("home", { focus: hash === "home" });
   if (VIEWS.includes(hash) && hash !== "menu") return showTab(hash);
@@ -972,6 +994,7 @@ $("lang-select").addEventListener("change", (e) => {
   state.lang = LANGS.includes(e.target.value) ? e.target.value : "en";
   localStorage.setItem("lang", state.lang);
   render();
+  if (state.tab === "extra") route();
 });
 $("allergy-switch").addEventListener("click", () => {
   if (state.allergy.on) { state.allergy = { ...state.allergy, on: false }; saveAllergy(); render(); }

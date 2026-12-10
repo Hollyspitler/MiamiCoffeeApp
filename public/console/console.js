@@ -151,6 +151,7 @@ function showPanel(name) {
   for (const p of document.querySelectorAll("[id^=panel-]")) p.hidden = p.id !== `panel-${name}`;
   if (name === "proposals") loadProposals();
   if (name === "today") loadToday();
+  if (name === "tools") import("/js/owner-tools.js").then((m) => m.mountOwnerTools($("tools-root"), { mode: "live", api, onProposal: loadProposals })).catch(() => { $("tools-root").textContent = "The owner tools could not load. Reload the page."; });
 }
 
 // ---------- agents ----------

@@ -11,3 +11,4 @@ public/console/config.js
 netlify/functions/_generated/
 .netlify/
 public/js/demo-engine.js
+public/js/owner-engine.js

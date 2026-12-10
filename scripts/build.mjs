@@ -174,6 +174,26 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   });
   console.log(`demo  validator + operations bundled for the browser (${Math.round(statSync(p("public/js/demo-engine.js")).size / 1024)} KB)`);
 
+  // 4c. Owner tools demo (supplier labels, Square sync, photo import, weekly review, audit): the SAME pure logic the Functions use
+  // (owner-core.mjs), bundled with the validator and operations so the class demo works with no server and no keys.
+  // Also the QR code library (qrcode-generator, MIT) as public/vendor/qrcode.js. Both generated, never committed.
+  buildSync({
+    stdin: {
+      contents: 'export * from "./netlify/functions/_lib/owner-core.mjs";\n' +
+        'import validateSchema from "./netlify/functions/_generated/menu-schema-validator.cjs";\n' +
+        'import { makeValidateMenu } from "./netlify/functions/_lib/menu-rules.mjs";\n' +
+        'export const validateMenu = makeValidateMenu(validateSchema);\n' +
+        'export { applyOperations, bumpVersion } from "./netlify/functions/_lib/operations-core.mjs";',
+      resolveDir: root, loader: "js",
+    },
+    bundle: true, format: "esm", platform: "browser", target: "es2022", minify: true, outfile: p("public/js/owner-engine.js"), logLevel: "error",
+  });
+  buildSync({
+    stdin: { contents: 'import qrcode from "qrcode-generator";\nexport default function qrMatrix(text) { const q = qrcode(0, "M"); q.addData(text); q.make(); const n = q.getModuleCount(); return { size: n, dark: (r, c) => q.isDark(r, c) }; }', resolveDir: root, loader: "js" },
+    bundle: true, format: "esm", platform: "browser", target: "es2022", minify: true, outfile: p("public/vendor/qrcode.js"), logLevel: "error",
+  });
+  console.log("owner owner-tools engine and QR library bundled for the browser");
+
   // 6. Site details, public team list, index.html with JSON-LD.
   let site;
   try { site = JSON.parse(readFileSync(p("data/site.json"), "utf8")); } catch (e) { fail(`data/site.json is not valid JSON (${e.message})`); }
@@ -192,7 +212,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   console.log(`site  ${todo.length ? `placeholders to fill (docs/placeholders.md): ${todo.join(", ")}` : "all details set"}`);
 
   // 5. Service worker. The shell list is every file in public/ except data, menu photos, console and sw.js itself.
-  const SHELL_SKIP = [/^js\/demo-engine\.js$/, /^data\//, /^images\/menu\//, /^console\//, /^vendor\//, /^sw\.js$/, /^404\.html$/, /^_headers$/, /\.map$/, /(^|\/)\./];
+  const SHELL_SKIP = [/^js\/demo-engine\.js$/, /^js\/owner-engine\.js$/, /^data\//, /^images\/menu\//, /^console\//, /^vendor\//, /^sw\.js$/, /^404\.html$/, /^_headers$/, /\.map$/, /(^|\/)\./];
   const files = (function list(dir) {
     return readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? list(join(dir, f)) : [join(dir, f)]));
   })(p("public")).map((f) => relative(p("public"), f)).filter((f) => !SHELL_SKIP.some((r) => r.test(f))).sort();

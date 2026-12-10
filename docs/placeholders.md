@@ -63,3 +63,15 @@ Menu items (`public/images/menu/<item-id>.svg`, 80 files): one square-ish photo 
 | **NWS contact** | Set `NWS_USER_AGENT` in Netlify (docs/setup.md) to an address you read. Until then a generic User-Agent is sent |
 | **Kreyòl** | The second-group words, the picker note, the allergy-card sentences and the Live demo strings are drafts for a native speaker. The Live demo page shows English in Kreyòl |
 
+
+## Added for the integrations and class demo (2026-12-10)
+
+| Placeholder | What to do |
+|---|---|
+| **Presenter code** | Set `POLL_PRESENTER_CODE` in Netlify before class; it is never in the repo. Local server uses `class-demo` |
+| **Square sandbox token** | Create a Square developer account, copy the sandbox access token into `SQUARE_ACCESS_TOKEN`. The API paths and version are UNVERIFIED (ADR 0014): check them against Square's docs from a machine that can reach developer.squareup.com before relying on the sync |
+| **Insights decision** | `INSIGHTS_ENABLED` stays unset until the owner decides (ADR 0016). While off, nothing is counted |
+| **Photo/vision** | Reading a menu or label photo with Claude vision is optional and behind ADR 0015; the demo uses scripted rows from an original illustration |
+| **Owner tools language** | The owner tools (`#tools`, console Owner tools) are in English; the customer pages (ticket, staff training, health score, tents, hub, presenter) are English, Spanish and Kreyòl (draft) |
+| **Staff quiz** | The 5 questions and the checklist are practice material, not a certificate. Have the owner and a trainer adapt them |
+| **Table tents** | Print `#tent` after the production URL is final (the QR codes use the address you open the page from) |

@@ -1,4 +1,4 @@
-# Presenting the live demo (pitch script, about 6 minutes)
+# Presenting the live demo (pitch script, about 6 minutes) and the class demo (audience participation, 5 minutes)
 
 Everything below runs on the live site (or locally with `npm run build && npm run serve`) with **no keys, no cost and no real commit**. The Live demo page is labelled "Demo — not the real menu", keeps its changes only in the browser tab (sessionStorage) and has a Reset button. It never calls `/api/agents`, GitHub or Supabase.
 
@@ -14,3 +14,45 @@ Everything below runs on the live site (or locally with `npm run build && npm ru
 5. **Reset demo** (banner or button) before the next audience.
 
 Honest points to say out loud: the three agents in the demo are scripted so the pitch never depends on a network or an API key; the real console uses Claude and the owner's Approve. The allergen tags are drafts, not owner-reviewed; the Kreyòl is a draft for a native speaker.
+
+---
+
+## Class demo: classmates use it on their own phones
+
+### What the audience can do (all on their phone, all demo-safe)
+1. **Join**: scan the big QR on the presenter screen (`#present`) or type the short URL shown under it. It opens the Class demo hub (`#class`).
+2. **Allergy Safe Mode** (`#allergy`): pick allergens, watch the 80-item menu change. Allergy ticket (`#ticket`): a 5-character code plus QR a barista reads, in 3 languages, on-device only.
+3. **Try to trick the concierge** (`#ask`), **run the sandboxed demo** (`#demo`, approve a new drink in your own browser), **score a menu** (`#health`), **vote** in the live poll "Which new drink should we launch?" (Miami iced latte, Mamey batido, Guava lemonade, Iced colada).
+4. Also on the site for the pitch: staff allergy training + 5-question quiz (`#staff`), table tents and the printable allergy card (`#tent`), and the owner tools in demo mode (`#tools`: supplier-label re-check, Square sync, photo import, weekly review, audit report, insights off by default).
+
+### What has to be deployed (classmates cannot reach your laptop)
+Classmates need a public URL. You do **not** merge to `main` and you do **not** touch production:
+1. In Netlify: Project configuration, Build & deploy, Branches and deploy previews, turn on **Branch deploys** for `claude/relaxed-archimedes-whd17q` (or "All"), save. Netlify then publishes this branch at `https://claude-relaxed-archimedes-whd17q--<your-site-name>.netlify.app` (the exact name is shown on the Deploys page).
+2. Environment variables are shared with the site by default. For the poll, add `POLL_PRESENTER_CODE` (a short code you choose, e.g. a random word; never put it in the repo). Leave `INSIGHTS_ENABLED`, `SQUARE_ACCESS_TOKEN` unset: the class demo does not need them.
+3. Open the branch URL on your phone, then open `/#present` on the classroom screen. The QR on that page points at the URL you opened it from, so open the presenter page **from the branch URL** (not localhost).
+4. Poll storage is Netlify Blobs (free tier). If the Function is unreachable the hub shows "Voting needs a connection" and nothing else breaks.
+
+Run it on your laptop only (no audience phones): `npm run build && npm run serve`, then `http://localhost:4173/#present`. The local presenter code is `class-demo`.
+
+### Rehearsal script (10 minutes, the day before)
+1. Open the branch URL on your phone and a second phone or private tab. Both on `#class`.
+2. On the presenter screen (`#present`) press Reset with your code: the counts go to 0 and the round number goes up.
+3. Vote on phone A: results appear on the presenter screen within about 3 seconds. Vote again on phone A: it says this phone already voted.
+4. Vote on phone B (a private tab has its own device id): total is 2.
+5. Turn on airplane mode on phone A and reload `#class`: you see "Voting needs a connection". Turn it back on.
+6. Run `#demo` once end to end and press Reset demo. Open `#tools` and press "Check this label" then Reset the demo.
+7. Reset the poll one last time right before class.
+
+### 5-minute run of show
+| Min | What you say and do |
+|---|---|
+| 0:00 | Problem in one sentence: ordering with a food allergy should not feel like a gamble. Show the Home page in Hot Miami. |
+| 0:45 | "Scan to join" (QR on the screen). Everyone opens the hub. |
+| 1:15 | Everyone turns on Allergy Safe Mode and picks one allergen. Show the menu changing, then a 3-language allergy ticket. |
+| 2:15 | Try to trick it: ask the concierge for a promise it must refuse. |
+| 3:00 | Owner side on the big screen: `#demo` (new drink, Approve) and `#tools` supplier-label re-check ("the oat milk label changed, 22 items need a re-check"). |
+| 4:00 | Everyone votes: Which new drink should we launch? Watch the bars move. |
+| 4:45 | Close: the owner approves every change; we never promise "safe", we tell the truth about what is in the cup. Ask for questions. |
+
+### Honest points to say out loud
+Prices, calories, allergen lines and photos are placeholders until the owner confirms them (docs/placeholders.md). The illustrations are original drawings marked "real photo coming". The Kreyòl is a draft. Poll votes are anonymous counts with one vote per phone, which is a classroom poll, not a security feature (anyone can clear site data and vote again).
