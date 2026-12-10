@@ -1,8 +1,8 @@
 {
   "$schema": "./menu.schema.json",
   "schemaVersion": "1.0.0",
-  "menuVersion": "2026-12-09.2",
-  "updated": "2026-12-09",
+  "menuVersion": "2026-12-10.1",
+  "updated": "2026-12-10",
   "currency": "USD",
   "pricesIncludeTax": false,
   "locales": [
@@ -38,12 +38,30 @@
       "kind": "drinks"
     },
     {
+      "id": "tea",
+      "name": {
+        "en": "Tea",
+        "es": "Té"
+      },
+      "order": 4,
+      "kind": "drinks"
+    },
+    {
+      "id": "refreshers",
+      "name": {
+        "en": "Bubbly refreshers",
+        "es": "Refrescos burbujeantes"
+      },
+      "order": 5,
+      "kind": "drinks"
+    },
+    {
       "id": "pastries",
       "name": {
         "en": "Pastries",
         "es": "Pastelería"
       },
-      "order": 4,
+      "order": 6,
       "kind": "food"
     },
     {
@@ -52,7 +70,7 @@
         "en": "Breakfast",
         "es": "Desayuno"
       },
-      "order": 5,
+      "order": 7,
       "kind": "food"
     },
     {
@@ -61,7 +79,7 @@
         "en": "Savory bites",
         "es": "Bocaditos salados"
       },
-      "order": 6,
+      "order": 8,
       "kind": "food"
     }
   ],
@@ -379,6 +397,236 @@
           "calorieDelta": {
             "default": 30
           }
+        }
+      ]
+    },
+    {
+      "id": "hot-or-iced",
+      "name": {
+        "en": "Hot or iced",
+        "es": "Caliente o frío"
+      },
+      "selection": "single",
+      "min": 1,
+      "max": 1,
+      "defaultOptionId": "hot",
+      "options": [
+        {
+          "id": "hot",
+          "name": {
+            "en": "Hot",
+            "es": "Caliente"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          }
+        },
+        {
+          "id": "iced",
+          "name": {
+            "en": "Iced",
+            "es": "Con hielo"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "refresher-flavors",
+      "name": {
+        "en": "Flavors (mix any two)",
+        "es": "Sabores (mezcla dos)"
+      },
+      "selection": "multiple",
+      "min": 1,
+      "max": 2,
+      "defaultOptionId": "orange",
+      "options": [
+        {
+          "id": "orange",
+          "name": {
+            "en": "Orange",
+            "es": "Naranja"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          }
+        },
+        {
+          "id": "grape",
+          "name": {
+            "en": "Grape",
+            "es": "Uva"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          }
+        },
+        {
+          "id": "apple",
+          "name": {
+            "en": "Apple",
+            "es": "Manzana"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          }
+        },
+        {
+          "id": "strawberry",
+          "name": {
+            "en": "Strawberry",
+            "es": "Fresa"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          }
+        }
+      ]
+    },
+    {
+      "id": "grilled-cheese-addons",
+      "name": {
+        "en": "Add to it",
+        "es": "Agrégale"
+      },
+      "selection": "multiple",
+      "min": 0,
+      "max": 2,
+      "options": [
+        {
+          "id": "add-bacon",
+          "name": {
+            "en": "Bacon",
+            "es": "Tocineta"
+          },
+          "priceDelta": 1,
+          "calorieDelta": {
+            "default": 90
+          },
+          "removesDietary": [
+            "vegetarian"
+          ]
+        },
+        {
+          "id": "add-tomato",
+          "name": {
+            "en": "Tomato",
+            "es": "Tomate"
+          },
+          "priceDelta": 1,
+          "calorieDelta": {
+            "default": 5
+          }
+        }
+      ]
+    },
+    {
+      "id": "burrito-filling",
+      "name": {
+        "en": "Filling",
+        "es": "Relleno"
+      },
+      "selection": "single",
+      "min": 1,
+      "max": 1,
+      "defaultOptionId": "egg-cheese-only",
+      "options": [
+        {
+          "id": "egg-cheese-only",
+          "name": {
+            "en": "Just egg & cheese",
+            "es": "Solo huevo y queso"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          }
+        },
+        {
+          "id": "sausage",
+          "name": {
+            "en": "Sausage",
+            "es": "Salchicha"
+          },
+          "priceDelta": 1,
+          "calorieDelta": {
+            "default": 160
+          },
+          "removesDietary": [
+            "vegetarian"
+          ]
+        },
+        {
+          "id": "bacon",
+          "name": {
+            "en": "Bacon",
+            "es": "Tocineta"
+          },
+          "priceDelta": 1,
+          "calorieDelta": {
+            "default": 90
+          },
+          "removesDietary": [
+            "vegetarian"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empanada-filling",
+      "name": {
+        "en": "Filling",
+        "es": "Relleno"
+      },
+      "selection": "single",
+      "min": 1,
+      "max": 1,
+      "defaultOptionId": "beef",
+      "options": [
+        {
+          "id": "beef",
+          "name": {
+            "en": "Beef picadillo",
+            "es": "Picadillo de res"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          }
+        },
+        {
+          "id": "chicken",
+          "name": {
+            "en": "Chicken",
+            "es": "Pollo"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": -20
+          }
+        },
+        {
+          "id": "ham-cheese",
+          "name": {
+            "en": "Ham & cheese",
+            "es": "Jamón y queso"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 20
+          },
+          "allergens": [
+            "milk"
+          ]
         }
       ]
     }
@@ -1561,6 +1809,453 @@
         "method": "recipe-calculation",
         "estimatedAt": "2026-12-09"
       }
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "tags": [
+        "new"
+      ],
+      "id": "green-tea",
+      "categoryId": "tea",
+      "name": {
+        "en": "Green tea",
+        "es": "Té verde"
+      },
+      "description": {
+        "en": "Brewed green tea, light and grassy. Hot or iced, unsweetened",
+        "es": "Té verde recién hecho, ligero y herbal. Caliente o con hielo, sin azúcar"
+      },
+      "temperature": [
+        "hot",
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 3.25,
+          "calories": 0,
+          "caffeineMg": 30,
+          "sugarG": 0
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 3.75,
+          "calories": 0,
+          "caffeineMg": 40,
+          "sugarG": 0
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "hot-or-iced"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "tags": [
+        "new"
+      ],
+      "id": "black-tea",
+      "categoryId": "tea",
+      "name": {
+        "en": "Black tea",
+        "es": "Té negro"
+      },
+      "description": {
+        "en": "Bold brewed black tea. Hot or iced, unsweetened",
+        "es": "Té negro intenso recién hecho. Caliente o con hielo, sin azúcar"
+      },
+      "temperature": [
+        "hot",
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 3.25,
+          "calories": 0,
+          "caffeineMg": 50,
+          "sugarG": 0
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 3.75,
+          "calories": 0,
+          "caffeineMg": 65,
+          "sugarG": 0
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "hot-or-iced"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "tags": [
+        "new",
+        "staff-pick"
+      ],
+      "id": "mango-tea",
+      "categoryId": "tea",
+      "name": {
+        "en": "Mango tea",
+        "es": "Té de mango"
+      },
+      "description": {
+        "en": "Black tea with tropical mango flavor. Hot or iced, unsweetened",
+        "es": "Té negro con sabor a mango tropical. Caliente o con hielo, sin azúcar"
+      },
+      "temperature": [
+        "hot",
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 3.25,
+          "calories": 5,
+          "caffeineMg": 45,
+          "sugarG": 0
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 3.75,
+          "calories": 5,
+          "caffeineMg": 60,
+          "sugarG": 0
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "hot-or-iced"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "tags": [
+        "new",
+        "featured"
+      ],
+      "id": "bubbly-refresher",
+      "categoryId": "refreshers",
+      "name": {
+        "en": "Bubbly refresher",
+        "es": "Refresco burbujeante"
+      },
+      "description": {
+        "en": "Sparkling water and fruit syrup over ice. Choose orange, grape, apple or strawberry, or mix two flavors",
+        "es": "Agua con gas y sirope de fruta con hielo. Elige naranja, uva, manzana o fresa, o mezcla dos sabores"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 4.75,
+          "calories": 120,
+          "sugarG": 30
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 5.75,
+          "calories": 170,
+          "sugarG": 43
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "refresher-flavors"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "tags": [
+        "new"
+      ],
+      "id": "hash-browns",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Hash browns",
+        "es": "Papas hash brown"
+      },
+      "description": {
+        "en": "Two crispy golden potato hash browns. Fried in a shared fryer",
+        "es": "Dos papas hash brown doradas y crujientes. Fritas en freidora compartida"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 3.25,
+          "calories": 280,
+          "sugarG": 0
+        }
+      ],
+      "allergens": [],
+      "mayContain": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "dairy-free",
+        "nut-free"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "tags": [
+        "new",
+        "featured"
+      ],
+      "id": "breakfast-burrito",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Breakfast burrito",
+        "es": "Burrito de desayuno"
+      },
+      "description": {
+        "en": "Scrambled eggs, cheddar and potatoes in a warm flour tortilla. Add sausage or bacon, or keep it egg & cheese",
+        "es": "Huevos revueltos, queso cheddar y papas en una tortilla de harina caliente. Agrégale salchicha o tocineta, o déjalo solo de huevo y queso"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 7.5,
+          "calories": 520,
+          "sugarG": 3
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "eggs",
+        "milk"
+      ],
+      "dietary": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "burrito-filling"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "tags": [
+        "new"
+      ],
+      "id": "grilled-cheese",
+      "categoryId": "food",
+      "name": {
+        "en": "Grilled cheese",
+        "es": "Sándwich de queso a la plancha"
+      },
+      "description": {
+        "en": "Melted cheddar and Swiss on pressed Cuban bread. Add bacon or tomato for $1 each",
+        "es": "Queso cheddar y suizo derretidos en pan cubano a la plancha. Agrégale tocineta o tomate por $1 cada uno"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 7,
+          "calories": 540,
+          "sugarG": 4
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk"
+      ],
+      "mayContain": [
+        "sesame"
+      ],
+      "dietary": [
+        "vegetarian",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "grilled-cheese-addons"
+      ]
+    },
+    {
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-10"
+      },
+      "tags": [
+        "new"
+      ],
+      "id": "empanada",
+      "categoryId": "food",
+      "name": {
+        "en": "Empanada",
+        "es": "Empanada"
+      },
+      "description": {
+        "en": "Golden baked empanada. Choose beef picadillo, chicken, or ham & cheese",
+        "es": "Empanada dorada al horno. Elige picadillo de res, pollo, o jamón y queso"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad"
+          },
+          "price": 3.5,
+          "calories": 300,
+          "sugarG": 2
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "eggs"
+      ],
+      "mayContain": [
+        "milk"
+      ],
+      "dietary": [
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "empanada-filling"
+      ]
     }
   ]
 }

@@ -203,6 +203,7 @@ function openSheet(it, opener) {
               const cur = new Set(sel.options[gid] ?? []);
               if (e.target.checked) cur.add(o.id); else cur.delete(o.id);
               if (cur.size > g.max) { e.target.checked = false; cur.delete(o.id); }
+              if (cur.size < g.min) { e.target.checked = true; cur.add(o.id); }
               sel.options[gid] = [...cur];
             }
             update();

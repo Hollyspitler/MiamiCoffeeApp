@@ -100,15 +100,15 @@ test("search parser: English and Spanish give the same filters", () => {
 test("filters: any size counts, and results say which sizes qualify", () => {
   const now = new Date("2026-12-09T15:00:00Z");
   const r = filterItems(menu, parseQuery("dairy-free drinks under 200 calories"), {}, now);
-  assert.deepEqual(r.map((x) => x.item.id), ["cafecito", "cold-brew"]);
+  assert.deepEqual(r.map((x) => x.item.id), ["cafecito", "cold-brew", "green-tea", "black-tea", "mango-tea", "bubbly-refresher"]);
   assert.deepEqual(r[1].sizes.map((s) => s.calories), [60, 80, 120]);
   const r220 = filterItems(menu, parseQuery("dairy-free drinks under 220 calories"), {}, now);
   assert.deepEqual(r220.find((x) => x.item.id === "lavender-latte").sizes.map((s) => s.id), ["12oz"]);
   assert.deepEqual(filterItems(menu, parseQuery("guayaba"), {}, now).map((x) => x.item.id), ["guava-pastelito"]);
   assert.deepEqual(filterItems(menu, { allergenFree: ["milk", "tree-nuts"] }, {}, now).map((x) => x.item.id),
-    ["cafecito", "lavender-latte", "cold-brew", "avocado-toast", "spanish-tortilla", "overnight-oats", "tropical-fruit-cup"]);
+    ["cafecito", "lavender-latte", "cold-brew", "avocado-toast", "spanish-tortilla", "overnight-oats", "tropical-fruit-cup", "green-tea", "black-tea", "mango-tea", "bubbly-refresher"]);
   assert.deepEqual(filterItems(menu, parseQuery("frozen"), {}, now).map((x) => x.item.id), ["frozen-caramel-coffee", "frozen-mocha", "frozen-vanilla-creme"]);
-  assert.ok(filterItems(menu, parseQuery("drinks"), {}, now).every((x) => ["espresso", "cold", "frozen"].includes(x.item.categoryId)));
+  assert.ok(filterItems(menu, parseQuery("drinks"), {}, now).every((x) => ["espresso", "cold", "frozen", "tea", "refreshers"].includes(x.item.categoryId)));
   assert.ok(filterItems(menu, parseQuery("food"), {}, now).every((x) => ["pastries", "breakfast", "food"].includes(x.item.categoryId)));
 });
 
@@ -144,4 +144,22 @@ test("item diff and raw diff for the review card", () => {
   assert.ok(lines.some((l) => l === "~ Cortadito: 4 oz $3.75 → $4.00"), lines.join("\n"));
   const raw = lineDiff('{\n  "a": 1,\n  "b": 2\n}', '{\n  "a": 1,\n  "b": 3\n}');
   assert.equal(raw, '  {\n    "a": 1,\n-   "b": 2\n+   "b": 3\n  }');
+});
+
+test("grilled cheese, burrito, empanada, teas and bubbly refreshers", () => {
+  const gc = item("grilled-cheese");
+  const both = buildTotals(menu, gc, "each", { "grilled-cheese-addons": ["add-bacon", "add-tomato"] });
+  assert.equal(both.price, 9, "bacon and tomato are $1 each");
+  const bacon = menu.modifierGroups.find((g) => g.id === "grilled-cheese-addons").options.find((o) => o.id === "add-bacon");
+  assert.equal(optionAllergenNote(gc, bacon), "not vegetarian");
+  assert.equal(optionAllergenNote(gc, bacon, "es"), "no es vegetariano");
+  const burrito = item("breakfast-burrito");
+  assert.equal(buildTotals(menu, burrito, "each").price, 7.5, "egg & cheese is the default");
+  assert.equal(buildTotals(menu, burrito, "each", { "burrito-filling": ["sausage"] }).price, 8.5);
+  assert.deepEqual(buildTotals(menu, item("empanada"), "each", { "empanada-filling": ["ham-cheese"] }).allergens, ["milk", "eggs", "wheat"]);
+  for (const id of ["green-tea", "black-tea", "mango-tea"]) assert.deepEqual(item(id).temperature, ["hot", "iced"]);
+  const mix = buildTotals(menu, item("bubbly-refresher"), "24oz", { "refresher-flavors": ["grape", "strawberry"] });
+  assert.equal(mix.price, 5.75, "mixing flavors is free");
+  assert.equal(mix.caffeineMg, null);
+  assert.ok(dietItems(menu, "gluten-free").some((i) => i.id === "bubbly-refresher"));
 });

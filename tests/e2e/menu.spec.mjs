@@ -48,11 +48,12 @@ test("item sheet: oat milk changes price, calories and allergens", async ({ page
 test("search: plain language in English and Spanish", async ({ page }) => {
   await page.goto("/#search");
   await page.fill("#q", "dairy-free drinks under 200 calories");
-  await expect(page.locator("#result-count")).toHaveText("2 items");
+  await expect(page.locator("#result-count")).toHaveText("6 items");
   await expect(page.locator("#results")).toContainText("Cafecito");
   await expect(page.locator("#results")).toContainText("Cuban cold brew");
+  await expect(page.locator("#results")).toContainText("Bubbly refresher");
   await page.fill("#q", "bebidas sin lácteos menos de 200 calorías");
-  await expect(page.locator("#result-count")).toHaveText("2 items");
+  await expect(page.locator("#result-count")).toHaveText("6 items");
 });
 
 test("filters: chips narrow results and the summary counts them", async ({ page }) => {
@@ -61,7 +62,7 @@ test("filters: chips narrow results and the summary counts them", async ({ page 
   await page.getByRole("button", { name: /^Vegan$/ }).click();
   await expect(page.locator("#filters-summary")).toContainText("1");
   await expect(page.locator("#results article").first()).toBeVisible();
-  expect(await page.locator("#results article h3").allTextContents()).toEqual(["Cafecito", "Oat milk lavender latte", "Cuban cold brew", "Vegan banana bread", "Avocado toast", "Overnight oats", "Tropical fruit cup"]);
+  expect(await page.locator("#results article h3").allTextContents()).toEqual(["Cafecito", "Oat milk lavender latte", "Cuban cold brew", "Vegan banana bread", "Avocado toast", "Overnight oats", "Tropical fruit cup", "Green tea", "Black tea", "Mango tea", "Bubbly refresher", "Hash browns"]);
 });
 
 test("Spanish: one tap switches text and <html lang>, and it is remembered", async ({ page }) => {

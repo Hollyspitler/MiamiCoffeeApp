@@ -409,6 +409,17 @@
         },
         "nutritionSource": {
           "$ref": "#/$defs/nutritionSource"
+        },
+        "removesDietary": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "vegan",
+              "vegetarian"
+            ]
+          },
+          "uniqueItems": true,
+          "description": "e.g. bacon makes a vegetarian item not vegetarian; shown on the option"
         }
       }
     },

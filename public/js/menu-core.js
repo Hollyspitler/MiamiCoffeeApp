@@ -11,7 +11,7 @@ export const STRINGS = {
   en: {
     appName: "Miami Coffee Co.", menu: "Menu", search: "Search", info: "Info", language: "Español", languageLabel: "Ver en español",
     contains: "Contains", mayContain: "May contain", noAllergens: "No major allergens in the recipe.",
-    adds: "adds", removes: "removes", soldOut: "Sold out today", backSoon: "Back soon",
+    adds: "adds", removes: "removes", notDiet: { vegetarian: "not vegetarian", vegan: "not vegan" }, soldOut: "Sold out today", backSoon: "Back soon",
     est: "est.", estExplain: "Estimated from USDA FoodData Central and recipe data. Staff are confirming it.",
     caffeine: "mg caffeine", caffeineLong: "milligrams of caffeine", calories: "calories", size: "Size", options: "Options",
     optional: "Optional", chooseOne: "Choose 1", upTo: "Choose up to {n}", close: "Close", total: "Your build",
@@ -48,7 +48,7 @@ export const STRINGS = {
   es: {
     appName: "Miami Coffee Co.", menu: "Menú", search: "Buscar", info: "Info", language: "English", languageLabel: "View in English",
     contains: "Contiene", mayContain: "Puede contener", noAllergens: "Sin alérgenos principales en la receta.",
-    adds: "agrega", removes: "quita", soldOut: "Agotado hoy", backSoon: "Vuelve pronto",
+    adds: "agrega", removes: "quita", notDiet: { vegetarian: "no es vegetariano", vegan: "no es vegano" }, soldOut: "Agotado hoy", backSoon: "Vuelve pronto",
     est: "est.", estExplain: "Estimado con datos de USDA FoodData Central y de la receta. El personal lo está confirmando.",
     caffeine: "mg de cafeína", caffeineLong: "miligramos de cafeína", calories: "calorías", size: "Tamaño", options: "Opciones",
     optional: "Opcional", chooseOne: "Elige 1", upTo: "Elige hasta {n}", close: "Cerrar", total: "Tu pedido",
@@ -134,6 +134,7 @@ export function optionAllergenNote(item, option, lang = "en") {
   const removes = (option.removesAllergens ?? []).filter((a) => item.allergens.includes(a));
   if (adds.length) parts.push(`${s.adds} ${words(adds, lang)}`);
   if (removes.length) parts.push(`${s.removes} ${words(removes, lang)}`);
+  for (const d of option.removesDietary ?? []) if (item.dietary?.includes(d) && s.notDiet[d]) parts.push(s.notDiet[d]);
   return parts.join("; ");
 }
 
