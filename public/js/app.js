@@ -3,12 +3,12 @@
 import {
   t, ALLERGENS, DIETS, formatPrice, calorieLabel, priceRange, containsLine, mayContainLine, optionAllergenNote,
   calorieDelta, deltaLabel, defaultSelections, buildTotals, buildSummary, itemState, filterItems, parseQuery, isEstimated,
-  dietItems, dairyFreeSwaps,
+  dietItems, dairyFreeSwaps, todaysSpecial,
 } from "./menu-core.js";
 import { h, add, clear } from "./dom.js";
 
 const state = {
-  lang: pickLang(), menu: null, live: {}, liveStale: false, tab: "home",
+  lang: pickLang(), menu: null, live: {}, liveStale: false, special: null, tab: "home",
   filters: { categoryId: null, diet: [], allergenFree: [], temp: null, caffeine: null, maxCal: null }, query: "",
   installEvent: null, lastFocus: null,
 };
@@ -41,12 +41,14 @@ async function loadAvailability() {
     if (!res.ok) throw new Error(String(res.status));
     const body = await res.json();
     state.live = body.items ?? {};
+    state.special = body.special ?? null;
     state.liveStale = res.headers.get("X-From-Cache") === "1";
   } catch {
     state.liveStale = true;
   }
   renderBanners();
   renderMenu();
+  renderHome();
   if (state.tab === "search") renderResults();
 }
 
@@ -323,11 +325,25 @@ function renderResults() {
 }
 
 // ---------- home: about Coffee Co. ----------
+function specialBanner() {
+  const sp = state.menu && todaysSpecial(state.menu, state.special, state.live);
+  if (!sp) return null;
+  const { item, note } = sp;
+  const open = (e) => openSheet(item, e.currentTarget);
+  return h("section", { class: "special-banner", "aria-labelledby": "special-h" },
+    h("p", { class: "special-label", id: "special-h" }, h("span", { "aria-hidden": "true" }, "☀️ "), s().specialTitle),
+    h("h3", { class: "special-name" }, item.name[state.lang]),
+    h("p", { class: "special-price" }, priceRange(item, state.lang)),
+    h("p", { class: "special-note" }, note?.[state.lang] ?? item.description?.[state.lang] ?? ""),
+    h("button", { type: "button", class: "btn-primary", onclick: open, "aria-label": `${s().specialSee}: ${item.name[state.lang]}` }, s().specialSee));
+}
+
 function renderHome() {
   const box = clear($("home-body"));
   const block = (icon, title, ...body) => h("section", { class: "home-block" },
     h("h3", {}, h("span", { class: "home-icon", "aria-hidden": "true" }, icon), title), ...body);
   add(box,
+    specialBanner(),
     h("p", { class: "home-intro" }, s().aboutIntro),
     block("🌴", s().cultureTitle, h("p", {}, s().cultureBody)),
     block("🥑", s().freshTitle, h("p", {}, s().freshBody)),

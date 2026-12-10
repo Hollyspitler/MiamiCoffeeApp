@@ -34,6 +34,8 @@ export function semanticCheck(m) {
     }
     if (it.nutritionSource?.status === "estimated") warnings.push(`${it.id}: nutrition is estimated (labelled "est." until confirmed)`);
   }
+  const itemIds = new Set(m.items.map((i) => i.id));
+  for (const [day, sp] of Object.entries(m.dailySpecials ?? {})) if (!itemIds.has(sp.itemId)) errors.push(`dailySpecials.${day}: unknown item "${sp.itemId}"`);
   return { errors, warnings };
 }
 

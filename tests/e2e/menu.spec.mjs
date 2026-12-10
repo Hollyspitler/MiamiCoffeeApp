@@ -56,6 +56,24 @@ test("home is the first page; the menu is one tap away", async ({ page }) => {
   await expect(page.locator("#view-menu")).toBeVisible();
 });
 
+test("home: today's special banner shows the weekly pick and opens its details", async ({ page }) => {
+  const menu = JSON.parse(readFileSync(new URL("../../data/menu.json", import.meta.url), "utf8"));
+  const day = new Intl.DateTimeFormat("en-US", { timeZone: "America/New_York", weekday: "short" }).format(new Date()).toLowerCase().slice(0, 3);
+  const sp = menu.dailySpecials[day];
+  const item = menu.items.find((it) => it.id === sp.itemId);
+  await page.goto("/");
+  const banner = page.locator(".special-banner");
+  await expect(banner).toContainText("Today's special");
+  await expect(banner.getByRole("heading", { level: 3 })).toHaveText(item.name.en);
+  await expect(banner).toContainText(sp.note.en);
+  await banner.getByRole("button", { name: `See it: ${item.name.en}` }).click();
+  await expect(page.locator("#item-sheet")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await page.getByRole("button", { name: "Ver en español" }).click();
+  await expect(banner).toContainText("Especial de hoy");
+  await expect(banner).toContainText(sp.note.es);
+});
+
 test("home tab: About Coffee Co. with culture, fresh food, allergies and hours, in both languages", async ({ page }) => {
   await page.goto("/#menu");
   await page.getByRole("navigation", { name: "Sections" }).getByRole("link", { name: "Home" }).click();

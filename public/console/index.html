@@ -117,6 +117,23 @@
       </section>
 
       <section id="panel-today" class="panel" aria-labelledby="today-h" hidden>
+        <h2 id="special-h">Today's special</h2>
+        <p class="fine">Shown at the top of the Home page at the item's normal price. Your pick lasts until midnight (Miami time); after that the weekly special from the menu shows again.</p>
+        <p id="special-current" class="fine"></p>
+        <form id="special-form" class="stack">
+          <label for="special-item">Special item</label>
+          <select id="special-item"></select>
+          <label for="special-note-en">Note in English (optional)</label>
+          <input id="special-note-en" maxlength="140" autocomplete="off">
+          <label for="special-note-es">Note in Spanish (optional)</label>
+          <input id="special-note-es" maxlength="140" autocomplete="off" lang="es">
+          <div class="row">
+            <button type="submit" class="btn-primary">Set today's special</button>
+            <button type="button" id="special-clear" class="btn-secondary">Use the weekly special</button>
+          </div>
+        </form>
+        <p id="special-msg" class="msg" role="status"></p>
+
         <h2 id="today-h">Sold out today</h2>
         <p class="fine">Flags reset at midnight (Miami time). Customers see "Sold out today" within about a minute.</p>
         <div id="today-list" class="stack"></div>

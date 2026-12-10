@@ -3,6 +3,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
+  todaysSpecial, weekdayKey,
   formatPrice, calorieLabel, deltaLabel, calorieDelta, containsLine, mayContainLine, optionAllergenNote, buildTotals,
   buildSummary, itemState, parseQuery, filterItems, fdaRound, shopDay, itemDiff, lineDiff, STRINGS, dietItems, dairyFreeSwaps,
 } from "../../public/js/menu-core.js";
@@ -162,4 +163,19 @@ test("grilled cheese, burrito, empanada, teas and bubbly refreshers", () => {
   assert.equal(mix.price, 5.75, "mixing flavors is free");
   assert.equal(mix.caffeineMg, null);
   assert.ok(dietItems(menu, "gluten-free").some((i) => i.id === "bubbly-refresher"));
+});
+
+test("today's special: weekly pick by Miami weekday, staff override wins, sold-out or unknown items are hidden", () => {
+  const sun = new Date("2026-12-13T15:00:00Z"), sat = new Date("2026-12-12T15:00:00Z");
+  assert.equal(weekdayKey(sun), "sun");
+  assert.equal(weekdayKey(new Date("2026-12-13T03:00:00Z")), "sat", "10 p.m. Saturday in Miami is still Saturday");
+  assert.equal(todaysSpecial(menu, null, {}, sun).item.id, menu.dailySpecials.sun.itemId);
+  assert.equal(todaysSpecial(menu, null, {}, sat).note.es, menu.dailySpecials.sat.note.es);
+  const o = todaysSpecial(menu, { itemId: "cafecito", note: { en: "Hi", es: "Hola" } }, {}, sun);
+  assert.equal(o.item.id, "cafecito");
+  assert.equal(o.note.es, "Hola");
+  assert.equal(todaysSpecial(menu, { itemId: "cafecito" }, { cafecito: { soldOut: true } }, sun), null);
+  assert.equal(todaysSpecial(menu, { itemId: "ghost" }, {}, sun), null);
+  assert.equal(todaysSpecial({ ...menu, dailySpecials: undefined }, null, {}, sun), null);
+  for (const d of ["sun", "mon", "tue", "wed", "thu", "fri", "sat"]) assert.ok(menu.dailySpecials[d], `${d} has a special`);
 });

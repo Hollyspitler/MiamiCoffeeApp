@@ -21,6 +21,14 @@ test("the shipped menu is valid", () => {
   assert.equal(r.valid, true, r.errors.join("\n"));
 });
 
+test("validator: a daily special must point at a real item", () => {
+  const m = menu();
+  m.dailySpecials.mon.itemId = "ghost";
+  const r = validateMenu(m);
+  assert.equal(r.valid, false);
+  assert.ok(r.errors.some((e) => e.includes('dailySpecials.mon: unknown item "ghost"')), r.errors.join("\n"));
+});
+
 test("validator rejects contradictions, bad references, duplicates and bad prices", () => {
   const cases = [
     [(m) => { m.items[0].dietary.push("vegan"); }, /marked vegan but contains milk/],
