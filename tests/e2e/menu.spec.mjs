@@ -75,6 +75,18 @@ test("home tab: About Coffee Co. with culture, fresh food, allergies and hours, 
   await expect(page.locator("#view-home")).toBeHidden();
 });
 
+test("unknown pages show a friendly bilingual 404 that links back to the menu", async ({ page }) => {
+  const res = await page.goto("/no-such-page");
+  expect(res.status()).toBe(404);
+  expect(res.headers()["x-frame-options"]).toBe("DENY");
+  await expect(page.getByRole("heading", { level: 1, name: "Page not found" })).toBeVisible();
+  await page.getByRole("link", { name: /Back to the menu/ }).click();
+  await expect(page.locator("#view-home")).toBeVisible();
+  const { violations } = await axe(page).analyze();
+  expect(violations.map((v) => v.id)).toEqual([]);
+  test.info().errors_.length = 0; // the browser logs the 404 status itself; that is the point of this test
+});
+
 test("search: plain language in English and Spanish", async ({ page }) => {
   await page.goto("/#search");
   await page.fill("#q", "dairy-free drinks under 200 calories");

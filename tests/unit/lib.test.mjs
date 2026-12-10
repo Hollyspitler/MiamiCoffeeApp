@@ -183,3 +183,39 @@ test("build: the console only ever gets a publishable key, and the CSP must name
   assert.throws(() => checkSupabaseConfig(url, null, toml), /both/);
   assert.doesNotThrow(() => checkSupabaseConfig("http://localhost:4173/__supabase", "sb_publishable_local", toml));
 });
+
+// ---------- request hardening (http.mjs) ----------
+import { readJson, json as jsonResponse, HttpError } from "../../netlify/functions/_lib/http.mjs";
+
+const jsonReq = (body, headers = {}) =>
+  new Request("http://localhost/api/x", { method: "POST", headers: { "content-type": "application/json", ...headers }, body });
+
+test("readJson: counts bytes (not characters), refuses big declared or streamed bodies, wrong types and bad JSON", async () => {
+  assert.deepEqual(await readJson(jsonReq('{"a":1}'), 100), { a: 1 });
+  assert.deepEqual(await readJson(jsonReq('{"t":"cafecito ☕"}'), 100), { t: "cafecito ☕" });
+  // 30 characters but 90 bytes: over a 64-byte limit
+  const multibyte = JSON.stringify({ t: "☕".repeat(28) });
+  assert.ok(multibyte.length < 64 && Buffer.byteLength(multibyte) > 64);
+  await assert.rejects(readJson(jsonReq(multibyte), 64), (e) => e instanceof HttpError && e.status === 413);
+  await assert.rejects(readJson(jsonReq("{}", { "content-length": "999999" }), 64), (e) => e.status === 413);
+  await assert.rejects(readJson(jsonReq("{}", { "content-type": "text/plain" })), (e) => e.status === 415);
+  await assert.rejects(readJson(jsonReq("{nope")), (e) => e.status === 400);
+  assert.deepEqual(await readJson(new Request("http://localhost/api/x", { method: "POST" })), {});
+});
+
+test("API responses can't be framed, run scripts or be read cross-origin", () => {
+  const h = jsonResponse({ ok: true }).headers;
+  assert.equal(h.get("content-security-policy"), "default-src 'none'; frame-ancestors 'none'");
+  assert.equal(h.get("x-frame-options"), "DENY");
+  assert.equal(h.get("cross-origin-resource-policy"), "same-origin");
+  assert.equal(h.get("x-content-type-options"), "nosniff");
+  assert.equal(h.get("cache-control"), "no-store");
+});
+
+test("netlify.toml: site pages send the hardened headers", () => {
+  const toml = readFileSync(new URL("../../netlify.toml", import.meta.url), "utf8");
+  for (const line of ['X-Frame-Options = "DENY"', 'Cross-Origin-Opener-Policy = "same-origin"',
+    'Cross-Origin-Resource-Policy = "same-origin"', "includeSubDomains", "frame-ancestors 'none'", "object-src 'none'"]) {
+    assert.ok(toml.includes(line), `missing: ${line}`);
+  }
+});

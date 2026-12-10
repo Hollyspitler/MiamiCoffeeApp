@@ -242,3 +242,10 @@ main:focus { outline: none; }
 .home-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 1rem 0 0; }
 .home-actions a { text-decoration: none; display: inline-flex; align-items: center; }
 @media (prefers-color-scheme: dark) { .home-intro { color: var(--text); } }
+
+/* ---------- 404 page ---------- */
+.not-found { max-width: 32rem; margin: 18vh auto 0; padding: 0 1.25rem; text-align: center; }
+.not-found h1 { color: var(--brand); margin-bottom: .5rem; }
+.not-found p { color: var(--muted); }
+.not-found a.pill { display: inline-block; margin-top: 1rem; text-decoration: none; }
+@media (prefers-color-scheme: dark) { .not-found h1 { color: var(--text); } }

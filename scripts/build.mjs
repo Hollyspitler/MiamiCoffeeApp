@@ -100,7 +100,7 @@ if (process.argv[1] === new URL(import.meta.url).pathname) {
   console.log(`auth  supabase-js bundled; console config ${sbUrl ? `for ${new URL(sbUrl).host}` : "not set (console shows setup message)"}`);
 
   // 5. Service worker. The shell list is every file in public/ except data, menu photos, console and sw.js itself.
-  const SHELL_SKIP = [/^data\//, /^images\/menu\//, /^console\//, /^vendor\//, /^sw\.js$/, /^_headers$/, /\.map$/, /(^|\/)\./];
+  const SHELL_SKIP = [/^data\//, /^images\/menu\//, /^console\//, /^vendor\//, /^sw\.js$/, /^404\.html$/, /^_headers$/, /\.map$/, /(^|\/)\./];
   const files = (function list(dir) {
     return readdirSync(dir).flatMap((f) => (statSync(join(dir, f)).isDirectory() ? list(join(dir, f)) : [join(dir, f)]));
   })(p("public")).map((f) => relative(p("public"), f)).filter((f) => !SHELL_SKIP.some((r) => r.test(f))).sort();
