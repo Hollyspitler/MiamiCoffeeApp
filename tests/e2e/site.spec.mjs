@@ -124,7 +124,10 @@ test("concierge: answers from the menu, refuses to say 'safe', and sends severe 
 
 test("visit, story, catering and club: placeholders are honest, forms don't send without an address", async ({ page }) => {
   await page.goto("/#visit");
-  await expect(page.locator("#visit-body")).toContainText("Address coming soon.");
+  await expect(page.locator("#visit-body address")).toContainText("777 Glades Road");
+  await expect(page.locator("#visit-body address")).toContainText("Boca Raton, FL 33431");
+  await expect(page.locator("#visit-body").getByRole("link", { name: "Directions" })).toHaveAttribute("href", /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=777%20Glades%20Road/);
+  await expect(page.locator("#visit-body").getByRole("link", { name: "(561) 297-3000" })).toHaveAttribute("href", "tel:5612973000");
   await expect(page.locator("#visit-body .hours-table tr")).toHaveCount(7);
   await expect(page.locator("#visit-body .open-label")).toBeVisible();
   await page.goto("/#story");

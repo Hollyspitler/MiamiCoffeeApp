@@ -1,21 +1,61 @@
 {
-  "$comment": "Shop details for the customer site. Values set to null are PLACEHOLDERS the owner must fill (see docs/placeholders.md). Edited in Claude Code with review, not by the Agent Console (D5).",
+  "$comment": "Shop details for the customer site. Values set to null are PLACEHOLDERS the owner must fill (see docs/placeholders.md). Edited in Claude Code with review, not by the Agent Console (D5). SCHOOL PROJECT: address and phone are Florida Atlantic University's main campus (fau.edu/about/contact), used as stand-ins; replace with the real shop's before any real launch.",
   "name": "Miami Coffee Co.",
   "url": "https://miami-best-coffee-shop.netlify.app",
   "timezone": "America/New_York",
   "orderUrl": null,
-  "address": null,
-  "phone": null,
+  "address": {
+    "street": "777 Glades Road",
+    "city": "Boca Raton",
+    "region": "FL",
+    "postalCode": "33431"
+  },
+  "phone": "(561) 297-3000",
   "mapUrl": null,
   "hoursConfirmed": false,
   "hours": {
-    "mon": [["06:00", "15:00"]],
-    "tue": [["06:00", "15:00"]],
-    "wed": [["06:00", "15:00"]],
-    "thu": [["06:00", "15:00"]],
-    "fri": [["06:00", "15:00"]],
-    "sat": [["06:00", "15:00"]],
-    "sun": [["06:00", "15:00"]]
+    "mon": [
+      [
+        "06:00",
+        "15:00"
+      ]
+    ],
+    "tue": [
+      [
+        "06:00",
+        "15:00"
+      ]
+    ],
+    "wed": [
+      [
+        "06:00",
+        "15:00"
+      ]
+    ],
+    "thu": [
+      [
+        "06:00",
+        "15:00"
+      ]
+    ],
+    "fri": [
+      [
+        "06:00",
+        "15:00"
+      ]
+    ],
+    "sat": [
+      [
+        "06:00",
+        "15:00"
+      ]
+    ],
+    "sun": [
+      [
+        "06:00",
+        "15:00"
+      ]
+    ]
   },
   "ownerStory": null,
   "cateringEmail": null,
@@ -23,9 +63,21 @@
   "menuguard": {
     "salesEmail": null,
     "plans": [
-      { "id": "cafe", "name": "Café", "priceMonthly": 49 },
-      { "id": "cafe-pro", "name": "Café Pro", "priceMonthly": 99 },
-      { "id": "group", "name": "Group", "priceMonthly": null }
+      {
+        "id": "cafe",
+        "name": "Café",
+        "priceMonthly": 49
+      },
+      {
+        "id": "cafe-pro",
+        "name": "Café Pro",
+        "priceMonthly": 99
+      },
+      {
+        "id": "group",
+        "name": "Group",
+        "priceMonthly": null
+      }
     ]
   }
 }

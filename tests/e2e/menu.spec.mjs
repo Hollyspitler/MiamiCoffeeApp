@@ -86,7 +86,7 @@ test("home: promise, Menu / Order ahead / Directions, open-now label, today's sp
   await expect(home).toContainText("Strong cafecito, fresh food");
   await expect(home.getByRole("link", { name: "See the menu" })).toBeVisible();
   await expect(home).toContainText("Order ahead · coming soon"); // [ORDER LINK] placeholder
-  await expect(home.getByRole("link", { name: "Directions" })).toHaveAttribute("href", "#visit"); // [ADDRESS] placeholder
+  await expect(home.getByRole("link", { name: "Directions" })).toHaveAttribute("href", /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=777%20Glades%20Road/); // FAU stand-in address
   await expect(home.locator(".open-label")).toContainText(/Open now · until 3:00 p\.m\.|Closed · opens/);
   await expect(home.getByRole("heading", { level: 3, name: "Today's special" })).toBeVisible();
   await expect(home.getByRole("heading", { level: 3, name: "Our story" })).toBeVisible();

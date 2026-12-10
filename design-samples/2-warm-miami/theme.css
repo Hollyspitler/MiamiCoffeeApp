@@ -1,0 +1,34 @@
+/* Direction 2: Warm Miami. Sunset cream, espresso type, one flamingo-pink accent, bold display type, big rounded shapes. */
+:root {
+  --bg: #fff3e4; --surface: #fffdf9; --text: #2a1a10; --muted: #5a4434; --brand: #3b2416;
+  --accent: #b8134f; --accent-soft: #ffdbe7; --line: #f0d9bf; --radius: 1.75rem;
+  --shadow: 0 10px 30px rgba(184, 19, 79, 0.10);
+  --glass: #3b2416; --glass-solid: #3b2416; --serif: "Inter Display", "Inter", -apple-system, sans-serif; color-scheme: light;
+}
+body { font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif; }
+.topbar.glass { background: #3b2416 !important; color: #fff3e4; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.topbar .brand { color: #fff3e4; font-weight: 800; letter-spacing: -0.02em; }
+.topbar .brand-mark { background: #ffb3c9; color: #3b2416; }
+.topbar .lang select { background: #4e3324; color: #fff3e4; border-color: #6b4a36; }
+.topbar .switch-track { background: #8d7362; }
+.topbar .switch[aria-checked="true"] .switch-track { background: #ff8fb4; }
+.topbar .allergy-summary, .topbar .allergy-summary * { color: #ffc6d8 !important; }
+.topbar .switch, .topbar label { color: #fff3e4; }
+.hero { border-radius: 2.25rem; background: #c4365d; }
+.hero-img::after { background: linear-gradient(180deg, rgba(43,14,22,0) 30%, rgba(43,14,22,.72) 62%, rgba(43,14,22,.9) 100%); }
+.hero .kicker { color: #ffd27a; }
+.hero-title { font-weight: 800; letter-spacing: -0.035em; font-size: clamp(2.6rem, 11.5vw, 4.2rem); }
+.hero .btn-primary { background: #ffd27a; color: #2a1a10; border-color: #ffd27a; }
+.btn-primary, .btn-secondary, .pill, .chip { border-radius: 999px; font-weight: 700; }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.section-title, .view > h2, .page-title { font-weight: 800; letter-spacing: -0.03em; }
+.special { background: linear-gradient(160deg, #ffe1c2, #ffd3e0); border: 0; }
+.special-name { font-weight: 800; letter-spacing: -0.02em; }
+.promo-allergy { background: #3b2416; color: #fff3e4; border-radius: var(--radius); padding: 1.25rem; }
+.promo-allergy .section-title { color: #fff3e4; }
+.promo-allergy .btn-primary { background: #ffd27a; color: #2a1a10; border-color: #ffd27a; }
+.card { border: 0; }
+.cat-nav .pill[aria-current="true"], .cat-nav .pill.is-active { background: var(--accent); color: #fff; }
+.tabbar.glass { background: #3b2416 !important; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
+.tab { color: #fff3e4; }
+.tab[aria-current="page"] { background: #ffb3c9; color: #2a1a10; }

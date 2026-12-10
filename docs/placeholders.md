@@ -7,8 +7,8 @@ Everything below is shown on the site as an honest placeholder ("coming soon", "
 | Placeholder | Field | Where it shows |
 |---|---|---|
 | **ORDER LINK** | `orderUrl` (https://…) | Home "Order ahead" button (shows "coming soon" until set) |
-| **ADDRESS** | `address` `{ street, city, region, postalCode }` | Visit us, Home "Directions" (Google Maps link is built from it), schema.org |
-| **PHONE** | `phone` | Visit us, schema.org |
+| **ADDRESS** (school-project stand-in: FAU, 777 Glades Road, Boca Raton, FL 33431) | `address` `{ street, city, region, postalCode }` | Visit us, Home "Directions" (Google Maps link is built from it), schema.org |
+| **PHONE** (school-project stand-in: FAU main line, (561) 297-3000) | `phone` | Visit us, schema.org |
 | **HOURS** | `hours` per day, then `hoursConfirmed: true` | Open-now label, Visit us table, concierge, schema.org. Today: 6:00 a.m.–3:00 p.m. every day, marked "Hours to be confirmed" |
 | **OWNER STORY** | `ownerStory` `{ en, es, ht }` (paragraphs separated by a blank line) | Our story page, Home teaser |
 | **CATERING EMAIL** | `cateringEmail` | "Colada for the office" form |

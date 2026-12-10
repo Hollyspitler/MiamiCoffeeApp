@@ -1,0 +1,29 @@
+/* Direction 3: Dark luxe. Near-black espresso, warm ivory type, one gold accent, thin rules, quiet serif. */
+:root {
+  --bg: #120c08; --surface: #1c130d; --text: #f2e8dc; --muted: #c8b6a3; --brand: #f2e8dc;
+  --accent: #d6b26b; --accent-soft: #2e2415; --line: #3a2c20; --radius: 0.6rem;
+  --shadow: 0 12px 32px rgba(0, 0, 0, 0.55); --sold: #ffb3b3; --ok: #9fe0b8; --warn-bg: #3a2a10; --warn-text: #ffd88a;
+  --glass: rgba(18, 12, 8, 0.86); --glass-solid: #120c08; --glass-edge: rgba(214, 178, 107, 0.18);
+  --serif: "Caladea", "Iowan Old Style", Georgia, serif; color-scheme: dark;
+}
+body { font-family: "Inter", -apple-system, "Segoe UI", Roboto, sans-serif; }
+.topbar { border-bottom: 1px solid var(--line) !important; }
+.topbar-row .brand { font-weight: 400; letter-spacing: 0.08em; text-transform: uppercase; font-size: 1.05rem; }
+.brand-mark { background: transparent; color: var(--accent); border: 1px solid var(--accent); font-family: var(--serif); font-weight: 400; }
+.hero { border-radius: 0; margin: 0 -1rem; min-height: min(42rem, 86dvh); background: #0b0705; }
+.hero-img::after { background: linear-gradient(180deg, rgba(8,5,3,0) 25%, rgba(8,5,3,.8) 60%, rgba(8,5,3,.96) 100%); }
+.hero .kicker { color: var(--accent); letter-spacing: 0.32em; font-weight: 500; }
+.hero-title { font-weight: 400; letter-spacing: 0; color: #f6eee4; }
+.hero .btn-primary, .btn-primary { background: var(--accent); color: #120c08; border-color: var(--accent); }
+.hero .btn-secondary, .btn-secondary { background: transparent; color: var(--accent); border-color: rgba(214,178,107,.7); }
+.btn-primary, .btn-secondary, .pill, .chip { border-radius: 0.35rem; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.8rem; }
+.hero .open-label { border-color: rgba(214,178,107,.45); }
+.section-title { color: var(--accent); font-weight: 400; font-size: 0.95rem; text-transform: uppercase; letter-spacing: 0.24em;
+  display: flex; align-items: center; gap: 0.75rem; }
+.section-title::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+.view > h2, .page-title { font-weight: 400; color: #f6eee4; }
+.special { border-color: #4a3a22; }
+.special-name { font-weight: 400; font-size: 1.75rem; }
+.card { border-color: var(--line); }
+.tab[aria-current="page"] { background: var(--accent); color: #120c08; }
+.ph-label { background: rgba(18,12,8,.85); color: #f2e8dc; }

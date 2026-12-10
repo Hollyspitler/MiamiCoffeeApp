@@ -175,8 +175,9 @@ test("MenuGuard calculator: items × the café's own quotes vs $49/month", () =>
 
 test("site.json: valid, placeholders listed, no map link without an address", () => {
   assert.deepEqual(checkSite(site), []);
-  assert.ok(placeholders(site, menu).includes("address"));
-  assert.equal(mapsLink(site), null);
+  assert.ok(!placeholders(site, menu).includes("address"), "school-project stand-in address (FAU) is set");
+  assert.match(mapsLink(site), /query=777%20Glades%20Road%2C%20Boca%20Raton%2C%20FL%2C%2033431$/);
+  assert.equal(mapsLink({ ...site, address: null, mapUrl: null }), null);
   assert.match(mapsLink({ address: { street: "1 Main St", city: "Miami", region: "FL", postalCode: "33101" } }), /^https:\/\/www\.google\.com\/maps\/search\/\?api=1&query=1%20Main%20St/);
   assert.deepEqual(checkSite({ name: "x", hours: { mon: [["15:00", "06:00"]] }, orderUrl: "http://x" }).length, 2);
 });
@@ -187,7 +188,8 @@ test("JSON-LD: CafeOrCoffeeShop + Menu, no placeholders, no estimated nutrition,
   assert.equal(ld["@type"], "CafeOrCoffeeShop");
   assert.equal(ld.hasMenu["@type"], "Menu");
   assert.ok(ld.hasMenu.hasMenuSection.every((s) => s["@type"] === "MenuSection" && s.hasMenuItem.every((i) => i["@type"] === "MenuItem" && i.offers.priceCurrency === "USD")));
-  assert.equal(ld.address, undefined);
+  assert.equal(ld.address.streetAddress, "777 Glades Road");
+  assert.equal(ld.address.addressLocality, "Boca Raton");
   assert.equal(ld.openingHoursSpecification, undefined, "hours are placeholders until confirmed");
   const withNutrition = ld.hasMenu.hasMenuSection.flatMap((sec) => sec.hasMenuItem).filter((i) => i.nutrition).map((i) => i.name);
   const confirmed = menu.items.filter((i) => i.nutritionSource.status === "confirmed").map((i) => i.name.en);
