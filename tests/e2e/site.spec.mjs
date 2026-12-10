@@ -138,12 +138,13 @@ test("visit, story, catering and club: placeholders are honest, forms don't send
   await expect(page.locator("#story-body")).toContainText("We are Abdur, Naomi and Holly");
   await expect(page.locator("#story-body")).toContainText("Ordering with a food allergy should never feel like a gamble");
   await expect(page.locator("#story-body .cofounders")).toContainText("Co-founder");
+  await expect(page.locator("#story-body .cofounder-card")).toHaveCount(3);
   await expect(page.locator("#story-body")).not.toContainText("coming soon");
   await page.getByLabel("Language").selectOption("es");
   await expect(page.locator("#story-body")).toContainText("Somos Abdur, Naomi y Holly");
-  await page.getByLabel("Language").selectOption("ht");
+  await page.locator("#lang-select").selectOption("ht");
   await expect(page.locator("#story-body")).toContainText("Abdur, Naomi ak Holly");
-  await page.getByLabel("Language").selectOption("en");
+  await page.locator("#lang-select").selectOption("en");
   await page.goto("/#catering");
   await expect(page.locator("#catering-body")).toContainText("Colada for the office");
   await page.getByRole("button", { name: "Send request" }).click();

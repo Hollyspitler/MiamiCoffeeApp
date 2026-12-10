@@ -483,7 +483,7 @@ function renderResults() {
 function placeholderImg(name, cls = "ph-img") {
   return h("figure", { class: `ph ${cls}` },
     h("img", { src: `/images/placeholders/${name}.svg`, alt: "", width: 1200, height: 900, decoding: "async", loading: name === "hero" ? "eager" : "lazy" }),
-    h("figcaption", { class: "ph-label" }, ss().photoPlaceholder));
+    h("figcaption", { class: "ph-label" }, ss().illustrationLabel));
 }
 function openLabel() {
   const site = state.site;
@@ -673,7 +673,7 @@ function renderStory() {
       : h("p", { class: "tbd-text" }, L.storyTbd),
     founders.length ? h("section", { class: "cofounders", "aria-labelledby": "cofounders-h" },
       h("h3", { id: "cofounders-h", class: "section-title" }, L.cofoundersTitle),
-      h("ul", { class: "team" }, founders.map((n) => h("li", { class: "team-member" },
+      h("ul", { class: "team cofounder-list" }, founders.map((n) => h("li", { class: "cofounder-card" },
         h("span", { class: "avatar", "aria-hidden": "true" }, n.charAt(0)),
         h("span", {}, h("span", { class: "team-name" }, n), h("span", { class: "team-role" }, L.cofounderRole)))))) : null,
     h("div", { class: "home-actions" },
