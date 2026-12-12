@@ -623,3 +623,8 @@ html { scroll-padding-top: 9rem; scroll-padding-bottom: 6rem; } /* sticky top ba
 .save-wrap { margin: 0.4rem 0; }
 .save-btn { gap: 0.3rem; }
 .recall-optin { margin-top: 0.5rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 0.8rem; }
+
+/* ---------- Phase 5: label reading (console owner tools, #tools demo) ---------- */
+.file-input { max-width: 100%; width: 100%; box-sizing: border-box; }
+.label-read { margin-top: 0.8rem; }
+.label-read h4 { margin: 0.8rem 0 0.3rem; }

@@ -104,6 +104,63 @@ export async function mountOwnerTools(root, ctx) {
       } catch (e) { fail(lbOut, e); }
     } }, "Check this label"), lbOut);
 
+  // ----- Read a supplier label (AI vision; demo = sample only) -----
+  const lrOut = h("div", { "aria-live": "polite", id: "labelread-out" });
+  const showReading = async (r) => {
+    const rd = r.reading, imp = r.impact;
+    const row = (k, list) => (list.length ? h("li", {}, h("strong", {}, `${k}: `), list.map((x) => `${x.id} (“${x.quote}”)`).join("; ")) : null);
+    const E2 = live ? null : E;
+    const affected = imp ? imp.items.map((i) => h("li", { class: i.needsChange ? "" : "fine" }, `${i.name.en} · ${i.where === "recipe" ? "base recipe" : "option"} · ${i.needsChange ? i.changes.filter((c) => !c.already).map((c) => `${c.kind === "contains" ? "Contains" : "May contain"}: + ${c.allergen}`).join(", ") : "already lists this"}`)) : [];
+    const card = h("div", { class: "label-read", id: "labelread-result" },
+      ...r.warnings.map((w) => h("p", { class: "notice", role: "note" }, `⚠ ${w}`)),
+      h("p", { class: "fine" }, r.source === "sample" ? "Source: sample (no AI call)" : "Source: Claude vision (sonnet)"),
+      h("h4", {}, "What the label says"),
+      h("ul", { class: "stats-list", id: "labelread-fields" }, h("li", {}, h("strong", {}, "Product: "), `${rd.productName.value} (“${rd.productName.quote}”)`),
+        h("li", {}, h("strong", {}, "Ingredients: "), rd.ingredients.join(", ") || "none read"),
+        row("Contains", rd.contains), row("May contain / facility", rd.mayContain), row("Other ingredients", rd.sensitivities), row("May contain (other)", rd.maySensitivities)),
+      imp ? h("div", {}, h("h4", {}, `Allergen diff on the menu: ${imp.counts.items} item${imp.counts.items === 1 ? "" : "s"}, ${imp.counts.options} option${imp.counts.options === 1 ? "" : "s"} affected, ${imp.counts.itemsChanged} need a change`),
+        h("ul", { class: "item-diff", id: "labelread-affected" }, affected)) : null);
+    clear(lrOut).append(card);
+    const prop = h("div", { id: "labelread-proposal" });
+    if (imp?.operations.length) {
+      card.append(h("button", { type: "button", class: "btn-primary", id: "labelread-create", onclick: async (e) => {
+        try {
+          if (live) {
+            const p = await call("/api/owner/label-read", "POST", { action: "propose", reading: rd, target: r.target ?? undefined });
+            await showProposal(prop, { summary: p.proposal?.summary ?? "Label proposal", lines: (p.proposal?.review?.items ?? []).map((l) => l.text), proposal: p.proposal });
+            ctx.onProposal?.();
+          } else await showProposal(prop, { summary: `${rd.productName.value}: label read, update allergens`, ops: imp.operations });
+          e.currentTarget.disabled = true;
+        } catch (err) { fail(prop, err); }
+      } }, "Create proposal"), h("p", { class: "fine" }, "Nothing changes until the owner clicks Approve in the Proposals tab. The owner reviews every new allergen fact."), prop);
+    } else card.append(h("p", { class: "fine" }, imp ? "Every affected item already shows these allergens. Nothing to propose." : "Pick the menu ingredient this product is, then run the Supplier label tool above."));
+    void E2;
+  };
+  const fileIn = h("input", { type: "file", id: "labelread-file", accept: "image/jpeg,image/png,image/webp", class: "file-input" });
+  const sample = async () => {
+    try {
+      const r = live ? await call("/api/owner/label-read", "POST", { action: "read", useSample: true })
+        : (() => { const v = E.validateReading(E.SAMPLE_READING); const t = E.readingImpact(menu(), v.reading, null); return { source: "sample", reading: v.reading, target: t.target, impact: t.impact, warnings: ["Read by AI from your photo. Check every line against the label before you approve anything.", "SAMPLE: a made-up fictional label for the demo. No photo was read and no AI call was made."] }; })();
+      await showReading(r);
+    } catch (e) { fail(lrOut, e); }
+  };
+  const readFile = async () => {
+    const f = fileIn.files?.[0];
+    if (!f) return;
+    if (!["image/jpeg", "image/png", "image/webp"].includes(f.type)) return fail(lrOut, "Use a JPEG, PNG or WebP photo.");
+    if (f.size > 3 * 1024 * 1024) return fail(lrOut, "That photo is over 3 MB. Take a smaller one.");
+    try {
+      const data = await new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(",")[1]); fr.onerror = rej; fr.readAsDataURL(f); });
+      clear(lrOut).append(h("p", { class: "fine", role: "status" }, "Reading the label…"));
+      await showReading(await call("/api/owner/label-read", "POST", { action: "read", image: data, mediaType: f.type }));
+    } catch (e) { fail(lrOut, e); }
+  };
+  section("labelread", "Read a supplier label (AI)", live ? "Upload a photo of the label. Claude reads what is printed, with the exact words as proof, and the menu items and options it touches are listed. Nothing is stored and nothing changes until you approve a proposal." : "Demo: uses a made-up sample label, no photo and no AI call.",
+    h("img", { src: "/demo/sample-supplier-label.svg", alt: "A made-up supplier label drawn for this demo: Sample caramel syrup by Sunny Example Co., ingredients, Contains tree nuts (almond), May contain soy.", width: 300, height: 400, class: "sample-photo" }),
+    live ? h("label", { class: "stack", for: "labelread-file" }, "Photo of the label (JPEG, PNG or WebP, up to 3 MB)", fileIn) : null,
+    live ? h("button", { type: "button", class: "btn-primary", id: "labelread-go", onclick: readFile }, "Read the label") : null,
+    h("button", { type: "button", class: "btn-secondary", id: "labelread-sample", onclick: sample }, "Use sample label"), lrOut);
+
   // ----- Photo import -----
   const imgOut = h("div", { "aria-live": "polite" }), rowsTa = h("textarea", { id: "import-rows", rows: 7, maxlength: 3000 }, live ? "" : DEMO_ROWS);
   section("import", "Photo to menu", live ? "Type or paste the rows read from a menu photo (name | price). Reading a photo with Claude vision goes through the console agents and is optional (ADR 0015). Every row becomes a hidden, unconfirmed draft." : "The sample menu photo below is an original illustration. The demo shows the rows an assistant would read from it. Every row becomes a hidden, unconfirmed draft the owner must complete and approve.",

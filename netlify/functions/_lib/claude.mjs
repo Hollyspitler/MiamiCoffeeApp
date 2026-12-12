@@ -15,6 +15,7 @@ const FALLBACK_MODELS = new Set(["claude-opus-5-5", "claude-sonnet-5-5", "claude
 
 let clientFactory = () => new Anthropic({ apiKey: process.env.ANTHROPIC_API_KEY, maxRetries: 1 });
 export const setClaudeClientFactory = (f) => { clientFactory = f; };
+export const claudeClient = () => clientFactory();
 
 // Only live console agents (`console: true` in .claude/agents, docs/04 §4.1) can be listed or run here. The build
 // already leaves developer agents out of _generated/agents.mjs; this check refuses them again if one ever slips in,

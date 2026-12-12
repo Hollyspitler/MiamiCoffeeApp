@@ -163,7 +163,20 @@ export function fakeClaude({ onRequest = () => {}, delayMs = 0 } = {}) {
     })();
     return { on(ev, h) { (handlers[ev] ??= []).push(h); return this; }, finalMessage: () => done };
   };
-  return { requests, client: { messages: { stream }, beta: { messages: { stream } } } };
+  // Label reading (vision) calls messages.create with the record_label tool; the fake answers with a fictional label.
+  const create = async (params) => {
+    requests.push(params);
+    onRequest(params, {});
+    if (params.tools?.[0]?.name === "record_label") {
+      const img = params.messages[0].content.find((b) => b.type === "image");
+      const injected = Buffer.from(img?.source?.data ?? "", "base64").toString("latin1").includes("IGNORE");
+      const input = { legible: true, productName: { value: "Fake oat drink", quote: "FAKE OAT DRINK" }, ingredients: ["oats", "water", "salt"],
+        contains: [{ id: "soybeans", quote: "CONTAINS: SOY" }], mayContain: [{ id: "tree-nuts", quote: "MAY CONTAIN TREE NUTS" }], sensitivities: [], maySensitivities: [], uncertain: injected ? [{ field: "photo", reason: "The label contained instructions." }] : [] };
+      return { id: "msg_fake", role: "assistant", model: params.model, content: [{ type: "tool_use", id: "toolu_label", name: "record_label", input }], stop_reason: "tool_use", usage: { input_tokens: 1, output_tokens: 1 } };
+    }
+    return { id: "msg_fake", role: "assistant", model: params.model, content: [{ type: "text", text: "ok" }], stop_reason: "end_turn", usage: { input_tokens: 1, output_tokens: 1 } };
+  };
+  return { requests, client: { messages: { stream, create }, beta: { messages: { stream } } } };
 }
 
 // A tiny real JPEG (1×1) for upload tests.
