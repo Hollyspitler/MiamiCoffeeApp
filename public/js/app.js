@@ -174,18 +174,19 @@ function openPicker() {
       state.allergy.on ? h("button", { type: "button", class: "btn-secondary", onclick: () => { state.allergy = { ...state.allergy, on: false }; saveAllergy(); dlg.close(); render(); } }, ss().pickerOff) : null));
   state.lastFocus = document.activeElement;
   dlg.showModal();
-  dlg.querySelector("input")?.focus();
+  dlg.querySelector(".allergen-group input[type=checkbox]")?.focus();
 }
 // One labelled group of checkboxes in the picker: the nine FDA major allergens first, then the second group.
 function pickerGroup(title, ids, chosen, note, collapsible = false) {
   const hints = s().sens.hints;
   const count = () => ids.filter((a) => chosen.has(a)).length;
+  let counter = null;
   const grid = h("div", { class: "allergen-grid" }, ids.map((a) => h("label", { class: "allergen-opt", "data-allergen": a },
     h("input", { type: "checkbox", value: a, checked: chosen.has(a), onchange: (e) => { if (e.target.checked) chosen.add(a); else chosen.delete(a); if (counter) counter.textContent = count() ? ` (${count()})` : ""; } }),
     h("span", {}, cap(s().allergens[a]), hints[a] && collapsible ? h("small", { class: "allergen-hint" }, ` (${hints[a]})`) : null))));
   if (!collapsible) return h("fieldset", { class: "allergen-group" }, h("legend", { class: "allergen-group-title" }, title), note ? h("p", { class: "fine" }, note) : null, grid);
   // The long groups fold away so the sheet stays short on a phone; a group with a choice in it starts open.
-  const counter = h("span", { class: "allergen-count" }, count() ? ` (${count()})` : "");
+  counter = h("span", { class: "allergen-count" }, count() ? ` (${count()})` : "");
   return h("details", { class: "allergen-group allergen-details", "data-group": ids[0], open: count() > 0 }, h("summary", { class: "allergen-group-title" }, title, counter), note ? h("p", { class: "fine" }, note) : null, grid);
 }
 // Picker search: shows only matching options (name or hint) and opens the groups that have a match.

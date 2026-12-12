@@ -87,10 +87,12 @@ test("picker: nine FDA allergens first, then 'Other ingredients and sensitivitie
   await page.getByRole("switch", { name: "I have an allergy" }).click();
   const picker = page.locator("dialog#allergy-picker");
   await expect(picker.getByRole("group", { name: "Major food allergens (FDA)" })).toBeVisible();
-  const other = picker.getByRole("group", { name: "Other ingredients and sensitivities" });
+  const other = picker.locator("details.allergen-details", { hasText: "Other ingredients and sensitivities" });
   await expect(other).toBeVisible();
+  await expect(picker.locator("details.allergen-details")).toHaveCount(3);
+  await other.locator("summary").click();
   await expect(picker.getByRole("group", { name: "Major food allergens (FDA)" }).getByRole("checkbox")).toHaveCount(9);
-  await expect(other.getByRole("checkbox")).toHaveCount(16);
+  await expect(other.getByRole("checkbox")).toHaveCount(18);
   await expect(other).toContainText("has not reviewed yet");
   await other.getByLabel("Gluten", { exact: false }).first().check();
   await other.getByLabel("Cocoa/chocolate").check();
@@ -166,7 +168,7 @@ test("demo: request -> agents -> proposal -> Approve -> real Menu and Allergy Sa
   await expect(agents.nth(2)).toContainText("Contains: milk.");
   await expect(agents.nth(2)).toContainText("Other ingredients in the recipe: caffeine.");
   await expect(agents.nth(2)).toContainText("Other ingredients that may be in it: corn.");
-  await expect(agents.nth(2)).toContainText("Oat milk: removes milk; may contain gluten");
+  await expect(agents.nth(2)).toContainText("Oat milk: adds oats; removes milk; may contain gluten");
   await expect(agents.nth(2)).toContainText("Verdict: APPROVE");
   // The proposal: item-level diff, allergen table with both groups, operations.
   const proposal = page.locator("#demo-proposal");

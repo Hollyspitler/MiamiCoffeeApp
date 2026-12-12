@@ -13,7 +13,7 @@ export function renderRecallDemo(host) {
     const menu = host.menu(), it = menu.items.find((i) => i.id === SAMPLE);
     if (!it) return;
     host.saveItem(SAMPLE); // saved on this device first, so the change is compared with what it said a moment ago
-    const next = ALLERGENS.find((a) => !itemHas(it).includes(a) && a !== "milk");
+    const next = ["sesame", "tree-nuts", "peanuts"].find((a) => !itemHas(it).includes(a) && !(it.mayContain ?? []).includes(a)) ?? "sesame";
     const r = await E.applyOperations(menu, [{ op: "update_item", itemId: SAMPLE, changes: { allergens: ALLERGENS.filter((a) => [...it.allergens, next].includes(a)), allergensReviewed: null } }]);
     if (r.error || !E.validateMenu(r.menu).valid) { msg.textContent = String(r.error ?? "The validator refused the demo change."); return; }
     host.setSandbox(r.menu);

@@ -124,13 +124,14 @@ export async function mountOwnerTools(root, ctx) {
     const prop = h("div", { id: "labelread-proposal" });
     if (imp?.operations.length) {
       card.append(h("button", { type: "button", class: "btn-primary", id: "labelread-create", onclick: async (e) => {
+        const btn = e.currentTarget;
         try {
           if (live) {
             const p = await call("/api/owner/label-read", "POST", { action: "propose", reading: rd, target: r.target ?? undefined });
             await showProposal(prop, { summary: p.proposal?.summary ?? "Label proposal", lines: (p.proposal?.review?.items ?? []).map((l) => l.text), proposal: p.proposal });
             ctx.onProposal?.();
           } else await showProposal(prop, { summary: `${rd.productName.value}: label read, update allergens`, ops: imp.operations });
-          e.currentTarget.disabled = true;
+          btn.disabled = true;
         } catch (err) { fail(prop, err); }
       } }, "Create proposal"), h("p", { class: "fine" }, "Nothing changes until the owner clicks Approve in the Proposals tab. The owner reviews every new allergen fact."), prop);
     } else card.append(h("p", { class: "fine" }, imp ? "Every affected item already shows these allergens. Nothing to propose." : "Pick the menu ingredient this product is, then run the Supplier label tool above."));

@@ -5,7 +5,7 @@ const CACHE = "__CACHE_NAME__";
 const SHELL = ["__SHELL__"];
 const DATA = ["/data/menu.json", "/data/site.json", "/data/team.json"]; // built from the repo; kept fresh in the background
 const PHOTOS = "menu-photos"; // kept across versions, capped
-const PHOTO_MAX = 80;
+const PHOTO_MAX = 160;
 
 // <strategy>
 function strategyFor(url, method, origin) {

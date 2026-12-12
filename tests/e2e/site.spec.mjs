@@ -39,8 +39,10 @@ test("Allergy Safe Mode: milk + tree nuts hides, flags and offers swaps; saved o
   await expect(bread).toContainText("May contain tree nuts (shared equipment). Ask staff before ordering.");
   // Swap: oat milk yes, almond milk no (tree nuts).
   const latte = page.locator("#cat-espresso article.card", { has: page.getByRole("heading", { name: "Café con leche" }) });
-  await expect(latte).toContainText("Order it with Oat milk to leave out milk.");
-  await expect(latte).toContainText("Not with: Whole milk (milk), Almond milk (tree nuts), Guava cold foam (milk).");
+  await expect(latte).toContainText("Order it with Oat milk, Soy milk or Coconut milk to leave out milk.");
+  await expect(latte).toContainText("Not with: Whole milk (milk), Almond milk (tree nuts), 2% milk (milk), Skim milk (milk), Milk with the lactose removed (still milk) (milk), Macadamia milk (tree nuts), Guava cold foam (milk), Hazelnut syrup (tree nuts)."
+  );
+  await expect(latte).toContainText("Caramel syrup may contain milk. Ask staff.");
   await expect(latte).toContainText("Allergens not yet reviewed by the owner. Ask staff.");
   // The item sheet warns about a choice that contains an allergen.
   await latte.getByRole("button", { name: "Options & details: Café con leche" }).click();

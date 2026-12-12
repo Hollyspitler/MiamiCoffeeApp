@@ -41,7 +41,7 @@ A service worker is **not** required to install on current Chrome, but we need o
 |---|---|---|
 | App shell (`/`, CSS, JS, icons, manifest, fonts) | Pre-cache on install, **cache first** | Opens instantly, even offline |
 | `/data/menu.json` | **Stale-while-revalidate** | Shows the saved menu instantly and fetches the new one in the background |
-| Menu photos (`/.netlify/images?...`) | **Cache first**, capped at ~80 entries, oldest removed first | Photos are the heaviest part. Keep them, but bounded |
+| Menu photos (`/.netlify/images?...`) | **Cache first**, capped at ~160 entries (the bigger menu has 113 drawings), oldest removed first | Photos are the heaviest part. Keep them, but bounded |
 | `/api/availability` (sold-out today) | **Network first**, fall back to cache with "Availability may be out of date" | Freshness matters, and it must still work offline |
 | `/api/me`, `/api/agents/*`, `/api/nutrition/*`, `/console/*`, `/vendor/*`, any request with an `Authorization` header | **Network only, never cached** | Console data and tokens never go in a cache (Agent Console, D8–D10) |
 | Supabase (`https://<project>.supabase.co/*`: sign-in, token refresh, password reset, profile reads) | **Not intercepted at all**: the service worker ignores every cross-origin request | Auth requests and tokens must never touch a cache, and the worker must not break sign-in |
