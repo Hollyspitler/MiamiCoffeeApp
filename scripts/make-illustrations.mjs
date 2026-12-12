@@ -16,7 +16,7 @@ const SKY = {
   smoothies: ["#ff7aa8", "#ffc86b", "#ffe9a8"], juices: ["#ffb347", "#ff7a59", "#fff0a8"], chocolate: ["#c4365d", "#ff9a5a", "#ffd27a"],
   pastries: ["#ffb36b", "#ff6f91", "#ffe08a"], cookies: ["#5fd3cf", "#ffd9a0", "#ffe08a"], donuts: ["#ff7aa8", "#ffd24a", "#fff0a8"],
   desserts: ["#b76bd3", "#ff9a8b", "#ffe08a"], breakfast: ["#ffc24a", "#ff7a6b", "#fff0a8"], food: ["#ff9a5a", "#c4365d", "#ffd27a"],
-  sandwiches: ["#ff8a4a", "#d63a6a", "#ffd27a"],
+  sandwiches: ["#ff8a4a", "#d63a6a", "#ffd27a"], "wraps-salads": ["#9bd86a", "#ffb36b", "#fff0a8"],
 };
 
 // ---------- scene pieces ----------
@@ -313,6 +313,52 @@ mkdirSync(`${root}public/images/menu`, { recursive: true });
 mkdirSync(`${root}public/demo`, { recursive: true });
 
 let n = 0;
+// ---------- Phase 5b: the bigger menu (original drawings in the same style) ----------
+const wedge = (fill, top, { layers = null, label = null } = {}) => `${shadow(210)}<path d="M250 440 L520 440 L520 360 Q420 300 250 330Z" fill="${fill}" ${o()}/><path d="M250 330 Q420 300 520 360 L520 380 Q420 330 250 352Z" fill="${top}" ${o(3)}/>${layers ? `<path d="M250 392 H520" stroke="${layers}" stroke-width="12"/>` : ""}<path d="M280 350 q70 -22 150 -6" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" opacity=".5"/>${label ?? ""}`;
+const wrapArt = ({ fill = "#6dbb58", tortilla = "#f0d29a" } = {}) => plate(`<g transform="translate(400 395) rotate(-6)"><rect x="-140" y="-56" width="280" height="112" rx="52" fill="${tortilla}" ${o()}/><ellipse cx="140" cy="0" rx="24" ry="56" fill="${fill}" ${o()}/>${[[-20, 4], [20, -14], [128, -16], [130, 18]].map(([x, y], i) => `<circle cx="${x + (x > 100 ? 0 : 0)}" cy="${y}" r="${x > 100 ? 10 : 0}" fill="${["#ff7a59", "#ffd24a"][i % 2]}" ${o(2)}/>`).join("")}<path d="M-110 -26 q80 -28 180 -4" fill="none" stroke="#fff" stroke-width="8" opacity=".6" stroke-linecap="round"/><path d="M-30 -56 L-30 56" stroke="${INK}" stroke-width="3" opacity=".5"/></g>`);
+const saladArt = () => plate(`<path d="M270 420 Q270 310 400 300 Q530 310 530 420 Q400 460 270 420Z" fill="#6dbb58" ${o()}/>${[[330, 360, "#c4143c"], [400, 345, "#ff7a59"], [455, 365, "#ffd24a"], [370, 392, "#c4143c"], [440, 395, "#8fcf6a"]].map(([x, y, c]) => `<circle cx="${x}" cy="${y}" r="20" fill="${c}" ${o(3)}/>`).join("")}<path d="M300 330 q50 -30 110 -18" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".5"/>`);
+const soupArt = () => `${shadow(200)}${steam(400, 300)}<path d="M270 330 H530 Q530 450 400 460 Q270 450 270 330Z" fill="${WHITE}" ${o()}/><ellipse cx="400" cy="330" rx="130" ry="26" fill="#3b2416" ${o()}/>${[[360, 326], [410, 334], [450, 324]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="9" fill="#5a3a22"/>`).join("")}<path d="M270 330 H530" stroke="${INK}" stroke-width="4"/><path d="M300 392 q100 30 200 0" fill="none" stroke="#ff4f8b" stroke-width="7" stroke-linecap="round"/>`;
+const bagelArt = () => `${shadow(210)}<ellipse cx="400" cy="400" rx="170" ry="84" fill="#e8b36b" ${o()}/><ellipse cx="400" cy="384" rx="160" ry="76" fill="#f0c27a" ${o(3)}/><ellipse cx="400" cy="384" rx="52" ry="24" fill="${CREAM}" ${o()}/>${[[300, 360], [350, 330], [450, 332], [500, 362]].map(([x, y]) => `<ellipse cx="${x}" cy="${y}" rx="6" ry="3" fill="#fff3e4"/>`).join("")}<path d="M480 430 q60 -10 90 10 q10 30 -40 30 q-50 -4 -50 -40Z" fill="#fffdf9" ${o(3)}/>`;
+const rollArt = () => `${shadow(200)}<ellipse cx="400" cy="420" rx="160" ry="50" fill="${WHITE}" ${o()}/><circle cx="400" cy="380" r="120" fill="#e8b36b" ${o()}/>${[100, 78, 56, 34].map((r, i) => `<circle cx="400" cy="380" r="${r}" fill="none" stroke="${i % 2 ? "#a8531f" : "#c98b4a"}" stroke-width="12"/>`).join("")}<path d="M300 330 q40 -40 110 -44 q60 0 90 36 q-60 -16 -200 8Z" fill="#fffdf9" ${o(3)} opacity=".9"/>`;
+const brownieArt = () => `${shadow(200)}${[[350, 410, -6], [455, 380, 5]].map(([x, y, r]) => `<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-86" y="-60" width="172" height="120" rx="14" fill="#4a2a18" ${o()}/><rect x="-86" y="-60" width="172" height="34" rx="14" fill="#6b3a1f" ${o(3)}/><circle cx="-40" cy="-6" r="10" fill="#8a5a3a"/><circle cx="30" cy="10" r="9" fill="#8a5a3a"/></g>`).join("")}`;
+const waterArt = ({ fizz = false } = {}) => `${shadow(150)}<path d="M330 200 H470 L455 460 Q452 474 438 474 H362 Q348 474 345 460Z" fill="#cfeff2" fill-opacity=".7" ${o()}/><path d="M334 290 H466 L455 460 Q452 474 438 474 H362 Q348 474 345 460Z" fill="#8fdde6" fill-opacity=".75"/>${fizz ? [[380, 380], [420, 340], [400, 420], [440, 400], [370, 330]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="7" fill="#fff" ${o(2)}/>`).join("") : ""}<path d="M346 230 l8 200" stroke="#fff" stroke-width="9" stroke-linecap="round" opacity=".7"/>`;
+const affogatoArt = () => `${shadow(170)}<path d="M320 300 H480 Q480 450 400 458 Q320 450 320 300Z" fill="#fff" fill-opacity=".5" ${o()}/><path d="M322 340 H478 Q476 440 400 450 Q324 440 322 340Z" fill="#3b2416"/><circle cx="400" cy="300" r="62" fill="#fff3d0" ${o()}/><path d="M360 285 q30 -20 70 -6" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" opacity=".7"/><path d="M380 330 q20 26 40 0" fill="none" stroke="#6b3a1f" stroke-width="9" stroke-linecap="round"/>`;
+Object.assign(ART, {
+  "breakfast-sandwich": () => sandwich({ fillings: ["#ffe14a", "#ffd24a"], bread: "#f0c27a" }),
+  "bagel-cream-cheese": () => bagelArt(),
+  "quiche-slice": () => wedge("#ffe08a", "#e8b36b", { layers: "#6dbb58" }),
+  "oatmeal-bowl": () => bowl({ layers: ["#f0dcc0", "#e8c593", "#f0dcc0"], top: "fruit" }),
+  "acai-bowl": () => bowl({ layers: ["#7a2a6a", "#a8449a", "#7a2a6a"], top: "banana" }),
+  "turkey-wrap": () => wrapArt({ fill: "#f0b8a0" }),
+  "veggie-hummus-wrap": () => wrapArt({ fill: "#8fcf6a" }),
+  "garden-salad": () => saladArt(),
+  "soup-of-the-day": () => soupArt(),
+  "chicken-salad-sandwich": () => sandwich({ fillings: ["#fff3d0", "#8fcf6a"], bread: "#f0c27a", grill: false }),
+  "banana-nut-muffin": () => muffin({ top: "#d9a066" }),
+  "blueberry-scone": () => wedge("#f0b85c", "#e8a446"),
+  "cinnamon-roll": () => rollArt(),
+  brownie: () => brownieArt(),
+  "cheesecake-slice": () => wedge("#fff3d0", "#e0467c", { layers: "#c98b4a" }),
+  "snickerdoodle-cookie": () => cookie({ base: "#e8b36b", chip: "#c98b4a", n: 2 }),
+  "double-chocolate-cookie": () => cookie({ base: "#6b3a1f", chip: "#fff3e4", n: 2 }),
+  "cinnamon-sugar-donut": () => donut({ dough: "#e8b36b", glaze: "#d9a066", sprinkles: false }),
+  espresso: () => cup({ liquid: "#3b2416", foam: "#c98b4a", scale: 0.6 }),
+  "flat-white": () => mug({ liquid: "#c98b4a", color: "#ffd27a", topColor: "#f5dcb8" }),
+  mocha: () => mug({ liquid: "#5a2e18", color: "#ff6f91", topColor: "#f5dcb8" }),
+  macchiato: () => cup({ liquid: "#6b3a1f", foam: "#fffdf9", scale: 0.7 }),
+  "earl-grey-tea": () => teaMug({ liquid: "#b8741f", color: "#9b8bd6" }),
+  "peach-iced-tea": () => glass({ layers: ["#ffb36b", "#ff9a5a"], garnish: "orange", strawColor: "#ff6f91" }),
+  "mocha-cold-brew": () => glass({ layers: ["#fff3d0", "#8a5a3a", "#3b2416"], strawColor: "#5fd3cf" }),
+  "caramel-cold-brew": () => glass({ layers: ["#fff3d0", "#d9a066", "#3b2416"], strawColor: "#ffd27a" }),
+  affogato: () => affogatoArt(),
+  babyccino: () => cup({ liquid: "#fffdf9", foam: "#6b3a1f", scale: 0.6 }),
+  "sparkling-water": () => waterArt({ fizz: true }),
+  "still-water": () => waterArt(),
+  "pineapple-coconut-smoothie": () => frozen({ color: "#ffe14a", swirl: "#fff", drizzle: null }),
+  "strawberry-lemonade": () => glass({ layers: ["#ff7aa8", "#ffe08a"], garnish: "orange", strawColor: "#5fd3cf" }),
+  "kiwi-strawberry-refresher": () => glass({ layers: ["#ff7aa8", "#8fcf6a", "#d9f09a"], garnish: "orange", strawColor: "#ff6f91" }),
+});
+
 const missing = [];
 for (const it of menu.items) {
   const art = ART[it.id];

@@ -157,13 +157,13 @@ test("demo agents: claims are caught by Hollyspitler, and the redraft passes", a
 test("demo agents: the coconut example adds a real option with its own sensitivity, and flags the shared list", async () => {
   const r = await runAgents(menu, EXAMPLES[1], engine);
   assert.equal(r.validation.valid, true);
-  const opt = r.after.modifierGroups.find((g) => g.id === "add-milk").options.find((o) => o.id === "coconut-milk");
-  assert.deepEqual(opt.sensitivities, ["coconut"]);
+  const opt = r.after.modifierGroups.find((g) => g.id === "add-milk").options.find((o) => o.id === "pea-milk");
+  assert.deepEqual(opt.sensitivities, ["pea-protein"]);
   assert.deepEqual(opt.removesAllergens, ["milk"]);
   assert.deepEqual([...r.review.sharedWith].sort(), menu.items.filter((i) => (i.modifierGroupIds ?? []).includes("add-milk")).map((i) => i.id).sort());
   assert.ok(r.diff.en.some((d) => /modifier options changed/.test(d.text)));
-  // For someone avoiding coconut, the swap is flagged on the existing cold brew too.
-  assert.ok(allergyCheck(r.after, r.after.items.find((i) => i.id === "cold-brew"), ["coconut"]).avoidOptions.some((o) => o.optionId === "coconut-milk"));
+  // For someone avoiding pea protein, the swap is flagged on the existing cold brew too.
+  assert.ok(allergyCheck(r.after, r.after.items.find((i) => i.id === "cold-brew"), ["pea-protein"]).avoidOptions.some((o) => o.optionId === "pea-milk"));
 });
 
 test("demo agents: bad requests are refused politely, never thrown", async () => {

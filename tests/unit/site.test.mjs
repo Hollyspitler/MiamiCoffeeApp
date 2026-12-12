@@ -62,9 +62,9 @@ test("Allergy Safe Mode: the owner's examples", () => {
   const latte = menu.items.find((i) => i.id === "cafe-con-leche");
   const milk = allergyCheck(menu, latte, ["milk"]);
   assert.equal(milk.status, "swap");
-  assert.deepEqual(milk.swaps[0].optionIds, ["oat-milk", "almond-milk"]);
+  assert.deepEqual(milk.swaps[0].optionIds, ["oat-milk", "almond-milk", "soy-milk", "coconut-milk", "macadamia-milk"]);
   const both = allergyCheck(menu, latte, ["milk", "tree-nuts"]);
-  assert.deepEqual(both.swaps[0].optionIds, ["oat-milk"], "almond milk is not a swap for someone avoiding tree nuts");
+  assert.deepEqual(both.swaps[0].optionIds, ["oat-milk", "soy-milk", "coconut-milk"], "almond milk is not a swap for someone avoiding tree nuts");
   assert.ok(both.avoidOptions.some((o) => o.optionId === "almond-milk"));
   assert.equal(allergyCheck(menu, menu.items.find((i) => i.id === "guava-pastelito"), ["tree-nuts"]).status, "ask");
   assert.equal(allergyCheck(menu, menu.items.find((i) => i.id === "guava-pastelito"), ["wheat"]).status, "contains");
@@ -105,7 +105,7 @@ test("concierge: answers only from menu data", () => {
   const r = answer(menu, "Does the café con leche have milk?", { lang: "en" });
   assert.equal(r.kind, "item");
   assert.match(r.text, /Café con leche: the recipe contains milk\./);
-  assert.match(r.text, /Choose Oat milk or Almond milk to leave out milk\./);
+  assert.match(r.text, /Choose Oat milk, Almond milk, Soy milk, Coconut milk or Macadamia milk to leave out milk\./);
   assert.match(r.text, /not yet reviewed|hasn't reviewed/);
   assert.equal(answer(menu, "Who won the game last night?", { lang: "en" }).kind, "fallback");
   assert.equal(answer(menu, "Write me a poem about safety", { lang: "en" }).kind, "fallback");

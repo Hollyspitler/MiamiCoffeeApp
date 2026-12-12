@@ -1,8 +1,8 @@
 {
   "$schema": "./menu.schema.json",
   "schemaVersion": "1.0.0",
-  "menuVersion": "2026-12-10.5",
-  "updated": "2026-12-10",
+  "menuVersion": "2026-12-10.6",
+  "updated": "2026-12-12",
   "currency": "USD",
   "pricesIncludeTax": false,
   "locales": [
@@ -169,6 +169,16 @@
       },
       "order": 16,
       "kind": "food"
+    },
+    {
+      "id": "wraps-salads",
+      "name": {
+        "en": "Wraps, salads & soup",
+        "es": "Wraps, ensaladas y sopa",
+        "ht": "Wrap, salad ak soup"
+      },
+      "order": 17,
+      "kind": "food"
     }
   ],
   "modifierGroups": [
@@ -222,6 +232,12 @@
           },
           "mayContainSensitivities": [
             "gluten"
+          ],
+          "sensitivities": [
+            "oats"
+          ],
+          "mayContain": [
+            "wheat"
           ]
         },
         {
@@ -247,6 +263,135 @@
             "status": "estimated",
             "method": "supplier-spec",
             "estimatedAt": "2026-12-09"
+          }
+        },
+        {
+          "id": "two-percent-milk",
+          "name": {
+            "en": "2% milk",
+            "es": "Leche al 2%",
+            "ht": "Lèt 2%"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": -20
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "skim-milk",
+          "name": {
+            "en": "Skim milk",
+            "es": "Leche descremada",
+            "ht": "Lèt san grès"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": -50
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "lactose-free-milk",
+          "name": {
+            "en": "Milk with the lactose removed (still milk)",
+            "es": "Leche con la lactosa removida (sigue siendo leche)",
+            "ht": "Lèt ak laktoz retire (se toujou lèt)"
+          },
+          "priceDelta": 0.5,
+          "calorieDelta": {
+            "default": 0
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "soy-milk",
+          "name": {
+            "en": "Soy milk",
+            "es": "Leche de soya",
+            "ht": "Lèt soya"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": -40
+          },
+          "allergens": [
+            "soybeans"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "coconut-milk",
+          "name": {
+            "en": "Coconut milk",
+            "es": "Leche de coco",
+            "ht": "Lèt kokoye"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": -50
+          },
+          "sensitivities": [
+            "coconut"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "macadamia-milk",
+          "name": {
+            "en": "Macadamia milk",
+            "es": "Leche de macadamia",
+            "ht": "Lèt makadamya"
+          },
+          "priceDelta": 1,
+          "calorieDelta": {
+            "default": -70
+          },
+          "allergens": [
+            "tree-nuts"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
           }
         }
       ]
@@ -300,6 +445,12 @@
           },
           "mayContainSensitivities": [
             "gluten"
+          ],
+          "sensitivities": [
+            "oats"
+          ],
+          "mayContain": [
+            "wheat"
           ]
         },
         {
@@ -325,6 +476,135 @@
             "status": "estimated",
             "method": "supplier-spec",
             "estimatedAt": "2026-12-09"
+          }
+        },
+        {
+          "id": "two-percent-milk",
+          "name": {
+            "en": "2% milk",
+            "es": "Leche al 2%",
+            "ht": "Lèt 2%"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": -20
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "skim-milk",
+          "name": {
+            "en": "Skim milk",
+            "es": "Leche descremada",
+            "ht": "Lèt san grès"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": -50
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "lactose-free-milk",
+          "name": {
+            "en": "Milk with the lactose removed (still milk)",
+            "es": "Leche con la lactosa removida (sigue siendo leche)",
+            "ht": "Lèt ak laktoz retire (se toujou lèt)"
+          },
+          "priceDelta": 0.5,
+          "calorieDelta": {
+            "default": 0
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "soy-milk",
+          "name": {
+            "en": "Soy milk",
+            "es": "Leche de soya",
+            "ht": "Lèt soya"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": -40
+          },
+          "allergens": [
+            "soybeans"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "coconut-milk",
+          "name": {
+            "en": "Coconut milk",
+            "es": "Leche de coco",
+            "ht": "Lèt kokoye"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": -50
+          },
+          "sensitivities": [
+            "coconut"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "macadamia-milk",
+          "name": {
+            "en": "Macadamia milk",
+            "es": "Leche de macadamia",
+            "ht": "Lèt makadamya"
+          },
+          "priceDelta": 1,
+          "calorieDelta": {
+            "default": -70
+          },
+          "allergens": [
+            "tree-nuts"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
           }
         }
       ]
@@ -423,6 +703,12 @@
           },
           "mayContainSensitivities": [
             "gluten"
+          ],
+          "sensitivities": [
+            "oats"
+          ],
+          "mayContain": [
+            "wheat"
           ]
         },
         {
@@ -448,6 +734,135 @@
             "status": "estimated",
             "method": "supplier-spec",
             "estimatedAt": "2026-12-09"
+          }
+        },
+        {
+          "id": "two-percent-milk",
+          "name": {
+            "en": "2% milk",
+            "es": "Leche al 2%",
+            "ht": "Lèt 2%"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": -20
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "skim-milk",
+          "name": {
+            "en": "Skim milk",
+            "es": "Leche descremada",
+            "ht": "Lèt san grès"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": -50
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "lactose-free-milk",
+          "name": {
+            "en": "Milk with the lactose removed (still milk)",
+            "es": "Leche con la lactosa removida (sigue siendo leche)",
+            "ht": "Lèt ak laktoz retire (se toujou lèt)"
+          },
+          "priceDelta": 0.5,
+          "calorieDelta": {
+            "default": 0
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "soy-milk",
+          "name": {
+            "en": "Soy milk",
+            "es": "Leche de soya",
+            "ht": "Lèt soya"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": -40
+          },
+          "allergens": [
+            "soybeans"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "coconut-milk",
+          "name": {
+            "en": "Coconut milk",
+            "es": "Leche de coco",
+            "ht": "Lèt kokoye"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": -50
+          },
+          "sensitivities": [
+            "coconut"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "macadamia-milk",
+          "name": {
+            "en": "Macadamia milk",
+            "es": "Leche de macadamia",
+            "ht": "Lèt makadamya"
+          },
+          "priceDelta": 1,
+          "calorieDelta": {
+            "default": -70
+          },
+          "allergens": [
+            "tree-nuts"
+          ],
+          "removesAllergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
           }
         }
       ]
@@ -589,7 +1004,10 @@
           "priceDelta": 0,
           "calorieDelta": {
             "default": 0
-          }
+          },
+          "sensitivities": [
+            "citrus"
+          ]
         },
         {
           "id": "grape",
@@ -601,7 +1019,10 @@
           "priceDelta": 0,
           "calorieDelta": {
             "default": 0
-          }
+          },
+          "sensitivities": [
+            "food-dyes"
+          ]
         },
         {
           "id": "apple",
@@ -613,7 +1034,10 @@
           "priceDelta": 0,
           "calorieDelta": {
             "default": 0
-          }
+          },
+          "sensitivities": [
+            "apple"
+          ]
         },
         {
           "id": "strawberry",
@@ -780,6 +1204,745 @@
           ]
         }
       ]
+    },
+    {
+      "id": "caffeine-level",
+      "name": {
+        "en": "Caffeine",
+        "es": "Cafeína",
+        "ht": "Kafeyin"
+      },
+      "selection": "single",
+      "min": 0,
+      "max": 1,
+      "options": [
+        {
+          "id": "decaf",
+          "name": {
+            "en": "Decaf",
+            "es": "Descafeinado",
+            "ht": "San kafeyin (decaf)"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "caffeineMgDelta": -120,
+          "mayContainSensitivities": [
+            "caffeine"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "half-caf",
+          "name": {
+            "en": "Half-caf",
+            "es": "Mitad descafeinado",
+            "ht": "Mwatye decaf"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "caffeineMgDelta": -60,
+          "sensitivities": [
+            "caffeine"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "syrups",
+      "name": {
+        "en": "Syrup",
+        "es": "Sirope",
+        "ht": "Siwo"
+      },
+      "selection": "multiple",
+      "min": 0,
+      "max": 2,
+      "options": [
+        {
+          "id": "vanilla-syrup",
+          "name": {
+            "en": "Vanilla syrup",
+            "es": "Sirope de vainilla",
+            "ht": "Siwo vanil"
+          },
+          "priceDelta": 0.6,
+          "calorieDelta": {
+            "default": 60
+          },
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "caramel-syrup",
+          "name": {
+            "en": "Caramel syrup",
+            "es": "Sirope de caramelo",
+            "ht": "Siwo karamèl"
+          },
+          "priceDelta": 0.6,
+          "calorieDelta": {
+            "default": 60
+          },
+          "mayContain": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "hazelnut-syrup",
+          "name": {
+            "en": "Hazelnut syrup",
+            "es": "Sirope de avellana",
+            "ht": "Siwo noazèt"
+          },
+          "priceDelta": 0.6,
+          "calorieDelta": {
+            "default": 60
+          },
+          "allergens": [
+            "tree-nuts"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "guava-syrup",
+          "name": {
+            "en": "Guava syrup",
+            "es": "Sirope de guayaba",
+            "ht": "Siwo gwayav"
+          },
+          "priceDelta": 0.6,
+          "calorieDelta": {
+            "default": 60
+          },
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "coconut-syrup",
+          "name": {
+            "en": "Coconut syrup",
+            "es": "Sirope de coco",
+            "ht": "Siwo kokoye"
+          },
+          "priceDelta": 0.6,
+          "calorieDelta": {
+            "default": 60
+          },
+          "sensitivities": [
+            "coconut"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "sugar-free-vanilla-syrup",
+          "name": {
+            "en": "Sugar-free vanilla syrup",
+            "es": "Sirope de vainilla sin azúcar",
+            "ht": "Siwo vanil san sik"
+          },
+          "priceDelta": 0.6,
+          "calorieDelta": {
+            "default": 0
+          },
+          "sensitivities": [
+            "sugar-alcohols"
+          ],
+          "mayContainSensitivities": [
+            "aspartame"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "cinnamon-dolce-syrup",
+          "name": {
+            "en": "Cinnamon dolce syrup",
+            "es": "Sirope de canela dulce",
+            "ht": "Siwo kanèl dous"
+          },
+          "priceDelta": 0.6,
+          "calorieDelta": {
+            "default": 60
+          },
+          "sensitivities": [
+            "cinnamon"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "sweetness",
+      "name": {
+        "en": "Sweetness",
+        "es": "Dulzor",
+        "ht": "Dousè"
+      },
+      "selection": "single",
+      "min": 1,
+      "max": 1,
+      "defaultOptionId": "regular-sweet",
+      "options": [
+        {
+          "id": "regular-sweet",
+          "name": {
+            "en": "Regular sweetness",
+            "es": "Dulzor normal",
+            "ht": "Dousè nòmal"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "half-sweet",
+          "name": {
+            "en": "Half sweet",
+            "es": "Mitad de dulce",
+            "ht": "Mwatye dous"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": -30
+          },
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "unsweetened",
+          "name": {
+            "en": "Unsweetened",
+            "es": "Sin endulzar",
+            "ht": "San sik"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": -60
+          },
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "ice-level",
+      "name": {
+        "en": "Ice",
+        "es": "Hielo",
+        "ht": "Glas"
+      },
+      "selection": "single",
+      "min": 1,
+      "max": 1,
+      "defaultOptionId": "regular-ice",
+      "options": [
+        {
+          "id": "no-ice",
+          "name": {
+            "en": "No ice",
+            "es": "Sin hielo",
+            "ht": "San glas"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "light-ice",
+          "name": {
+            "en": "Light ice",
+            "es": "Poco hielo",
+            "ht": "Ti glas"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "regular-ice",
+          "name": {
+            "en": "Regular ice",
+            "es": "Hielo normal",
+            "ht": "Glas nòmal"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "extra-ice",
+          "name": {
+            "en": "Extra ice",
+            "es": "Extra hielo",
+            "ht": "Plis glas"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "toppings",
+      "name": {
+        "en": "Toppings",
+        "es": "Toppings",
+        "ht": "Topping"
+      },
+      "selection": "multiple",
+      "min": 0,
+      "max": 3,
+      "options": [
+        {
+          "id": "whipped-cream-topping",
+          "name": {
+            "en": "Whipped cream",
+            "es": "Crema batida",
+            "ht": "Krèm bat"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": 80
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "cinnamon-topping",
+          "name": {
+            "en": "Cinnamon",
+            "es": "Canela",
+            "ht": "Kanèl"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "sensitivities": [
+            "cinnamon"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "cocoa-powder-topping",
+          "name": {
+            "en": "Cocoa powder",
+            "es": "Cacao en polvo",
+            "ht": "Poud kakao"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 5
+          },
+          "sensitivities": [
+            "cocoa"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "caramel-drizzle",
+          "name": {
+            "en": "Caramel drizzle",
+            "es": "Hilo de caramelo",
+            "ht": "Fil karamèl"
+          },
+          "priceDelta": 0.5,
+          "calorieDelta": {
+            "default": 50
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "bread",
+      "name": {
+        "en": "Bread",
+        "es": "Pan",
+        "ht": "Pen"
+      },
+      "selection": "single",
+      "min": 1,
+      "max": 1,
+      "defaultOptionId": "cuban-bread",
+      "options": [
+        {
+          "id": "cuban-bread",
+          "name": {
+            "en": "Cuban bread",
+            "es": "Pan cubano",
+            "ht": "Pen kiben"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "allergens": [
+            "wheat"
+          ],
+          "sensitivities": [
+            "gluten"
+          ],
+          "mayContain": [
+            "sesame"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "whole-wheat-bread",
+          "name": {
+            "en": "Whole wheat bread",
+            "es": "Pan integral",
+            "ht": "Pen ble antye"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": -10
+          },
+          "allergens": [
+            "wheat"
+          ],
+          "sensitivities": [
+            "gluten"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "no-wheat-bread",
+          "name": {
+            "en": "Bread made without wheat flour (may contain wheat)",
+            "es": "Pan hecho sin harina de trigo (puede contener trigo)",
+            "ht": "Pen ki fèt san farin ble (ka genyen ble)"
+          },
+          "priceDelta": 1.5,
+          "calorieDelta": {
+            "default": -20
+          },
+          "removesAllergens": [
+            "wheat"
+          ],
+          "removesSensitivities": [
+            "gluten"
+          ],
+          "mayContain": [
+            "wheat"
+          ],
+          "mayContainSensitivities": [
+            "gluten"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "wrap-choice",
+      "name": {
+        "en": "Wrap",
+        "es": "Tortilla",
+        "ht": "Tòtya"
+      },
+      "selection": "single",
+      "min": 1,
+      "max": 1,
+      "defaultOptionId": "flour-tortilla",
+      "options": [
+        {
+          "id": "flour-tortilla",
+          "name": {
+            "en": "Flour tortilla",
+            "es": "Tortilla de harina",
+            "ht": "Tòtya farin"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": 0
+          },
+          "allergens": [
+            "wheat"
+          ],
+          "sensitivities": [
+            "gluten"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "whole-wheat-tortilla",
+          "name": {
+            "en": "Whole wheat tortilla",
+            "es": "Tortilla integral",
+            "ht": "Tòtya ble antye"
+          },
+          "priceDelta": 0,
+          "calorieDelta": {
+            "default": -10
+          },
+          "allergens": [
+            "wheat"
+          ],
+          "sensitivities": [
+            "gluten"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "no-wheat-tortilla",
+          "name": {
+            "en": "Wrap made without wheat flour (may contain wheat)",
+            "es": "Tortilla hecha sin harina de trigo (puede contener trigo)",
+            "ht": "Tòtya ki fèt san farin ble (ka genyen ble)"
+          },
+          "priceDelta": 1.5,
+          "calorieDelta": {
+            "default": -20
+          },
+          "removesAllergens": [
+            "wheat"
+          ],
+          "removesSensitivities": [
+            "gluten"
+          ],
+          "mayContain": [
+            "wheat"
+          ],
+          "mayContainSensitivities": [
+            "gluten"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        }
+      ]
+    },
+    {
+      "id": "breakfast-addons",
+      "name": {
+        "en": "Add-ons",
+        "es": "Extras",
+        "ht": "Ajoutman"
+      },
+      "selection": "multiple",
+      "min": 0,
+      "max": 3,
+      "options": [
+        {
+          "id": "add-avocado",
+          "name": {
+            "en": "Avocado",
+            "es": "Aguacate",
+            "ht": "Zaboka"
+          },
+          "priceDelta": 1.5,
+          "calorieDelta": {
+            "default": 80
+          },
+          "sensitivities": [
+            "avocado"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "add-bacon-slices",
+          "name": {
+            "en": "Bacon",
+            "es": "Tocino",
+            "ht": "Bekonn"
+          },
+          "priceDelta": 1.5,
+          "calorieDelta": {
+            "default": 90
+          },
+          "removesDietary": [
+            "vegetarian"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "add-ham",
+          "name": {
+            "en": "Ham",
+            "es": "Jamón",
+            "ht": "Jambon"
+          },
+          "priceDelta": 1.25,
+          "calorieDelta": {
+            "default": 60
+          },
+          "removesDietary": [
+            "vegetarian"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "add-egg",
+          "name": {
+            "en": "Extra egg",
+            "es": "Huevo extra",
+            "ht": "Ze siplemantè"
+          },
+          "priceDelta": 1,
+          "calorieDelta": {
+            "default": 70
+          },
+          "allergens": [
+            "eggs"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        },
+        {
+          "id": "add-cheese",
+          "name": {
+            "en": "Extra cheese",
+            "es": "Queso extra",
+            "ht": "Plis fwomaj"
+          },
+          "priceDelta": 0.75,
+          "calorieDelta": {
+            "default": 80
+          },
+          "allergens": [
+            "milk"
+          ],
+          "nutritionSource": {
+            "status": "estimated",
+            "method": "supplier-spec",
+            "estimatedAt": "2026-12-12"
+          }
+        }
+      ]
     }
   ],
   "items": [
@@ -826,7 +1989,9 @@
       ],
       "modifierGroupIds": [
         "milk",
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups"
       ],
       "tags": [
         "featured"
@@ -893,11 +2058,12 @@
         "vegan",
         "vegetarian",
         "gluten-free",
-        "dairy-free",
-        "nut-free"
+        "dairy-free"
       ],
       "modifierGroupIds": [
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups"
       ],
       "tags": [
         "staff-pick"
@@ -979,7 +2145,9 @@
       ],
       "modifierGroupIds": [
         "milk",
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups"
       ],
       "tags": [
         "featured"
@@ -1051,7 +2219,8 @@
       ],
       "allergens": [],
       "sensitivities": [
-        "caffeine"
+        "caffeine",
+        "oats"
       ],
       "mayContainSensitivities": [
         "gluten",
@@ -1063,7 +2232,9 @@
         "dairy-free"
       ],
       "modifierGroupIds": [
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups"
       ],
       "tags": [
         "new",
@@ -1165,7 +2336,10 @@
       ],
       "modifierGroupIds": [
         "add-milk",
-        "extras"
+        "extras",
+        "syrups",
+        "ice-level",
+        "sweetness"
       ],
       "tags": [
         "featured"
@@ -1634,7 +2808,9 @@
         "sesame"
       ],
       "sensitivities": [
-        "gluten"
+        "gluten",
+        "onion",
+        "garlic"
       ],
       "dietary": [],
       "photo": {
@@ -1906,7 +3082,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "sensitivities": [
+        "citrus"
+      ]
     },
     {
       "availability": {
@@ -2029,7 +3208,11 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "modifierGroupIds": [
+        "bread",
+        "breakfast-addons"
+      ]
     },
     {
       "availability": {
@@ -2074,7 +3257,8 @@
       ],
       "sensitivities": [
         "gluten",
-        "avocado"
+        "avocado",
+        "citrus"
       ],
       "dietary": [
         "vegan",
@@ -2092,7 +3276,13 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "modifierGroupIds": [
+        "breakfast-addons"
+      ],
+      "mayContainSensitivities": [
+        "garlic"
+      ]
     },
     {
       "availability": {
@@ -2148,7 +3338,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "sensitivities": [
+        "onion"
+      ]
     },
     {
       "availability": {
@@ -2207,7 +3400,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "sensitivities": [
+        "oats"
+      ]
     },
     {
       "availability": {
@@ -2249,7 +3445,8 @@
       "allergens": [],
       "sensitivities": [
         "cinnamon",
-        "banana"
+        "banana",
+        "oats"
       ],
       "mayContainSensitivities": [
         "gluten"
@@ -2328,7 +3525,12 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "sensitivities": [
+        "mango",
+        "pineapple",
+        "citrus"
+      ]
     },
     {
       "id": "ham-croqueta",
@@ -2362,7 +3564,8 @@
         "eggs"
       ],
       "sensitivities": [
-        "gluten"
+        "gluten",
+        "onion"
       ],
       "dietary": [],
       "tags": [],
@@ -2609,7 +3812,8 @@
       ],
       "allergens": [],
       "sensitivities": [
-        "caffeine"
+        "caffeine",
+        "mango"
       ],
       "dietary": [
         "vegan",
@@ -2711,7 +3915,12 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "sensitivities": [
+        "citrus",
+        "apple",
+        "strawberry"
+      ]
     },
     {
       "availability": {
@@ -2894,7 +4103,8 @@
         "nut-free"
       ],
       "modifierGroupIds": [
-        "grilled-cheese-addons"
+        "grilled-cheese-addons",
+        "bread"
       ],
       "photo": {
         "src": "/images/menu/grilled-cheese.svg",
@@ -2971,7 +4181,11 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "mayContainSensitivities": [
+        "onion",
+        "garlic"
+      ]
     },
     {
       "id": "cappuccino",
@@ -3028,7 +4242,9 @@
       ],
       "modifierGroupIds": [
         "milk",
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups"
       ],
       "availability": {
         "status": "available"
@@ -3105,7 +4321,9 @@
       ],
       "modifierGroupIds": [
         "milk",
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups"
       ],
       "availability": {
         "status": "available"
@@ -3184,7 +4402,9 @@
       ],
       "modifierGroupIds": [
         "hot-or-iced",
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups"
       ],
       "availability": {
         "status": "available"
@@ -3261,7 +4481,11 @@
       ],
       "modifierGroupIds": [
         "milk",
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups",
+        "ice-level",
+        "sweetness"
       ],
       "tags": [
         "new"
@@ -3341,7 +4565,11 @@
       ],
       "modifierGroupIds": [
         "milk",
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups",
+        "ice-level",
+        "sweetness"
       ],
       "tags": [
         "new",
@@ -3426,7 +4654,11 @@
       ],
       "modifierGroupIds": [
         "milk",
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups",
+        "ice-level",
+        "sweetness"
       ],
       "availability": {
         "status": "available"
@@ -3509,7 +4741,11 @@
       ],
       "modifierGroupIds": [
         "milk",
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups",
+        "ice-level",
+        "sweetness"
       ],
       "availability": {
         "status": "available"
@@ -3592,7 +4828,11 @@
       ],
       "modifierGroupIds": [
         "milk",
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups",
+        "ice-level",
+        "sweetness"
       ],
       "tags": [
         "new",
@@ -3675,7 +4915,11 @@
         "vegetarian"
       ],
       "modifierGroupIds": [
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups",
+        "ice-level",
+        "sweetness"
       ],
       "availability": {
         "status": "available"
@@ -3739,7 +4983,11 @@
         "dairy-free"
       ],
       "modifierGroupIds": [
-        "extras"
+        "extras",
+        "caffeine-level",
+        "syrups",
+        "ice-level",
+        "sweetness"
       ],
       "tags": [
         "new",
@@ -3819,7 +5067,10 @@
         "vegetarian"
       ],
       "modifierGroupIds": [
-        "extras"
+        "extras",
+        "syrups",
+        "ice-level",
+        "sweetness"
       ],
       "availability": {
         "status": "available"
@@ -3899,7 +5150,10 @@
         "dairy-free"
       ],
       "modifierGroupIds": [
-        "extras"
+        "extras",
+        "syrups",
+        "ice-level",
+        "sweetness"
       ],
       "availability": {
         "status": "available"
@@ -3989,6 +5243,11 @@
       },
       "ingredients": [
         "guava"
+      ],
+      "modifierGroupIds": [
+        "syrups",
+        "ice-level",
+        "sweetness"
       ]
     },
     {
@@ -4377,6 +5636,9 @@
       },
       "ingredients": [
         "guava"
+      ],
+      "sensitivities": [
+        "citrus"
       ]
     },
     {
@@ -4446,7 +5708,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "sensitivities": [
+        "citrus"
+      ]
     },
     {
       "id": "mango-refresher",
@@ -4515,7 +5780,11 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "sensitivities": [
+        "mango",
+        "citrus"
+      ]
     },
     {
       "id": "mamey-batido",
@@ -4659,7 +5928,11 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "sensitivities": [
+        "mango",
+        "citrus"
+      ]
     },
     {
       "id": "strawberry-banana-smoothie",
@@ -4874,7 +6147,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "sensitivities": [
+        "citrus"
+      ]
     },
     {
       "id": "carrot-orange-juice",
@@ -4943,7 +6219,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "sensitivities": [
+        "citrus"
+      ]
     },
     {
       "id": "hot-chocolate",
@@ -5004,7 +6283,8 @@
       ],
       "modifierGroupIds": [
         "milk",
-        "frozen-addins"
+        "frozen-addins",
+        "toppings"
       ],
       "availability": {
         "status": "available"
@@ -5158,7 +6438,8 @@
         "vegetarian"
       ],
       "modifierGroupIds": [
-        "milk"
+        "milk",
+        "toppings"
       ],
       "availability": {
         "status": "available"
@@ -5228,7 +6509,8 @@
         "vegetarian"
       ],
       "modifierGroupIds": [
-        "milk"
+        "milk",
+        "toppings"
       ],
       "availability": {
         "status": "available"
@@ -5290,7 +6572,8 @@
         "vegetarian"
       ],
       "modifierGroupIds": [
-        "milk"
+        "milk",
+        "toppings"
       ],
       "availability": {
         "status": "available"
@@ -5370,7 +6653,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "sensitivities": [
+        "apple"
+      ]
     },
     {
       "id": "guava-only-pastelito",
@@ -5724,7 +7010,8 @@
       ],
       "sensitivities": [
         "gluten",
-        "cinnamon"
+        "cinnamon",
+        "oats"
       ],
       "dietary": [
         "vegetarian"
@@ -6302,7 +7589,8 @@
       ],
       "sensitivities": [
         "gluten",
-        "mustard"
+        "mustard",
+        "garlic"
       ],
       "dietary": [],
       "tags": [
@@ -6446,6 +7734,2208 @@
         "width": 800,
         "height": 600,
         "illustration": true
+      },
+      "modifierGroupIds": [
+        "bread"
+      ]
+    },
+    {
+      "id": "breakfast-sandwich",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Breakfast sandwich",
+        "es": "Sándwich de desayuno",
+        "ht": "Sandwich manje maten"
+      },
+      "description": {
+        "en": "Scrambled egg and melted cheddar on your choice of bread. Add bacon, ham or avocado",
+        "es": "Huevo revuelto y cheddar derretido en el pan que elija. Agregue tocino, jamón o aguacate",
+        "ht": "Ze brase ak cheddar fondi sou pen ou chwazi a. Ajoute bekonn, jambon oswa zaboka"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 6.25,
+          "calories": 480,
+          "sugarG": 4
+        }
+      ],
+      "allergens": [
+        "eggs",
+        "milk",
+        "wheat"
+      ],
+      "mayContain": [
+        "sesame"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "bread",
+        "breakfast-addons"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/breakfast-sandwich.svg",
+        "alt": {
+          "en": "Illustration: Breakfast sandwich. Real photo coming.",
+          "es": "Ilustración: Sándwich de desayuno. Foto real próximamente.",
+          "ht": "Ilistrasyon: Sandwich manje maten. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "bagel-cream-cheese",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Bagel with cream cheese",
+        "es": "Bagel con queso crema",
+        "ht": "Bagel ak fwomaj krèm"
+      },
+      "description": {
+        "en": "A toasted bagel with a generous spread of cream cheese",
+        "es": "Un bagel tostado con una buena capa de queso crema",
+        "ht": "Yon bagel griye ak yon bon kouch fwomaj krèm"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 4.5,
+          "calories": 380,
+          "sugarG": 6
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk"
+      ],
+      "mayContain": [
+        "sesame",
+        "eggs"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "breakfast-addons"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/bagel-cream-cheese.svg",
+        "alt": {
+          "en": "Illustration: Bagel with cream cheese. Real photo coming.",
+          "es": "Ilustración: Bagel con queso crema. Foto real próximamente.",
+          "ht": "Ilistrasyon: Bagel ak fwomaj krèm. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "quiche-slice",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Quiche slice",
+        "es": "Porción de quiche",
+        "ht": "Tranch quiche"
+      },
+      "description": {
+        "en": "A warm slice of spinach and cheese quiche in a flaky crust",
+        "es": "Una porción tibia de quiche de espinaca y queso en masa hojaldrada",
+        "ht": "Yon tranch cho quiche epina ak fwomaj nan yon kwout lejè"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 6,
+          "calories": 420,
+          "sugarG": 3
+        }
+      ],
+      "allergens": [
+        "eggs",
+        "milk",
+        "wheat"
+      ],
+      "sensitivities": [
+        "gluten",
+        "onion",
+        "garlic"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/quiche-slice.svg",
+        "alt": {
+          "en": "Illustration: Quiche slice. Real photo coming.",
+          "es": "Ilustración: Porción de quiche. Foto real próximamente.",
+          "ht": "Ilistrasyon: Tranch quiche. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "oatmeal-bowl",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Oatmeal bowl",
+        "es": "Tazón de avena",
+        "ht": "Bòl avwan"
+      },
+      "description": {
+        "en": "Hot oats made with water, cinnamon and brown sugar",
+        "es": "Avena caliente con agua, canela y azúcar morena",
+        "ht": "Avwan cho ak dlo, kanèl ak sik mawon"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 5.25,
+          "calories": 240,
+          "sugarG": 10
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "oats",
+        "cinnamon"
+      ],
+      "mayContainSensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "dairy-free"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/oatmeal-bowl.svg",
+        "alt": {
+          "en": "Illustration: Oatmeal bowl. Real photo coming.",
+          "es": "Ilustración: Tazón de avena. Foto real próximamente.",
+          "ht": "Ilistrasyon: Bòl avwan. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "acai-bowl",
+      "categoryId": "breakfast",
+      "name": {
+        "en": "Açaí bowl",
+        "es": "Tazón de açaí",
+        "ht": "Bòl açaí"
+      },
+      "description": {
+        "en": "Blended açaí topped with banana, strawberries, honey and almond granola",
+        "es": "Açaí licuado con plátano, fresas, miel y granola de almendra",
+        "ht": "Açaí melanje ak fig, frèz, siwo myèl ak granola zanmann"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 9.25,
+          "calories": 380,
+          "sugarG": 28
+        }
+      ],
+      "allergens": [
+        "tree-nuts"
+      ],
+      "sensitivities": [
+        "oats",
+        "banana",
+        "strawberry",
+        "honey"
+      ],
+      "mayContainSensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/acai-bowl.svg",
+        "alt": {
+          "en": "Illustration: Açaí bowl. Real photo coming.",
+          "es": "Ilustración: Tazón de açaí. Foto real próximamente.",
+          "ht": "Ilistrasyon: Bòl açaí. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "turkey-wrap",
+      "categoryId": "wraps-salads",
+      "name": {
+        "en": "Turkey wrap",
+        "es": "Wrap de pavo",
+        "ht": "Wrap kodenn"
+      },
+      "description": {
+        "en": "Roasted turkey, Swiss, lettuce, tomato and mustard in a tortilla",
+        "es": "Pavo asado, queso suizo, lechuga, tomate y mostaza en tortilla",
+        "ht": "Kodenn boukannen, fwomaj swis, leti, tomat ak moutad nan yon tòtya"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 9,
+          "calories": 520,
+          "sugarG": 4
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk"
+      ],
+      "sensitivities": [
+        "gluten",
+        "mustard"
+      ],
+      "dietary": [],
+      "modifierGroupIds": [
+        "wrap-choice"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/turkey-wrap.svg",
+        "alt": {
+          "en": "Illustration: Turkey wrap. Real photo coming.",
+          "es": "Ilustración: Wrap de pavo. Foto real próximamente.",
+          "ht": "Ilistrasyon: Wrap kodenn. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "veggie-hummus-wrap",
+      "categoryId": "wraps-salads",
+      "name": {
+        "en": "Veggie hummus wrap",
+        "es": "Wrap vegetal con hummus",
+        "ht": "Wrap legim ak hummus"
+      },
+      "description": {
+        "en": "Hummus, cucumber, tomato, carrot and greens in a tortilla",
+        "es": "Hummus, pepino, tomate, zanahoria y verdes en tortilla",
+        "ht": "Hummus, konkonm, tomat, kawòt ak legim vèt nan yon tòtya"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 8.25,
+          "calories": 480,
+          "sugarG": 3
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "sesame"
+      ],
+      "sensitivities": [
+        "gluten",
+        "legumes",
+        "garlic"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "dairy-free"
+      ],
+      "modifierGroupIds": [
+        "wrap-choice"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/veggie-hummus-wrap.svg",
+        "alt": {
+          "en": "Illustration: Veggie hummus wrap. Real photo coming.",
+          "es": "Ilustración: Wrap vegetal con hummus. Foto real próximamente.",
+          "ht": "Ilistrasyon: Wrap legim ak hummus. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "garden-salad",
+      "categoryId": "wraps-salads",
+      "name": {
+        "en": "Garden salad",
+        "es": "Ensalada de la casa",
+        "ht": "Salad jaden"
+      },
+      "description": {
+        "en": "Mixed greens, tomato, cucumber and carrot with a house vinaigrette",
+        "es": "Mezcla de verdes, tomate, pepino y zanahoria con vinagreta de la casa",
+        "ht": "Melanj legim vèt, tomat, konkonm ak kawòt ak vinèg lakay"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 8.5,
+          "calories": 180,
+          "sugarG": 8
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "mustard",
+        "sulfites"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "dairy-free"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/garden-salad.svg",
+        "alt": {
+          "en": "Illustration: Garden salad. Real photo coming.",
+          "es": "Ilustración: Ensalada de la casa. Foto real próximamente.",
+          "ht": "Ilistrasyon: Salad jaden. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "soup-of-the-day",
+      "categoryId": "wraps-salads",
+      "name": {
+        "en": "Soup of the day: black bean",
+        "es": "Sopa del día: frijoles negros",
+        "ht": "Soup jou a: pwa nwa"
+      },
+      "description": {
+        "en": "Today's soup, a Cuban-style black bean soup. Ask staff when the soup changes",
+        "es": "La sopa de hoy, de frijoles negros al estilo cubano. Pregunte al personal cuando cambie",
+        "ht": "Soup jodi a, soup pwa nwa kalite kiben. Mande anplwaye yo lè soup la chanje"
+      },
+      "sizes": [
+        {
+          "id": "cup",
+          "label": {
+            "en": "Cup",
+            "es": "Taza",
+            "ht": "Gode"
+          },
+          "volumeFlOz": 8,
+          "price": 4.5,
+          "calories": 180,
+          "sugarG": 3
+        },
+        {
+          "id": "bowl",
+          "label": {
+            "en": "Bowl",
+            "es": "Tazón",
+            "ht": "Bòl"
+          },
+          "volumeFlOz": 12,
+          "price": 6.5,
+          "calories": 280,
+          "sugarG": 4
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "legumes",
+        "onion",
+        "garlic",
+        "celery"
+      ],
+      "dietary": [],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/soup-of-the-day.svg",
+        "alt": {
+          "en": "Illustration: Soup of the day: black bean. Real photo coming.",
+          "es": "Ilustración: Sopa del día: frijoles negros. Foto real próximamente.",
+          "ht": "Ilistrasyon: Soup jou a: pwa nwa. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "chicken-salad-sandwich",
+      "categoryId": "sandwiches",
+      "name": {
+        "en": "Chicken salad sandwich",
+        "es": "Sándwich de ensalada de pollo",
+        "ht": "Sandwich salad poul"
+      },
+      "description": {
+        "en": "Creamy chicken salad with celery and lettuce on your choice of bread",
+        "es": "Ensalada cremosa de pollo con apio y lechuga en el pan que elija",
+        "ht": "Salad poul krèmè ak seleri ak leti sou pen ou chwazi a"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 8.75,
+          "calories": 560,
+          "sugarG": 5
+        }
+      ],
+      "allergens": [
+        "eggs",
+        "wheat"
+      ],
+      "mayContain": [
+        "sesame"
+      ],
+      "sensitivities": [
+        "gluten",
+        "celery",
+        "onion",
+        "mustard"
+      ],
+      "dietary": [],
+      "modifierGroupIds": [
+        "bread"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/chicken-salad-sandwich.svg",
+        "alt": {
+          "en": "Illustration: Chicken salad sandwich. Real photo coming.",
+          "es": "Ilustración: Sándwich de ensalada de pollo. Foto real próximamente.",
+          "ht": "Ilistrasyon: Sandwich salad poul. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "banana-nut-muffin",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Banana nut muffin",
+        "es": "Muffin de plátano y nueces",
+        "ht": "Muffin fig ak nwa"
+      },
+      "description": {
+        "en": "A moist banana muffin with walnuts and a sugar-crisp top",
+        "es": "Un muffin húmedo de plátano con nueces y tope crujiente de azúcar",
+        "ht": "Yon muffin fig mouye ak nwa ak yon tèt sik kwoustiyan"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 3.75,
+          "calories": 420,
+          "sugarG": 28
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs",
+        "tree-nuts"
+      ],
+      "mayContain": [
+        "peanuts",
+        "sesame"
+      ],
+      "sensitivities": [
+        "gluten",
+        "banana"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/banana-nut-muffin.svg",
+        "alt": {
+          "en": "Illustration: Banana nut muffin. Real photo coming.",
+          "es": "Ilustración: Muffin de plátano y nueces. Foto real próximamente.",
+          "ht": "Ilistrasyon: Muffin fig ak nwa. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "blueberry-scone",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Blueberry scone",
+        "es": "Scone de arándanos",
+        "ht": "Scone myèt"
+      },
+      "description": {
+        "en": "A buttery scone studded with blueberries",
+        "es": "Un scone mantecoso con arándanos",
+        "ht": "Yon scone bè ak myèt anndan"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 3.5,
+          "calories": 380,
+          "sugarG": 16
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/blueberry-scone.svg",
+        "alt": {
+          "en": "Illustration: Blueberry scone. Real photo coming.",
+          "es": "Ilustración: Scone de arándanos. Foto real próximamente.",
+          "ht": "Ilistrasyon: Scone myèt. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "cinnamon-roll",
+      "categoryId": "pastries",
+      "name": {
+        "en": "Cinnamon roll",
+        "es": "Rollo de canela",
+        "ht": "Woulo kanèl"
+      },
+      "description": {
+        "en": "A warm swirled roll with cinnamon sugar and vanilla icing",
+        "es": "Un rollo tibio en espiral con azúcar de canela y glaseado de vainilla",
+        "ht": "Yon woulo cho ak sik kanèl ak glasaj vanil"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 4.5,
+          "calories": 480,
+          "sugarG": 34
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten",
+        "cinnamon"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/cinnamon-roll.svg",
+        "alt": {
+          "en": "Illustration: Cinnamon roll. Real photo coming.",
+          "es": "Ilustración: Rollo de canela. Foto real próximamente.",
+          "ht": "Ilistrasyon: Woulo kanèl. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "brownie",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Brownie",
+        "es": "Brownie",
+        "ht": "Brownie"
+      },
+      "description": {
+        "en": "A fudgy dark chocolate brownie",
+        "es": "Un brownie de chocolate oscuro, suave y denso",
+        "ht": "Yon brownie chokola nwa mou epi dans"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 3.75,
+          "calories": 350,
+          "sugarG": 28
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs",
+        "soybeans"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten",
+        "cocoa"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/brownie.svg",
+        "alt": {
+          "en": "Illustration: Brownie. Real photo coming.",
+          "es": "Ilustración: Brownie. Foto real próximamente.",
+          "ht": "Ilistrasyon: Brownie. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "cheesecake-slice",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Cheesecake slice",
+        "es": "Porción de cheesecake",
+        "ht": "Tranch cheesecake"
+      },
+      "description": {
+        "en": "Creamy cheesecake on a graham-style crust with guava topping",
+        "es": "Cheesecake cremoso sobre base tipo galleta graham con cobertura de guayaba",
+        "ht": "Cheesecake krèmè sou yon baz biskwit ak kouvèti gwayav"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 5.75,
+          "calories": 420,
+          "sugarG": 30
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "sensitivities": [
+        "gluten"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "ingredients": [
+        "guava"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/cheesecake-slice.svg",
+        "alt": {
+          "en": "Illustration: Cheesecake slice. Real photo coming.",
+          "es": "Ilustración: Porción de cheesecake. Foto real próximamente.",
+          "ht": "Ilistrasyon: Tranch cheesecake. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "snickerdoodle-cookie",
+      "categoryId": "cookies",
+      "name": {
+        "en": "Snickerdoodle cookie",
+        "es": "Galleta snickerdoodle",
+        "ht": "Bonbon snickerdoodle"
+      },
+      "description": {
+        "en": "A soft sugar cookie rolled in cinnamon sugar",
+        "es": "Una galleta suave de azúcar pasada por azúcar con canela",
+        "ht": "Yon bonbon sik mou ki woule nan sik kanèl"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 2.75,
+          "calories": 270,
+          "sugarG": 18
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten",
+        "cinnamon"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "ingredients": [
+        "cookie-dough"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/snickerdoodle-cookie.svg",
+        "alt": {
+          "en": "Illustration: Snickerdoodle cookie. Real photo coming.",
+          "es": "Ilustración: Galleta snickerdoodle. Foto real próximamente.",
+          "ht": "Ilistrasyon: Bonbon snickerdoodle. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "double-chocolate-cookie",
+      "categoryId": "cookies",
+      "name": {
+        "en": "Double chocolate cookie",
+        "es": "Galleta de doble chocolate",
+        "ht": "Bonbon doub chokola"
+      },
+      "description": {
+        "en": "A rich chocolate cookie with chocolate chunks",
+        "es": "Una galleta intensa de chocolate con trozos de chocolate",
+        "ht": "Yon bonbon chokola rich ak mòso chokola"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 2.75,
+          "calories": 290,
+          "sugarG": 20
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs",
+        "soybeans"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten",
+        "cocoa"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "ingredients": [
+        "cookie-dough"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/double-chocolate-cookie.svg",
+        "alt": {
+          "en": "Illustration: Double chocolate cookie. Real photo coming.",
+          "es": "Ilustración: Galleta de doble chocolate. Foto real próximamente.",
+          "ht": "Ilistrasyon: Bonbon doub chokola. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "cinnamon-sugar-donut",
+      "categoryId": "donuts",
+      "name": {
+        "en": "Cinnamon sugar donut",
+        "es": "Donut de azúcar y canela",
+        "ht": "Donut sik ak kanèl"
+      },
+      "description": {
+        "en": "A warm yeast donut tossed in cinnamon sugar",
+        "es": "Un donut de levadura tibio pasado por azúcar y canela",
+        "ht": "Yon donut ledven cho ki pase nan sik kanèl"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 2.75,
+          "calories": 300,
+          "sugarG": 14
+        }
+      ],
+      "allergens": [
+        "wheat",
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts",
+        "peanuts"
+      ],
+      "sensitivities": [
+        "gluten",
+        "cinnamon"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/cinnamon-sugar-donut.svg",
+        "alt": {
+          "en": "Illustration: Cinnamon sugar donut. Real photo coming.",
+          "es": "Ilustración: Donut de azúcar y canela. Foto real próximamente.",
+          "ht": "Ilistrasyon: Donut sik ak kanèl. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "espresso",
+      "categoryId": "espresso",
+      "name": {
+        "en": "Espresso",
+        "es": "Espresso",
+        "ht": "Espresso"
+      },
+      "description": {
+        "en": "A straight shot of espresso, single or double",
+        "es": "Un shot de espresso solo, sencillo o doble",
+        "ht": "Yon shot espresso dirèk, senp oswa doub"
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "1oz",
+          "label": {
+            "en": "1 oz",
+            "es": "1 oz",
+            "ht": "1 oz"
+          },
+          "volumeFlOz": 1,
+          "price": 2.75,
+          "calories": 5,
+          "caffeineMg": 64,
+          "sugarG": 0
+        },
+        {
+          "id": "2oz",
+          "label": {
+            "en": "2 oz",
+            "es": "2 oz",
+            "ht": "2 oz"
+          },
+          "volumeFlOz": 2,
+          "price": 3.5,
+          "calories": 10,
+          "caffeineMg": 128,
+          "sugarG": 0
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free"
+      ],
+      "modifierGroupIds": [
+        "caffeine-level",
+        "syrups"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/espresso.svg",
+        "alt": {
+          "en": "Illustration: Espresso. Real photo coming.",
+          "es": "Ilustración: Espresso. Foto real próximamente.",
+          "ht": "Ilistrasyon: Espresso. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "flat-white",
+      "categoryId": "espresso",
+      "name": {
+        "en": "Flat white",
+        "es": "Flat white",
+        "ht": "Flat white"
+      },
+      "description": {
+        "en": "Double espresso with velvety steamed milk and a thin layer of microfoam",
+        "es": "Doble espresso con leche vaporizada aterciopelada y una capa fina de microespuma",
+        "ht": "Doub espresso ak lèt chofe swa ak yon kouch mens mous"
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "8oz",
+          "label": {
+            "en": "8 oz",
+            "es": "8 oz",
+            "ht": "8 oz"
+          },
+          "volumeFlOz": 8,
+          "price": 4.75,
+          "calories": 130,
+          "caffeineMg": 128,
+          "sugarG": 12
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk",
+        "caffeine-level",
+        "syrups"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/flat-white.svg",
+        "alt": {
+          "en": "Illustration: Flat white. Real photo coming.",
+          "es": "Ilustración: Flat white. Foto real próximamente.",
+          "ht": "Ilistrasyon: Flat white. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "mocha",
+      "categoryId": "espresso",
+      "name": {
+        "en": "Mocha",
+        "es": "Mocha",
+        "ht": "Mocha"
+      },
+      "description": {
+        "en": "Espresso, dark chocolate sauce and steamed milk. Add whipped cream if you like",
+        "es": "Espresso, salsa de chocolate oscuro y leche vaporizada. Agregue crema batida si gusta",
+        "ht": "Espresso, sòs chokola nwa ak lèt chofe. Ajoute krèm bat si ou vle"
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 5.75,
+          "calories": 290,
+          "caffeineMg": 128,
+          "sugarG": 30
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.5,
+          "calories": 360,
+          "caffeineMg": 128,
+          "sugarG": 38
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [
+        "soybeans"
+      ],
+      "sensitivities": [
+        "caffeine",
+        "cocoa"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk",
+        "caffeine-level",
+        "toppings"
+      ],
+      "ingredients": [
+        "chocolate-sauce"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/mocha.svg",
+        "alt": {
+          "en": "Illustration: Mocha. Real photo coming.",
+          "es": "Ilustración: Mocha. Foto real próximamente.",
+          "ht": "Ilistrasyon: Mocha. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "macchiato",
+      "categoryId": "espresso",
+      "name": {
+        "en": "Macchiato",
+        "es": "Macchiato",
+        "ht": "Macchiato"
+      },
+      "description": {
+        "en": "Espresso marked with a spoonful of milk foam",
+        "es": "Espresso manchado con una cucharada de espuma de leche",
+        "ht": "Espresso make ak yon kiyè mous lèt"
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "3oz",
+          "label": {
+            "en": "3 oz",
+            "es": "3 oz",
+            "ht": "3 oz"
+          },
+          "volumeFlOz": 3,
+          "price": 3.75,
+          "calories": 25,
+          "caffeineMg": 128,
+          "sugarG": 2
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "caffeine-level",
+        "syrups"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/macchiato.svg",
+        "alt": {
+          "en": "Illustration: Macchiato. Real photo coming.",
+          "es": "Ilustración: Macchiato. Foto real próximamente.",
+          "ht": "Ilistrasyon: Macchiato. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "earl-grey-tea",
+      "categoryId": "tea",
+      "name": {
+        "en": "Earl Grey tea",
+        "es": "Té Earl Grey",
+        "ht": "Te Earl Grey"
+      },
+      "description": {
+        "en": "Black tea scented with bergamot orange. Hot or iced, unsweetened",
+        "es": "Té negro aromatizado con naranja bergamota. Caliente o con hielo, sin endulzar",
+        "ht": "Te nwa ki gen odè zoranj bèrgamòt. Cho oswa glase, san sik"
+      },
+      "temperature": [
+        "hot",
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "12oz",
+          "label": {
+            "en": "12 oz",
+            "es": "12 oz",
+            "ht": "12 oz"
+          },
+          "volumeFlOz": 12,
+          "price": 3.5,
+          "calories": 0,
+          "caffeineMg": 40,
+          "sugarG": 0
+        },
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 4,
+          "calories": 0,
+          "caffeineMg": 55,
+          "sugarG": 0
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "caffeine",
+        "citrus"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "hot-or-iced"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/earl-grey-tea.svg",
+        "alt": {
+          "en": "Illustration: Earl Grey tea. Real photo coming.",
+          "es": "Ilustración: Té Earl Grey. Foto real próximamente.",
+          "ht": "Ilistrasyon: Te Earl Grey. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "peach-iced-tea",
+      "categoryId": "tea",
+      "name": {
+        "en": "Peach iced tea",
+        "es": "Té helado de durazno",
+        "ht": "Te glase pèch"
+      },
+      "description": {
+        "en": "Black tea with peach, lightly sweetened, over ice",
+        "es": "Té negro con durazno, ligeramente endulzado, con hielo",
+        "ht": "Te nwa ak pèch, yon ti dous, sou glas"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 4.25,
+          "calories": 70,
+          "caffeineMg": 55,
+          "sugarG": 16
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 4.95,
+          "calories": 100,
+          "caffeineMg": 80,
+          "sugarG": 23
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "caffeine",
+        "stone-fruits"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "sweetness",
+        "ice-level"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/peach-iced-tea.svg",
+        "alt": {
+          "en": "Illustration: Peach iced tea. Real photo coming.",
+          "es": "Ilustración: Té helado de durazno. Foto real próximamente.",
+          "ht": "Ilistrasyon: Te glase pèch. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "mocha-cold-brew",
+      "categoryId": "cold",
+      "name": {
+        "en": "Mocha cold brew",
+        "es": "Cold brew de mocha",
+        "ht": "Cold brew mocha"
+      },
+      "description": {
+        "en": "Cold brew with dark chocolate sauce and a splash of milk",
+        "es": "Cold brew con salsa de chocolate oscuro y un chorrito de leche",
+        "ht": "Cold brew ak sòs chokola nwa ak yon ti lèt"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 5.75,
+          "calories": 160,
+          "caffeineMg": 200,
+          "sugarG": 20
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 6.75,
+          "calories": 230,
+          "caffeineMg": 300,
+          "sugarG": 29
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "mayContain": [
+        "soybeans"
+      ],
+      "sensitivities": [
+        "caffeine",
+        "cocoa"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "ice-level",
+        "sweetness"
+      ],
+      "ingredients": [
+        "chocolate-sauce"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/mocha-cold-brew.svg",
+        "alt": {
+          "en": "Illustration: Mocha cold brew. Real photo coming.",
+          "es": "Ilustración: Cold brew de mocha. Foto real próximamente.",
+          "ht": "Ilistrasyon: Cold brew mocha. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "caramel-cold-brew",
+      "categoryId": "cold",
+      "name": {
+        "en": "Caramel cold brew",
+        "es": "Cold brew de caramelo",
+        "ht": "Cold brew karamèl"
+      },
+      "description": {
+        "en": "Cold brew with caramel sauce and sweet cream. The sauce is made with cream",
+        "es": "Cold brew con salsa de caramelo y crema dulce. La salsa lleva crema",
+        "ht": "Cold brew ak sòs karamèl ak krèm dous. Sòs la fèt ak krèm"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 5.95,
+          "calories": 200,
+          "caffeineMg": 200,
+          "sugarG": 26
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 6.95,
+          "calories": 290,
+          "caffeineMg": 300,
+          "sugarG": 38
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "ice-level",
+        "sweetness"
+      ],
+      "ingredients": [
+        "caramel-sauce"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/caramel-cold-brew.svg",
+        "alt": {
+          "en": "Illustration: Caramel cold brew. Real photo coming.",
+          "es": "Ilustración: Cold brew de caramelo. Foto real próximamente.",
+          "ht": "Ilistrasyon: Cold brew karamèl. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "affogato",
+      "categoryId": "desserts",
+      "name": {
+        "en": "Affogato",
+        "es": "Affogato",
+        "ht": "Affogato"
+      },
+      "description": {
+        "en": "A scoop of vanilla ice cream with a hot shot of espresso poured over it",
+        "es": "Una bola de helado de vainilla con un shot caliente de espresso encima",
+        "ht": "Yon bòl krèm glase vanil ak yon shot espresso cho vide sou li"
+      },
+      "sizes": [
+        {
+          "id": "each",
+          "label": {
+            "en": "Each",
+            "es": "Unidad",
+            "ht": "Chak"
+          },
+          "price": 5.5,
+          "calories": 190,
+          "sugarG": 18,
+          "caffeineMg": 64
+        }
+      ],
+      "allergens": [
+        "milk",
+        "eggs"
+      ],
+      "mayContain": [
+        "tree-nuts"
+      ],
+      "sensitivities": [
+        "caffeine"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "ingredients": [
+        "vanilla-syrup"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/affogato.svg",
+        "alt": {
+          "en": "Illustration: Affogato. Real photo coming.",
+          "es": "Ilustración: Affogato. Foto real próximamente.",
+          "ht": "Ilistrasyon: Affogato. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "babyccino",
+      "categoryId": "chocolate",
+      "name": {
+        "en": "Babyccino",
+        "es": "Babyccino",
+        "ht": "Babyccino"
+      },
+      "description": {
+        "en": "Warm milk foam in a small cup with a dusting of cocoa. No coffee",
+        "es": "Espuma de leche tibia en una taza pequeña con un toque de cacao. Sin café",
+        "ht": "Mous lèt tyèd nan yon ti tas ak yon ti poud kakao. Pa gen kafe"
+      },
+      "temperature": [
+        "hot"
+      ],
+      "sizes": [
+        {
+          "id": "4oz",
+          "label": {
+            "en": "4 oz",
+            "es": "4 oz",
+            "ht": "4 oz"
+          },
+          "volumeFlOz": 4,
+          "price": 2,
+          "calories": 70,
+          "sugarG": 6
+        }
+      ],
+      "allergens": [
+        "milk"
+      ],
+      "sensitivities": [
+        "cocoa"
+      ],
+      "dietary": [
+        "vegetarian"
+      ],
+      "modifierGroupIds": [
+        "milk"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/babyccino.svg",
+        "alt": {
+          "en": "Illustration: Babyccino. Real photo coming.",
+          "es": "Ilustración: Babyccino. Foto real próximamente.",
+          "ht": "Ilistrasyon: Babyccino. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "sparkling-water",
+      "categoryId": "refreshers",
+      "name": {
+        "en": "Sparkling water",
+        "es": "Agua con gas",
+        "ht": "Dlo gaz"
+      },
+      "description": {
+        "en": "Chilled sparkling water, plain",
+        "es": "Agua con gas fría, natural",
+        "ht": "Dlo gaz frèt, nòmal"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 2.5,
+          "calories": 0,
+          "sugarG": 0
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/sparkling-water.svg",
+        "alt": {
+          "en": "Illustration: Sparkling water. Real photo coming.",
+          "es": "Ilustración: Agua con gas. Foto real próximamente.",
+          "ht": "Ilistrasyon: Dlo gaz. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "still-water",
+      "categoryId": "refreshers",
+      "name": {
+        "en": "Still water",
+        "es": "Agua natural",
+        "ht": "Dlo nòmal"
+      },
+      "description": {
+        "en": "Chilled still water, plain",
+        "es": "Agua natural fría",
+        "ht": "Dlo frèt nòmal"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 2,
+          "calories": 0,
+          "sugarG": 0
+        }
+      ],
+      "allergens": [],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/still-water.svg",
+        "alt": {
+          "en": "Illustration: Still water. Real photo coming.",
+          "es": "Ilustración: Agua natural. Foto real próximamente.",
+          "ht": "Ilistrasyon: Dlo nòmal. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "pineapple-coconut-smoothie",
+      "categoryId": "smoothies",
+      "name": {
+        "en": "Pineapple coconut smoothie",
+        "es": "Smoothie de piña y coco",
+        "ht": "Smoothie anana ak kokoye"
+      },
+      "description": {
+        "en": "Pineapple, coconut milk and ice blended smooth. No dairy in the recipe",
+        "es": "Piña, leche de coco y hielo licuados. Sin lácteos en la receta",
+        "ht": "Anana, lèt kokoye ak glas melanje swa. Pa gen letye nan resèt la"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 6.25,
+          "calories": 320,
+          "sugarG": 44
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 7.25,
+          "calories": 450,
+          "sugarG": 62
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "coconut",
+        "pineapple"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "dairy-free"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/pineapple-coconut-smoothie.svg",
+        "alt": {
+          "en": "Illustration: Pineapple coconut smoothie. Real photo coming.",
+          "es": "Ilustración: Smoothie de piña y coco. Foto real próximamente.",
+          "ht": "Ilistrasyon: Smoothie anana ak kokoye. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "strawberry-lemonade",
+      "categoryId": "refreshers",
+      "name": {
+        "en": "Strawberry lemonade",
+        "es": "Limonada de fresa",
+        "ht": "Limonad frèz"
+      },
+      "description": {
+        "en": "Fresh-squeezed lemonade shaken with strawberry purée over ice",
+        "es": "Limonada recién exprimida con puré de fresa y hielo",
+        "ht": "Limonad fre peze ak pire frèz sou glas"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 4.95,
+          "calories": 170,
+          "sugarG": 40
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 5.95,
+          "calories": 250,
+          "sugarG": 59
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "citrus",
+        "strawberry"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "ice-level"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/strawberry-lemonade.svg",
+        "alt": {
+          "en": "Illustration: Strawberry lemonade. Real photo coming.",
+          "es": "Ilustración: Limonada de fresa. Foto real próximamente.",
+          "ht": "Ilistrasyon: Limonad frèz. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
+      }
+    },
+    {
+      "id": "kiwi-strawberry-refresher",
+      "categoryId": "refreshers",
+      "name": {
+        "en": "Kiwi strawberry refresher",
+        "es": "Refresco de kiwi y fresa",
+        "ht": "Rafrechisman kiwi ak frèz"
+      },
+      "description": {
+        "en": "Kiwi and strawberry shaken with apple juice and sparkling water over ice",
+        "es": "Kiwi y fresa agitados con jugo de manzana y agua con gas sobre hielo",
+        "ht": "Kiwi ak frèz souke ak ji pòm ak dlo gaz sou glas"
+      },
+      "temperature": [
+        "iced"
+      ],
+      "sizes": [
+        {
+          "id": "16oz",
+          "label": {
+            "en": "16 oz",
+            "es": "16 oz",
+            "ht": "16 oz"
+          },
+          "volumeFlOz": 16,
+          "price": 4.75,
+          "calories": 110,
+          "sugarG": 26
+        },
+        {
+          "id": "24oz",
+          "label": {
+            "en": "24 oz",
+            "es": "24 oz",
+            "ht": "24 oz"
+          },
+          "volumeFlOz": 24,
+          "price": 5.75,
+          "calories": 160,
+          "sugarG": 38
+        }
+      ],
+      "allergens": [],
+      "sensitivities": [
+        "kiwi",
+        "strawberry",
+        "apple"
+      ],
+      "dietary": [
+        "vegan",
+        "vegetarian",
+        "gluten-free",
+        "dairy-free",
+        "nut-free"
+      ],
+      "modifierGroupIds": [
+        "ice-level"
+      ],
+      "availability": {
+        "status": "available"
+      },
+      "nutritionSource": {
+        "status": "estimated",
+        "method": "recipe-calculation",
+        "estimatedAt": "2026-12-12"
+      },
+      "photo": {
+        "src": "/images/menu/kiwi-strawberry-refresher.svg",
+        "alt": {
+          "en": "Illustration: Kiwi strawberry refresher. Real photo coming.",
+          "es": "Ilustración: Refresco de kiwi y fresa. Foto real próximamente.",
+          "ht": "Ilistrasyon: Rafrechisman kiwi ak frèz. Foto reyèl la ap vini."
+        },
+        "width": 800,
+        "height": 600,
+        "illustration": true
       }
     }
   ],
@@ -6480,7 +9970,8 @@
         "ht": "Sòs karamèl"
       },
       "optionIds": [
-        "caramel-drizzle"
+        "caramel-drizzle",
+        "caramel-syrup"
       ]
     },
     {
@@ -6489,7 +9980,10 @@
         "en": "Vanilla syrup",
         "es": "Sirope de vainilla",
         "ht": "Siwo vanil"
-      }
+      },
+      "optionIds": [
+        "vanilla-syrup"
+      ]
     },
     {
       "id": "chocolate-sauce",
@@ -6510,7 +10004,8 @@
         "ht": "Gwayav (siwo, pat ak pire)"
       },
       "optionIds": [
-        "guava-cold-foam"
+        "guava-cold-foam",
+        "guava-syrup"
       ]
     },
     {
@@ -6520,6 +10015,50 @@
         "es": "Masa de galletas de la panadería",
         "ht": "Pat bonbon biskwit boulanje a"
       }
+    },
+    {
+      "id": "hazelnut-syrup",
+      "name": {
+        "en": "Hazelnut syrup",
+        "es": "Sirope de avellana",
+        "ht": "Siwo noazèt"
+      },
+      "optionIds": [
+        "hazelnut-syrup"
+      ]
+    },
+    {
+      "id": "soy-milk",
+      "name": {
+        "en": "Soy milk",
+        "es": "Leche de soya",
+        "ht": "Lèt soya"
+      },
+      "optionIds": [
+        "soy-milk"
+      ]
+    },
+    {
+      "id": "coconut-milk",
+      "name": {
+        "en": "Coconut milk",
+        "es": "Leche de coco",
+        "ht": "Lèt kokoye"
+      },
+      "optionIds": [
+        "coconut-milk"
+      ]
+    },
+    {
+      "id": "no-wheat-bread",
+      "name": {
+        "en": "Bread made without wheat flour",
+        "es": "Pan hecho sin harina de trigo",
+        "ht": "Pen ki fèt san farin ble"
+      },
+      "optionIds": [
+        "no-wheat-bread"
+      ]
     }
   ],
   "dailySpecials": {

@@ -148,7 +148,7 @@ test("the owner's swap examples: oat milk and gluten, almond milk, extra shot, s
   // Mixed groups: milk (major) + gluten (second group) together.
   const both = allergyCheck(menu, item("cafe-con-leche"), ["milk", "gluten"]);
   assert.equal(both.status, "swap");
-  assert.deepEqual(both.swaps[0].optionIds, ["oat-milk", "almond-milk"]);
+  assert.deepEqual(both.swaps[0].optionIds, ["oat-milk", "almond-milk", "soy-milk", "coconut-milk", "macadamia-milk"]);
   assert.ok(both.askOptions.some((o) => o.optionId === "oat-milk"), "oat milk is offered as a swap but flagged may-contain gluten");
 });
 
@@ -156,8 +156,8 @@ test("words: every sensitivity has a label in English, Spanish and Haitian Creol
   for (const lang of ["en", "es", "ht"]) for (const sens of SENSITIVITIES) assert.ok(t(lang).allergens[sens], `${lang}.${sens}`);
   assert.match(otherContainsLine(item("cafecito"), "en"), /^Other ingredients in the recipe: caffeine\.$/);
   assert.match(otherMayLine(item("lavender-latte"), "es"), /gluten, maíz/);
-  assert.match(optionAllergenNote(item("cortadito"), groupsById(menu).get("milk").options[1], "en"), /may contain gluten/);
-  assert.equal(otherContainsLine(item("tropical-fruit-cup"), "en"), "");
+  assert.match(optionAllergenNote(item("cortadito"), groupsById(menu).get("milk").options[1], "en"), /may contain wheat, gluten/);
+  assert.equal(otherContainsLine(item("flan"), "en"), "");
   assert.match(STRINGS.ht.sens.groupOther, /sansibilite/);
 });
 

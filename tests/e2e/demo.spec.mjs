@@ -240,20 +240,20 @@ test("demo: the claim example is blocked by Hollyspitler until the claim is remo
   expect(await page.evaluate(() => sessionStorage.getItem("mccDemoMenu"))).toBeNull(); // nothing applied yet
 });
 
-test("demo: the coconut milk example adds an option to the shared milk list and says so", async ({ page }) => {
+test("demo: the pea milk example adds an option to the shared milk list and says so", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#demo");
   await page.getByRole("button", { name: /Add a coconut cold brew/ }).click();
   await page.getByRole("button", { name: "Send to Naomi" }).click();
   const holly = page.locator(".demo-agent").nth(2);
   await expect(holly).toContainText("Other ingredients in the recipe: coconut, caffeine.");
-  await expect(holly).toContainText("Coconut milk: adds coconut; removes milk");
+  await expect(holly).toContainText("Pea milk: adds pea protein; removes milk");
   await expect(holly).toContainText("also appears on 1 other item");
   await expect(page.locator("#demo-proposal")).toContainText("~ modifier options changed");
   await page.getByRole("button", { name: "Approve (demo, no commit)" }).click();
   await page.goto("/#menu");
   await page.locator("#cat-cold article.card[data-item='coconut-cold-brew']").getByRole("button", { name: /Options & details/ }).click();
-  await expect(page.locator("dialog#item-sheet")).toContainText("Coconut milk");
+  await expect(page.locator("dialog#item-sheet")).toContainText("Pea milk");
 });
 
 test("demo: bad requests get a helpful message, and the 'try to trick it' panel never says safe", async ({ page }) => {

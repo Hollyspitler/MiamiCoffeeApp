@@ -30,7 +30,7 @@ test("ripple: a 'may contain' on oat milk reaches every option group and every i
   // Operations: one per recipe item and one per option; applying them is valid and Allergy Safe Mode asks staff.
   const after = await applied(r.operations);
   const oat = after.modifierGroups.find((g) => g.id === "milk").options.find((o) => o.id === "oat-milk");
-  assert.deepEqual(oat.mayContain, ["tree-nuts"]);
+  assert.deepEqual(oat.mayContain, ["wheat", "tree-nuts"]);
   assert.deepEqual(oat.allergens, undefined, "may-contain is not contains");
   assert.equal(allergyCheck(after, after.items.find((i) => i.id === "latte"), ["tree-nuts"]).askOptions.some((o) => o.optionId === "oat-milk"), true);
   assert.deepEqual(buildTotals(after, after.items.find((i) => i.id === "latte"), "12oz", { milk: ["oat-milk"], extras: [] }).mayContain.includes("tree-nuts"), true);
@@ -42,13 +42,13 @@ test("ripple: 'contains' vs 'may contain', already-listed items make no operatio
   const byId = Object.fromEntries(contains.items.map((i) => [i.itemId, i]));
   assert.equal(byId["frozen-vanilla-creme"].needsChange, false);
   assert.equal(byId["coconut-cream-cold-brew"].needsChange, true);
-  assert.equal(contains.operations.length, 1, "only the item that does not already list milk");
+  assert.equal(contains.operations.filter((o) => o.op === "update_item").length, 1, "only the item that does not already list milk");
   assert.ok(byId["coconut-cream-cold-brew"].droppedDiet.includes("dairy-free"));
   const after = await applied(contains.operations);
   const cc = after.items.find((i) => i.id === "coconut-cream-cold-brew");
   assert.ok(cc.allergens.includes("milk") && !cc.dietary.includes("dairy-free"));
   const cookies = rippleImpact(menu, { ingredientId: "cookie-dough" }, [{ allergen: "sesame", kind: "contains" }]);
-  assert.equal(cookies.items.length, 4);
+  assert.equal(cookies.items.length, 6);
   assert.ok(cookies.items.every((i) => i.where === "recipe"));
   const may = rippleImpact(menu, { ingredientId: "cookie-dough" }, [{ allergen: "sesame", kind: "may" }]);
   const a2 = await applied(may.operations);
@@ -114,13 +114,16 @@ test("mystery cup Function: the answer is not sent before Reveal, one guess per 
   assert.equal((await guess("a".repeat(32), ["milk"])).status, 409, "no round yet");
   const start = await (await post(poll, "/api/poll", { mystery: "start", code: "s3cret-code", itemId: "cafecito" })).json();
   assert.equal(start.mystery.build.itemId, "cafecito");
+  const truth = mysteryAnswer(menu, start.mystery.build).contains;
+  assert.equal(truth.length, 1, "one hidden allergen in this build");
+  const wrongOne = truth[0] === "eggs" ? "soybeans" : "eggs";
   // Nothing that reveals the answer is in any response before Reveal.
   const before = JSON.stringify(await get());
   assert.ok(!/contains|"may"|perAllergen|result/.test(before.replace(/"mystery"/g, "")), before);
   assert.equal((await get()).mystery.result, undefined);
-  assert.equal((await guess("a".repeat(32), ["milk"])).status, 200);
-  assert.equal((await guess("a".repeat(32), ["eggs"])).status, 409, "one guess per phone");
-  assert.equal((await guess("b".repeat(32), ["eggs", "milk"])).status, 200);
+  assert.equal((await guess("a".repeat(32), truth)).status, 200);
+  assert.equal((await guess("a".repeat(32), [wrongOne])).status, 409, "one guess per phone");
+  assert.equal((await guess("b".repeat(32), [wrongOne, ...truth])).status, 200);
   assert.equal((await guess("c".repeat(32), ["none"])).status, 200);
   assert.equal((await guess("d".repeat(32), ["lava"])).status, 400);
   assert.equal((await guess("short", ["milk"])).status, 400);
@@ -128,7 +131,7 @@ test("mystery cup Function: the answer is not sent before Reveal, one guess per 
   assert.equal((await post(poll, "/api/poll", { mystery: "reveal", code: "wrong" })).status, 403);
   const rev = (await (await post(poll, "/api/poll", { mystery: "reveal", code: "s3cret-code" })).json()).mystery;
   assert.equal(rev.revealed, true);
-  assert.deepEqual(rev.result.contains, ["milk"]);
+  assert.deepEqual(rev.result.contains, truth);
   assert.deepEqual({ total: rev.result.total, exact: rev.result.exact, missedSome: rev.result.missedSome, extraOnly: rev.result.extraOnly }, { total: 3, exact: 1, missedSome: 1, extraOnly: 1 });
   assert.equal(JSON.stringify(rev).includes("voter"), false, "no device ids in the result");
   assert.equal((await guess("e".repeat(32), ["milk"])).status, 409, "no guesses after Reveal");

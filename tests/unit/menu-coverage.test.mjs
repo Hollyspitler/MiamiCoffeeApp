@@ -11,8 +11,8 @@ const menu = JSON.parse(read("data/menu.json"));
 const groups = groupsById(menu);
 const copy = (it) => [it.name, it.description, it.photo?.alt].flatMap((t) => (t ? Object.values(t) : []));
 
-test("menu: 60 to 80+ items, every category used, validates (schema + semantic checks)", () => {
-  assert.ok(menu.items.length >= 60 && menu.items.length <= 90, `${menu.items.length} items`);
+test("menu: 60 to 130 items, every category used, validates (schema + semantic checks)", () => {
+  assert.ok(menu.items.length >= 60 && menu.items.length <= 130, `${menu.items.length} items`);
   const v = validateMenu(menu);
   assert.deepEqual(v.errors, []);
   for (const c of menu.categories) assert.ok(menu.items.some((i) => i.categoryId === c.id), `category ${c.id} has items`);

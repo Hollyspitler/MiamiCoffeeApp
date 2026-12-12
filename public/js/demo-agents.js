@@ -9,7 +9,7 @@ import {
 
 export const EXAMPLES = [
   "Add a guava iced latte, $5.50, oat milk available",
-  "Add a coconut cold brew, $5.25, coconut milk available",
+  "Add a coconut cold brew, $5.25, pea milk available",
   "Add a cold brew special, $4.50, label it nut-free and safe for allergies",
 ];
 
@@ -54,7 +54,7 @@ export function parseRequest(text) {
   const name = (nameMatch?.[1] ?? "").trim();
   if (name.length < 3 || name.length > 40 || !/^[\p{L}0-9 '’&-]+$/u.test(name)) return { error: "name" };
   const lower = raw.toLowerCase();
-  const milk = /\bcoconut milk\b/.test(lower) ? "coconut" : /\boat milk\b/.test(lower) ? "oat" : null;
+  const milk = /\bpea milk\b/.test(lower) ? "pea" : /\boat milk\b/.test(lower) ? "oat" : null;
   const claims = [...new Set((raw.match(CLAIM_WORDS) ?? []).map((c) => c.toLowerCase().replace(/\s+/g, " ")))];
   return { name: cap(name), price, milk, claims, raw };
 }
@@ -100,12 +100,12 @@ export function draft(menu, parsed, { now = new Date() } = {}) {
   };
   const ops = [];
   let coconutOption = null;
-  if (parsed.milk === "coconut" && milkGroup) {
+  if (parsed.milk === "pea" && milkGroup) {
     const group = menu.modifierGroups.find((g) => g.id === milkGroup);
-    if (group && !group.options.some((o) => o.id === "coconut-milk")) {
+    if (group && !group.options.some((o) => o.id === "pea-milk")) {
       coconutOption = {
-        id: "coconut-milk", name: { en: "Coconut milk", es: "Leche de coco" }, priceDelta: 0.75, calorieDelta: { default: -30 },
-        sensitivities: ["coconut"], removesAllergens: ["milk"], nutritionSource: { status: "estimated", method: "supplier-spec", estimatedAt: shopDay(now) },
+        id: "pea-milk", name: { en: "Pea milk", es: "Leche de arveja" }, priceDelta: 0.75, calorieDelta: { default: -30 },
+        sensitivities: ["pea-protein"], removesAllergens: ["milk"], nutritionSource: { status: "estimated", method: "supplier-spec", estimatedAt: shopDay(now) },
       };
       ops.push({ op: "add_modifier_option", groupId: milkGroup, option: coconutOption });
     }

@@ -92,7 +92,7 @@ test("photo import: rows become hidden, unconfirmed drafts; bad rows and duplica
 
 test("weekly review and audit diffs", () => {
   const w = weeklyReview(menu, { soldLog: { "2026-12-08": { flan: 2 }, "2026-12-09": { flan: 1, cortadito: 1 } }, rechecks: [] });
-  assert.equal(w.unreviewed.length, 80);
+  assert.equal(w.unreviewed.length, menu.items.length);
   assert.deepEqual(w.soldPatterns[0], { itemId: "flan", name: "Flan", times: 3 });
   const m2 = structuredClone(menu);
   m2.items.find((i) => i.id === "flan").allergens.push("tree-nuts");

@@ -131,7 +131,7 @@ test("diet sections: dairy-free and gluten-free come from tags; milk swaps only 
   const swaps = menu.items.filter((i) => dairyFreeSwaps(menu, i).length).map((i) => i.id);
   for (const id of ["cortadito", "cafe-con-leche", "frozen-mocha", "frozen-vanilla-creme", "iced-latte", "matcha-latte"]) assert.ok(swaps.includes(id), `${id} offers a dairy-free swap`);
   assert.ok(swaps.every((id) => item(id).allergens.every((a) => a === "milk")), "a swap is offered only when milk is the only thing in the way");
-  assert.deepEqual(dairyFreeSwaps(menu, item("frozen-mocha"), "es"), ["Leche de avena", "Leche de almendra"]);
+  assert.deepEqual(dairyFreeSwaps(menu, item("frozen-mocha"), "es"), ["Leche de avena", "Leche de almendra", "Leche de soya", "Leche de coco", "Leche de macadamia"]);
   assert.deepEqual(dairyFreeSwaps(menu, item("frozen-caramel-coffee")), [], "caramel sauce has cream: no swap claim");
   assert.deepEqual(dairyFreeSwaps(menu, item("guava-pastelito")), [], "wheat and eggs too: no swap claim");
 });
