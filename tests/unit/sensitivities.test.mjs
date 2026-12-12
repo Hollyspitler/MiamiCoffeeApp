@@ -16,12 +16,13 @@ const menu = JSON.parse(readFileSync(new URL("../../data/menu.json", import.meta
 const item = (id) => menu.items.find((i) => i.id === id);
 const clone = (x) => JSON.parse(JSON.stringify(x));
 
-test("schema: 16 sensitivities, disjoint from the nine FDA allergens; the nine are unchanged", () => {
+test("schema: 31 sensitivities (16 original + 15 café additions), disjoint from the nine FDA allergens; the nine are unchanged", () => {
   assert.deepEqual(schema.$defs.sensitivity.enum, SENSITIVITIES);
-  assert.equal(SENSITIVITIES.length, 16);
+  assert.equal(SENSITIVITIES.length, 31);
+  assert.deepEqual(SENSITIVITIES.slice(0, 16), ["gluten", "coconut", "corn", "sulfites", "mustard", "celery", "lupin", "cocoa", "cinnamon", "caffeine", "alcohol", "gelatin", "honey", "banana", "avocado", "strawberry"], "the original ids keep their order (ticket codes depend on it)");
   assert.deepEqual(ALLERGENS, schema.$defs.allergen.enum);
   assert.equal(ALLERGENS.length, 9);
-  assert.equal(AVOIDABLE.length, 25);
+  assert.equal(AVOIDABLE.length, 40);
   assert.deepEqual(SENSITIVITIES.filter((s) => ALLERGENS.includes(s)), []);
   assert.ok(!SENSITIVITIES.includes("wheat"), "wheat stays a major allergen");
   assert.ok(!SENSITIVITIES.includes("tree-nuts") && !ALLERGENS.includes("coconut"), "coconut is not an FDA tree nut (2025 guidance)");

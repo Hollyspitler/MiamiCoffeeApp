@@ -3,7 +3,7 @@
 // markup. Data: /data/menu.json, /data/site.json, /data/team.json (built from the repo) + /api/availability (sold out).
 // Allergy Safe Mode is saved only in this browser's localStorage ("allergySafe"); nothing about it is ever sent.
 import {
-  t, LANGS, ALLERGENS, SENSITIVITIES, AVOIDABLE, itemHas, otherContainsLine, otherMayLine, DIETS, formatPrice, calorieLabel, priceRange, containsLine, mayContainLine, optionAllergenNote,
+  t, LANGS, ALLERGENS, SENSITIVITIES, AVOIDABLE, AVOID_GROUPS, itemHas, otherContainsLine, otherMayLine, DIETS, formatPrice, calorieLabel, priceRange, containsLine, mayContainLine, optionAllergenNote,
   calorieDelta, deltaLabel, defaultSelections, buildTotals, buildSummary, itemState, filterItems, parseQuery, isEstimated,
   dietItems, dairyFreeSwaps, itemText, itemTextLang, allergyCheck, swapNames, groupsById,
   todaysSpecial as ownerSpecial, weatherPick,
@@ -161,8 +161,9 @@ function openPicker() {
       h("h2", { id: "picker-title" }, ss().pickerTitle),
       h("button", { type: "button", class: "close", "aria-label": s().close, onclick: () => dlg.close() }, "✕")),
     h("p", { class: "fine" }, ss().pickerNote),
-    pickerGroup(s().sens.groupMajor, ALLERGENS, chosen, null),
-    pickerGroup(s().sens.groupOther, SENSITIVITIES, chosen, s().sens.groupOtherNote),
+    h("label", { class: "picker-search", for: "picker-search" }, s().sens.search),
+    h("input", { type: "search", id: "picker-search", autocomplete: "off", maxlength: 40, oninput: (e) => filterPicker(e.target.value) }),
+    ...AVOID_GROUPS.map((g) => pickerGroup(s().sens[{ major: "groupMajor", other: "groupOther", fruits: "groupFruits", additives: "groupAdditives" }[g.id]], g.ids, chosen, g.id === "other" ? s().sens.groupOtherNote : null, g.id !== "major")),
     msg,
     h("div", { class: "form-actions" },
       h("button", { type: "button", class: "btn-primary", onclick: () => {
@@ -176,14 +177,30 @@ function openPicker() {
   dlg.querySelector("input")?.focus();
 }
 // One labelled group of checkboxes in the picker: the nine FDA major allergens first, then the second group.
-function pickerGroup(title, ids, chosen, note) {
+function pickerGroup(title, ids, chosen, note, collapsible = false) {
   const hints = s().sens.hints;
-  return h("fieldset", { class: "allergen-group" },
-    h("legend", { class: "allergen-group-title" }, title),
-    note ? h("p", { class: "fine" }, note) : null,
-    h("div", { class: "allergen-grid" }, ids.map((a) => h("label", { class: "allergen-opt" },
-      h("input", { type: "checkbox", value: a, checked: chosen.has(a), onchange: (e) => { if (e.target.checked) chosen.add(a); else chosen.delete(a); } }),
-      h("span", {}, cap(s().allergens[a]), hints[a] && ids === SENSITIVITIES ? h("small", { class: "allergen-hint" }, ` (${hints[a]})`) : null)))));
+  const count = () => ids.filter((a) => chosen.has(a)).length;
+  const grid = h("div", { class: "allergen-grid" }, ids.map((a) => h("label", { class: "allergen-opt", "data-allergen": a },
+    h("input", { type: "checkbox", value: a, checked: chosen.has(a), onchange: (e) => { if (e.target.checked) chosen.add(a); else chosen.delete(a); if (counter) counter.textContent = count() ? ` (${count()})` : ""; } }),
+    h("span", {}, cap(s().allergens[a]), hints[a] && collapsible ? h("small", { class: "allergen-hint" }, ` (${hints[a]})`) : null))));
+  if (!collapsible) return h("fieldset", { class: "allergen-group" }, h("legend", { class: "allergen-group-title" }, title), note ? h("p", { class: "fine" }, note) : null, grid);
+  // The long groups fold away so the sheet stays short on a phone; a group with a choice in it starts open.
+  const counter = h("span", { class: "allergen-count" }, count() ? ` (${count()})` : "");
+  return h("details", { class: "allergen-group allergen-details", "data-group": ids[0], open: count() > 0 }, h("summary", { class: "allergen-group-title" }, title, counter), note ? h("p", { class: "fine" }, note) : null, grid);
+}
+// Picker search: shows only matching options (name or hint) and opens the groups that have a match.
+function filterPicker(q) {
+  const needle = q.trim().toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
+  const dlg = $("allergy-picker");
+  for (const lab of dlg.querySelectorAll("label.allergen-opt")) {
+    const hit = !needle || lab.textContent.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").includes(needle);
+    lab.hidden = !hit;
+  }
+  for (const d of dlg.querySelectorAll("details.allergen-details")) {
+    const any = [...d.querySelectorAll("label.allergen-opt")].some((l) => !l.hidden);
+    d.hidden = !any;
+    if (needle && any) d.open = true;
+  }
 }
 const cap = (x) => (x ? x.charAt(0).toUpperCase() + x.slice(1) : x);
 
@@ -482,7 +499,7 @@ function renderFilters() {
     group(s().category, categories().map((c) => chip(itxt(c.name), f.categoryId === c.id, toggle("categoryId", c.id)))),
     group(s().diet, DIETS.map((d) => chip(s().diets[d], f.diet.includes(d), toggle("diet", d)))),
     group(s().allergenFree, ALLERGENS.map((a) => chip(s().allergens[a], f.allergenFree.includes(a), toggle("allergenFree", a)))),
-    group(`${s().allergenFree}: ${s().sens.groupOther}`, SENSITIVITIES.map((a) => chip(s().allergens[a], f.allergenFree.includes(a), toggle("allergenFree", a)))),
+    ...AVOID_GROUPS.slice(1).map((g) => group(`${s().allergenFree}: ${s().sens[{ other: "groupOther", fruits: "groupFruits", additives: "groupAdditives" }[g.id]]}`, g.ids.map((a) => chip(s().allergens[a], f.allergenFree.includes(a), toggle("allergenFree", a))))),
     group(s().temperature, ["hot", "iced"].map((x) => chip(s()[x], f.temp === x, toggle("temp", x)))),
     group(s().caffeineFilter, [chip(s().withCaffeine, f.caffeine === "some", toggle("caffeine", "some")), chip(s().noCaffeine, f.caffeine === "none", toggle("caffeine", "none"))]),
     h("div", { class: "slider" }, h("label", { for: "max-cal" }, s().maxCal), slider, calOut),

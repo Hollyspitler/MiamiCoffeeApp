@@ -27,7 +27,10 @@ const WORDS = {
   soybeans: /\b(soy|soya|soybeans?|soy lecithin|edamame)\b/,
   sesame: /\b(sesame|tahini)\b/,
   gluten: /\b(gluten|wheat|barley|rye|oats?|malt)\b/,
-  coconut: /\bcoconut\b/, corn: /\b(corn|maize|dextrose|corn syrup|cornstarch)\b/, sulfites: /\b(sulfites?|sulphites?)\b/, mustard: /\bmustard\b/,
+  oats: /\boats?\b/, "pea-protein": /\bpea (protein|starch)\b/, legumes: /\b(chickpeas?|lentils?|beans?|lupin|legumes?)\b/, molluscs: /\b(clams?|mussels?|oysters?|squid|scallops?|molluscs?|mollusks?)\b/,
+  mango: /\bmango(es)?\b/, pineapple: /\bpineapples?\b/, citrus: /\b(oranges?|lemons?|limes?|grapefruit|citrus|citric peel)\b/, kiwi: /\bkiwi(fruit)?\b/, "stone-fruits": /\b(peach(es)?|cherr(y|ies)|apricots?|plums?|nectarines?)\b/,
+  apple: /\bapples?\b/, garlic: /\bgarlic\b/, onion: /\bonions?\b/, "food-dyes": /\b(red 40|yellow [56]|blue [12]|fd&c|artificial colou?rs?|tartrazine|caramel colou?r)\b/, aspartame: /\b(aspartame|phenylalanine)\b/, "sugar-alcohols": /\b(sorbitol|xylitol|erythritol|maltitol|mannitol|isomalt)\b/,
+    coconut: /\bcoconut\b/, corn: /\b(corn|maize|dextrose|corn syrup|cornstarch)\b/, sulfites: /\b(sulfites?|sulphites?)\b/, mustard: /\bmustard\b/,
   celery: /\bcelery\b/, lupin: /\blupin\b/, cocoa: /\b(cocoa|cacao|chocolate)\b/, cinnamon: /\bcinnamon\b/, caffeine: /\b(caffeine|coffee|tea|guarana|matcha)\b/,
   alcohol: /\b(alcohol|wine|rum|beer|liqueur)\b/, gelatin: /\bgelatin(e)?\b/, honey: /\bhoney\b/, banana: /\bbanana\b/, avocado: /\bavocado\b/, strawberry: /\bstrawberr(y|ies)\b/,
 };

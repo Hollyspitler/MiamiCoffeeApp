@@ -7,8 +7,15 @@ export const SHOP_TZ = "America/New_York";
 export const ALLERGENS = ["milk", "eggs", "fish", "crustacean-shellfish", "tree-nuts", "peanuts", "wheat", "soybeans", "sesame"];
 // Second group, "Other ingredients and sensitivities" (data/menu.schema.json $defs.sensitivity). Not FDA major
 // allergens; the ids never overlap with ALLERGENS, so one list of ids can hold both.
-export const SENSITIVITIES = ["gluten", "coconut", "corn", "sulfites", "mustard", "celery", "lupin", "cocoa", "cinnamon", "caffeine", "alcohol", "gelatin", "honey", "banana", "avocado", "strawberry"];
+export const SENSITIVITIES = ["gluten", "coconut", "corn", "sulfites", "mustard", "celery", "lupin", "cocoa", "cinnamon", "caffeine", "alcohol", "gelatin", "honey", "banana", "avocado", "strawberry", "oats", "pea-protein", "legumes", "molluscs", "mango", "pineapple", "citrus", "kiwi", "stone-fruits", "apple", "garlic", "onion", "food-dyes", "aspartame", "sugar-alcohols"];
 export const AVOIDABLE = [...ALLERGENS, ...SENSITIVITIES];
+// How the picker and the filters group everything a customer can avoid. Every id is in exactly one group (tested).
+export const AVOID_GROUPS = [
+  { id: "major", ids: ALLERGENS },
+  { id: "other", ids: ["gluten", "oats", "coconut", "corn", "mustard", "celery", "lupin", "cocoa", "cinnamon", "caffeine", "alcohol", "gelatin", "honey", "pea-protein", "legumes", "molluscs", "garlic", "onion"] },
+  { id: "fruits", ids: ["banana", "avocado", "strawberry", "mango", "pineapple", "citrus", "kiwi", "stone-fruits", "apple"] },
+  { id: "additives", ids: ["sulfites", "food-dyes", "aspartame", "sugar-alcohols"] },
+];
 // What an item or option contains / may contain / removes, across both groups.
 const hasAll = (x) => [...(x?.allergens ?? []), ...(x?.sensitivities ?? [])];
 const mayAll = (x) => [...(x?.mayContain ?? []), ...(x?.mayContainSensitivities ?? [])];
@@ -63,14 +70,14 @@ export const STRINGS = {
       peanuts: "peanuts", wheat: "wheat", soybeans: "soy", sesame: "sesame",
       gluten: "gluten", coconut: "coconut", corn: "corn", sulfites: "sulfites", mustard: "mustard", celery: "celery", lupin: "lupin",
       cocoa: "cocoa/chocolate", cinnamon: "cinnamon", caffeine: "caffeine", alcohol: "alcohol", gelatin: "gelatin", honey: "honey",
-      banana: "banana", avocado: "avocado", strawberry: "strawberry" },
+      banana: "banana", avocado: "avocado", strawberry: "strawberry", "oats": "oats", "pea-protein": "pea protein", "legumes": "legumes", "molluscs": "molluscs", "mango": "mango", "pineapple": "pineapple", "citrus": "citrus", "kiwi": "kiwi", "stone-fruits": "stone fruits", "apple": "apple", "garlic": "garlic", "onion": "onion", "food-dyes": "artificial food dyes", "aspartame": "aspartame", "sugar-alcohols": "sugar alcohols" },
     // "Other ingredients and sensitivities": the second picker group. Wording by food-labeling-compliance.
     sens: {
-      groupMajor: "Major food allergens (FDA)", groupOther: "Other ingredients and sensitivities",
+      groupMajor: "Major food allergens (FDA)", search: "Search ingredients", groupOther: "Other ingredients and sensitivities", groupFruits: "Fruits", groupAdditives: "Additives and sweeteners",
       groupOtherNote: "These are not FDA major allergens. Our information on them is a draft the owner has not reviewed yet, so please ask staff.",
       otherContains: (a) => `Other ingredients in the recipe: ${a}.`, otherMay: (a) => `Other ingredients that may be in it: ${a}. Ask staff.`,
       mayWord: "may contain", optionMay: (o, a) => `${o} may contain ${a}. Ask staff.`,
-      hints: { gluten: "from barley, rye or oats; wheat is listed above", coconut: "no longer an FDA tree nut; some people still avoid it", corn: "including corn syrup",
+      hints: { "oats": "including oat milk", "pea-protein": "used in some plant milks", "legumes": "chickpea, lentil, beans", "molluscs": "clams, mussels, oysters, squid", "stone-fruits": "peach, cherry, apricot, plum", "citrus": "orange, lemon, lime, grapefruit", "food-dyes": "added colors such as Red 40", "aspartame": "contains phenylalanine; important for PKU", "sugar-alcohols": "sorbitol, xylitol, erythritol, maltitol", gluten: "from barley, rye or oats; wheat is listed above", coconut: "no longer an FDA tree nut; some people still avoid it", corn: "including corn syrup",
         sulfites: "a preservative in some syrups and dried fruit", cocoa: "cocoa and chocolate", caffeine: "coffee, tea and espresso shots" },
     },
     nutrients: { totalFatG: "Total fat", saturatedFatG: "Saturated fat", transFatG: "Trans fat", cholesterolMg: "Cholesterol",
@@ -122,13 +129,13 @@ export const STRINGS = {
       peanuts: "maní", wheat: "trigo", soybeans: "soya", sesame: "ajonjolí",
       gluten: "gluten", coconut: "coco", corn: "maíz", sulfites: "sulfitos", mustard: "mostaza", celery: "apio", lupin: "altramuz",
       cocoa: "cacao/chocolate", cinnamon: "canela", caffeine: "cafeína", alcohol: "alcohol", gelatin: "gelatina", honey: "miel",
-      banana: "plátano", avocado: "aguacate", strawberry: "fresa" },
+      banana: "plátano", avocado: "aguacate", strawberry: "fresa", "oats": "avena", "pea-protein": "proteína de guisante", "legumes": "legumbres", "molluscs": "moluscos", "mango": "mango", "pineapple": "piña", "citrus": "cítricos", "kiwi": "kiwi", "stone-fruits": "frutas de hueso", "apple": "manzana", "garlic": "ajo", "onion": "cebolla", "food-dyes": "colorantes artificiales", "aspartame": "aspartamo", "sugar-alcohols": "alcoholes de azúcar" },
     sens: {
-      groupMajor: "Alérgenos principales (FDA)", groupOther: "Otros ingredientes y sensibilidades",
+      groupMajor: "Alérgenos principales (FDA)", search: "Buscar ingredientes", groupOther: "Otros ingredientes y sensibilidades", groupFruits: "Frutas", groupAdditives: "Aditivos y edulcorantes",
       groupOtherNote: "No son alérgenos principales de la FDA. Nuestra información sobre ellos es un borrador que el dueño aún no ha revisado; pregunte al personal.",
       otherContains: (a) => `Otros ingredientes en la receta: ${a}.`, otherMay: (a) => `Otros ingredientes que podría tener: ${a}. Pregunte al personal.`,
       mayWord: "puede contener", optionMay: (o, a) => `${o} puede contener ${a}. Pregunte al personal.`,
-      hints: { gluten: "de cebada, centeno o avena; el trigo está arriba", coconut: "la FDA ya no lo cuenta como fruto seco; algunas personas lo evitan", corn: "incluye el jarabe de maíz",
+      hints: { "oats": "incluye la leche de avena", "pea-protein": "se usa en algunas leches vegetales", "legumes": "garbanzo, lenteja, frijoles", "molluscs": "almejas, mejillones, ostras, calamar", "stone-fruits": "durazno, cereza, albaricoque, ciruela", "citrus": "naranja, limón, lima, toronja", "food-dyes": "colores añadidos como el Rojo 40", "aspartame": "contiene fenilalanina; importante para la PKU", "sugar-alcohols": "sorbitol, xilitol, eritritol, maltitol", gluten: "de cebada, centeno o avena; el trigo está arriba", coconut: "la FDA ya no lo cuenta como fruto seco; algunas personas lo evitan", corn: "incluye el jarabe de maíz",
         sulfites: "un conservante en algunos siropes y frutas secas", cocoa: "cacao y chocolate", caffeine: "café, té y shots de espresso" },
     },
     nutrients: { totalFatG: "Grasa total", saturatedFatG: "Grasa saturada", transFatG: "Grasa trans", cholesterolMg: "Colesterol",
@@ -181,14 +188,14 @@ export const STRINGS = {
       peanuts: "pistach", wheat: "ble", soybeans: "soya", sesame: "wowoli",
       gluten: "gliten", coconut: "kokoye", corn: "mayi", sulfites: "sulfit", mustard: "moutad", celery: "seleri", lupin: "lipen",
       cocoa: "kakao/chokola", cinnamon: "kanèl", caffeine: "kafeyin", alcohol: "alkòl", gelatin: "jelatin", honey: "siwo myèl",
-      banana: "fig (banann)", avocado: "zaboka", strawberry: "frèz" },
+      banana: "fig (banann)", avocado: "zaboka", strawberry: "frèz", "oats": "avwan", "pea-protein": "pwoteyin pwa", "legumes": "lejum", "molluscs": "molisk", "mango": "mango", "pineapple": "anana", "citrus": "sitrik", "kiwi": "kiwi", "stone-fruits": "fwi nwayo", "apple": "pòm", "garlic": "lay", "onion": "zonyon", "food-dyes": "koloran atifisyèl", "aspartame": "aspartam", "sugar-alcohols": "alkòl sik" },
     // DRAFT Kreyòl: native-speaker review needed before launch.
     sens: {
-      groupMajor: "Gwo alèjèn manje (FDA)", groupOther: "Lòt engredyan ak sansibilite",
+      groupMajor: "Gwo alèjèn manje (FDA)", search: "Chèche engredyan", groupOther: "Lòt engredyan ak sansibilite", groupFruits: "Fwi", groupAdditives: "Adisif ak dousè",
       groupOtherNote: "Sa yo pa gwo alèjèn FDA. Enfòmasyon nou sou yo se yon bouyon mèt la poko revize; tanpri mande anplwaye a.",
       otherContains: (a) => `Lòt engredyan nan resèt la: ${a}.`, otherMay: (a) => `Lòt engredyan ki ka ladan l: ${a}. Mande anplwaye a.`,
       mayWord: "ka genyen", optionMay: (o, a) => `${o} ka genyen ${a}. Mande anplwaye a.`,
-      hints: { gluten: "nan lòj, sèg oswa avwan; ble a nan lis anlè a", coconut: "FDA pa konsidere l kòm nwa pye bwa ankò; gen moun ki toujou evite l", corn: "ansanm ak siwo mayi",
+      hints: { "oats": "ansanm ak lèt avwan", "pea-protein": "yo sèvi ak li nan kèk lèt plant", "legumes": "pwa chich, lantiy, pwa", "molluscs": "palou, moul, zuit, kalma", "stone-fruits": "pèch, sèriz, abriko, pruno", "citrus": "zoranj, sitwon, lim, chadèk", "food-dyes": "koulè yo ajoute tankou Wouj 40", "aspartame": "gen fenilalanin; enpòtan pou PKU", "sugar-alcohols": "sorbitol, xilitol, eritritol, maltitol", gluten: "nan lòj, sèg oswa avwan; ble a nan lis anlè a", coconut: "FDA pa konsidere l kòm nwa pye bwa ankò; gen moun ki toujou evite l", corn: "ansanm ak siwo mayi",
         sulfites: "yon konsèvatè nan kèk siwo ak fwi sèk", cocoa: "kakao ak chokola", caffeine: "kafe, te ak shots espresso" },
     },
     nutrients: { totalFatG: "Grès total", saturatedFatG: "Grès satire", transFatG: "Grès trans", cholesterolMg: "Kolestewòl",

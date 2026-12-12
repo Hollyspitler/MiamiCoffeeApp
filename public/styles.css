@@ -628,3 +628,11 @@ html { scroll-padding-top: 9rem; scroll-padding-bottom: 6rem; } /* sticky top ba
 .file-input { max-width: 100%; width: 100%; box-sizing: border-box; }
 .label-read { margin-top: 0.8rem; }
 .label-read h4 { margin: 0.8rem 0 0.3rem; }
+
+/* ---------- Phase 5b: grouped allergy picker ---------- */
+.allergen-details > summary { cursor: pointer; min-height: var(--tap); display: flex; align-items: center; gap: 0.3rem; }
+.allergen-details { border-top: 1px solid var(--line); padding-top: 0.2rem; }
+.allergen-count { color: var(--accent); font-weight: 700; }
+.picker-search { display: block; font-weight: 600; margin: 0.6rem 0 0.2rem; }
+#picker-search { width: 100%; box-sizing: border-box; margin-bottom: 0.8rem; min-height: var(--tap); }
+.allergen-hint { display: block; color: var(--muted); font-weight: 400; }

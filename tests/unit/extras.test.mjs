@@ -5,7 +5,7 @@ import { AVOIDABLE, hasForbiddenClaim } from "../../public/js/menu-core.js";
 import { encodeAvoid, decodeAvoid, ticketUrl, QUIZ, CHECKLIST, scoreQuiz, parseRows, healthScore, SAMPLES } from "../../public/js/extras-core.js";
 import { xs } from "../../public/js/extras-strings.js";
 
-test("ticket code: every single allergen and 2,000 random lists round-trip, always 5 characters", () => {
+test("ticket code: every single allergen and 2,000 random lists round-trip; 5 characters for the original 25 ids, 8 once a newer id is used", () => {
   for (const id of AVOIDABLE) assert.deepEqual(decodeAvoid(encodeAvoid([id])), [id]);
   assert.deepEqual(decodeAvoid(encodeAvoid([])), []);
   assert.deepEqual(decodeAvoid(encodeAvoid(AVOIDABLE)), AVOIDABLE);
@@ -13,10 +13,12 @@ test("ticket code: every single allergen and 2,000 random lists round-trip, alwa
   for (let i = 0; i < 2000; i++) {
     const ids = AVOIDABLE.filter(() => ((seed = (seed * 1103515245 + 12345) & 0x7fffffff) >> 8) % 3 === 0);
     const code = encodeAvoid(ids);
-    assert.match(code, /^[0-9A-HJKMNP-TV-Z]{5}$/);
+    assert.match(code, ids.some((x) => AVOIDABLE.indexOf(x) >= 25) ? /^[0-9A-HJKMNP-TV-Z]{8}$/ : /^[0-9A-HJKMNP-TV-Z]{5}$/);
     assert.deepEqual(decodeAvoid(code), ids);
   }
   assert.equal(decodeAvoid(encodeAvoid(["milk"]).toLowerCase())[0], "milk", "case-insensitive");
+  assert.equal(encodeAvoid(["milk", "sesame", "cinnamon"]).length, 5, "tickets made before the new tags still look the same");
+  assert.deepEqual(decodeAvoid("0000G"), AVOIDABLE.filter((_, i) => i === 4), "an old 5-character code still decodes (G = bit 4: tree-nuts)");
   for (const bad of ["", "ABC", "UUUUU", "abcdef", null, "!!!!!"]) assert.equal(decodeAvoid(bad), null, String(bad));
   assert.equal(ticketUrl("https://x.test", ["milk"]), `https://x.test/#ticket/${encodeAvoid(["milk"])}`);
 });

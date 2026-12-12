@@ -3,20 +3,23 @@ import { AVOIDABLE, fdaRound } from "./menu-core.js";
 
 // ---------- Allergy ticket: the 25 avoidable ids as a bit mask, written as 5 base-32 characters (no I, L, O, U) ----------
 const B32 = "0123456789ABCDEFGHJKMNPQRSTVWXYZ";
+// 25 ids fit in the old 5-character code; the newer ids need 8 characters (40 bits). Old tickets still decode, and a list of only
+// the original 25 still makes a 5-character code. Order of AVOIDABLE never changes: new ids are only ever added at the end.
 export function encodeAvoid(ids) {
-  let n = 0;
-  AVOIDABLE.forEach((id, i) => { if (ids.includes(id)) n |= 1 << i; });
+  let n = 0n;
+  AVOIDABLE.forEach((id, i) => { if (ids.includes(id)) n |= 1n << BigInt(i); });
+  const len = n < 1n << 25n ? 5 : 8;
   let out = "";
-  for (let k = 4; k >= 0; k--) out += B32[(n >>> (k * 5)) & 31];
+  for (let k = len - 1; k >= 0; k--) out += B32[Number((n >> BigInt(k * 5)) & 31n)];
   return out;
 }
 export function decodeAvoid(code) {
   const c = String(code ?? "").toUpperCase().replace(/O/g, "0").replace(/[IL]/g, "1");
-  if (!/^[0-9A-HJKMNP-TV-Z]{5}$/.test(c)) return null;
-  let n = 0;
-  for (const ch of c) n = n * 32 + B32.indexOf(ch);
-  if (n >= 2 ** AVOIDABLE.length) return null;
-  return AVOIDABLE.filter((_, i) => (n >>> i) & 1);
+  if (!/^(?:[0-9A-HJKMNP-TV-Z]{5}|[0-9A-HJKMNP-TV-Z]{8})$/.test(c)) return null;
+  let n = 0n;
+  for (const ch of c) n = n * 32n + BigInt(B32.indexOf(ch));
+  if (n >= 1n << BigInt(AVOIDABLE.length)) return null;
+  return AVOIDABLE.filter((_, i) => (n >> BigInt(i)) & 1n);
 }
 export const ticketUrl = (origin, ids) => `${origin}/#ticket/${encodeAvoid(ids)}`;
 
