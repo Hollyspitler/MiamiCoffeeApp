@@ -1,0 +1,143 @@
+// Lab features: Allergen Ripple, Mystery Cup, recall alerts, label reading, and the claim rules and three-language keys on their copy.
+import { test, beforeEach } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { setup, request } from "../helpers.mjs";
+import { resetLimits } from "../../netlify/functions/_lib/limits.mjs";
+import { rippleImpact, rippleChoices } from "../../netlify/functions/_lib/owner-core.mjs";
+import { applyOperations } from "../../netlify/functions/_lib/operations.mjs";
+import { validateMenu } from "../../netlify/functions/_lib/menu-validate.mjs";
+import { allergyCheck, buildTotals, hasForbiddenClaim, ALLERGENS } from "../../public/js/menu-core.js";
+import { mysteryCandidates, mysteryAnswer, cleanGuess, scoreGuess, tallyGuesses, pickBuild } from "../../netlify/functions/_lib/mystery-core.mjs";
+import poll from "../../netlify/functions/poll.mjs";
+
+const menu = JSON.parse(readFileSync(new URL("../../data/menu.json", import.meta.url), "utf8"));
+let env;
+beforeEach(async () => { env = await setup(); resetLimits(); delete process.env.POLL_PRESENTER_CODE; });
+const post = (fn, path, body, token) => fn(request(path, { method: "POST", body, token }));
+const applied = async (ops, base = menu) => { const r = await applyOperations(base, ops); assert.ok(!r.error, r.error); const v = validateMenu(r.menu); assert.deepEqual(v.errors, []); return r.menu; };
+
+// ---------- Allergen Ripple ----------
+test("ripple: a 'may contain' on oat milk reaches every option group and every item that offers it, recipe vs option", async () => {
+  const r = rippleImpact(menu, { ingredientId: "oat-milk" }, [{ allergen: "tree-nuts", kind: "may" }]);
+  assert.equal(r.options.length, 3, "oat milk is an option in milk, add-milk and frozen-milk");
+  const byId = Object.fromEntries(r.items.map((i) => [i.itemId, i]));
+  assert.equal(byId["lavender-latte"].where, "recipe");
+  assert.equal(byId["overnight-oats"].where, "recipe");
+  assert.equal(byId["latte"].where, "option");
+  assert.ok(byId["latte"].offers.some((o) => o.optionId === "oat-milk"));
+  assert.ok(r.items.every((i) => i.needsChange), "no item lists tree nuts as may-contain via oat milk yet");
+  // Operations: one per recipe item and one per option; applying them is valid and Allergy Safe Mode asks staff.
+  const after = await applied(r.operations);
+  const oat = after.modifierGroups.find((g) => g.id === "milk").options.find((o) => o.id === "oat-milk");
+  assert.deepEqual(oat.mayContain, ["tree-nuts"]);
+  assert.deepEqual(oat.allergens, undefined, "may-contain is not contains");
+  assert.equal(allergyCheck(after, after.items.find((i) => i.id === "latte"), ["tree-nuts"]).askOptions.some((o) => o.optionId === "oat-milk"), true);
+  assert.deepEqual(buildTotals(after, after.items.find((i) => i.id === "latte"), "12oz", { milk: ["oat-milk"], extras: [] }).mayContain.includes("tree-nuts"), true);
+  assert.equal(after.items.find((i) => i.id === "lavender-latte").allergensReviewed, undefined);
+});
+
+test("ripple: 'contains' vs 'may contain', already-listed items make no operation, and diet tags that contradict are dropped", async () => {
+  const contains = rippleImpact(menu, { ingredientId: "vanilla-syrup" }, [{ allergen: "milk", kind: "contains" }]);
+  const byId = Object.fromEntries(contains.items.map((i) => [i.itemId, i]));
+  assert.equal(byId["frozen-vanilla-creme"].needsChange, false);
+  assert.equal(byId["coconut-cream-cold-brew"].needsChange, true);
+  assert.equal(contains.operations.length, 1, "only the item that does not already list milk");
+  assert.ok(byId["coconut-cream-cold-brew"].droppedDiet.includes("dairy-free"));
+  const after = await applied(contains.operations);
+  const cc = after.items.find((i) => i.id === "coconut-cream-cold-brew");
+  assert.ok(cc.allergens.includes("milk") && !cc.dietary.includes("dairy-free"));
+  const cookies = rippleImpact(menu, { ingredientId: "cookie-dough" }, [{ allergen: "sesame", kind: "contains" }]);
+  assert.equal(cookies.items.length, 4);
+  assert.ok(cookies.items.every((i) => i.where === "recipe"));
+  const may = rippleImpact(menu, { ingredientId: "cookie-dough" }, [{ allergen: "sesame", kind: "may" }]);
+  const a2 = await applied(may.operations);
+  assert.ok(a2.items.find((i) => i.id === "chocolate-chip-cookie").mayContain.includes("sesame"));
+  assert.ok(!a2.items.find((i) => i.id === "chocolate-chip-cookie").allergens.includes("sesame"));
+  // Re-running on the result finds nothing new.
+  assert.equal(rippleImpact(a2, { ingredientId: "cookie-dough" }, [{ allergen: "sesame", kind: "may" }]).operations.length, 0);
+});
+
+test("ripple: any option can be the target, unknown allergens are ignored, choices cover ingredients and options", async () => {
+  const r = rippleImpact(menu, { optionId: "whole-milk" }, [{ allergen: "soybeans", kind: "contains" }, { allergen: "lava", kind: "contains" }]);
+  assert.equal(r.additions.length, 1);
+  assert.ok(r.options.length >= 3 && r.items.length > 10);
+  await applied(r.operations);
+  assert.equal(rippleImpact(menu, { ingredientId: "nope" }, [{ allergen: "milk", kind: "contains" }]).items.length, 0);
+  const choices = rippleChoices(menu);
+  assert.ok(choices.some((c) => c.kind === "ingredient" && c.id === "cookie-dough") && choices.some((c) => c.kind === "option" && c.id === "whole-milk"));
+  assert.ok(!choices.some((c) => c.kind === "option" && c.id === "oat-milk"), "an option that belongs to an ingredient is listed once, as the ingredient");
+});
+
+test("menu data: ingredient links resolve and the schema accepts option mayContain", () => {
+  assert.deepEqual(validateMenu(menu).errors, []);
+  const bad = structuredClone(menu); bad.items[0].ingredients = ["no-such"];
+  assert.ok(validateMenu(bad).errors.some((e) => /unknown ingredient/.test(e)));
+  const bad2 = structuredClone(menu); bad2.modifierGroups[0].options[0].mayContain = ["lava"];
+  assert.equal(validateMenu(bad2).valid, false);
+});
+
+// ---------- Mystery Cup ----------
+const guess = (voter, g) => post(poll, "/api/poll", { mystery: "guess", voter, guess: g });
+test("mystery cup scoring: exact, missed and extra are counted, 'none' is only valid alone", () => {
+  assert.deepEqual(cleanGuess(["none"]), []);
+  assert.equal(cleanGuess(["none", "milk"]), null);
+  assert.equal(cleanGuess(["lava"]), null);
+  assert.equal(cleanGuess([]), null);
+  assert.deepEqual(cleanGuess(["sesame", "milk", "milk"]), ["milk", "sesame"]);
+  assert.deepEqual(scoreGuess(["milk"], ["milk"]), { exact: true, missed: [], extra: [] });
+  assert.deepEqual(scoreGuess(["eggs"], ["milk"]), { exact: false, missed: ["milk"], extra: ["eggs"] });
+  const t = tallyGuesses([["milk"], ["milk", "eggs"], [], ["tree-nuts"]], ["milk"]);
+  assert.deepEqual({ total: t.total, exact: t.exact, missedSome: t.missedSome, extraOnly: t.extraOnly, none: t.none }, { total: 4, exact: 1, missedSome: 2, extraOnly: 1, none: 1 });
+  assert.equal(t.perAllergen.milk, 2);
+});
+
+test("mystery cup candidates come from real menu data: a chosen option brings in an allergen the plain recipe lacks", () => {
+  const c = mysteryCandidates(menu);
+  assert.ok(c.length >= 5);
+  assert.ok(c.some((x) => x.itemId === "cafecito" && x.selections.extras.includes("guava-cold-foam") && x.contains.includes("milk")));
+  for (const x of c) assert.ok(x.hidden.length > 0);
+  const b = pickBuild(menu, { itemId: "cold-brew", rand: () => 0 });
+  assert.equal(b.itemId, "cold-brew");
+  const ans = mysteryAnswer(menu, { itemId: "cafecito", sizeId: menu.items.find((x) => x.id === "cafecito").sizes[0].id, selections: { extras: ["guava-cold-foam"] } });
+  assert.deepEqual(ans.contains, ["milk"]);
+  assert.equal(mysteryAnswer(menu, { itemId: "nope" }), null);
+});
+
+test("mystery cup Function: the answer is not sent before Reveal, one guess per phone, presenter code needed, counts only after Reveal", async () => {
+  process.env.POLL_PRESENTER_CODE = "s3cret-code";
+  const get = async () => (await poll(request("/api/poll"))).json();
+  assert.equal((await get()).mystery.active, false);
+  assert.equal((await post(poll, "/api/poll", { mystery: "start", itemId: "cafecito" })).status, 403, "no code");
+  assert.equal((await post(poll, "/api/poll", { mystery: "start", code: "wrong" })).status, 403);
+  assert.equal((await post(poll, "/api/poll", { mystery: "start" }, env.user)).status, 403, "a customer account is not a presenter");
+  assert.equal((await guess("a".repeat(32), ["milk"])).status, 409, "no round yet");
+  const start = await (await post(poll, "/api/poll", { mystery: "start", code: "s3cret-code", itemId: "cafecito" })).json();
+  assert.equal(start.mystery.build.itemId, "cafecito");
+  // Nothing that reveals the answer is in any response before Reveal.
+  const before = JSON.stringify(await get());
+  assert.ok(!/contains|"may"|perAllergen|result/.test(before.replace(/"mystery"/g, "")), before);
+  assert.equal((await get()).mystery.result, undefined);
+  assert.equal((await guess("a".repeat(32), ["milk"])).status, 200);
+  assert.equal((await guess("a".repeat(32), ["eggs"])).status, 409, "one guess per phone");
+  assert.equal((await guess("b".repeat(32), ["eggs", "milk"])).status, 200);
+  assert.equal((await guess("c".repeat(32), ["none"])).status, 200);
+  assert.equal((await guess("d".repeat(32), ["lava"])).status, 400);
+  assert.equal((await guess("short", ["milk"])).status, 400);
+  assert.equal((await get()).mystery.guesses, 3);
+  assert.equal((await post(poll, "/api/poll", { mystery: "reveal", code: "wrong" })).status, 403);
+  const rev = (await (await post(poll, "/api/poll", { mystery: "reveal", code: "s3cret-code" })).json()).mystery;
+  assert.equal(rev.revealed, true);
+  assert.deepEqual(rev.result.contains, ["milk"]);
+  assert.deepEqual({ total: rev.result.total, exact: rev.result.exact, missedSome: rev.result.missedSome, extraOnly: rev.result.extraOnly }, { total: 3, exact: 1, missedSome: 1, extraOnly: 1 });
+  assert.equal(JSON.stringify(rev).includes("voter"), false, "no device ids in the result");
+  assert.equal((await guess("e".repeat(32), ["milk"])).status, 409, "no guesses after Reveal");
+  // The existing vote round still works next to it.
+  assert.equal((await post(poll, "/api/poll", { option: "mamey-batido", voter: "a".repeat(32) })).status, 200);
+  // Reset clears the round; a new Start gives a new round number.
+  assert.equal((await post(poll, "/api/poll", { reset: true, code: "s3cret-code" })).status, 200);
+  assert.equal((await get()).mystery.active, false);
+  const again = await (await post(poll, "/api/poll", { mystery: "start", code: "s3cret-code" })).json();
+  assert.equal(again.mystery.round, 2);
+  assert.equal((await guess("a".repeat(32), ["milk"])).status, 200, "a new round lets the same phone guess again");
+});

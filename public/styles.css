@@ -600,3 +600,17 @@ html { scroll-padding-top: 9rem; scroll-padding-bottom: 6rem; } /* sticky top ba
 .ripple-proposal { margin-top: 0.5rem; }
 .ripple-effect { margin: 0.2rem 0 0.6rem; padding-left: 1.2rem; }
 @media (prefers-reduced-motion: reduce) { .ripple-item, .ripple-opt { transition: none; opacity: 1; transform: none; } .ripple-item.is-lit::after { animation: none; display: none; } }
+
+/* ---------- Phase 3: Mystery Cup (#class phones and #present screen) ---------- */
+.mystery { margin-top: 1.2rem; }
+.mystery-build { padding: 0.8rem 1rem; border: 2px solid var(--accent); border-radius: var(--radius); background: color-mix(in srgb, var(--sun) 30%, var(--surface)); margin: 0.6rem 0; }
+.mystery-item { margin: 0; font-family: var(--serif); font-size: 1.5rem; font-weight: 800; line-height: 1.15; }
+.mystery-picks { margin: 0.2rem 0 0; padding-left: 1.2rem; }
+.mystery-form .allergen-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.4rem; }
+.mystery-result { margin-top: 0.8rem; padding: 0.8rem 1rem; border: 1px solid var(--ok); border-radius: 0.8rem; }
+.mystery-answer { font-size: 1.25rem; font-weight: 800; margin: 0.2rem 0; }
+.mystery-counts { margin: 0.3rem 0; padding-left: 1.2rem; font-weight: 600; }
+.mystery-you { font-weight: 700; color: var(--accent); }
+.present-mystery { margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--line); }
+.present-mystery input { max-width: 16rem; }
+@media (min-width: 60rem) { .present-mystery .mystery-item { font-size: 2.4rem; } .present-mystery .mystery-answer { font-size: 1.8rem; } .present-mystery .mystery-counts { font-size: 1.3rem; } }

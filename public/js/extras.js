@@ -2,12 +2,14 @@
 // Nothing here calls the agents API, GitHub or Supabase. The only network call is the anonymous poll (/api/poll): a device id made
 // in this browser, one vote per device. Allergy lists, quiz scores and health-score inputs never leave the device.
 import { h, add, clear } from "./dom.js";
-import { t, AVOIDABLE, itemText, fdaRound } from "./menu-core.js";
+import { t, ALLERGENS, AVOIDABLE, itemText, fdaRound, containsLine, mayContainLine, groupsById } from "./menu-core.js";
+import { lab } from "./lab-strings.js";
 import { xs } from "./extras-strings.js";
 import { encodeAvoid, decodeAvoid, ticketUrl, QUIZ, CHECKLIST, scoreQuiz, parseRows, healthScore, SAMPLES } from "./extras-core.js";
 
-let timer = null;
-export const stopExtras = () => { if (timer) clearInterval(timer); timer = null; };
+const timers = [];
+const every = (ms, fn) => timers.push(setInterval(() => { if (document.visibilityState === "visible") fn(); }, ms));
+export const stopExtras = () => { while (timers.length) clearInterval(timers.pop()); };
 
 // QR code as inline SVG (matrix from the bundled qrcode-generator). Falls back to the URL text if the library cannot load.
 async function qr(text, label, px = 220) {
@@ -158,10 +160,122 @@ async function voteBox(box, ctx) {
   } catch { msg.textContent = X.voteOffline; }
 }
 
+// ---------- Mystery Cup (class game) ----------
+// The server never sends the answer before the presenter reveals it. A phone keeps its own guess in localStorage only, to tell the
+// player "you missed milk" after the reveal; the server stores just a list of allergens per hashed device, never a name.
+const myGuess = () => { try { return JSON.parse(localStorage.getItem("mysteryGuess") ?? "null"); } catch { return null; } };
+const buildCard = (m, ctx, L) => {
+  const menu = ctx.menu(), it = menu?.items.find((i) => i.id === m.build.itemId);
+  const groups = menu ? groupsById(menu) : new Map();
+  const size = it?.sizes.find((z) => z.id === m.build.sizeId);
+  const picks = Object.entries(m.build.selections ?? {}).flatMap(([gid, ids]) => ids.map((id) => {
+    const g = groups.get(gid), o = g?.options.find((x) => x.id === id);
+    return o ? `${itemText(g.name, ctx.lang)}: ${itemText(o.name, ctx.lang)}` : null;
+  })).filter(Boolean);
+  return h("div", { class: "mystery-build", id: "mystery-build" },
+    h("p", { class: "mystery-item" }, it ? itemText(it.name, ctx.lang) : m.build.itemId),
+    size ? h("p", { class: "fine" }, `${L.sizeWord}: ${itemText(size.label, ctx.lang)}`) : null,
+    picks.length ? h("p", { class: "fine" }, L.base) : null,
+    picks.length ? h("ul", { class: "mystery-picks" }, picks.map((x) => h("li", {}, x))) : null);
+};
+const resultBlock = (m, ctx, L, big = false) => {
+  const r = m.result, tl = t(ctx.lang), mine = myGuess();
+  const words = (ids) => ids.map((a) => tl.allergens[a] ?? a).join(", ");
+  const you = [];
+  if (mine && mine.round === m.round && !big) {
+    const missed = r.contains.filter((a) => !mine.guess.includes(a)), extra = mine.guess.filter((a) => !r.contains.includes(a));
+    you.push(h("p", { class: "mystery-you", id: "mystery-you" }, !missed.length && !extra.length ? `✓ ${L.youExact}` : [missed.length ? L.youMissed(words(missed)) : "", extra.length ? ` ${L.youExtra(words(extra))}` : ""].join("")));
+  }
+  const max = Math.max(1, ...Object.values(r.perAllergen));
+  return h("div", { class: "mystery-result", id: "mystery-result" },
+    h("h4", {}, L.answerTitle),
+    h("p", { class: "mystery-answer", id: "mystery-answer" }, containsLine(r.contains, ctx.lang)), r.may.length ? h("p", {}, mayContainLine({ mayContain: r.may }, ctx.lang)) : null,
+    h("p", { class: "fine" }, L.confirm),
+    r.total ? h("ul", { class: "mystery-counts", id: "mystery-counts" }, h("li", {}, L.exact(r.exact, r.total)), h("li", {}, L.missed(r.missedSome)), h("li", {}, L.extra(r.extraOnly))) : h("p", {}, L.nobody),
+    big && r.total ? h("div", {}, h("p", { class: "fine" }, L.perAllergen), h("ul", { class: "poll-bars" }, ALLERGENS.filter((a) => r.perAllergen[a] || r.contains.includes(a)).map((a) =>
+      h("li", {}, h("span", { class: "poll-name" }, `${tl.allergens[a]}${r.contains.includes(a) ? " ✓" : ""}`), h("span", { class: "poll-count" }, String(r.perAllergen[a])), h("progress", { max, value: r.perAllergen[a], "aria-label": `${tl.allergens[a]}: ${r.perAllergen[a]}` }))))) : null,
+    ...you);
+};
+async function mysteryBox(box, ctx) {
+  const L = lab(ctx.lang).mystery, tl = t(ctx.lang);
+  const body = h("div", { id: "mystery-body", "aria-live": "polite" }), msg = h("p", { class: "fine", role: "status", id: "mystery-msg" });
+  add(box, h("section", { class: "vote mystery", id: "mystery-box", "aria-labelledby": "mystery-h" }, h("h3", { id: "mystery-h" }, L.title), body, msg));
+  let shown = "";
+  const form = (m) => {
+    const boxes = ALLERGENS.map((a) => h("label", { class: "allergen-opt" }, h("input", { type: "checkbox", name: "mg", value: a }), h("span", {}, tl.allergens[a].charAt(0).toUpperCase() + tl.allergens[a].slice(1))));
+    const none = h("label", { class: "allergen-opt" }, h("input", { type: "checkbox", name: "mg", value: "none", id: "mystery-none" }), h("span", {}, L.noneLabel));
+    const f = h("form", { class: "mystery-form", id: "mystery-form" }, h("fieldset", { class: "allergen-group" }, h("legend", { class: "allergen-group-title" }, L.intro), h("div", { class: "allergen-grid" }, [...boxes, none])),
+      h("button", { type: "submit", class: "btn-primary", id: "mystery-submit" }, L.submit));
+    f.addEventListener("change", (e) => {
+      if (e.target.value === "none" && e.target.checked) for (const c of f.querySelectorAll("input[name=mg]")) { if (c !== e.target) c.checked = false; }
+      else if (e.target.checked) f.querySelector("#mystery-none").checked = false;
+    });
+    f.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const guess = [...f.querySelectorAll("input[name=mg]:checked")].map((c) => c.value);
+      if (!guess.length) { msg.textContent = L.pickFirst; return; }
+      try {
+        const r = await fetch("/api/poll", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mystery: "guess", guess, voter: deviceId() }) });
+        const data = await r.json().catch(() => ({}));
+        if (r.ok) { localStorage.setItem("mysteryGuess", JSON.stringify({ round: m.round, guess: guess.includes("none") ? [] : guess })); msg.textContent = L.sent; }
+        else if (r.status === 409 && data.alreadyGuessed) msg.textContent = L.already;
+        else if (r.status === 409) msg.textContent = L.late;
+        else msg.textContent = r.status === 429 ? L.full : L.offline;
+        shown = ""; tick();
+      } catch { msg.textContent = L.offline; }
+    });
+    return f;
+  };
+  const render = (m) => {
+    const mine = myGuess(), done = mine?.round === m.round;
+    const key = !m.active ? "off" : `${m.round}:${m.revealed ? "r" : done ? "g" : "q"}`;
+    if (key === shown) return;
+    shown = key;
+    if (!m.active) { clear(body).append(h("p", {}, L.waiting)); return; }
+    clear(body);
+    add(body, buildCard(m, ctx, L));
+    if (m.revealed) add(body, resultBlock(m, ctx, L));
+    else if (done) { add(body, h("p", { id: "mystery-sent" }, L.sent)); }
+    else add(body, form(m));
+  };
+  const tick = async () => {
+    try { const r = await fetch("/api/poll", { signal: AbortSignal.timeout(5000) }); if (!r.ok) throw new Error(); render((await r.json()).mystery ?? { active: false }); }
+    catch { if (!shown) { clear(body).append(h("p", {}, L.offline)); } }
+  };
+  await tick();
+  every(3000, tick);
+}
+async function mysteryPresenter(box, ctx) {
+  const L = lab(ctx.lang).mystery;
+  const code = h("input", { id: "mystery-code", type: "password", autocomplete: "off", maxlength: 100 });
+  const stage = h("div", { id: "mystery-stage", "aria-live": "polite", class: "mystery-stage" }), msg = h("p", { class: "fine", role: "status", id: "mystery-pmsg" });
+  const act = async (mystery) => {
+    if (!code.value) { msg.textContent = L.codeNeeded; return; }
+    try {
+      const r = await fetch("/api/poll", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ mystery, code: code.value }) });
+      msg.textContent = r.ok ? "" : L.wrongCode;
+      if (r.ok) draw((await r.json()).mystery);
+    } catch { msg.textContent = L.offlinePresent; }
+  };
+  add(box, h("section", { class: "present-mystery no-print", id: "mystery-present", "aria-labelledby": "mp-h" }, h("h3", { id: "mp-h" }, L.presenterTitle),
+    h("label", { for: "mystery-code" }, L.code), code,
+    h("div", { class: "form-actions" }, h("button", { type: "button", class: "btn-primary", id: "mystery-start", onclick: () => act("start") }, L.start),
+      h("button", { type: "button", class: "btn-secondary", id: "mystery-reveal", onclick: () => act("reveal") }, L.reveal)), msg, stage));
+  const draw = (m) => {
+    clear(stage);
+    if (!m?.active) return;
+    add(stage, h("p", { class: "fine" }, `${L.roundN(m.round)} · ${L.guessesIn(m.guesses)}`), buildCard(m, ctx, L), m.revealed ? resultBlock(m, ctx, L, true) : h("p", { class: "fine" }, L.hidden));
+  };
+  const tick = async () => { try { const r = await fetch("/api/poll", { signal: AbortSignal.timeout(5000) }); if (r.ok) draw((await r.json()).mystery); } catch { /* the vote panel shows the offline message */ } };
+  await tick();
+  every(3000, tick);
+}
+
 // ---------- class hub (what attendees open) and presenter screen ----------
 async function classHub(box, ctx) {
   const X = xs(ctx.lang);
   add(box, h("p", {}, X.classIntro), h("ol", { class: "class-steps" }, X.classSteps.map(([href, title, sub]) => h("li", {}, h("a", { href, class: "more-link" }, h("span", {}, title), h("span", { class: "fine" }, sub), h("span", { class: "chev", "aria-hidden": "true" }, "›"))))));
+  await mysteryBox(box, ctx);
   await voteBox(box, ctx);
 }
 async function present(box, ctx) {
@@ -183,7 +297,8 @@ async function present(box, ctx) {
   slot.append(await qr(url, X.qrAlt(url), 320));
   const tick = async () => { try { bars(results, await pollGet(), ctx, X); if (msg.textContent === X.presentOffline) msg.textContent = ""; } catch { msg.textContent = X.presentOffline; } };
   await tick();
-  stopExtras(); timer = setInterval(() => { if (document.visibilityState === "visible") tick(); }, 3000);
+  stopExtras(); every(3000, tick);
+  await mysteryPresenter(box, ctx);
 }
 
 export const TITLES = { class: "navClass", present: "presentTitle", ticket: "ticketTitle", staff: "staffTitle", health: "healthTitle", tent: "tentTitle" };
