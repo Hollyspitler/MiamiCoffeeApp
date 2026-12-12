@@ -92,3 +92,7 @@ Capacitor is a "cross-platform native runtime": it runs the same web code inside
 - Chrome, Revisiting installability criteria: https://developer.chrome.com/blog/update-install-criteria
 - WebKit, Web Push for Web Apps on iOS and iPadOS: https://webkit.org/blog/13878/web-push-for-web-apps-on-ios-and-ipados/
 - Capacitor docs: https://capacitorjs.com/docs
+
+## Recipe-change alerts (proposed, ADR 0018)
+
+Saved items and their allergen snapshots live in the customer's localStorage. When the service worker refreshes `/data/menu.json` or the app returns to the foreground, the page compares them and shows a banner, plus a system notification only if the customer opted in (the permission is asked only when they tap "Turn on recipe-change alerts"). Alerts appear when the app is opened or refreshed. **True background push (Web Push, VAPID) is not implemented**; see `docs/decisions/0018-recall-alerts-on-device-no-background-push.md`. The photo cache cap is 160 entries because the menu now has 113 drawings.

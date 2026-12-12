@@ -22,3 +22,4 @@ Template and rules: `.claude/skills/architecture-records/SKILL.md`.
 | [0015](0015-claude-vision-for-photo-import-and-supplier-labels.md) | (new) | Claude vision for menu-photo import and supplier labels (console agents, optional) | **proposed** |
 | [0016](0016-anonymous-opt-in-owner-insights.md) | (new) | Anonymous, opt-in owner insights (counts only, default OFF) | **proposed** |
 | [0017](0017-class-demo-live-poll.md) | (new) | Class demo: live poll on Netlify Blobs (anonymous, one vote per device) | **proposed** |
+| [0018](0018-recall-alerts-on-device-no-background-push.md) | (new) | Recall alerts: on-device matching, shown when the app opens; true background Web Push (VAPID) is NOT built | **proposed** |

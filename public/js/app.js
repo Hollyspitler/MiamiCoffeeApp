@@ -197,6 +197,7 @@ function filterPicker(q) {
     const hit = !needle || lab.textContent.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").includes(needle);
     lab.hidden = !hit;
   }
+  for (const f of dlg.querySelectorAll("fieldset.allergen-group")) f.hidden = ![...f.querySelectorAll("label.allergen-opt")].some((l) => !l.hidden);
   for (const d of dlg.querySelectorAll("details.allergen-details")) {
     const any = [...d.querySelectorAll("label.allergen-opt")].some((l) => !l.hidden);
     d.hidden = !any;

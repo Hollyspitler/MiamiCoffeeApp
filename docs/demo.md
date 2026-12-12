@@ -21,7 +21,7 @@ Honest points to say out loud: the three agents in the demo are scripted so the 
 
 ### What the audience can do (all on their phone, all demo-safe)
 1. **Join**: scan the big QR on the presenter screen (`#present`) or type the short URL shown under it. It opens the Class demo hub (`#class`).
-2. **Allergy Safe Mode** (`#allergy`): pick allergens, watch the 80-item menu change. Allergy ticket (`#ticket`): a 5-character code plus QR a barista reads, in 3 languages, on-device only.
+2. **Allergy Safe Mode** (`#allergy`): pick allergens, watch the 113-item menu change. Allergy ticket (`#ticket`): a 5-character code plus QR a barista reads, in 3 languages, on-device only.
 3. **Try to trick the concierge** (`#ask`), **run the sandboxed demo** (`#demo`, approve a new drink in your own browser), **score a menu** (`#health`), **vote** in the live poll "Which new drink should we launch?" (Miami iced latte, Mamey batido, Guava lemonade, Iced colada).
 4. Also on the site for the pitch: staff allergy training + 5-question quiz (`#staff`), table tents and the printable allergy card (`#tent`), and the owner tools in demo mode (`#tools`: supplier-label re-check, Square sync, photo import, weekly review, audit report, insights off by default).
 
@@ -56,3 +56,29 @@ Run it on your laptop only (no audience phones): `npm run build && npm run serve
 
 ### Honest points to say out loud
 Prices, calories, allergen lines and photos are placeholders until the owner confirms them (docs/placeholders.md). The illustrations are original drawings marked "real photo coming". The Kreyòl is a draft. Poll votes are anonymous counts with one vote per phone, which is a classroom poll, not a security feature (anyone can clear site data and vote again).
+
+---
+
+## The 3-minute pitch (Mystery Cup, Allergen Ripple, approve flow)
+
+Run it on the branch deploy or locally (`npm run build && npm run serve`, presenter code `class-demo`). The business is online-only, so say "your order", never "at the counter".
+
+| Time | Screen | Say and do |
+|---|---|---|
+| 0:00 to 0:30 | `#present` (big screen) and `#class` (phones) | **Mystery Cup.** Type the presenter code, press "Start Mystery Cup". The screen shows one drink and its build but not its allergens. Classmates tick what they think it contains (or None) and lock in one guess per phone. Press "Reveal the answer": the screen shows what the menu data says ("Contains ... Always confirm with staff") and counts only: how many got it exactly right, how many missed one, how many added one that is not there. No names, nothing stored about people. Point: even a plain-looking cup can carry a hidden allergen (a milk swap, a syrup). |
+| 0:30 to 1:30 | `#demo`, section "Allergen Ripple" | Pick "Oat milk is now made in a facility with tree nuts (may contain)" and press "Show the ripple". Every option and item it touches lights up (base recipe vs option). Show the draft proposal (one operation per affected item) and press **Approve (demo, no commit)**. Open Allergy Safe Mode with tree nuts: the demo menu now flags those drinks. Press Reset. Point: one supplier email, the whole menu re-checked in seconds, and a human still approves. |
+| 1:30 to 2:30 | `#demo`, request box | The existing flow: send "Add a guava iced latte, $5.50, oat milk available", read Hollyspitler's allergen check, Approve (demo), see it in the Menu. Then the third example ("label it nut-free and safe") to show the guardrail. |
+| 2:30 to 3:00 | Close | Owner approval, three languages, allergy data stays on the phone, "ask staff" wherever unsure. |
+
+**Optional extras (30 to 60 seconds each)**
+- **Recall alert**: on `#demo`, press "Simulate a recipe change". A banner appears on the phone: "A recipe changed: Chocolate chip cookie now contains sesame. Check before you reorder." If you tapped "Turn on recipe-change alerts" first, a phone notification shows too. Say honestly: alerts appear when the app is opened or refreshed; true background push is a later step (ADR 0018, proposed).
+- **Read a supplier label (AI)**: sign in to the Agent Console as `super_admin`, Owner tools, "Read a supplier label". Press "Use sample label" (a made-up "Sample caramel syrup" label, no AI call, no key) to see the extracted text with quotes, the allergen diff and the affected items, then "Create proposal". Nothing changes until Approve in the Proposals tab. With a real photo and `ANTHROPIC_API_KEY` set, Claude vision reads it; every result says "Read by AI from your photo. Check every line against the label."
+
+**Netlify environment variables**
+- `POLL_PRESENTER_CODE` (required for Mystery Cup, the vote round and Reset). Choose a short code. Never put it in the repo.
+- `ANTHROPIC_API_KEY` (only for real label reading in the console; the sample label needs no key).
+- Everything else stays as in `docs/setup.md`.
+
+**Bigger menu:** 113 items in 17 categories and 18 option groups (milks, caffeine level, syrups, sweetness, ice, toppings, bread, wrap, breakfast add-ons). All new items and options are placeholders: estimated nutrition, allergens drafted from the description and **not reviewed by the owner**. 40 avoidable tags in four folding groups with search (nine major allergens, other ingredients, fruits, additives and sweeteners).
+
+**Screenshots** for these screens are `demo-screenshots/66-*.png` to `86-*.png` (made by `scripts/lab-screenshots.mjs`).

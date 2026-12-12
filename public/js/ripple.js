@@ -36,6 +36,7 @@ export function renderRipple(host) {
   const root = h("section", { class: "card form-card demo-card ripple", id: "demo-ripple", "aria-labelledby": "ripple-h", lang });
   const out = h("div", { class: "ripple-out", "aria-live": "polite" });
   const word = (a) => tl.allergens[a] ?? a;
+  const gname = (id) => { const g = (rs.before ?? menu).modifierGroups.find((x) => x.id === id); return g ? itemText(g.name, lang) : id; };
   const tagWord = (d) => L.tagWords[d] ?? d;
 
   const draw = async (animate) => {
@@ -59,7 +60,7 @@ export function renderRipple(host) {
     });
     if (r.options.length) {
       add(out, h("h4", {}, L.optionsTitle), h("ul", { class: "ripple-options" }, r.options.map((o) => h("li", { class: `ripple-opt${o.needsChange ? " is-lit" : ""}`, "data-option": o.optionId },
-        h("strong", {}, itemText(o.name, lang)), " ", h("span", { class: "fine" }, `(${o.groupId})`), " ", o.changes.map((ch) => h("span", { class: "ripple-change" }, line(ch)))))));
+        h("strong", {}, itemText(o.name, lang)), " ", h("span", { class: "fine" }, `(${gname(o.groupId)})`), " ", o.changes.map((ch) => h("span", { class: "ripple-change" }, line(ch)))))));
     }
     add(out, h("h4", {}, L.itemsTitle), grid);
     // Light the cards up one by one (all at once when motion is reduced or the page is just re-drawn).
@@ -86,7 +87,7 @@ export function renderRipple(host) {
         const bits = [];
         if (o.changes.allergens) bits.push(`${tl.contains}: ${o.changes.allergens.map(word).join(", ")}`);
         if (o.changes.mayContain) bits.push(`${tl.mayContain}: ${o.changes.mayContain.map(word).join(", ")}`);
-        return L.opOption(`${itemText(opt?.name, lang)} (${o.groupId})`, bits.join("; "));
+        return L.opOption(`${itemText(opt?.name, lang)} (${gname(o.groupId)})`, bits.join("; "));
       }
       const it = m.items.find((x) => x.id === o.itemId);
       const bits = [];

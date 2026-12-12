@@ -137,3 +137,11 @@ Sources: Florida Statutes §212.07, http://www.leg.state.fl.us/statutes/index.cf
 - W3C alt-text decision tree: https://www.w3.org/WAI/tutorials/images/decision-tree/
 - Florida Statutes §212.07 and FL DOR GT-800035, DR-15DSS (links above)
 - Florida House bill analysis HB 1221 (2025), local food and beverage tax mention: https://flsenate.gov/Session/Bill/2025/1221HB/Analyses/h1221b.IAS.PDF
+
+### Schema extensions added 2026-12-12 (backward compatible, all optional)
+
+- Top-level `ingredients[]` (`id`, `name` in en/es/ht, `optionIds[]`): a small registry of supplier-bought ingredients, so a supplier change can be traced to every item and option that uses it (Allergen Ripple, label reading). `item.ingredients[]` lists registry ids. Ids must be unique and every reference must exist (`menu-rules.mjs`).
+- `modifierOption.mayContain[]` (major allergens an option may contain), next to the existing `allergens`, `sensitivities` and `mayContainSensitivities`.
+- Fifteen more ids in the `sensitivity` enum (now 31): `oats`, `pea-protein`, `legumes`, `molluscs`, `mango`, `pineapple`, `citrus`, `kiwi`, `stone-fruits`, `apple`, `garlic`, `onion`, `food-dyes`, `aspartame`, `sugar-alcohols`. Their order in `AVOIDABLE` never changes (ticket codes use it); allergy ticket codes are 5 characters for the original ids and 8 when a newer id is used, and old codes still decode.
+- The sample files in `docs/samples/` were already out of date before this change and were not touched.
+

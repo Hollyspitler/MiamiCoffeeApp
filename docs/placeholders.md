@@ -75,3 +75,15 @@ Menu items (`public/images/menu/<item-id>.svg`, 80 files): one square-ish photo 
 | **Owner tools language** | The owner tools (`#tools`, console Owner tools) are in English; the customer pages (ticket, staff training, health score, tents, hub, presenter) are English, Spanish and Kreyòl (draft) |
 | **Staff quiz** | The 5 questions and the checklist are practice material, not a certificate. Have the owner and a trainer adapt them |
 | **Table tents** | Print `#tent` after the production URL is final (the QR codes use the address you open the page from) |
+
+## New in the bigger menu and the lab features (2026-12-12)
+
+| What | Owner action |
+|---|---|
+| 33 new items, 8 option groups, 6 more milks | Confirm every price, calorie figure and allergen. All are drafts, "not yet reviewed by the owner" |
+| New avoidable tags (oats, pea protein, legumes, molluscs, mango, pineapple, citrus, kiwi, stone fruits, apple, garlic, onion, food dyes, aspartame, sugar alcohols) | Confirm against real recipes and supplier labels |
+| Guesses to check first | caramel syrup (may contain milk), hazelnut syrup (tree nuts), sugar-free vanilla syrup (sweetener unknown), grape refresher (food dyes), acai granola (almond, oats), soup of the day (legumes, onion, garlic, celery), garden salad dressing (mustard, sulfites), quiche (onion, garlic), oat milk (may contain wheat), no-wheat bread and wrap (may contain wheat) |
+| `POLL_PRESENTER_CODE` (Netlify env var) | Needed for Mystery Cup and the vote round |
+| `ANTHROPIC_API_KEY` (Netlify env var) | Only for real supplier-label reading |
+| Order ahead or delivery | Undecided: the app says "order online" and "your order" until you choose |
+
