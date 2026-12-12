@@ -57,6 +57,17 @@ export function parseLabel(text) {
   return out;
 }
 
+// Diet tags that new allergen facts contradict (the schema rejects the contradiction, so the proposal must drop them first).
+// ch = the changed fields of an item: { allergens?, mayContain?, sensitivities?, mayContainSensitivities? }.
+export function dietTagsToDrop(ch) {
+  const drop = [];
+  if ((ch.allergens ?? []).includes("milk")) drop.push("vegan", "dairy-free");
+  if ((ch.allergens ?? []).some((a) => ["eggs", "fish", "crustacean-shellfish"].includes(a))) drop.push("vegan");
+  if ((ch.allergens ?? []).some((a) => ["tree-nuts", "peanuts"].includes(a)) || (ch.mayContain ?? []).some((a) => ["tree-nuts", "peanuts"].includes(a))) drop.push("nut-free");
+  if ((ch.allergens ?? []).includes("wheat") || (ch.sensitivities ?? []).includes("gluten") || (ch.mayContainSensitivities ?? []).includes("gluten")) drop.push("gluten-free");
+  return drop;
+}
+
 // product: { name, optionId?, itemIds? }  label: { allergens, sensitivities, mayContain, mayContainSensitivities }
 // Which items does a changed supplier label touch, and what would change? Never removes anything silently: a tag the new label
 // no longer shows is reported as "possible removal, owner decides". Additions become operations.
@@ -109,11 +120,7 @@ export function labelImpact(menu, product, label) {
       if (add.mayContain.length) ch.mayContain = uniq([...(it.mayContain ?? []), ...add.mayContain]);
       if (add.mayContainSensitivities.length) ch.mayContainSensitivities = uniq([...(it.mayContainSensitivities ?? []), ...add.mayContainSensitivities]);
       // A diet tag the new facts contradict has to go (the schema rejects the contradiction anyway).
-      const drop = [];
-      if ((ch.allergens ?? []).includes("milk")) drop.push("vegan", "dairy-free");
-      if ((ch.allergens ?? []).some((a) => ["eggs", "fish", "crustacean-shellfish"].includes(a))) drop.push("vegan");
-      if ((ch.allergens ?? []).some((a) => ["tree-nuts", "peanuts"].includes(a)) || (ch.mayContain ?? []).some((a) => ["tree-nuts", "peanuts"].includes(a))) drop.push("nut-free");
-      if ((ch.allergens ?? []).includes("wheat") || (ch.sensitivities ?? []).includes("gluten") || (ch.mayContainSensitivities ?? []).includes("gluten")) drop.push("gluten-free");
+      const drop = dietTagsToDrop(ch);
       if (drop.length) ch.dietary = it.dietary.filter((d) => !drop.includes(d));
       ops.push({ op: "update_item", itemId: it.id, changes: ch });
       changes.push({ where: "item", itemId: it.id, add, droppedDiet: drop.filter((d) => it.dietary.includes(d)) });
@@ -235,7 +242,7 @@ export function allergenChanges(before, after) {
   const bg = new Map(before.modifierGroups.map((g) => [g.id, g]));
   for (const g of after.modifierGroups) for (const o of g.options) {
     const old = bg.get(g.id)?.options.find((x) => x.id === o.id);
-    const f = ["allergens", "removesAllergens", "sensitivities", "mayContainSensitivities"];
+    const f = ["allergens", "mayContain", "removesAllergens", "sensitivities", "mayContainSensitivities"];
     if (!old) { out.push({ kind: "option-added", groupId: g.id, optionId: o.id, name: o.name.en, to: Object.fromEntries(f.map((k) => [k, o[k] ?? []])) }); continue; }
     for (const k of f) if (!same(old[k], o[k])) out.push({ kind: "option-changed", groupId: g.id, optionId: o.id, name: o.name.en, field: k, from: old[k] ?? [], to: o[k] ?? [] });
   }
@@ -245,4 +252,104 @@ export function allergenChanges(before, after) {
 // One audit-trail entry, written when a proposal is approved (who asked, which agent, who approved, when, which commit).
 export function auditEntry({ proposal, approvedBy, at, commitSha, changes }) {
   return { at, proposalId: proposal.id, summary: proposal.summary, agent: proposal.agent, requestedBy: proposal.requestedBy, approvedBy, commitSha, menuVersion: proposal.menuVersion, changes };
+}
+
+// ---------- Allergen Ripple ----------
+// "One supplier change, every item it touches." Pure: reads the menu, returns what would change and the operations that would make
+// the change. Nothing here writes anything; the operations go through the normal proposal path (owner approves).
+// A target is an ingredient from menu.ingredients ({ ingredientId }) or any modifier option ({ optionId }). Items are reached two ways:
+//   where "recipe": the item lists the ingredient in its base recipe (item.ingredients)
+//   where "option": the item only OFFERS an affected option as a choice (a swap or add-on), so the option carries the change
+// additions: [{ allergen, kind: "contains" | "may" }]. A change that is already on the menu is reported as "already" and makes no operation.
+const RIPPLE_ALLERGENS = ALLERGENS;
+export function rippleChoices(menu) {
+  const ing = (menu.ingredients ?? []).map((i) => ({ kind: "ingredient", id: i.id, name: i.name }));
+  const taken = new Set((menu.ingredients ?? []).flatMap((i) => i.optionIds ?? []));
+  const seen = new Set();
+  const opts = [];
+  for (const g of menu.modifierGroups) for (const o of g.options) {
+    if (taken.has(o.id) || seen.has(o.id)) continue;
+    seen.add(o.id); opts.push({ kind: "option", id: o.id, name: o.name });
+  }
+  return [...ing, ...opts];
+}
+export function rippleImpact(menu, target, additions) {
+  const adds = (additions ?? []).filter((a) => RIPPLE_ALLERGENS.includes(a?.allergen) && (a.kind === "contains" || a.kind === "may"));
+  const ing = target?.ingredientId ? (menu.ingredients ?? []).find((i) => i.id === target.ingredientId) : null;
+  const optionIds = new Set([...(ing?.optionIds ?? []), ...(target?.optionId ? [target.optionId] : [])]);
+  const firstOpt = target?.optionId ? menu.modifierGroups.flatMap((g) => g.options).find((o) => o.id === target.optionId) : null;
+  const label = ing?.name ?? firstOpt?.name ?? { en: String(target?.ingredientId ?? target?.optionId ?? ""), es: "", ht: "" };
+  const operations = [];
+
+  // Options: every option, in every group, that is this product.
+  const options = [];
+  for (const g of menu.modifierGroups) for (const o of g.options) {
+    if (!optionIds.has(o.id)) continue;
+    const changes = adds.map((a) => ({ allergen: a.allergen, kind: a.kind,
+      already: (o.allergens ?? []).includes(a.allergen) || (a.kind === "may" && (o.mayContain ?? []).includes(a.allergen)) }));
+    const row = { groupId: g.id, optionId: o.id, name: o.name, isDefault: g.defaultOptionId === o.id, changes, needsChange: changes.some((c) => !c.already) };
+    options.push(row);
+    if (!row.needsChange) continue;
+    let allergens = [...(o.allergens ?? [])], may = [...(o.mayContain ?? [])], removes = [...(o.removesAllergens ?? [])];
+    for (const c of changes) {
+      if (c.already) continue;
+      if (c.kind === "contains") { allergens = uniq([...allergens, c.allergen]); may = may.filter((x) => x !== c.allergen); removes = removes.filter((x) => x !== c.allergen); }
+      else may = uniq([...may, c.allergen]);
+    }
+    const ch = {};
+    if (!same(allergens, o.allergens)) ch.allergens = allergens;
+    if (!same(may, o.mayContain)) ch.mayContain = may;
+    if (!same(removes, o.removesAllergens)) ch.removesAllergens = removes.length ? removes : null; // null removes the field
+    operations.push({ op: "update_modifier_option", groupId: g.id, optionId: o.id, changes: ch });
+  }
+
+  // Items: base recipe first, then items that only offer an affected option.
+  const items = [], byId = new Map();
+  for (const it of menu.items) {
+    if (!ing || !(it.ingredients ?? []).includes(ing.id)) continue;
+    const changes = adds.map((a) => ({ allergen: a.allergen, kind: a.kind,
+      already: it.allergens.includes(a.allergen) || (a.kind === "may" && (it.mayContain ?? []).includes(a.allergen)) }));
+    const row = { itemId: it.id, name: it.name, categoryId: it.categoryId, where: "recipe", changes, needsChange: changes.some((c) => !c.already), offers: [] };
+    items.push(row); byId.set(it.id, row);
+    if (!row.needsChange) continue;
+    let allergens = [...it.allergens], may = [...(it.mayContain ?? [])], sens = [...(it.sensitivities ?? [])], maySens = [...(it.mayContainSensitivities ?? [])];
+    for (const c of changes) {
+      if (c.already) continue;
+      if (c.kind === "contains") {
+        allergens = uniq([...allergens, c.allergen]); may = may.filter((x) => x !== c.allergen);
+        if (c.allergen === "wheat") sens = uniq([...sens, "gluten"]);
+      } else {
+        may = uniq([...may, c.allergen]);
+        if (c.allergen === "wheat" && !sens.includes("gluten")) maySens = uniq([...maySens, "gluten"]);
+      }
+    }
+    const ch = { allergensReviewed: null }; // the facts changed: the owner's "reviewed" date no longer applies
+    if (!same(allergens, it.allergens)) ch.allergens = ALLERGENS.filter((a) => allergens.includes(a));
+    if (!same(may, it.mayContain)) ch.mayContain = ALLERGENS.filter((a) => may.includes(a));
+    if (!same(sens, it.sensitivities)) ch.sensitivities = sens;
+    if (!same(maySens, it.mayContainSensitivities)) ch.mayContainSensitivities = maySens;
+    const drop = dietTagsToDrop(ch);
+    if (drop.length) ch.dietary = it.dietary.filter((d) => !drop.includes(d));
+    row.droppedDiet = drop.filter((d) => it.dietary.includes(d));
+    operations.push({ op: "update_item", itemId: it.id, changes: ch });
+  }
+  for (const it of menu.items) {
+    const offered = options.filter((o) => (it.modifierGroupIds ?? []).includes(o.groupId));
+    if (!offered.length) continue;
+    let row = byId.get(it.id);
+    if (!row) {
+      const changes = adds.map((a) => ({ allergen: a.allergen, kind: a.kind, already: offered.every((o) => o.changes.find((c) => c.allergen === a.allergen && c.kind === a.kind)?.already) }));
+      row = { itemId: it.id, name: it.name, categoryId: it.categoryId, where: "option", changes, needsChange: offered.some((o) => o.needsChange), offers: [] };
+      items.push(row); byId.set(it.id, row);
+    }
+    row.offers = offered.map((o) => ({ groupId: o.groupId, optionId: o.optionId, name: o.name, isDefault: o.isDefault }));
+  }
+  const text = (en) => en;
+  return {
+    target: { ...(ing ? { ingredientId: ing.id } : {}), ...(target?.optionId ? { optionId: target.optionId } : {}) }, label, additions: adds,
+    options, items, operations,
+    counts: { options: options.length, items: items.length, itemsChanged: items.filter((i) => i.needsChange).length, itemsAlready: items.filter((i) => !i.needsChange).length,
+      recipe: items.filter((i) => i.where === "recipe").length, viaOption: items.filter((i) => i.where === "option").length, operations: operations.length },
+    note: text("Planning data. Nothing changes until the owner approves, and the owner reviews every new allergen fact."),
+  };
 }

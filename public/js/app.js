@@ -317,6 +317,7 @@ function openSheet(it, opener) {
     summary.textContent = `${s().total}: ${buildSummary(tot, it, state.lang)}`;
     buildAllergens.textContent = [containsLine(tot.allergens, state.lang),
       tot.sensitivities.length ? s().sens.otherContains(words(tot.sensitivities)) : "",
+      tot.mayContain.filter((a) => !(it.mayContain ?? []).includes(a)).length ? `${s().mayContain}: ${words(tot.mayContain.filter((a) => !(it.mayContain ?? []).includes(a)))}.` : "",
       tot.maySensitivities.length ? s().sens.otherMay(words(tot.maySensitivities)) : ""].filter(Boolean).join(" ");
     const bad = [...tot.allergens, ...tot.sensitivities].filter((a) => avoid().includes(a));
     buildWarn.textContent = bad.length ? `⚠ ${ss().buildHas(words(bad))}` : "";
@@ -347,7 +348,7 @@ function openSheet(it, opener) {
     for (const o of g.options.filter((x) => x.available !== false)) {
       const checked = (sel.options[gid] ?? []).includes(o.id);
       const hits = itemHas(o).filter((a) => avoid().includes(a));
-      const maybe = (o.mayContainSensitivities ?? []).filter((a) => avoid().includes(a) && !hits.includes(a));
+      const maybe = [...(o.mayContain ?? []), ...(o.mayContainSensitivities ?? [])].filter((a) => avoid().includes(a) && !hits.includes(a));
       inputs.push(h("label", { class: "opt" },
         h("input", {
           type: single ? "radio" : "checkbox", name: `g-${gid}`, value: o.id, checked,
@@ -558,7 +559,7 @@ async function renderDemoView() {
   if (!state.menu) return;
   try {
     const m = await import("./demo.js");
-    m.renderDemo({ lang: () => state.lang, menu: () => state.menu, avoid, setSandbox, reset: resetSandbox, openPicker });
+    m.renderDemo({ lang: () => state.lang, menu: () => state.menu, baseMenu: () => state.baseMenu, isSandbox: sandboxOn, avoid, setSandbox, reset: resetSandbox, openPicker });
   } catch { clear($("demo-body")).append(h("p", { class: "notice" }, "The demo could not load. Reload the page.")); }
 }
 

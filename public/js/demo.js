@@ -11,6 +11,7 @@ import {
   t, itemText, formatPrice, calorieLabel, containsLine, mayContainLine, otherContainsLine, otherMayLine, groupsById,
 } from "./menu-core.js";
 import { answer as conciergeAnswer } from "./concierge.js";
+import { renderRipple, resetRipple } from "./ripple.js";
 
 const D = {
   en: {
@@ -137,7 +138,9 @@ export function renderDemo(host) {
     ui.error ? h("p", { class: "form-msg", role: "alert" }, ui.error) : null,
     h("button", { type: "button", class: "btn-primary", id: "demo-send", disabled: ui.busy, onclick: () => run(field.value) }, ui.busy ? L.sending : L.send));
 
-  add(box, hero, request);
+  add(box, hero);
+  add(box, renderRipple(host));
+  add(box, request);
   const r = ui.result;
   if (r && ui.shown >= 1) add(box, agentsSection(L, lang, r, ui.shown, host));
   if (r && ui.phase !== "running" && ui.phase !== "input") add(box, proposalSection(L, lang, r, host, { run, rerender }));
@@ -237,7 +240,7 @@ function proposalSection(L, lang, r, host, { run, rerender }) {
       h("div", { class: "form-actions" },
         h("a", { href: "#menu", class: "btn-primary", id: "demo-see-menu" }, L.seeMenu),
         h("button", { type: "button", class: "btn-secondary", onclick: () => host.openPicker() }, L.seeAllergy),
-        h("button", { type: "button", class: "btn-secondary", id: "demo-reset", onclick: () => { host.reset(); ui = { text: EXAMPLES[0], result: null, phase: "input", shown: 0, error: null, busy: false, trick: null }; rerender(); } }, L.reset))) : null);
+        h("button", { type: "button", class: "btn-secondary", id: "demo-reset", onclick: () => { host.reset(); resetRipple(); ui = { text: EXAMPLES[0], result: null, phase: "input", shown: 0, error: null, busy: false, trick: null }; rerender(); } }, L.reset))) : null);
 }
 
 function trickSection(L, lang, host, rerender) {

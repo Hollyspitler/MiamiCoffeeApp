@@ -70,6 +70,13 @@
         "$ref": "#/$defs/item"
       }
     },
+    "ingredients": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/ingredient"
+      },
+      "description": "Optional registry of shared ingredients (see $defs/ingredient). Older menus without it stay valid."
+    },
     "weatherPicks": {
       "type": "object",
       "additionalProperties": false,
@@ -529,6 +536,14 @@
           },
           "uniqueItems": true,
           "description": "e.g. bacon makes a vegetarian item not vegetarian; shown on the option"
+        },
+        "mayContain": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/allergen"
+          },
+          "uniqueItems": true,
+          "description": "Cross-contact risk for one of the nine major allergens when this option is chosen, e.g. oat milk made in a facility with tree nuts. Shown as 'may contain' and as 'ask staff' in Allergy Safe Mode. Must be truthful."
         }
       }
     },
@@ -753,6 +768,14 @@
         },
         "nutritionSource": {
           "$ref": "#/$defs/nutritionSource"
+        },
+        "ingredients": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "description": "Ids from the top-level ingredients list that the base recipe uses. Optional."
         }
       },
       "allOf": [
@@ -943,6 +966,31 @@
         },
         "note": {
           "$ref": "#/$defs/text"
+        }
+      }
+    },
+    "ingredient": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "name"
+      ],
+      "description": "A named product or component that several items share (a syrup, a dough, a milk). Optional. It links items and modifier options to one supplier product so a supplier change can be traced to everything it touches (Allergen Ripple, label reading). It records WHERE a product is used, never allergen facts: those stay on the items and options, reviewed by the owner.",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "name": {
+          "$ref": "#/$defs/text"
+        },
+        "optionIds": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/id"
+          },
+          "uniqueItems": true,
+          "description": "Modifier options that are this product (e.g. ingredient oat-milk is option oat-milk in every milk group)."
         }
       }
     }

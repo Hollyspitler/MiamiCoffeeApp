@@ -258,7 +258,7 @@ export function optionAllergenNote(item, option, lang = "en") {
   const removes = removesAll(option).filter((a) => hasAll(item).includes(a));
   if (adds.length) parts.push(`${s.adds} ${words(adds, lang)}`);
   if (removes.length) parts.push(`${s.removes} ${words(removes, lang)}`);
-  const may = (option.mayContainSensitivities ?? []).filter((a) => !hasAll(item).includes(a));
+  const may = [...(option.mayContain ?? []), ...(option.mayContainSensitivities ?? [])].filter((a) => !hasAll(item).includes(a) && !hasAll(option).includes(a));
   if (may.length) parts.push(`${s.sens.mayWord} ${words(may, lang)}`);
   for (const d of option.removesDietary ?? []) if (item.dietary?.includes(d) && s.notDiet[d]) parts.push(s.notDiet[d]);
   return parts.join("; ");
@@ -283,6 +283,7 @@ export function buildTotals(menu, item, sizeId, selections = defaultSelections(m
   let price = size.price, calories = size.calories, caffeine = size.caffeineMg ?? null;
   let allergens = new Set(hasAll(item));
   const may = new Set(item.mayContainSensitivities ?? []);
+  const mayMajor = new Set(item.mayContain ?? []); // major allergens: the item's own "may contain" plus any chosen option's
   const removed = new Set();
   for (const gid of item.modifierGroupIds ?? []) {
     const g = groups.get(gid);
@@ -295,6 +296,7 @@ export function buildTotals(menu, item, sizeId, selections = defaultSelections(m
       for (const a of removesAll(o)) removed.add(a);
       for (const a of hasAll(o)) allergens.add(a);
       for (const a of o.mayContainSensitivities ?? []) may.add(a);
+      for (const a of o.mayContain ?? []) mayMajor.add(a);
     }
   }
   // An option that removes an allergen (oat milk replaces dairy) only removes the item's own one,
@@ -311,6 +313,8 @@ export function buildTotals(menu, item, sizeId, selections = defaultSelections(m
     // Second group: what the chosen build contains, and what it may contain.
     sensitivities: SENSITIVITIES.filter((a) => allergens.has(a)),
     maySensitivities: SENSITIVITIES.filter((a) => may.has(a) && !allergens.has(a)),
+    // Major allergens the chosen build MAY contain (the item's, or from a chosen option such as oat milk made near tree nuts).
+    mayContain: ALLERGENS.filter((a) => mayMajor.has(a) && !allergens.has(a)),
   };
 }
 
@@ -466,7 +470,7 @@ export function allergyCheck(menu, item, avoid = []) {
       if (o.available === false) continue;
       if (inA(hasAll(o)).length) avoidOptions.push({ groupId: gid, optionId: o.id, allergens: inA(hasAll(o)) });
       // An option that only MAY contain one of them (oat milk and gluten): shown as "ask staff", never hidden.
-      const ask = inA(o.mayContainSensitivities).filter((a) => !inA(hasAll(o)).includes(a));
+      const ask = inA(mayAll(o)).filter((a) => !inA(hasAll(o)).includes(a));
       if (ask.length) askOptions.push({ groupId: gid, optionId: o.id, allergens: ask, isDefault: g.defaultOptionId === o.id });
     }
     if (g.selection === "single") singles.push(g);

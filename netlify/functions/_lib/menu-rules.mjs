@@ -8,6 +8,10 @@ export function semanticCheck(m) {
     for (const x of arr ?? []) { if (seen.has(x.id)) errors.push(`duplicate ${what} id "${x.id}"`); seen.add(x.id); }
   };
   dup(m.categories, "category"); dup(m.items, "item"); dup(m.modifierGroups, "modifier group");
+  dup(m.ingredients, "ingredient");
+  const ingIds = new Set((m.ingredients ?? []).map((x) => x.id)), optIds = new Set(m.modifierGroups.flatMap((g) => g.options.map((o) => o.id)));
+  for (const ing of m.ingredients ?? []) for (const oid of ing.optionIds ?? []) if (!optIds.has(oid)) errors.push(`ingredient ${ing.id}: unknown option "${oid}"`);
+  for (const it of m.items) for (const iid of it.ingredients ?? []) if (!ingIds.has(iid)) errors.push(`${it.id}: unknown ingredient "${iid}"`);
   const cats = new Set(m.categories.map((c) => c.id)), groups = new Map(m.modifierGroups.map((g) => [g.id, g]));
   for (const g of m.modifierGroups) {
     dup(g.options, `option in ${g.id}`);
@@ -21,6 +25,9 @@ export function semanticCheck(m) {
     dup(it.sizes, `size in ${it.id}`);
     for (const s of it.sizes) if (!fdaRounded(s.calories)) warnings.push(`${it.id}/${s.id}: ${s.calories} Cal isn't FDA-rounded (nearest 5 up to 50, nearest 10 above)`);
     if (it.availability?.seasonal && it.availability.seasonal.start > it.availability.seasonal.end) errors.push(`${it.id}: seasonal start is after its end`);
+    for (const gid of it.modifierGroupIds ?? []) for (const o of groups.get(gid)?.options ?? []) {
+      if ((o.mayContain ?? []).some((a) => a === "tree-nuts" || a === "peanuts") && it.dietary.includes("nut-free")) warnings.push(`${it.id}: "nut-free" but option ${o.id} may contain nuts (shown on the option)`);
+    }
     for (const gid of it.modifierGroupIds ?? []) for (const o of groups.get(gid)?.options ?? []) {
       if ((o.allergens ?? []).some((a) => a === "tree-nuts" || a === "peanuts") && it.dietary.includes("nut-free")) warnings.push(`${it.id}: "nut-free" but option ${o.id} adds nuts (shown on the option)`);
       if ((o.allergens ?? []).includes("milk") && (it.dietary.includes("vegan") || it.dietary.includes("dairy-free"))) warnings.push(`${it.id}: ${it.dietary.includes("vegan") ? "vegan" : "dairy-free"} item offers ${o.id} (milk; shown on the option)`);

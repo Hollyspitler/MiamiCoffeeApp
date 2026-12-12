@@ -1,8 +1,8 @@
 {
   "$schema": "./menu.schema.json",
   "schemaVersion": "1.0.0",
-  "menuVersion": "2026-12-10.4",
-  "updated": "2026-12-10",
+  "menuVersion": "2026-12-12.1",
+  "updated": "2026-12-12",
   "currency": "USD",
   "pricesIncludeTax": false,
   "locales": [
@@ -1091,7 +1091,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "oat-milk"
+      ]
     },
     {
       "id": "cold-brew",
@@ -1261,7 +1264,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "guava"
+      ]
     },
     {
       "temperature": [
@@ -1345,7 +1351,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "caramel-sauce"
+      ]
     },
     {
       "temperature": [
@@ -1431,7 +1440,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "chocolate-sauce"
+      ]
     },
     {
       "temperature": [
@@ -1510,7 +1522,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "vanilla-syrup"
+      ]
     },
     {
       "availability": {
@@ -2255,7 +2270,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "oat-milk"
+      ]
     },
     {
       "availability": {
@@ -3428,7 +3446,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "chocolate-sauce"
+      ]
     },
     {
       "id": "iced-caramel-latte",
@@ -3508,7 +3529,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "caramel-sauce"
+      ]
     },
     {
       "id": "miami-iced-latte",
@@ -3592,7 +3616,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "guava"
+      ]
     },
     {
       "id": "vietnamese-iced-coffee",
@@ -3812,7 +3839,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "vanilla-syrup"
+      ]
     },
     {
       "id": "coconut-cream-cold-brew",
@@ -3889,7 +3919,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "vanilla-syrup"
+      ]
     },
     {
       "id": "guava-cold-brew-tonic",
@@ -3953,7 +3986,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "guava"
+      ]
     },
     {
       "id": "matcha-latte",
@@ -4338,7 +4374,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "guava"
+      ]
     },
     {
       "id": "passion-fruit-lemonade",
@@ -4985,7 +5024,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "chocolate-sauce"
+      ]
     },
     {
       "id": "cuban-chocolate",
@@ -5066,7 +5108,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "chocolate-sauce"
+      ]
     },
     {
       "id": "kids-hot-chocolate",
@@ -5133,7 +5178,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "chocolate-sauce"
+      ]
     },
     {
       "id": "kids-chocolate-milk",
@@ -5200,7 +5248,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "chocolate-sauce"
+      ]
     },
     {
       "id": "kids-steamer",
@@ -5259,7 +5310,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "vanilla-syrup"
+      ]
     },
     {
       "id": "kids-apple-juice",
@@ -5378,7 +5432,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "guava"
+      ]
     },
     {
       "id": "coconut-pastelito",
@@ -5625,7 +5682,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "cookie-dough"
+      ]
     },
     {
       "id": "oatmeal-raisin-cookie",
@@ -5687,7 +5747,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "cookie-dough"
+      ]
     },
     {
       "id": "guava-cream-cheese-cookie",
@@ -5752,7 +5815,11 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "guava",
+        "cookie-dough"
+      ]
     },
     {
       "id": "galletas-cubanas",
@@ -5813,7 +5880,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "cookie-dough"
+      ]
     },
     {
       "id": "glazed-donut",
@@ -5939,7 +6009,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "guava"
+      ]
     },
     {
       "id": "dulce-de-leche-donut",
@@ -6000,7 +6073,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "caramel-sauce"
+      ]
     },
     {
       "id": "chocolate-donut",
@@ -6063,7 +6139,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "chocolate-sauce"
+      ]
     },
     {
       "id": "flan",
@@ -6119,7 +6198,10 @@
         "width": 800,
         "height": 600,
         "illustration": true
-      }
+      },
+      "ingredients": [
+        "caramel-sauce"
+      ]
     },
     {
       "id": "tres-leches-cup",
@@ -6364,6 +6446,79 @@
         "width": 800,
         "height": 600,
         "illustration": true
+      }
+    }
+  ],
+  "ingredients": [
+    {
+      "id": "oat-milk",
+      "name": {
+        "en": "Oat milk",
+        "es": "Leche de avena",
+        "ht": "Lèt avwan"
+      },
+      "optionIds": [
+        "oat-milk"
+      ]
+    },
+    {
+      "id": "almond-milk",
+      "name": {
+        "en": "Almond milk",
+        "es": "Leche de almendra",
+        "ht": "Lèt zamann"
+      },
+      "optionIds": [
+        "almond-milk"
+      ]
+    },
+    {
+      "id": "caramel-sauce",
+      "name": {
+        "en": "Caramel sauce",
+        "es": "Salsa de caramelo",
+        "ht": "Sòs karamèl"
+      },
+      "optionIds": [
+        "caramel-drizzle"
+      ]
+    },
+    {
+      "id": "vanilla-syrup",
+      "name": {
+        "en": "Vanilla syrup",
+        "es": "Sirope de vainilla",
+        "ht": "Siwo vanil"
+      }
+    },
+    {
+      "id": "chocolate-sauce",
+      "name": {
+        "en": "Chocolate sauce",
+        "es": "Salsa de chocolate",
+        "ht": "Sòs chokola"
+      },
+      "optionIds": [
+        "chocolate-drizzle"
+      ]
+    },
+    {
+      "id": "guava",
+      "name": {
+        "en": "Guava (syrup, paste and purée)",
+        "es": "Guayaba (sirope, pasta y puré)",
+        "ht": "Gwayav (siwo, pat ak pire)"
+      },
+      "optionIds": [
+        "guava-cold-foam"
+      ]
+    },
+    {
+      "id": "cookie-dough",
+      "name": {
+        "en": "Bakery cookie dough",
+        "es": "Masa de galletas de la panadería",
+        "ht": "Pat bonbon biskwit boulanje a"
       }
     }
   ],
