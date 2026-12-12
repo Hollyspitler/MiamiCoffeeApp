@@ -614,3 +614,12 @@ html { scroll-padding-top: 9rem; scroll-padding-bottom: 6rem; } /* sticky top ba
 .present-mystery { margin-top: 1.5rem; padding-top: 1rem; border-top: 2px solid var(--line); }
 .present-mystery input { max-width: 16rem; }
 @media (min-width: 60rem) { .present-mystery .mystery-item { font-size: 2.4rem; } .present-mystery .mystery-answer { font-size: 1.8rem; } .present-mystery .mystery-counts { font-size: 1.3rem; } }
+
+/* ---------- Phase 4: recall alerts ---------- */
+.banner-recall { background: var(--sun); color: #2a1a10; border: 2px solid var(--accent); font-weight: 600; }
+.banner-recall p { margin: 0 0 0.3rem; }
+.banner-recall ul { margin: 0 0 0.3rem; padding-left: 1.2rem; }
+.banner-recall .link-btn { color: #2a1a10; text-decoration: underline; font-weight: 700; }
+.save-wrap { margin: 0.4rem 0; }
+.save-btn { gap: 0.3rem; }
+.recall-optin { margin-top: 0.5rem; padding: 0.6rem 0.8rem; border: 1px solid var(--line); border-radius: 0.8rem; }

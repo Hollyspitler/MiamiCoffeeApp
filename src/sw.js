@@ -92,3 +92,13 @@ async function respond(event, s) {
   })());
   return res;
 }
+
+// Recipe-change notifications (recall alerts) are shown by the page through this registration. Tapping one opens the menu.
+self.addEventListener("notificationclick", (event) => {
+  event.notification.close();
+  event.waitUntil((async () => {
+    const all = await self.clients.matchAll({ type: "window", includeUncontrolled: true });
+    for (const c of all) if ("focus" in c) { await c.focus(); return; }
+    await self.clients.openWindow(event.notification.data?.url ?? "/#menu");
+  })());
+});

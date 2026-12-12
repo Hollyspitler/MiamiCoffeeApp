@@ -141,3 +141,41 @@ test("mystery cup Function: the answer is not sent before Reveal, one guess per 
   assert.equal(again.mystery.round, 2);
   assert.equal((await guess("a".repeat(32), ["milk"])).status, 200, "a new round lets the same phone guess again");
 });
+
+// ---------- Recall alerts ----------
+import { snapshotItem, diffSaved, toggleSaved, checkRecall, savedIds, pendingAlerts, clearPending } from "../../public/js/recall-core.js";
+const memStore = () => { const m = new Map(); return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k), _m: m }; };
+
+test("recall diff: new contains, new may-contain and new option allergens on a saved item are found; removals and unsaved items are not", async () => {
+  const prev = { "chocolate-chip-cookie": snapshotItem(menu, menu.items.find((i) => i.id === "chocolate-chip-cookie")), latte: snapshotItem(menu, menu.items.find((i) => i.id === "latte")) };
+  const r = rippleImpact(menu, { ingredientId: "cookie-dough" }, [{ allergen: "sesame", kind: "contains" }]);
+  const after = await applied(r.operations);
+  const d = diffSaved(prev, after, ["chocolate-chip-cookie", "latte"]);
+  assert.deepEqual(d, [{ itemId: "chocolate-chip-cookie", kind: "contains", allergens: ["sesame"] }]);
+  // option change: oat milk may now contain tree nuts -> the latte (which offers it) alerts as an option
+  const oat = await applied(rippleImpact(menu, { ingredientId: "oat-milk" }, [{ allergen: "tree-nuts", kind: "may" }]).operations);
+  const d2 = diffSaved(prev, oat, ["latte"]);
+  assert.ok(d2.some((x) => x.kind === "optionMay" && x.optionId === "oat-milk" && x.allergens.includes("tree-nuts")));
+  // nothing changed, nothing alerts; removing an allergen does not alert; no baseline does not alert
+  assert.deepEqual(diffSaved(prev, menu, ["latte", "chocolate-chip-cookie"]), []);
+  const less = structuredClone(menu); less.items.find((i) => i.id === "latte").allergens = [];
+  assert.deepEqual(diffSaved(prev, less, ["latte"]), []);
+  assert.deepEqual(diffSaved({}, after, ["chocolate-chip-cookie"]), []);
+});
+
+test("recall storage: save, new menu version, alert kept until dismissed, baseline updated so it fires once", async () => {
+  const st = memStore();
+  assert.equal(toggleSaved(st, menu, "chocolate-chip-cookie"), true);
+  assert.deepEqual(savedIds(st), ["chocolate-chip-cookie"]);
+  assert.deepEqual(checkRecall(st, menu), [], "same menu: no alert");
+  const after = await applied(rippleImpact(menu, { ingredientId: "cookie-dough" }, [{ allergen: "sesame", kind: "contains" }]).operations);
+  assert.equal(checkRecall(st, after).length, 1);
+  assert.equal(pendingAlerts(st).length, 1);
+  assert.deepEqual(checkRecall(st, after), [], "the same change does not alert twice");
+  assert.equal(pendingAlerts(st).length, 1, "but the banner stays until dismissed");
+  clearPending(st);
+  assert.equal(pendingAlerts(st).length, 0);
+  assert.equal(toggleSaved(st, menu, "chocolate-chip-cookie"), false);
+  // everything stays on the device: the module has no network code
+  assert.ok(!/fetch|XMLHttpRequest|sendBeacon/.test(readFileSync(new URL("../../public/js/recall-core.js", import.meta.url), "utf8")));
+});

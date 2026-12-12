@@ -12,6 +12,7 @@ import {
 } from "./menu-core.js";
 import { answer as conciergeAnswer } from "./concierge.js";
 import { renderRipple, resetRipple } from "./ripple.js";
+import { renderRecallDemo } from "./recall-demo.js";
 
 const D = {
   en: {
@@ -140,6 +141,7 @@ export function renderDemo(host) {
 
   add(box, hero);
   add(box, renderRipple(host));
+  add(box, renderRecallDemo(host));
   add(box, request);
   const r = ui.result;
   if (r && ui.shown >= 1) add(box, agentsSection(L, lang, r, ui.shown, host));

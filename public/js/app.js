@@ -13,6 +13,8 @@ import { answer as conciergeAnswer } from "./concierge.js";
 import { st, ownersLang } from "./site-strings.js";
 import { xs } from "./extras-strings.js";
 import { h, add, clear } from "./dom.js";
+import { lab } from "./lab-strings.js";
+import * as recall from "./recall-core.js";
 
 const VIEWS = ["home", "menu", "search", "ask", "visit", "story", "catering", "club", "allergy-card", "owners", "demo", "extra", "tools", "more", "info"];
 const TAB_OF = { home: "home", menu: "menu", search: "menu", ask: "ask", visit: "visit" }; // everything else → "more"
@@ -71,7 +73,16 @@ async function loadData() {
   state.baseMenu = menu.value;
   state.menu = sandboxMenu() ?? menu.value;
   render();
+  runRecallCheck();
   loadAvailability();
+}
+
+// A newer /data/menu.json (the service worker refreshes it in the background) is picked up when the app comes back to the front.
+async function refreshMenu() {
+  try {
+    const m = await getJson("/data/menu.json");
+    if (state.baseMenu && m.menuVersion !== state.baseMenu.menuVersion) { state.baseMenu = m; state.menu = sandboxMenu() ?? m; render(); runRecallCheck(); }
+  } catch { /* offline: keep what we have */ }
 }
 
 async function loadAvailability() {
@@ -390,6 +401,7 @@ function openSheet(it, opener) {
     st0 !== "available" ? h("p", { class: "tag tag-soldout" }, st0 === "sold-out" ? s().soldOut : s().backSoon) : null,
     h("p", { lang: ilang(it.description) }, itxt(it.description)),
     h("p", { class: "cal-line" }, `${priceRange(it, state.lang)} · ${calorieLabel(it, state.lang)}`),
+    saveButton(it),
     isEstimated(it) ? h("p", { class: "est-note" }, s().estExplain) : null,
     allergyLines(it),
     sizeSet, ...optionSets,
@@ -401,6 +413,23 @@ function openSheet(it, opener) {
   dlg.showModal();
   dlg.querySelector("h2")?.setAttribute("tabindex", "-1");
   dlg.querySelector(".close")?.focus();
+}
+
+function saveButton(it) {
+  const R = lab(state.lang).recall, name = itxt(it.name);
+  const btn = h("button", { type: "button", class: "btn-secondary save-btn", id: "save-item", "aria-pressed": "false" });
+  const wrap = h("div", { class: "save-wrap" }, btn);
+  const paint = () => {
+    const on = recall.savedIds(localStorage).includes(it.id);
+    btn.setAttribute("aria-pressed", String(on));
+    btn.textContent = `${on ? "♥" : "♡"} ${on ? R.saved : R.save}`;
+    btn.setAttribute("aria-label", on ? R.savedLabel(name) : R.saveLabel(name));
+    wrap.querySelector(".recall-optin")?.remove();
+    if (on) wrap.append(recallOptIn(paint));
+  };
+  btn.addEventListener("click", () => { try { recall.toggleSaved(localStorage, state.menu, it.id); } catch { /* storage blocked */ } paint(); });
+  paint();
+  return wrap;
 }
 
 function optionText(it, o, sizeId) {
@@ -532,6 +561,69 @@ function mailForm({ id, fields, to, subject, submitLabel }) {
   return form;
 }
 
+// ---------- Recall alerts (on this device only) ----------
+// Saved items are kept in localStorage. Whenever a menu is loaded (page open, refresh, a newer menu.json from the service worker,
+// or the demo's simulated change), the saved items' allergen data is compared with the copy stored here. Matching happens on the
+// device: nothing about saved items or allergies is sent anywhere. True background push is NOT implemented (docs/decisions/0018).
+function recallLine(a) {
+  const R = lab(state.lang).recall, it = state.menu?.items.find((i) => i.id === a.itemId);
+  if (!it) return null;
+  const w = words(a.allergens);
+  const optName = a.optionId ? itxt(state.menu.modifierGroups.find((g) => g.id === a.groupId)?.options.find((o) => o.id === a.optionId)?.name) : "";
+  const what = a.kind === "contains" ? R.nowContains(w) : a.kind === "may" ? R.nowMay(w) : a.kind === "optionContains" ? R.optionNowContains(optName, w) : R.optionNowMay(optName, w);
+  return { itemId: a.itemId, text: R.bannerOne(itxt(it.name), what), item: it, what };
+}
+function recallBannerItems() {
+  const R = lab(state.lang).recall, alerts = recall.pendingAlerts(localStorage).map(recallLine).filter(Boolean);
+  if (!alerts.length) return [];
+  const text = alerts.length === 1 ? alerts[0].text : R.bannerMany(alerts.length);
+  return [h("div", { class: "banner banner-recall", id: "recall-banner", role: "alert" },
+    h("p", {}, "⚠ ", text),
+    alerts.length > 1 ? h("ul", {}, alerts.slice(0, 4).map((a) => h("li", {}, a.text))) : null,
+    h("p", { class: "recall-actions" },
+      h("button", { type: "button", class: "link-btn", onclick: (e) => openSheet(alerts[0].item, e.currentTarget) }, R.show), " ",
+      h("button", { type: "button", class: "link-btn", id: "recall-dismiss", onclick: () => { recall.clearPending(localStorage); renderBanners(); } }, R.dismiss)))];
+}
+async function notifyRecall(fresh) {
+  if (!fresh.length || !recall.notifyOn(localStorage) || !("Notification" in window) || Notification.permission !== "granted") return;
+  const R = lab(state.lang).recall, lines = fresh.map(recallLine).filter(Boolean);
+  if (!lines.length) return;
+  try {
+    const reg = await navigator.serviceWorker?.ready;
+    const body = R.notifyBody(lines.length === 1 ? lines[0].text.replace(/ Check before you reorder\.?$/, "") : R.bannerMany(lines.length));
+    // Shown by the service worker's registration, so it works from an installed app too.
+    if (reg?.showNotification) await reg.showNotification(R.notifyTitle, { body, tag: "recipe-change", icon: "/icons/icon-192.png", data: { url: "/#menu" } });
+    else new Notification(R.notifyTitle, { body, tag: "recipe-change" });
+  } catch { /* the in-app banner already told the customer */ }
+}
+function runRecallCheck() {
+  if (!state.menu) return;
+  let fresh = [];
+  try { fresh = recall.checkRecall(localStorage, state.menu); } catch { /* storage blocked: no alerts */ }
+  if (fresh.length) { renderBanners(); notifyRecall(fresh); }
+}
+async function turnOnRecallAlerts() {
+  if (!("Notification" in window)) return "none";
+  let p = Notification.permission;
+  if (p === "default") p = await Notification.requestPermission(); // only ever asked after the customer taps the button
+  if (p === "granted") recall.setNotifyOn(localStorage, true);
+  return p === "granted" ? "on" : p === "denied" ? "denied" : "default";
+}
+function recallOptIn(onChange) {
+  const R = lab(state.lang).recall, msg = h("p", { class: "fine", role: "status", id: "recall-optin-msg" });
+  const supported = "Notification" in window;
+  const on = supported && Notification.permission === "granted" && recall.notifyOn(localStorage);
+  if (on) msg.textContent = R.optInOn;
+  else if (!supported) msg.textContent = R.optInNone;
+  else if (Notification.permission === "denied") msg.textContent = R.optInDenied;
+  return h("div", { class: "recall-optin", id: "recall-optin" }, h("p", { class: "fine" }, R.optInBody), h("p", { class: "fine" }, R.optInHonest),
+    on || !supported ? null : h("button", { type: "button", class: "btn-secondary", id: "recall-optin-btn", onclick: async () => {
+      const r = await turnOnRecallAlerts();
+      msg.textContent = r === "on" ? R.optInOn : r === "denied" ? R.optInDenied : r === "none" ? R.optInNone : "";
+      onChange?.();
+    } }, R.optInBtn), msg);
+}
+
 // ---------- Live demo sandbox ----------
 // The #demo page can "approve" a scripted proposal. That only swaps state.menu for a changed copy kept in this tab's
 // sessionStorage; /data/menu.json, the service-worker cache, GitHub and every server are untouched. A banner says so
@@ -549,6 +641,7 @@ function setSandbox(menu) {
   try { sessionStorage.setItem(SANDBOX_KEY, JSON.stringify(menu)); } catch { /* storage full or blocked: the demo still works in memory */ }
   state.menu = menu;
   render();
+  runRecallCheck();
 }
 function resetSandbox() {
   try { sessionStorage.removeItem(SANDBOX_KEY); } catch { /* nothing to remove */ }
@@ -559,7 +652,7 @@ async function renderDemoView() {
   if (!state.menu) return;
   try {
     const m = await import("./demo.js");
-    m.renderDemo({ lang: () => state.lang, menu: () => state.menu, baseMenu: () => state.baseMenu, isSandbox: sandboxOn, avoid, setSandbox, reset: resetSandbox, openPicker });
+    m.renderDemo({ recallOptIn, saveItem: (id) => { if (!recall.savedIds(localStorage).includes(id)) recall.toggleSaved(localStorage, state.menu, id); }, lang: () => state.lang, menu: () => state.menu, baseMenu: () => state.baseMenu, isSandbox: sandboxOn, avoid, setSandbox, reset: resetSandbox, openPicker });
   } catch { clear($("demo-body")).append(h("p", { class: "notice" }, "The demo could not load. Reload the page.")); }
 }
 
@@ -892,6 +985,7 @@ function renderInfo() {
     h("section", { class: "info-block" }, h("h3", {}, s().pricesTitle), h("p", {}, s().taxLine)),
     h("section", { class: "info-block" }, h("h3", {}, s().nutritionTitle), h("p", {}, s().fda1), h("p", {}, s().fda2), h("p", {}, s().estExplain)),
     h("section", { class: "info-block" }, h("h3", {}, s().allergensTitle), h("p", {}, s().allergenNotice), h("p", {}, s().dietNote)),
+    h("section", { class: "info-block" }, h("h3", {}, lab(state.lang).recall.optInTitle), recallOptIn(), h("p", { class: "fine" }, lab(state.lang).recall.privacy)),
     h("section", { class: "info-block" }, h("h3", {}, s().installTitle), installBtn ?? h("p", {}, isIos() ? s().installIos : s().installOther)),
     h("section", { class: "info-block" }, h("h3", {}, s().sourcesTitle), h("p", {}, s().usda),
       h("p", { class: "fine" }, `${s().menuVersion}: ${state.menu.menuVersion}`)),
@@ -905,6 +999,7 @@ function renderBanners() {
   if (!navigator.onLine) box.append(h("p", { class: "banner" }, s().offline));
   if (state.liveStale) box.append(h("p", { class: "banner" }, s().availabilityStale));
   if (sandboxOn()) box.append(h("p", { class: "banner banner-demo", id: "demo-banner" }, `◆ ${ss().demoBanner} `, h("button", { type: "button", class: "link-btn", onclick: resetSandbox }, ss().demoReset)));
+  for (const a of recallBannerItems()) box.append(a);
   if (banners.update) box.append(h("button", { type: "button", class: "banner banner-action", onclick: applyUpdate }, s().updated));
   if (isIos() && !isStandalone() && !localStorage.getItem("iosHintDismissed")) {
     box.append(h("p", { class: "banner banner-hint" }, s().installIos, " ",
@@ -941,7 +1036,7 @@ async function registerServiceWorker() {
     navigator.serviceWorker.addEventListener("controllerchange", () => {
       if (banners.update && !reloading) { reloading = true; location.reload(); }
     });
-    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") { reg.update().catch(() => {}); refreshMenu(); } });
   } catch {
     // No service worker (private mode, old browser): the app still works from the network.
   }
