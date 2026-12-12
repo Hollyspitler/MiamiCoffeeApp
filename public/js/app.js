@@ -616,6 +616,8 @@ function renderHome() {
           site.orderUrl ? h("a", { href: site.orderUrl, class: "btn-secondary btn-lg", rel: "noopener" }, L.ctaOrder)
             : h("span", { class: "btn-secondary btn-lg is-disabled" }, L.ctaOrderSoon),
           h("a", { href: dirs ?? "#visit", class: "btn-secondary btn-lg", rel: dirs ? "noopener" : null }, L.ctaDirections)))),
+    h("a", { href: "#story", class: "story-strip", id: "story-strip" },
+      h("span", { class: "story-strip-names" }, L.storyStrip), h("span", { class: "story-strip-go" }, `${L.storyStripLink} `, h("span", { "aria-hidden": "true" }, "→"))),
     weatherSection(),
     h("section", { class: "home-section", "aria-labelledby": "special-h" },
       h("h3", { id: "special-h", class: "section-title" }, L.specialTitle),
