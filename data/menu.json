@@ -1,8 +1,8 @@
 {
   "$schema": "./menu.schema.json",
   "schemaVersion": "1.0.0",
-  "menuVersion": "2026-12-12.1",
-  "updated": "2026-12-12",
+  "menuVersion": "2026-12-10.5",
+  "updated": "2026-12-10",
   "currency": "USD",
   "pricesIncludeTax": false,
   "locales": [
