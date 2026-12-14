@@ -50,13 +50,13 @@ Follow the preloaded `team-orchestration` skill for modes (Direct, Panel, Whole 
 - Lead and meta: `agent-builder` (**Theo**)
 - Architecture and platform: `software-architect` (**Inés**), `netlify-engineer` (**Dario**), `security-engineer` (**Vera**)
 - Build: `frontend-engineer` (**Leo**), `pwa-mobile-engineer` (**Kai**), `agent-console-engineer` (**Nadia**), `supabase-auth-engineer` (**Tomás**)
-- Menu data and compliance: `menu-data-nutrition` (**Rafa**), `food-labeling-compliance` (**Hollyspitler**)
+- Menu data and compliance: `menu-data-nutrition` (**Rafa**), `food-labeling-compliance` (**Holly**)
 - Design: `ui-designer-apple-liquid-glass` (**Sable**), `ux-designer-apple-hig` (**Wren**)
 - Quality: `qa-engineer` (**Omar**)
 - Customer and growth (MenuGuard AI, D12 proposed): `customer-concierge` (**Abdur**), `specials-planner` (**Benny**), `content-writer` (**Joaquín**), `local-seo` (**Priya**), `reviews-responder` (**Mateo**), `soldout-predictor` (**Odette**)
 - Business: `coffee-business-advisor` (**Lucía**)
 
-The owner may call an expert by first name ("ask Rafa", "ask Hollyspitler", "ask Tomás"): route it like `@agent-id`.
+The owner may call an expert by first name ("ask Rafa", "ask Holly", "ask Tomás"): route it like `@agent-id`.
 
 ## Standing rules
 

@@ -141,7 +141,7 @@ test("demo agents: deterministic, and the draft is valid under the real validato
   assert.equal(menu.items.some((i) => i.id === "guava-iced-latte"), false);
 });
 
-test("demo agents: claims are caught by Hollyspitler, and the redraft passes", async () => {
+test("demo agents: claims are caught by Holly, and the redraft passes", async () => {
   const bad = await runAgents(menu, EXAMPLES[2], engine);
   assert.equal(bad.review.verdict, "CHANGES NEEDED");
   assert.equal(bad.approvable, false);

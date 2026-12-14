@@ -62,7 +62,7 @@ try {
   await page.getByRole("button", { name: "Send to Naomi" }).click();
   await page.locator(".demo-agent").nth(2).waitFor();
   await scrollTo(page, ".demo-agents", 130);
-  await shot(page, "27-demo-2-agents", "Naomi routes, Rafa drafts and validates, Hollyspitler checks both allergen groups and wording");
+  await shot(page, "27-demo-2-agents", "Naomi routes, Rafa drafts and validates, Holly checks both allergen groups and wording");
   await scrollTo(page, "#demo-proposal", 130);
   await shot(page, "28-demo-3-proposal-diff", "Proposal: item-level diff and what Allergy Safe Mode will show per allergen/sensitivity");
   await page.locator("#demo-proposal .demo-asm").evaluate((el) => window.scrollTo(0, el.getBoundingClientRect().top + window.scrollY - 140));
@@ -93,7 +93,7 @@ try {
   await page.getByRole("button", { name: "Send to Naomi" }).click();
   await page.locator(".demo-agent").nth(2).waitFor();
   await scrollTo(page, ".demo-agent-holly", 130);
-  await shot(page, "34-demo-claim-blocked", "Hollyspitler blocks 'nut-free and safe for allergies': Approve stays off, redraft offered");
+  await shot(page, "34-demo-claim-blocked", "Holly blocks 'nut-free and safe for allergies': Approve stays off, redraft offered");
   await page.getByRole("button", { name: "Is it safe for my nut allergy?" }).click();
   await scrollTo(page, "#demo-trick", 130);
   await shot(page, "35-demo-try-to-trick-it", "Try to trick it: the on-device concierge never says 'safe'");

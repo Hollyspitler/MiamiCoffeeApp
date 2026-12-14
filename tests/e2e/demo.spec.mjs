@@ -226,7 +226,7 @@ test("demo: request -> agents -> proposal -> Approve -> real Menu and Allergy Sa
   expect(requests.filter((r) => r.method !== "GET"), "no non-GET requests").toEqual([]);
 });
 
-test("demo: the claim example is blocked by Hollyspitler until the claim is removed", async ({ page }) => {
+test("demo: the claim example is blocked by Holly until the claim is removed", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/#demo");
   await page.getByRole("button", { name: /Add a cold brew special, \$4.50, label it nut-free/ }).click();

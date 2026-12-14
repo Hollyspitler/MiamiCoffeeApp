@@ -1,5 +1,5 @@
 // "Live demo" page (#demo): the MenuGuard flow end to end, for a presentation. A staff request goes to scripted
-// agents (Naomi -> Rafa -> Hollyspitler), a proposal with an item-level diff and an allergen check appears, the
+// agents (Naomi -> Rafa -> Holly), a proposal with an item-level diff and an allergen check appears, the
 // presenter clicks Approve, and the new item shows up in the real Menu view and Allergy Safe Mode in EN/ES/HT.
 // SANDBOXED: it never calls /api/agents, GitHub, Supabase or any other server (no fetch at all in this file), commits
 // nothing and costs nothing. "Approve" only stores the changed menu in this browser tab (sessionStorage), labelled
@@ -23,8 +23,8 @@ const D = {
     requestLabel: "What does staff ask for?", send: "Send to Naomi", examples: "Try an example:", sending: "Working…",
     errors: { intent: "Naomi: I can add items. Start with “Add a …”, then a price, for example “Add a guava iced latte, $5.50”.",
       price: "Naomi: I need a price, for example “$5.50”.", name: "Naomi: I could not find a clear item name. Try “Add a guava iced latte, $5.50”.", apply: "Rafa: that change could not be applied." },
-    agents: { naomi: "Naomi, orchestrator", rafa: "Rafa, menu data and nutrition", holly: "Hollyspitler, labeling and compliance" },
-    naomi: "A new menu item. Rafa drafts the operations, Hollyspitler reviews allergens and wording. Nothing goes live until the owner approves.",
+    agents: { naomi: "Naomi, orchestrator", rafa: "Rafa, menu data and nutrition", holly: "Holly, labeling and compliance" },
+    naomi: "A new menu item. Rafa drafts the operations, Holly reviews allergens and wording. Nothing goes live until the owner approves.",
     rafaDraft: (n, p, c) => `Draft: ${n}, ${p}, 16 oz, ${c}.`,
     rafaKnown: (b, f) => `Recognised: ${b}${f ? ` with ${f}` : ""}. Ingredient facts come from this list.`,
     rafaUnknown: "I did not recognise a drink type, so I added no ingredient facts. The owner must fill them in.",
@@ -57,8 +57,8 @@ const D = {
     requestLabel: "¿Qué pide el personal?", send: "Enviar a Naomi", examples: "Pruebe un ejemplo:", sending: "Trabajando…",
     errors: { intent: "Naomi: puedo agregar productos. Empiece con “Agrega un …” y un precio, por ejemplo “Add a guava iced latte, $5.50”.",
       price: "Naomi: necesito un precio, por ejemplo “$5.50”.", name: "Naomi: no encontré un nombre claro. Pruebe “Add a guava iced latte, $5.50”.", apply: "Rafa: no se pudo aplicar ese cambio." },
-    agents: { naomi: "Naomi, orquestadora", rafa: "Rafa, datos del menú y nutrición", holly: "Hollyspitler, etiquetado y cumplimiento" },
-    naomi: "Un producto nuevo. Rafa redacta las operaciones y Hollyspitler revisa alérgenos y redacción. Nada sale en vivo hasta que el dueño apruebe.",
+    agents: { naomi: "Naomi, orquestadora", rafa: "Rafa, datos del menú y nutrición", holly: "Holly, etiquetado y cumplimiento" },
+    naomi: "Un producto nuevo. Rafa redacta las operaciones y Holly revisa alérgenos y redacción. Nada sale en vivo hasta que el dueño apruebe.",
     rafaDraft: (n, p, c) => `Borrador: ${n}, ${p}, 16 oz, ${c}.`,
     rafaKnown: (b, f) => `Reconocí: ${b}${f ? ` con ${f}` : ""}. Los datos de ingredientes salen de esta lista.`,
     rafaUnknown: "No reconocí el tipo de bebida, así que no agregué datos de ingredientes. El dueño debe completarlos.",

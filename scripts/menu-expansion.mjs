@@ -244,7 +244,7 @@ for (const it of starter) {
   if (h) { it.name.ht = h[0]; it.description.ht = h[1]; }
   for (const sz of it.sizes) sz.label.ht = sizeHt[sz.id] ?? sz.label.en;
   it.photo = photo(it.id, it.name);
-  // Hollyspitler: "make it dairy-free" is a claim we can't support (FORBIDDEN_CLAIMS); say what the swap does instead.
+  // Holly: "make it dairy-free" is a claim we can't support (FORBIDDEN_CLAIMS); say what the swap does instead.
   it.description.en = it.description.en.replace("Ask for oat milk to make it dairy-free", "Ask for oat milk to leave the milk out");
   // The parfait copy said "gluten-free almond granola": an X-free claim about food that the kitchen has not confirmed.
   if (it.id === "yogurt-parfait") { it.description.en = "Greek yogurt, mango, berries and almond granola"; it.description.es = "Yogur griego, mango, frutos rojos y granola de almendra"; }

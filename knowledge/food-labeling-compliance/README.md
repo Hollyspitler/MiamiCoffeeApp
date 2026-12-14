@@ -1,4 +1,4 @@
-# Knowledge: Food labeling and allergen compliance (`food-labeling-compliance`, Hollyspitler)
+# Knowledge: Food labeling and allergen compliance (`food-labeling-compliance`, Holly)
 
 `food-labeling-compliance` reads **every file in this folder before answering** and prefers it over memory. If a note conflicts with an owner decision (D1–D11 in `docs/README.md`), the decision wins and the note gets fixed.
 

@@ -1,4 +1,4 @@
-// The Live demo's scripted agents (Naomi -> Rafa -> Hollyspitler). Deterministic: no AI call, no network, no
+// The Live demo's scripted agents (Naomi -> Rafa -> Holly). Deterministic: no AI call, no network, no
 // storage, no DOM. The same request always gives the same draft, so a presentation never surprises the presenter.
 // It is honest on purpose: the draft is applied with the real operations code (operations-core.mjs), checked by the real
 // validator (menu schema + menu-rules.mjs) and reviewed with the real allergen logic (allergyCheck, FORBIDDEN_CLAIMS),
@@ -80,7 +80,7 @@ export function draft(menu, parsed, { now = new Date() } = {}) {
   const nameEs = base ? `${base.es === "latte" ? (iced ? "Latte helado" : "Latte") : cap(base.es)}${names.length ? ` de ${listEs(names)}` : ""}` : parsed.name;
   const descEn = base ? `${base.d.en}${flavors.length ? `, with ${flavors.map((f) => f.en).join(" and ")}` : ""}${iced && base.re !== BASES[1].re ? ", over ice" : ""}` : "New drink";
   const descEs = base ? `${base.d.es}${names.length ? `, con ${listEs(names)}` : ""}${iced && base.re !== BASES[1].re ? ", con hielo" : ""}` : "Bebida nueva";
-  // Claims in the request are copied into the description, exactly what a careless draft would do; Hollyspitler catches them.
+  // Claims in the request are copied into the description, exactly what a careless draft would do; Holly catches them.
   const claimText = parsed.claims.length ? ` ${cap(parsed.claims.join(" and "))}.` : "";
   let id = slug(parsed.name);
   for (let n = 2; menu.items.some((i) => i.id === id); n++) id = `${slug(parsed.name)}-${n}`;
@@ -114,7 +114,7 @@ export function draft(menu, parsed, { now = new Date() } = {}) {
   return { item, ops, base, flavors, milkGroup, coconutOption, recognised: Boolean(base) };
 }
 
-// Hollyspitler: allergens in both groups, the options, the wording, and the honest "not owner-reviewed" line.
+// Holly: allergens in both groups, the options, the wording, and the honest "not owner-reviewed" line.
 export function review(after, item, { validation, drafted }) {
   const groups = groupsById(after);
   const rows = [];

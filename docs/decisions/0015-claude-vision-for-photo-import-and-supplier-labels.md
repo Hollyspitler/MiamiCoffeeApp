@@ -22,7 +22,7 @@ Option A, with these limits: images are read only inside the existing `agents-ch
 
 ## Risks
 
-- **Wrong reading of an allergen:** nothing is published without the owner's approval, and the labeling review (Hollyspitler) is part of the proposal review. Supplier text is shown next to every flagged item.
+- **Wrong reading of an allergen:** nothing is published without the owner's approval, and the labeling review (Holly) is part of the proposal review. Supplier text is shown next to every flagged item.
 - **Cost:** uses the existing monthly Claude spend limit; no new key.
 - **Uploaded images may carry personal data:** the console tells owners not to upload people or receipts; images are not stored.
 
